@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -379,6 +379,7 @@ static void mac_rx_callback(uint8_t *data, uint16_t len, void *param)
             break;
 
         case gMcpsDataCnf_c:
+        case gMcpsDataCnfExt_c:
         case gMcpsPurgeCnf_c:
         case gMcpsPurgeIndQueueCnf_c:
             MCPS_NWK_SapHandler(msg->mac_id, (mcpsToNwkMessage_t *)msg, mac[msg->mac_id].nwk_id);

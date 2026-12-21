@@ -187,6 +187,16 @@ typedef MAC_STRUCT mcpsDataCnf_tag
     uint32_t                timestamp;  /*!< The time (in symbols), at which the data were transmitted. This is a 24-bit value. */
 } mcpsDataCnf_t;
 
+/*!  The extended MCPS-DATA.confirm (gMcpsDataCnfExt_c), sent instead of the MCPS-DATA.confirm when the
+     gMPibDataCnfExtended_c PIB is TRUE. It starts with the same fields as mcpsDataCnf_t. (NOT in spec) */
+typedef MAC_STRUCT mcpsDataCnfExt_tag
+{
+    uint8_t                 msduHandle; /*!< The handle associated with the MSDU being confirmed. */
+    resultType_t            status;
+    uint32_t                timestamp;  /*!< The time (in symbols), at which the data were transmitted. This is a 24-bit value. */
+    uint8_t                 txRetries;  /*!< Number of retransmissions of the frame after a missing ACK (0 if the frame was not transmitted) */
+} mcpsDataCnfExt_t;
+
 /*!  The MCPS-DATA.indication primitive indicates the transfer of data SPDU (MSDU) from the MAC sublayer to the local SSCS entity. */
 typedef MAC_STRUCT mcpsDataInd_tag
 {
@@ -724,6 +734,7 @@ typedef MAC_STRUCT mcpsToNwkMessage_tag
     MAC_UNION
     {
         mcpsDataCnf_t       dataCnf;
+        mcpsDataCnfExt_t    dataCnfExt;
         mcpsDataInd_t       dataInd;
         mcpsPurgeCnf_t      purgeCnf;
         mcpsPromInd_t       promInd;

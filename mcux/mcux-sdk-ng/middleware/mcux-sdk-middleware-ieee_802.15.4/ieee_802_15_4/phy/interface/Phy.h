@@ -204,6 +204,7 @@ typedef enum
 {
     ENH_ACK_INVALID,
     ENH_ACK_RESET,
+    ENH_ACK_RESET_SHORT,
     ENH_ACK_READY
 } enh_ack_state_t;
 
@@ -321,6 +322,10 @@ typedef struct Phy_PhyLocalStruct_tag
     uint32_t lock_timeout;
     uint32_t tstp;              /* trx request timestamp */
 #endif /* CTX_SCHED */
+
+#ifdef PHY_LP_TMR
+    phyTimeTimerId_t to_tmr;    /* trx timeout timer */
+#endif
 } Phy_PhyLocalStruct_t;
 
 #if (WEIGHT_IN_LQI_CALCULATION == 1)

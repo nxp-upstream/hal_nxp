@@ -45,6 +45,14 @@ static bool_t phy_lp_tmr_allow_sleep = TRUE;
 #define PHY_LP_TMR_CNT 5
 #endif
 
+#if gMWS_Enabled_d
+#define MWS_LP_TMR_CNT 1
+#else
+#define MWS_LP_TMR_CNT 0
+#endif
+
+#define PHY_LP_TMR_ALL (PHY_LP_TMR_CNT + MWS_LP_TMR_CNT + CTX_NO)
+
 #define QUS_US(x) ((uint64_t)(x) / 4)       /* 1 us = 4 qus */
 #define HF_QUS(x) ((uint64_t)(x) * 1250)    /* qus. 1 half slot = 312.5 us */
 
@@ -68,7 +76,7 @@ static uint32_t free_head;
 static uint32_t active_head;    /* sorted list */
 static uint32_t expired_head;
 
-static struct phy_lp_tmr phy_lp_tmr[PHY_LP_TMR_CNT];
+static struct phy_lp_tmr phy_lp_tmr[PHY_LP_TMR_ALL];
 
 static bool_t phy_lp_tmr_process_pending = FALSE;
 
@@ -225,11 +233,11 @@ phyTimeStatus_t phy_lp_time_init(void (*cb)())
     free_head = 0;
 
     /* init free list */
-    for (cnt = 0; cnt < PHY_LP_TMR_CNT; cnt++)
+    for (cnt = 0; cnt < PHY_LP_TMR_ALL; cnt++)
     {
         phy_lp_tmr[cnt].next = cnt + 1;
     }
-    phy_lp_tmr[PHY_LP_TMR_CNT - 1].next = INV_IDX;
+    phy_lp_tmr[PHY_LP_TMR_ALL - 1].next = INV_IDX;
 
     return gPhyTimeOk_c;
 }
@@ -341,7 +349,7 @@ phyTimeStatus_t phy_lp_time_cancel_ev(phyTimeTimerId_t id)
 {
     uint32_t tmp, next;
 
-    if (id >= PHY_LP_TMR_CNT)
+    if (id >= PHY_LP_TMR_ALL)
     {
         return gPhyTimeNotFound_c;
     }

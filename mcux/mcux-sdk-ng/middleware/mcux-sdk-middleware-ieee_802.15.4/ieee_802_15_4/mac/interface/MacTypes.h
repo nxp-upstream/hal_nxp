@@ -4,7 +4,7 @@
 ********************************************************************************** */
 /*! *********************************************************************************
 * Copyright (c) 2015, Freescale Semiconductor, Inc.
-* Copyright 2016-2025 NXP
+* Copyright 2016-2026 NXP
 * All rights reserved.
 *
 * \file
@@ -369,6 +369,7 @@ typedef enum
     gMPibUseExtendedAddressForBeacon_c          = 0x28,    /*!< Force the use of the extended address for Beacons */
     gMPibCsmaDisableMask_c                      = 0x29,    /*!< Disable first iteration of the CSMA-CA for the specified frame types */
     gMPibAlternateExtendedAddress_c             = 0x2A,    /*!< Alternate Extended Address used for nonce creation (MAC Security) */
+    gMPibDataCnfExtended_c                      = 0x2B,    /*!< Send gMcpsDataCnfExt_c instead of gMcpsDataCnf_c (default FALSE) */
     gMPibMac2003Compatibility_c                 = 0x2F,    /*!< Maintain OTA compatibillity with 802.15.4/2003 */
     /* In MAC2011 this is a standard PIB, in MAC2006 it is a costant. It must be modifiable for testing. */
     gMPibExtendedAddress_c                      = 0x30,    /*!< The device's extended address (64-bit) */

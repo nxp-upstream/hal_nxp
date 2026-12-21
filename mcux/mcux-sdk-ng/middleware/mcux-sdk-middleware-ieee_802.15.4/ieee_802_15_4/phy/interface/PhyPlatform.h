@@ -337,11 +337,6 @@
 #define LAST_RSSI_USING_LQI 1
 #endif
 
-/* Support of ARB GRANT DEASSERTION by the radio. */
-#ifndef ARB_GRANT_DEASSERTION_SUPPORT
-#define ARB_GRANT_DEASSERTION_SUPPORT 0
-#endif
-
 /*
  * Enable radio coex metrics measurements count for Arbitration Grant wait,
  * delayed, immediate...
@@ -425,11 +420,6 @@
 /* RSSI adjustment offset for all channels */
 #ifndef HWINIT_RSSI_ADJ_NB
 #define HWINIT_RSSI_ADJ_NB 0
-#endif
-
-/* Use ZLL_PHY_CTRL_TSM_MSK_MASK for ZLL->PHY_CTRL configuration */
-#ifndef HWINIT_MASK_TSM_ZLL
-#define HWINIT_MASK_TSM_ZLL                     (0)
 #endif
 
 /* Configure ZLL->ACKDELAY register */

@@ -36,7 +36,7 @@ Origin:
 
    NXP MCUXpresso SDK ieee_802.15.4 middleware
    https://github.com/nxp-mcuxpresso/mcuxsdk-middleware-ieee_802.15.4
-   SHA: cd15438ff3c032a7f53dd24ec5449b301deba960
+   SHA: c38d89a92e70b276f465121bc319fd011f99d43c
 
    NXP MCUXpresso SDK Core
    https://github.com/nxp-mcuxpresso/mcuxsdk-core

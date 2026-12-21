@@ -78,7 +78,7 @@
 
 
 /*! This constant defines the identification value of an invalid timer. */
-#define gInvalidTimerId_c (0xFF)
+#define gInvalidTimerId_c ((uint8_t)(0xFF))
 
 #if defined(MCXW70AC_SERIES) || defined(KW43B43ZC7_NBU_SERIES)
 #define gPhyTimeShift_c   (28)
@@ -217,20 +217,34 @@ typedef enum
 
     gPhyGetRSSILevel_c,
 
-    gPhyGetCtxId
+    gPhyGetCtxId,
+
+    gPhyCoex,                               /* coexistence configuration */
 } phyPibId_t;
 
-typedef union phyFlags_tag
+struct phy_coex
 {
-    uint32_t mask;
-    struct{
-        uint32_t     rxOnWhenIdle            :1;
-        uint32_t     rxFramePending          :1;
-        uint32_t     idleRx                  :1;
-        uint32_t     phyState                :3;
-        uint32_t     reserved                :26;
-    };
-}phyFlags_t;
+    uint64_t coex_en : 1;
+    uint64_t use_default : 1;
+
+    uint64_t coex_timeout : 8;
+    uint64_t coex_req_on_pd : 1;
+    uint64_t coex_req_delay_en : 1;
+
+    uint64_t priority_ovrd_en : 1;
+    uint64_t priority_ovrd : 2;
+    uint64_t priority_rack_pkt : 2;
+    uint64_t priority_rack_pre : 2;
+    uint64_t priority_ctx : 2;
+    uint64_t priority_ccca : 2;
+    uint64_t priority_cca : 2;
+    uint64_t priority_tack : 2;
+    uint64_t priority_r_pkt : 2;
+    uint64_t priority_r_pre : 2;
+    uint64_t priority_t : 2;
+
+    uint64_t tmp : 31;
+};
 
 /*!< PHY Time event Id */
 typedef uint8_t  phyTimeTimerId_t;

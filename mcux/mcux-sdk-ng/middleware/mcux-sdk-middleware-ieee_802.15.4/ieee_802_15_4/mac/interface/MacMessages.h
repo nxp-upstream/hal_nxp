@@ -4,7 +4,7 @@
 ********************************************************************************** */
 /*! *********************************************************************************
 * Copyright (c) 2015, Freescale Semiconductor, Inc.
-* Copyright 2016-2025 NXP
+* Copyright 2016-2026 NXP
 * All rights reserved.
 *
 * \file
@@ -94,6 +94,8 @@ typedef enum
 
     gMcpsPurgeIndQueueReq_c,    /*!< MCPS-PURGE indirect queue Request (NOT in spec) */
     gMcpsPurgeIndQueueCnf_c,    /*!< MCPS-PURGE indirect queue Confirm (NOT in spec) */
+
+    gMcpsDataCnfExt_c,          /*!< MCPS-DATA.Confirm extended, sent instead of gMcpsDataCnf_c when gMPibDataCnfExtended_c is TRUE (NOT in spec) */
 
     gExtMacCmd = gPhyExtCmd
 }macMessageId_t;

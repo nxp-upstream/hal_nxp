@@ -119,6 +119,7 @@ static void mac_intf_cb_task_func()
                     break;
 
                 case gMcpsDataCnf_c:
+                case gMcpsDataCnfExt_c:
                 case gMcpsPurgeCnf_c:
                 case gMcpsPurgeIndQueueCnf_c:
                     if (mac[msg->mac_id].MCPS_NWK_SapHandler)
