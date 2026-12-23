@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ENETC_PCI_HDR_TYPE0.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ENETC_PCI_HDR_TYPE0
  *
  * This file contains register definitions and macros for easy access to their
@@ -112,7 +112,7 @@ typedef struct ENETC_PCI_HDR_TYPE0_Struct {
   __I  uint16_t PCI_CFC_PCIPM_CAP;                 /**< PCI PCI-PM capabilities register, offset: 0x92 */
   __IO uint16_t PCI_CFC_PCIPM_CTL_STAT;            /**< PCI PCI-PM control and status register, offset: 0x94 */
   uint8_t RESERVED_8[1];
-       uint8_t PCI_CFC_PCIPM_DATA;                 /**< PCI PCI-PM capabilities data register, offset: 0x97 */
+  __I  uint8_t PCI_CFC_PCIPM_DATA;                 /**< PCI PCI-PM capabilities data register, offset: 0x97 */
   uint8_t RESERVED_9[4];
   __I  uint16_t PCI_CFC_EA_CAP_LIST;               /**< PCI EA capabilities list register, offset: 0x9C */
   __I  uint16_t PCI_CFC_EA_CAP;                    /**< PCI EA capabilities register, offset: 0x9E */
@@ -158,17 +158,21 @@ typedef struct ENETC_PCI_HDR_TYPE0_Struct {
 } ENETC_PCI_HDR_TYPE0_Type, *ENETC_PCI_HDR_TYPE0_MemMapPtr;
 
 /** Number of instances of the ENETC_PCI_HDR_TYPE0 module. */
-#define ENETC_PCI_HDR_TYPE0_INSTANCE_COUNT       (1u)
+#define ENETC_PCI_HDR_TYPE0_INSTANCE_COUNT       (2u)
 
 /* ENETC_PCI_HDR_TYPE0 - Peripheral instance base addresses */
 /** Peripheral NETC__ENETC0_PCI_HDR_TYPE0 base address */
-#define IP_NETC__ENETC0_PCI_HDR_TYPE0_BASE       (0x6D400000u)
+#define IP_NETC__ENETC0_PCI_HDR_TYPE0_BASE       (0x6D580000u)
 /** Peripheral NETC__ENETC0_PCI_HDR_TYPE0 base pointer */
 #define IP_NETC__ENETC0_PCI_HDR_TYPE0            ((ENETC_PCI_HDR_TYPE0_Type *)IP_NETC__ENETC0_PCI_HDR_TYPE0_BASE)
+/** Peripheral NETC__ENETC1_PCI_HDR_TYPE0 base address */
+#define IP_NETC__ENETC1_PCI_HDR_TYPE0_BASE       (0x6D400000u)
+/** Peripheral NETC__ENETC1_PCI_HDR_TYPE0 base pointer */
+#define IP_NETC__ENETC1_PCI_HDR_TYPE0            ((ENETC_PCI_HDR_TYPE0_Type *)IP_NETC__ENETC1_PCI_HDR_TYPE0_BASE)
 /** Array initializer of ENETC_PCI_HDR_TYPE0 peripheral base addresses */
-#define IP_ENETC_PCI_HDR_TYPE0_BASE_ADDRS        { IP_NETC__ENETC0_PCI_HDR_TYPE0_BASE }
+#define IP_ENETC_PCI_HDR_TYPE0_BASE_ADDRS        { IP_NETC__ENETC0_PCI_HDR_TYPE0_BASE, IP_NETC__ENETC1_PCI_HDR_TYPE0_BASE }
 /** Array initializer of ENETC_PCI_HDR_TYPE0 peripheral base pointers */
-#define IP_ENETC_PCI_HDR_TYPE0_BASE_PTRS         { IP_NETC__ENETC0_PCI_HDR_TYPE0 }
+#define IP_ENETC_PCI_HDR_TYPE0_BASE_PTRS         { IP_NETC__ENETC0_PCI_HDR_TYPE0, IP_NETC__ENETC1_PCI_HDR_TYPE0 }
 
 /* ----------------------------------------------------------------------------
    -- ENETC_PCI_HDR_TYPE0 Register Masks

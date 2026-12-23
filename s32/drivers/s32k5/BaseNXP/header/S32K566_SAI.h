@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_SAI.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_SAI
  *
  * This file contains register definitions and macros for easy access to their

@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_TMR_GLOBAL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_TMR_GLOBAL
  *
  * This file contains register definitions and macros for easy access to their
@@ -134,7 +134,7 @@ typedef struct TMR_GLOBAL_Struct {
 
 /* TMR_GLOBAL - Peripheral instance base addresses */
 /** Peripheral NETC__TMR0_GLOBAL base address */
-#define IP_NETC__TMR0_GLOBAL_BASE                (0x6D0D0000u)
+#define IP_NETC__TMR0_GLOBAL_BASE                (0x6D110000u)
 /** Peripheral NETC__TMR0_GLOBAL base pointer */
 #define IP_NETC__TMR0_GLOBAL                     ((TMR_GLOBAL_Type *)IP_NETC__TMR0_GLOBAL_BASE)
 /** Array initializer of TMR_GLOBAL peripheral base addresses */

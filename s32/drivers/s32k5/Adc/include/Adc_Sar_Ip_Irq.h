@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -33,8 +33,8 @@ extern "C" {
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION_IRQ       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION_IRQ       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION_IRQ    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION_IRQ               0
-#define ADC_SAR_IP_SW_MINOR_VERSION_IRQ               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION_IRQ               1
+#define ADC_SAR_IP_SW_MINOR_VERSION_IRQ               0
 #define ADC_SAR_IP_SW_PATCH_VERSION_IRQ               0
 
 /*==================================================================================================

@@ -1,8 +1,25 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.9
+*   Platform             : CORTEXM
+*   Peripheral           : Emios Ftm Flexio
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.9.0
+*   Autosar Revision     : ASR_REL_4_9_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+*   Copyright 2024 - 2026 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 
 #ifndef EMIOS_PWM_IP_SA_PBCFG_H
 #define EMIOS_PWM_IP_SA_PBCFG_H
@@ -25,8 +42,6 @@ extern "C"{
 * 2) needed interfaces from external units
 * 3) internal and external interfaces from this unit
 ==================================================================================================*/
-#include <zephyr/devicetree.h>
-
 #include "Emios_Pwm_Ip_Types.h"
 
 /*==================================================================================================
@@ -36,8 +51,8 @@ extern "C"{
 #define EMIOS_PWM_IP_SA_PB_CFG_AR_RELEASE_MAJOR_VERSION        4
 #define EMIOS_PWM_IP_SA_PB_CFG_AR_RELEASE_MINOR_VERSION        9
 #define EMIOS_PWM_IP_SA_PB_CFG_AR_RELEASE_REVISION_VERSION     0
-#define EMIOS_PWM_IP_SA_PB_CFG_SW_MAJOR_VERSION                0
-#define EMIOS_PWM_IP_SA_PB_CFG_SW_MINOR_VERSION                8
+#define EMIOS_PWM_IP_SA_PB_CFG_SW_MAJOR_VERSION                1
+#define EMIOS_PWM_IP_SA_PB_CFG_SW_MINOR_VERSION                0
 #define EMIOS_PWM_IP_SA_PB_CFG_SW_PATCH_VERSION                0
 
 /*==================================================================================================
@@ -65,51 +80,22 @@ extern "C"{
 /*==================================================================================================
 *                                            CONSTANTS
 ==================================================================================================*/
-
-#define DT_DRV_COMPAT                     nxp_s32_emios_pwm
-
-#define EMIOS_OPWFMB_MODE_USED(node_id)                                                    \
-            COND_CODE_1(DT_NODE_HAS_PROP(node_id, pwm_mode),                               \
-                       (DT_ENUM_HAS_VALUE(node_id, pwm_mode, opwfmb)),                     \
-                       (0)) ||
-
-#define IS_EMIOS_OPWFMB_MODE_USED(n)                                                       \
-            DT_INST_FOREACH_CHILD_STATUS_OKAY(n, EMIOS_OPWFMB_MODE_USED)
-
-#define EMIOS_OPWMB_MODE_USED(node_id)                                                     \
-            COND_CODE_1(DT_NODE_HAS_PROP(node_id, pwm_mode),                               \
-                       (DT_ENUM_HAS_VALUE(node_id, pwm_mode, opwmb)),                      \
-                       (0)) ||
-
-#define IS_EMIOS_OPWMB_MODE_USED(n)                                                        \
-            DT_INST_FOREACH_CHILD_STATUS_OKAY(n, EMIOS_OPWMB_MODE_USED)
-
-#define EMIOS_OPWMCB_MODE_USED(node_id)                                                    \
-            COND_CODE_1(DT_NODE_HAS_PROP(node_id, pwm_mode),                               \
-                       (DT_ENUM_HAS_VALUE(node_id, pwm_mode, opwmcb_trail_edge) ||         \
-                        DT_ENUM_HAS_VALUE(node_id, pwm_mode, opwmcb_lead_edge)             \
-                        ),(0)) ||
-
-#define IS_EMIOS_OPWMCB_MODE_USED(n)                                                       \
-            DT_INST_FOREACH_CHILD_STATUS_OKAY(n, EMIOS_OPWMCB_MODE_USED)
-
+/* Emios instance index for configuration PwmEmios_0/PwmEmiosChannels_0 */
+#define EMIOS_PWM_IP_SA_I0_CH0_CFG      (0U)
 /* Macro to enable the mode operations. */
-#if DT_INST_FOREACH_STATUS_OKAY(IS_EMIOS_OPWFMB_MODE_USED) 0
+#ifndef EMIOS_PWM_IP_MODE_OPWFMB_USED
 #define EMIOS_PWM_IP_MODE_OPWFMB_USED
-#endif
-
-#if DT_INST_FOREACH_STATUS_OKAY(IS_EMIOS_OPWMB_MODE_USED) 0
-#define EMIOS_PWM_IP_MODE_OPWMB_USED
-#endif
-
-#if DT_INST_FOREACH_STATUS_OKAY(IS_EMIOS_OPWMCB_MODE_USED) 0
-#define EMIOS_PWM_IP_MODE_OPWMCB_USED
 #endif
 
 
 /*==================================================================================================
 *                                       DEFINES AND MACROS
 ==================================================================================================*/
+
+/** @brief  Enable usage of Emios state variables for instance 0 */
+#ifndef EMIOS_PWM_IP_INSTANCE_0_USED
+    #define EMIOS_PWM_IP_INSTANCE_0_USED
+#endif
 
 /*==================================================================================================
 *                                              ENUMS
@@ -122,6 +108,17 @@ extern "C"{
 /*==================================================================================================
 *                                  GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
+#ifndef EMIOS_PWM_IP_PRECOMPILE_SUPPORT
+#define PWM_START_SEC_CONFIG_DATA_UNSPECIFIED
+#include "Pwm_MemMap.h"
+
+/* Channel configurations for Emios instance 0 */
+/* Emios channel 0 configuration */
+extern const Emios_Pwm_Ip_ChannelConfigType Emios_Pwm_Ip_Sa_I0_Ch0;
+
+#define PWM_STOP_SEC_CONFIG_DATA_UNSPECIFIED
+#include "Pwm_MemMap.h"
+#endif  /* EMIOS_PWM_IP_PRECOMPILE_SUPPORT */
 
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES

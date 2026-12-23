@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -36,8 +36,8 @@ extern "C"{
 #define EMIOS_PWM_IP_AR_RELEASE_MAJOR_VERSION        4
 #define EMIOS_PWM_IP_AR_RELEASE_MINOR_VERSION        9
 #define EMIOS_PWM_IP_AR_RELEASE_REVISION_VERSION     0
-#define EMIOS_PWM_IP_SW_MAJOR_VERSION                0
-#define EMIOS_PWM_IP_SW_MINOR_VERSION                8
+#define EMIOS_PWM_IP_SW_MAJOR_VERSION                1
+#define EMIOS_PWM_IP_SW_MINOR_VERSION                0
 #define EMIOS_PWM_IP_SW_PATCH_VERSION                0
 
 /*==================================================================================================
@@ -89,6 +89,8 @@ extern "C"{
     #error "Software version numbers of Emios_Pwm_Ip.h and Emios_Pwm_Ip_Types.h are different."
 #endif
 
+#if (EMIOS_PWM_IP_USED == STD_ON)
+
 /*==================================================================================================
 *                                            CONSTANTS
 ==================================================================================================*/
@@ -96,6 +98,13 @@ extern "C"{
 /*==================================================================================================
 *                                       DEFINES AND MACROS
 ==================================================================================================*/
+
+/*! @brief Wrapper to get current partition id */
+#if (EMIOS_PWM_IP_MULTIPARTITION_ENABLED == STD_ON)
+    #define Emios_Pwm_Ip_GetPartitionId()    (uint32)OsIf_GetUserId()
+#else
+    #define Emios_Pwm_Ip_GetPartitionId()    (uint32)0U
+#endif
 
 /*==================================================================================================
 *                                              ENUMS
@@ -105,132 +114,86 @@ extern "C"{
 *                                  STRUCTURES AND OTHER TYPEDEFS
 ==================================================================================================*/
 
+/**
+* @brief        State structure for the Emios Pwm driver
+*/
+struct Emios_Pwm_Ip_DriverStateType
+{
+    /** @brief Array with initial pwm modes for each Emios Channel */
+    Emios_Pwm_Ip_PwmModeType Emios_Pwm_Ip_aInitialModes[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+    /** @brief Array with current pwm modes for each Emios Channel */
+    Emios_Pwm_Ip_PwmModeType Emios_Pwm_Ip_aCurrentModes[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+    /** @brief Array with notification handlers for all configurable channels */
+    Emios_Pwm_Ip_NotificationType const * Emios_Pwm_Ip_aNotificationPtr[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+    /** @brief Array with period for each channels */
+    Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aPeriod[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+#ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
+    /** @brief Array with deadtime for each channels */
+    Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aDeadTime[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+#endif
+
+#if (defined(EMIOS_PWM_IP_MODE_OPWMB_USED) || \
+     defined(EMIOS_PWM_IP_MODE_OPWMT_USED))
+    /** @brief Array to store register A value for each channels */
+    Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aRegA[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+#endif
+
+    /** @brief Array with duty cycle for all channels */
+    Emios_Pwm_Ip_DutyType Emios_Pwm_Ip_aDutyCycle[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+    /** @brief Arrays to check the condition whether Channel can be enale notification or not */
+    uint8 Emios_Pwm_Ip_aNotif[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+    /** @brief Arrays to check the state of Channel in the notification or not */
+    uint8 Emios_Pwm_Ip_aCheckEnableNotif[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+#if ((FALSE) || \
+     defined(EMIOS_PWM_IP_MODE_DAOC_USED)  || \
+     (FALSE))
+
+    /** @brief Arrays with the polarity of channels */
+    uint8 Emios_Pwm_Ip_aPolarity[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+#endif
+
+    /** @brief Arrays to check the state of Channel is initial state or uninitialized state or idle state */
+    uint8 Emios_Pwm_Ip_aCheckState[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+
+#if ((defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED)) && ( \
+     defined(EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+     defined(EMIOS_PWM_IP_MODE_DAOC_USED) || \
+     (FALSE)))
+
+    /** @brief  Arrays to used to monitor the usage of gpio output mode at init time */
+    uint8 Emios_Pwm_Ip_aCheckGpioOutputModeUsedAtInit[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+#endif
+};
+
 /*==================================================================================================
 *                                  GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
-#if (EMIOS_PWM_IP_USED == STD_ON)
 
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_8_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_8
-#endif
+#define PWM_START_SEC_CONST_8
 #include "Pwm_MemMap.h"
 
-/** @brief Arrays to check the state of Channel is initial state or uninitialized state or idle state */
-extern uint8 Emios_Pwm_Ip_aCheckState[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
+/** @brief Arrays to store the channel logic Index State */
+extern const uint8 Emios_Pwm_Ip_IndexInChState[EMIOS_PWM_IP_INSTANCE_COUNT][EMIOS_PWM_IP_CHANNEL_COUNT];
 
-/** @brief Arrays to check the state of Channel in the notification or not */
-extern uint8 Emios_Pwm_Ip_aCheckEnableNotif[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_8_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_8
-#endif
-#include "Pwm_MemMap.h"
-
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_INIT_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-/* Array with current pwm modes for each Emios Channel */
-extern Emios_Pwm_Ip_PwmModeType Emios_Pwm_Ip_aCurrentModes[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_INIT_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-/** @brief Array with notification handlers for all configurable channels */
-extern Emios_Pwm_Ip_NotificationType const *Emios_Pwm_Ip_aNotificationPtr[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-
-#ifdef EMIOS_PWM_IP_TIMER_WIDTH_24BITS
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_32
-#endif
-#else
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_16_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_16
-#endif
-#endif
-#include "Pwm_MemMap.h"
-
-/** @brief Array with period for all channels */
-extern Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aPeriod[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-/** @brief Array with duty cycle for all channels */
-extern Emios_Pwm_Ip_DutyType Emios_Pwm_Ip_aDutyCycle[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#ifdef EMIOS_PWM_IP_TIMER_WIDTH_24BITS
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_32
-#endif
-#else
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_16_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_16
-#endif
-#endif
+#define PWM_STOP_SEC_CONST_8
 #include "Pwm_MemMap.h"
 
 
 #define PWM_START_SEC_CONST_UNSPECIFIED
 #include "Pwm_MemMap.h"
 
-/** @brief Array with base addresses for Emios instances available on platform */
-extern Emios_Pwm_Ip_HwAddrType *const Emios_Pwm_Ip_aBasePtr[EMIOS_PWM_IP_INSTANCE_COUNT];
+/** @brief Array with Base addresses for Emios instances available on platform */
+extern Emios_Pwm_Ip_HwAddrType * const Emios_Pwm_Ip_aBasePtr[EMIOS_PWM_IP_INSTANCE_COUNT];
 
 #define PWM_STOP_SEC_CONST_UNSPECIFIED
 #include "Pwm_MemMap.h"
-
-#ifdef EMIOS_PWM_IP_ASR_IPL_MIXED_CONTEXT
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_INIT_BOOLEAN_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_INIT_BOOLEAN
-#endif
-#include "Pwm_MemMap.h"
-
-/* Arrays to used to check which layer Emios_Pwm_Ip_DeInitChannel called in */
-extern boolean eMios_Pwm_Ip_aDeInitChannelCalledByASR[EMIOS_PWM_IP_INSTANCE_COUNT];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_INIT_BOOLEAN_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_INIT_BOOLEAN
-#endif
-#include "Pwm_MemMap.h"
-#endif
 
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES
@@ -554,7 +517,7 @@ void Emios_Pwm_Ip_SetBusSelected(uint8 Instance,
                                 );
 
 /**
- * @brief     This function set the value of the prescaler on eMios channels
+ * @brief     This function set the value of the prescaler on Emios channels
  *
  * @param[in] Instance    The eMIOS group id
  * @param[in] Channel     The Channel in this eMIOS group

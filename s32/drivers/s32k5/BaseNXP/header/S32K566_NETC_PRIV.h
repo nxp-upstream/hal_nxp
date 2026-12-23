@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_NETC_PRIV.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_NETC_PRIV
  *
  * This file contains register definitions and macros for easy access to their
@@ -68,6 +68,9 @@
  * @{
  */
 
+/** NETC_PRIV - Size of Registers Arrays */
+#define NETC_PRIV_NUM_LINKS_EBCR_COUNT            7u
+
 /** NETC_PRIV - Register Layout Typedef */
 typedef struct NETC_PRIV_Struct {
   uint8_t RESERVED_0[256];
@@ -98,6 +101,8 @@ typedef struct NETC_PRIV_Struct {
   __I  uint32_t UNIECTR;                           /**< Uncorrectable non-fatal integrity error count register, offset: 0xE5C */
   __IO uint32_t UFIECR;                            /**< Uncorrectable fatal integrity error configuration register, offset: 0xE60 */
   __IO uint32_t UFIESR;                            /**< Uncorrectable fatal integrity error status register, offset: 0xE64 */
+  uint8_t RESERVED_7[408];
+  __IO uint32_t LEBCR[NETC_PRIV_NUM_LINKS_EBCR_COUNT]; /**< Link 0 EMDIO Binding Configuration Register..Link 6 EMDIO Binding Configuration Register, array offset: 0x1000, array step: 0x4 */
 } NETC_PRIV_Type, *NETC_PRIV_MemMapPtr;
 
 /** Number of instances of the NETC_PRIV module. */
@@ -105,7 +110,7 @@ typedef struct NETC_PRIV_Struct {
 
 /* NETC_PRIV - Peripheral instance base addresses */
 /** Peripheral NETC__NETC_PRIV base address */
-#define IP_NETC__NETC_PRIV_BASE                  (0x6D210000u)
+#define IP_NETC__NETC_PRIV_BASE                  (0x6D270000u)
 /** Peripheral NETC__NETC_PRIV base pointer */
 #define IP_NETC__NETC_PRIV                       ((NETC_PRIV_Type *)IP_NETC__NETC_PRIV_BASE)
 /** Array initializer of NETC_PRIV peripheral base addresses */
@@ -484,6 +489,15 @@ typedef struct NETC_PRIV_Struct {
 #define NETC_PRIV_UFIESR_INTERR_SHIFT            (31U)
 #define NETC_PRIV_UFIESR_INTERR_WIDTH            (1U)
 #define NETC_PRIV_UFIESR_INTERR(x)               (((uint32_t)(((uint32_t)(x)) << NETC_PRIV_UFIESR_INTERR_SHIFT)) & NETC_PRIV_UFIESR_INTERR_MASK)
+/*! @} */
+
+/*! @name LEBCR - Link 0 EMDIO Binding Configuration Register..Link 6 EMDIO Binding Configuration Register */
+/*! @{ */
+
+#define NETC_PRIV_LEBCR_MDIO_PHYAD_PRTAD_MASK    (0x1FU)
+#define NETC_PRIV_LEBCR_MDIO_PHYAD_PRTAD_SHIFT   (0U)
+#define NETC_PRIV_LEBCR_MDIO_PHYAD_PRTAD_WIDTH   (5U)
+#define NETC_PRIV_LEBCR_MDIO_PHYAD_PRTAD(x)      (((uint32_t)(((uint32_t)(x)) << NETC_PRIV_LEBCR_MDIO_PHYAD_PRTAD_SHIFT)) & NETC_PRIV_LEBCR_MDIO_PHYAD_PRTAD_MASK)
 /*! @} */
 
 /*!

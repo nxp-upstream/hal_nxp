@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -37,8 +37,8 @@ extern "C"{
 #define CANEXCEL_IP_IRQ_AR_RELEASE_MAJOR_VERSION_C       4
 #define CANEXCEL_IP_IRQ_AR_RELEASE_MINOR_VERSION_C       9
 #define CANEXCEL_IP_IRQ_AR_RELEASE_REVISION_VERSION_C    0
-#define CANEXCEL_IP_IRQ_SW_MAJOR_VERSION_C               0
-#define CANEXCEL_IP_IRQ_SW_MINOR_VERSION_C               8
+#define CANEXCEL_IP_IRQ_SW_MAJOR_VERSION_C               1
+#define CANEXCEL_IP_IRQ_SW_MINOR_VERSION_C               0
 #define CANEXCEL_IP_IRQ_SW_PATCH_VERSION_C               0
 /*==================================================================================================
 *                                     FILE VERSION CHECKS
@@ -178,8 +178,53 @@ ISR(CANXL3_INT_ERROR_IRQHandler)
 #endif
 #endif /* (CANXL_SIC_INSTANCE_COUNT > 3U) */
 
+#if (CANXL_SIC_INSTANCE_COUNT > 4U)
+/* Implementation of CANEXCEL1 handler for Rx\Tx and RxFIFO and MRU */
+ISR(CANXL4_RX_TX_DATA_IRQHandler)
+{
+    Canexcel_Ip_RxTxIRQHandler(4U);
+
+    Canexcel_Ip_MruSpuriousIRQHandler(4u);
+
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_OFF)
+    Canexcel_Ip_ErrIRQHandler(4U);
+#endif
+}
+
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
+/* Implementation of CANEXCEL1 Error Hw Handler*/
+ISR(CANXL4_INT_ERROR_IRQHandler)
+{
+    Canexcel_Ip_ErrIRQHandler(4U);
+}
+#endif
+#endif /* (CANXL_SIC_INSTANCE_COUNT > 4U) */
+
+#if (CANXL_SIC_INSTANCE_COUNT > 5U)
+/* Implementation of CANEXCEL1 handler for Rx\Tx and RxFIFO and MRU */
+ISR(CANXL5_RX_TX_DATA_IRQHandler)
+{
+    Canexcel_Ip_RxTxIRQHandler(5U);
+
+    Canexcel_Ip_MruSpuriousIRQHandler(5u);
+
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_OFF)
+    Canexcel_Ip_ErrIRQHandler(5U);
+#endif
+}
+
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
+/* Implementation of CANEXCEL1 Error Hw Handler*/
+ISR(CANXL5_INT_ERROR_IRQHandler)
+{
+    Canexcel_Ip_ErrIRQHandler(5U);
+}
+#endif
+#endif /* (CANXL_SIC_INSTANCE_COUNT > 5U) */
+
 #define CAN_43_CANEXCEL_STOP_SEC_CODE
 #include "Can_43_CANEXCEL_MemMap.h"
+
 
 #ifdef __cplusplus
 }

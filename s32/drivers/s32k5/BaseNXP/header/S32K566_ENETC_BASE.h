@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ENETC_BASE.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ENETC_BASE
  *
  * This file contains register definitions and macros for easy access to their
@@ -72,8 +72,7 @@
 #define ENETC_BASE_PARCEACR_COUNT                 4u
 #define ENETC_BASE_PICDRADCR_COUNT                4u
 #define ENETC_BASE_TC_TBS_NUM_COUNT               8u
-#define ENETC_BASE_NUM_SMHRBDRMR_COUNT            15u
-#define ENETC_BASE_NUM_SI_COUNT                   6u
+#define ENETC_BASE_NUM_SI_COUNT                   7u
 
 /** ENETC_BASE - Register Layout Typedef */
 typedef struct ENETC_BASE_Struct {
@@ -136,44 +135,78 @@ typedef struct ENETC_BASE_Struct {
   uint8_t RESERVED_16[1104];
   __I  uint32_t SMCAPR;                            /**< Switch management capability register, offset: 0x800 */
   uint8_t RESERVED_17[124];
-  __IO uint32_t SMHRBDRMR[ENETC_BASE_NUM_SMHRBDRMR_COUNT]; /**< Switch management host reason 1 receive BD ring mapping register..Switch management host reason 15 receive BD ring mapping register, array offset: 0x880, array step: 0x4 */
-  uint8_t RESERVED_18[5956];
+  __IO uint32_t SMHR1BDRMR;                        /**< Switch management host reason 1 receive BD ring mapping register, offset: 0x880 */
+  __IO uint32_t SMHR2BDRMR;                        /**< Switch management host reason 2 receive BD ring mapping register, offset: 0x884 */
+  __IO uint32_t SMHR3BDRMR;                        /**< Switch management host reason 3 receive BD ring mapping register, offset: 0x888 */
+  __IO uint32_t SMHR4BDRMR;                        /**< Switch management host reason 4 receive BD ring mapping register, offset: 0x88C */
+  __IO uint32_t SMHR5BDRMR;                        /**< Switch management host reason 5 receive BD ring mapping register, offset: 0x890 */
+  __IO uint32_t SMHR6BDRMR;                        /**< Switch management host reason 6 receive BD ring mapping register, offset: 0x894 */
+  __IO uint32_t SMHR7BDRMR;                        /**< Switch management host reason 7 receive BD ring mapping register, offset: 0x898 */
+  __IO uint32_t SMHR8BDRMR;                        /**< Switch management host reason 8 receive BD ring mapping register, offset: 0x89C */
+  __IO uint32_t SMHR9BDRMR;                        /**< Switch management host reason 9 receive BD ring mapping register, offset: 0x8A0 */
+  __IO uint32_t SMHR10BDRMR;                       /**< Switch management host reason 10 receive BD ring mapping register, offset: 0x8A4 */
+  __IO uint32_t SMHR11BDRMR;                       /**< Switch management host reason 11 receive BD ring mapping register, offset: 0x8A8 */
+  __IO uint32_t SMHR12BDRMR;                       /**< Switch management host reason 12 receive BD ring mapping register, offset: 0x8AC */
+  __IO uint32_t SMHR13BDRMR;                       /**< Switch management host reason 13 receive BD ring mapping register, offset: 0x8B0 */
+  __IO uint32_t SMHR14BDRMR;                       /**< Switch management host reason 14 receive BD ring mapping register, offset: 0x8B4 */
+  __IO uint32_t SMHR15BDRMR;                       /**< Switch management host reason 15 receive BD ring mapping register, offset: 0x8B8 */
+  uint8_t RESERVED_18[68];
+  __IO uint32_t DOHR1BDRMR;                        /**< Datapath offload host reason 1 receive BD ring mapping register, offset: 0x900 */
+  __IO uint32_t DOHR2BDRMR;                        /**< Datapath offload host reason 2 receive BD ring mapping register, offset: 0x904 */
+  __IO uint32_t DOHR3BDRMR;                        /**< Datapath offload host reason 3 receive BD ring mapping register, offset: 0x908 */
+  __IO uint32_t DOHR4BDRMR;                        /**< Datapath offload host reason 4 receive BD ring mapping register, offset: 0x90C */
+  __IO uint32_t DOHR5BDRMR;                        /**< Datapath offload host reason 5 receive BD ring mapping register, offset: 0x910 */
+  __IO uint32_t DOHR6BDRMR;                        /**< Datapath offload host reason 6 receive BD ring mapping register, offset: 0x914 */
+  __IO uint32_t DOHR7BDRMR;                        /**< Datapath offload host reason 7 receive BD ring mapping register, offset: 0x918 */
+  __IO uint32_t DOHR8BDRMR;                        /**< Datapath offload host reason 8 receive BD ring mapping register, offset: 0x91C */
+  __IO uint32_t DOHR9BDRMR;                        /**< Datapath offload host reason 9 receive BD ring mapping register, offset: 0x920 */
+  __IO uint32_t DOHR10BDRMR;                       /**< Datapath offload host reason 10 receive BD ring mapping register, offset: 0x924 */
+  __IO uint32_t DOHR11BDRMR;                       /**< Datapath offload host reason 11 receive BD ring mapping register, offset: 0x928 */
+  __IO uint32_t DOHR12BDRMR;                       /**< Datapath offload host reason 12 receive BD ring mapping register, offset: 0x92C */
+  __IO uint32_t DOHR13BDRMR;                       /**< Datapath offload host reason 13 receive BD ring mapping register, offset: 0x930 */
+  __IO uint32_t DOHR14BDRMR;                       /**< Datapath offload host reason 14 receive BD ring mapping register, offset: 0x934 */
+  __IO uint32_t DOHR15BDRMR;                       /**< Datapath offload host reason 15 receive BD ring mapping register, offset: 0x938 */
+  uint8_t RESERVED_19[5828];
   struct ENETC_BASE_NUM_SI {                       /* offset: 0x2000, array step: 0x80 */
-    __IO uint32_t PSIPMAR0;                          /**< Port station interface 0 primary MAC address register 0..Port station interface 5 primary MAC address register 0, array offset: 0x2000, array step: 0x80 */
-    __IO uint32_t PSIPMAR1;                          /**< Port station interface 0 primary MAC address register 1..Port station interface 5 primary MAC address register 1, array offset: 0x2004, array step: 0x80 */
-    __IO uint32_t PSIVLANR;                          /**< Port station interface 0 VLAN register..Port station interface 5 VLAN register, array offset: 0x2008, array step: 0x80 */
+    __IO uint32_t PSIPMAR0;                          /**< Port station interface 0 primary MAC address register 0..Port station interface 6 primary MAC address register 0, array offset: 0x2000, array step: 0x80 */
+    __IO uint32_t PSIPMAR1;                          /**< Port station interface 0 primary MAC address register 1..Port station interface 6 primary MAC address register 1, array offset: 0x2004, array step: 0x80 */
+    __IO uint32_t PSIVLANR;                          /**< Port station interface 0 VLAN register..Port station interface 6 VLAN register, array offset: 0x2008, array step: 0x80 */
     uint8_t RESERVED_0[4];
-    __IO uint32_t PSICFGR0;                          /**< Port station interface 0 configuration register 0..Port station interface 5 configuration register 0, array offset: 0x2010, array step: 0x80 */
-    __IO uint32_t PSICFGR1;                          /**< Port station interface 1 configuration register 1..Port station interface 5 configuration register 1, array offset: 0x2014, array step: 0x80, valid indices: [1-5] */
-    __IO uint32_t PSICFGR2;                          /**< Port station interface 0 configuration register 2..Port station interface 5 configuration register 2, array offset: 0x2018, array step: 0x80 */
+    __IO uint32_t PSICFGR0;                          /**< Port station interface 0 configuration register 0..Port station interface 6 configuration register 0, array offset: 0x2010, array step: 0x80 */
+    __IO uint32_t PSICFGR1;                          /**< Port station interface 1 configuration register 1..Port station interface 6 configuration register 1, array offset: 0x2014, array step: 0x80, valid indices: [1-6] */
+    __IO uint32_t PSICFGR2;                          /**< Port station interface 0 configuration register 2..Port station interface 6 configuration register 2, array offset: 0x2018, array step: 0x80 */
     uint8_t RESERVED_1[20];
-    __IO uint32_t PSIVMAFCFGR;                       /**< Port station interface 0 VSI MAC address filtering configuration register..Port station interface 5 VSI MAC address filtering configuration register, array offset: 0x2030, array step: 0x80 */
-    __IO uint32_t PSIVLANFCFGR;                      /**< Port station interface 0 VLAN filtering configuration register..Port station interface 5 VLAN filtering configuration register, array offset: 0x2034, array step: 0x80 */
+    __IO uint32_t PSIVMAFCFGR;                       /**< Port station interface 0 VSI MAC address filtering configuration register..Port station interface 6 VSI MAC address filtering configuration register, array offset: 0x2030, array step: 0x80 */
+    __IO uint32_t PSIVLANFCFGR;                      /**< Port station interface 0 VLAN filtering configuration register..Port station interface 6 VLAN filtering configuration register, array offset: 0x2034, array step: 0x80 */
     uint8_t RESERVED_2[8];
-    __I  uint32_t PSIRFSCFGR;                        /**< Port station interface 0 RFS configuration register..Port station interface 5 RFS configuration register, array offset: 0x2040, array step: 0x80 */
+    __I  uint32_t PSIRFSCFGR;                        /**< Port station interface 0 RFS configuration register..Port station interface 6 RFS configuration register, array offset: 0x2040, array step: 0x80 */
     uint8_t RESERVED_3[12];
-    __IO uint32_t PSIUMHFR0;                         /**< Port station interface 0 unicast MAC hash filter register 0..Port station interface 5 unicast MAC hash filter register 0, array offset: 0x2050, array step: 0x80 */
-    __IO uint32_t PSIUMHFR1;                         /**< Port station interface 0 unicast MAC hash filter register 1..Port station interface 5 unicast MAC hash filter register 1, array offset: 0x2054, array step: 0x80 */
-    __IO uint32_t PSIMMHFR0;                         /**< Port station interface 0 multicast MAC hash filter register 0..Port station interface 5 multicast MAC hash filter register 0, array offset: 0x2058, array step: 0x80 */
-    __IO uint32_t PSIMMHFR1;                         /**< Port station interface 0 multicast MAC hash filter register 1..Port station interface 5 multicast MAC hash filter register 1, array offset: 0x205C, array step: 0x80 */
-    __IO uint32_t PSIVHFR0;                          /**< Port station interface 0 VLAN hash filter register 0..Port station interface 5 VLAN hash filter register 0, array offset: 0x2060, array step: 0x80 */
-    __IO uint32_t PSIVHFR1;                          /**< Port station interface 0 VLAN hash filter register 1..Port station interface 5 VLAN hash filter register 1, array offset: 0x2064, array step: 0x80 */
+    __IO uint32_t PSIUMHFR0;                         /**< Port station interface 0 unicast MAC hash filter register 0..Port station interface 6 unicast MAC hash filter register 0, array offset: 0x2050, array step: 0x80 */
+    __IO uint32_t PSIUMHFR1;                         /**< Port station interface 0 unicast MAC hash filter register 1..Port station interface 6 unicast MAC hash filter register 1, array offset: 0x2054, array step: 0x80 */
+    __IO uint32_t PSIMMHFR0;                         /**< Port station interface 0 multicast MAC hash filter register 0..Port station interface 6 multicast MAC hash filter register 0, array offset: 0x2058, array step: 0x80 */
+    __IO uint32_t PSIMMHFR1;                         /**< Port station interface 0 multicast MAC hash filter register 1..Port station interface 6 multicast MAC hash filter register 1, array offset: 0x205C, array step: 0x80 */
+    __IO uint32_t PSIVHFR0;                          /**< Port station interface 0 VLAN hash filter register 0..Port station interface 6 VLAN hash filter register 0, array offset: 0x2060, array step: 0x80 */
+    __IO uint32_t PSIVHFR1;                          /**< Port station interface 0 VLAN hash filter register 1..Port station interface 6 VLAN hash filter register 1, array offset: 0x2064, array step: 0x80 */
     uint8_t RESERVED_4[24];
   } NUM_SI[ENETC_BASE_NUM_SI_COUNT];
 } ENETC_BASE_Type, *ENETC_BASE_MemMapPtr;
 
 /** Number of instances of the ENETC_BASE module. */
-#define ENETC_BASE_INSTANCE_COUNT                (1u)
+#define ENETC_BASE_INSTANCE_COUNT                (2u)
 
 /* ENETC_BASE - Peripheral instance base addresses */
 /** Peripheral NETC__ENETC0_BASE base address */
 #define IP_NETC__ENETC0_BASE_BASE                (0x6D090000u)
 /** Peripheral NETC__ENETC0_BASE base pointer */
 #define IP_NETC__ENETC0_BASE                     ((ENETC_BASE_Type *)IP_NETC__ENETC0_BASE_BASE)
+/** Peripheral NETC__ENETC1_BASE base address */
+#define IP_NETC__ENETC1_BASE_BASE                (0x6D0D0000u)
+/** Peripheral NETC__ENETC1_BASE base pointer */
+#define IP_NETC__ENETC1_BASE                     ((ENETC_BASE_Type *)IP_NETC__ENETC1_BASE_BASE)
 /** Array initializer of ENETC_BASE peripheral base addresses */
-#define IP_ENETC_BASE_BASE_ADDRS                 { IP_NETC__ENETC0_BASE_BASE }
+#define IP_ENETC_BASE_BASE_ADDRS                 { IP_NETC__ENETC0_BASE_BASE, IP_NETC__ENETC1_BASE_BASE }
 /** Array initializer of ENETC_BASE peripheral base pointers */
-#define IP_ENETC_BASE_BASE_PTRS                  { IP_NETC__ENETC0_BASE }
+#define IP_ENETC_BASE_BASE_PTRS                  { IP_NETC__ENETC0_BASE, IP_NETC__ENETC1_BASE }
 
 /* ----------------------------------------------------------------------------
    -- ENETC_BASE Register Masks
@@ -187,35 +220,10 @@ typedef struct ENETC_BASE_Struct {
 /*! @name ECAPR0 - ENETC capability register 0 */
 /*! @{ */
 
-#define ENETC_BASE_ECAPR0_RFS_MASK               (0x4U)
-#define ENETC_BASE_ECAPR0_RFS_SHIFT              (2U)
-#define ENETC_BASE_ECAPR0_RFS_WIDTH              (1U)
-#define ENETC_BASE_ECAPR0_RFS(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_ECAPR0_RFS_SHIFT)) & ENETC_BASE_ECAPR0_RFS_MASK)
-
 #define ENETC_BASE_ECAPR0_ET_MASK                (0x10U)
 #define ENETC_BASE_ECAPR0_ET_SHIFT               (4U)
 #define ENETC_BASE_ECAPR0_ET_WIDTH               (1U)
 #define ENETC_BASE_ECAPR0_ET(x)                  (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_ECAPR0_ET_SHIFT)) & ENETC_BASE_ECAPR0_ET_MASK)
-
-#define ENETC_BASE_ECAPR0_TSD_MASK               (0x20U)
-#define ENETC_BASE_ECAPR0_TSD_SHIFT              (5U)
-#define ENETC_BASE_ECAPR0_TSD_WIDTH              (1U)
-#define ENETC_BASE_ECAPR0_TSD(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_ECAPR0_TSD_SHIFT)) & ENETC_BASE_ECAPR0_TSD_MASK)
-
-#define ENETC_BASE_ECAPR0_RSS_MASK               (0x100U)
-#define ENETC_BASE_ECAPR0_RSS_SHIFT              (8U)
-#define ENETC_BASE_ECAPR0_RSS_WIDTH              (1U)
-#define ENETC_BASE_ECAPR0_RSS(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_ECAPR0_RSS_SHIFT)) & ENETC_BASE_ECAPR0_RSS_MASK)
-
-#define ENETC_BASE_ECAPR0_RSC_MASK               (0x200U)
-#define ENETC_BASE_ECAPR0_RSC_SHIFT              (9U)
-#define ENETC_BASE_ECAPR0_RSC_WIDTH              (1U)
-#define ENETC_BASE_ECAPR0_RSC(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_ECAPR0_RSC_SHIFT)) & ENETC_BASE_ECAPR0_RSC_MASK)
-
-#define ENETC_BASE_ECAPR0_LSO_MASK               (0x400U)
-#define ENETC_BASE_ECAPR0_LSO_SHIFT              (10U)
-#define ENETC_BASE_ECAPR0_LSO_WIDTH              (1U)
-#define ENETC_BASE_ECAPR0_LSO(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_ECAPR0_LSO_SHIFT)) & ENETC_BASE_ECAPR0_LSO_MASK)
 
 #define ENETC_BASE_ECAPR0_WO_MASK                (0x2000U)
 #define ENETC_BASE_ECAPR0_WO_SHIFT               (13U)
@@ -313,6 +321,11 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PMR_SI5EN_SHIFT               (21U)
 #define ENETC_BASE_PMR_SI5EN_WIDTH               (1U)
 #define ENETC_BASE_PMR_SI5EN(x)                  (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PMR_SI5EN_SHIFT)) & ENETC_BASE_PMR_SI5EN_MASK)
+
+#define ENETC_BASE_PMR_SI6EN_MASK                (0x400000U)
+#define ENETC_BASE_PMR_SI6EN_SHIFT               (22U)
+#define ENETC_BASE_PMR_SI6EN_WIDTH               (1U)
+#define ENETC_BASE_PMR_SI6EN(x)                  (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PMR_SI6EN_SHIFT)) & ENETC_BASE_PMR_SI6EN_MASK)
 /*! @} */
 
 /*! @name PONVLANR - Port outer native VLAN register */
@@ -574,6 +587,11 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIPMMR_SI5_MAC_UP_WIDTH      (1U)
 #define ENETC_BASE_PSIPMMR_SI5_MAC_UP(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPMMR_SI5_MAC_UP_SHIFT)) & ENETC_BASE_PSIPMMR_SI5_MAC_UP_MASK)
 
+#define ENETC_BASE_PSIPMMR_SI6_MAC_UP_MASK       (0x40U)
+#define ENETC_BASE_PSIPMMR_SI6_MAC_UP_SHIFT      (6U)
+#define ENETC_BASE_PSIPMMR_SI6_MAC_UP_WIDTH      (1U)
+#define ENETC_BASE_PSIPMMR_SI6_MAC_UP(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPMMR_SI6_MAC_UP_SHIFT)) & ENETC_BASE_PSIPMMR_SI6_MAC_UP_MASK)
+
 #define ENETC_BASE_PSIPMMR_SI0_MAC_MP_MASK       (0x10000U)
 #define ENETC_BASE_PSIPMMR_SI0_MAC_MP_SHIFT      (16U)
 #define ENETC_BASE_PSIPMMR_SI0_MAC_MP_WIDTH      (1U)
@@ -603,6 +621,11 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIPMMR_SI5_MAC_MP_SHIFT      (21U)
 #define ENETC_BASE_PSIPMMR_SI5_MAC_MP_WIDTH      (1U)
 #define ENETC_BASE_PSIPMMR_SI5_MAC_MP(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPMMR_SI5_MAC_MP_SHIFT)) & ENETC_BASE_PSIPMMR_SI5_MAC_MP_MASK)
+
+#define ENETC_BASE_PSIPMMR_SI6_MAC_MP_MASK       (0x400000U)
+#define ENETC_BASE_PSIPMMR_SI6_MAC_MP_SHIFT      (22U)
+#define ENETC_BASE_PSIPMMR_SI6_MAC_MP_WIDTH      (1U)
+#define ENETC_BASE_PSIPMMR_SI6_MAC_MP(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPMMR_SI6_MAC_MP_SHIFT)) & ENETC_BASE_PSIPMMR_SI6_MAC_MP_MASK)
 /*! @} */
 
 /*! @name PSIPVMR - Port station interface promiscuous VLAN mode register */
@@ -638,6 +661,11 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIPVMR_SI5_VLAN_P_WIDTH      (1U)
 #define ENETC_BASE_PSIPVMR_SI5_VLAN_P(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPVMR_SI5_VLAN_P_SHIFT)) & ENETC_BASE_PSIPVMR_SI5_VLAN_P_MASK)
 
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_P_MASK       (0x40U)
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_P_SHIFT      (6U)
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_P_WIDTH      (1U)
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_P(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPVMR_SI6_VLAN_P_SHIFT)) & ENETC_BASE_PSIPVMR_SI6_VLAN_P_MASK)
+
 #define ENETC_BASE_PSIPVMR_SI0_VLAN_UTA_MASK     (0x10000U)
 #define ENETC_BASE_PSIPVMR_SI0_VLAN_UTA_SHIFT    (16U)
 #define ENETC_BASE_PSIPVMR_SI0_VLAN_UTA_WIDTH    (1U)
@@ -667,6 +695,11 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIPVMR_SI5_VLAN_UTA_SHIFT    (21U)
 #define ENETC_BASE_PSIPVMR_SI5_VLAN_UTA_WIDTH    (1U)
 #define ENETC_BASE_PSIPVMR_SI5_VLAN_UTA(x)       (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPVMR_SI5_VLAN_UTA_SHIFT)) & ENETC_BASE_PSIPVMR_SI5_VLAN_UTA_MASK)
+
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_UTA_MASK     (0x400000U)
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_UTA_SHIFT    (22U)
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_UTA_WIDTH    (1U)
+#define ENETC_BASE_PSIPVMR_SI6_VLAN_UTA(x)       (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPVMR_SI6_VLAN_UTA_SHIFT)) & ENETC_BASE_PSIPVMR_SI6_VLAN_UTA_MASK)
 /*! @} */
 
 /*! @name PBFDSIR - Port broadcast frames dropped due to MAC filtering register */
@@ -892,21 +925,427 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_SMCAPR_SM(x)                  (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMCAPR_SM_SHIFT)) & ENETC_BASE_SMCAPR_SM_MASK)
 /*! @} */
 
-/*! @name SMHRBDRMR - Switch management host reason 1 receive BD ring mapping register..Switch management host reason 15 receive BD ring mapping register */
+/*! @name SMHR1BDRMR - Switch management host reason 1 receive BD ring mapping register */
 /*! @{ */
 
-#define ENETC_BASE_SMHRBDRMR_RXBDR_MASK          (0xFFU)
-#define ENETC_BASE_SMHRBDRMR_RXBDR_SHIFT         (0U)
-#define ENETC_BASE_SMHRBDRMR_RXBDR_WIDTH         (8U)
-#define ENETC_BASE_SMHRBDRMR_RXBDR(x)            (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHRBDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHRBDRMR_RXBDR_MASK)
+#define ENETC_BASE_SMHR1BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR1BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR1BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR1BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR1BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR1BDRMR_RXBDR_MASK)
 
-#define ENETC_BASE_SMHRBDRMR_EN_MASK             (0x80000000U)
-#define ENETC_BASE_SMHRBDRMR_EN_SHIFT            (31U)
-#define ENETC_BASE_SMHRBDRMR_EN_WIDTH            (1U)
-#define ENETC_BASE_SMHRBDRMR_EN(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHRBDRMR_EN_SHIFT)) & ENETC_BASE_SMHRBDRMR_EN_MASK)
+#define ENETC_BASE_SMHR1BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR1BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR1BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR1BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR1BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR1BDRMR_EN_MASK)
 /*! @} */
 
-/*! @name PSIPMAR0 - Port station interface 0 primary MAC address register 0..Port station interface 5 primary MAC address register 0 */
+/*! @name SMHR2BDRMR - Switch management host reason 2 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR2BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR2BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR2BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR2BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR2BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR2BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR2BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR2BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR2BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR2BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR2BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR2BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR3BDRMR - Switch management host reason 3 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR3BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR3BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR3BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR3BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR3BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR3BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR3BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR3BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR3BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR3BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR3BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR3BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR4BDRMR - Switch management host reason 4 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR4BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR4BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR4BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR4BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR4BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR4BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR4BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR4BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR4BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR4BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR4BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR4BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR5BDRMR - Switch management host reason 5 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR5BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR5BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR5BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR5BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR5BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR5BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR5BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR5BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR5BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR5BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR5BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR5BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR6BDRMR - Switch management host reason 6 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR6BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR6BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR6BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR6BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR6BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR6BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR6BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR6BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR6BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR6BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR6BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR6BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR7BDRMR - Switch management host reason 7 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR7BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR7BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR7BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR7BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR7BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR7BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR7BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR7BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR7BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR7BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR7BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR7BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR8BDRMR - Switch management host reason 8 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR8BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR8BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR8BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR8BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR8BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR8BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR8BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR8BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR8BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR8BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR8BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR8BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR9BDRMR - Switch management host reason 9 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR9BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_SMHR9BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_SMHR9BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_SMHR9BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR9BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR9BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR9BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_SMHR9BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_SMHR9BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_SMHR9BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR9BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR9BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR10BDRMR - Switch management host reason 10 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR10BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_SMHR10BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_SMHR10BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_SMHR10BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR10BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR10BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR10BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_SMHR10BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_SMHR10BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_SMHR10BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR10BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR10BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR11BDRMR - Switch management host reason 11 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR11BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_SMHR11BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_SMHR11BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_SMHR11BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR11BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR11BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR11BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_SMHR11BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_SMHR11BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_SMHR11BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR11BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR11BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR12BDRMR - Switch management host reason 12 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR12BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_SMHR12BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_SMHR12BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_SMHR12BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR12BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR12BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR12BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_SMHR12BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_SMHR12BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_SMHR12BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR12BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR12BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR13BDRMR - Switch management host reason 13 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR13BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_SMHR13BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_SMHR13BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_SMHR13BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR13BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR13BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR13BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_SMHR13BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_SMHR13BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_SMHR13BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR13BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR13BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR14BDRMR - Switch management host reason 14 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR14BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_SMHR14BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_SMHR14BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_SMHR14BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR14BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR14BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR14BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_SMHR14BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_SMHR14BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_SMHR14BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR14BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR14BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name SMHR15BDRMR - Switch management host reason 15 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_SMHR15BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_SMHR15BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_SMHR15BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_SMHR15BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR15BDRMR_RXBDR_SHIFT)) & ENETC_BASE_SMHR15BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_SMHR15BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_SMHR15BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_SMHR15BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_SMHR15BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_SMHR15BDRMR_EN_SHIFT)) & ENETC_BASE_SMHR15BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR1BDRMR - Datapath offload host reason 1 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR1BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR1BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR1BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR1BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR1BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR1BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR1BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR1BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR1BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR1BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR1BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR1BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR2BDRMR - Datapath offload host reason 2 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR2BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR2BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR2BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR2BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR2BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR2BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR2BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR2BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR2BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR2BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR2BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR2BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR3BDRMR - Datapath offload host reason 3 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR3BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR3BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR3BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR3BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR3BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR3BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR3BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR3BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR3BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR3BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR3BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR3BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR4BDRMR - Datapath offload host reason 4 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR4BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR4BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR4BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR4BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR4BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR4BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR4BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR4BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR4BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR4BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR4BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR4BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR5BDRMR - Datapath offload host reason 5 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR5BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR5BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR5BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR5BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR5BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR5BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR5BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR5BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR5BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR5BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR5BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR5BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR6BDRMR - Datapath offload host reason 6 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR6BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR6BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR6BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR6BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR6BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR6BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR6BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR6BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR6BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR6BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR6BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR6BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR7BDRMR - Datapath offload host reason 7 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR7BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR7BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR7BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR7BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR7BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR7BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR7BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR7BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR7BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR7BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR7BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR7BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR8BDRMR - Datapath offload host reason 8 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR8BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR8BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR8BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR8BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR8BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR8BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR8BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR8BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR8BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR8BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR8BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR8BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR9BDRMR - Datapath offload host reason 9 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR9BDRMR_RXBDR_MASK         (0xFFU)
+#define ENETC_BASE_DOHR9BDRMR_RXBDR_SHIFT        (0U)
+#define ENETC_BASE_DOHR9BDRMR_RXBDR_WIDTH        (8U)
+#define ENETC_BASE_DOHR9BDRMR_RXBDR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR9BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR9BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR9BDRMR_EN_MASK            (0x80000000U)
+#define ENETC_BASE_DOHR9BDRMR_EN_SHIFT           (31U)
+#define ENETC_BASE_DOHR9BDRMR_EN_WIDTH           (1U)
+#define ENETC_BASE_DOHR9BDRMR_EN(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR9BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR9BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR10BDRMR - Datapath offload host reason 10 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR10BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_DOHR10BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_DOHR10BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_DOHR10BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR10BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR10BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR10BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_DOHR10BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_DOHR10BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_DOHR10BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR10BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR10BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR11BDRMR - Datapath offload host reason 11 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR11BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_DOHR11BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_DOHR11BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_DOHR11BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR11BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR11BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR11BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_DOHR11BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_DOHR11BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_DOHR11BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR11BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR11BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR12BDRMR - Datapath offload host reason 12 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR12BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_DOHR12BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_DOHR12BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_DOHR12BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR12BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR12BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR12BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_DOHR12BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_DOHR12BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_DOHR12BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR12BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR12BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR13BDRMR - Datapath offload host reason 13 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR13BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_DOHR13BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_DOHR13BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_DOHR13BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR13BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR13BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR13BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_DOHR13BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_DOHR13BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_DOHR13BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR13BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR13BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR14BDRMR - Datapath offload host reason 14 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR14BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_DOHR14BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_DOHR14BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_DOHR14BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR14BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR14BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR14BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_DOHR14BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_DOHR14BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_DOHR14BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR14BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR14BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name DOHR15BDRMR - Datapath offload host reason 15 receive BD ring mapping register */
+/*! @{ */
+
+#define ENETC_BASE_DOHR15BDRMR_RXBDR_MASK        (0xFFU)
+#define ENETC_BASE_DOHR15BDRMR_RXBDR_SHIFT       (0U)
+#define ENETC_BASE_DOHR15BDRMR_RXBDR_WIDTH       (8U)
+#define ENETC_BASE_DOHR15BDRMR_RXBDR(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR15BDRMR_RXBDR_SHIFT)) & ENETC_BASE_DOHR15BDRMR_RXBDR_MASK)
+
+#define ENETC_BASE_DOHR15BDRMR_EN_MASK           (0x80000000U)
+#define ENETC_BASE_DOHR15BDRMR_EN_SHIFT          (31U)
+#define ENETC_BASE_DOHR15BDRMR_EN_WIDTH          (1U)
+#define ENETC_BASE_DOHR15BDRMR_EN(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_DOHR15BDRMR_EN_SHIFT)) & ENETC_BASE_DOHR15BDRMR_EN_MASK)
+/*! @} */
+
+/*! @name PSIPMAR0 - Port station interface 0 primary MAC address register 0..Port station interface 6 primary MAC address register 0 */
 /*! @{ */
 
 #define ENETC_BASE_PSIPMAR0_PRIM_MAC_ADDR_MASK   (0xFFFFFFFFU)
@@ -915,7 +1354,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIPMAR0_PRIM_MAC_ADDR(x)     (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPMAR0_PRIM_MAC_ADDR_SHIFT)) & ENETC_BASE_PSIPMAR0_PRIM_MAC_ADDR_MASK)
 /*! @} */
 
-/*! @name PSIPMAR1 - Port station interface 0 primary MAC address register 1..Port station interface 5 primary MAC address register 1 */
+/*! @name PSIPMAR1 - Port station interface 0 primary MAC address register 1..Port station interface 6 primary MAC address register 1 */
 /*! @{ */
 
 #define ENETC_BASE_PSIPMAR1_PRIM_MAC_ADDR_MASK   (0xFFFFU)
@@ -924,7 +1363,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIPMAR1_PRIM_MAC_ADDR(x)     (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIPMAR1_PRIM_MAC_ADDR_SHIFT)) & ENETC_BASE_PSIPMAR1_PRIM_MAC_ADDR_MASK)
 /*! @} */
 
-/*! @name PSIVLANR - Port station interface 0 VLAN register..Port station interface 5 VLAN register */
+/*! @name PSIVLANR - Port station interface 0 VLAN register..Port station interface 6 VLAN register */
 /*! @{ */
 
 #define ENETC_BASE_PSIVLANR_VID_MASK             (0xFFFU)
@@ -963,7 +1402,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIVLANR_E(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIVLANR_E_SHIFT)) & ENETC_BASE_PSIVLANR_E_MASK)
 /*! @} */
 
-/*! @name PSICFGR0 - Port station interface 0 configuration register 0..Port station interface 5 configuration register 0 */
+/*! @name PSICFGR0 - Port station interface 0 configuration register 0..Port station interface 6 configuration register 0 */
 /*! @{ */
 
 #define ENETC_BASE_PSICFGR0_NUM_TX_BDR_MASK      (0x7FU)
@@ -1017,7 +1456,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSICFGR0_SIBW(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSICFGR0_SIBW_SHIFT)) & ENETC_BASE_PSICFGR0_SIBW_MASK)
 /*! @} */
 
-/*! @name PSICFGR1 - Port station interface 1 configuration register 1..Port station interface 5 configuration register 1 */
+/*! @name PSICFGR1 - Port station interface 1 configuration register 1..Port station interface 6 configuration register 1 */
 /*! @{ */
 
 #define ENETC_BASE_PSICFGR1_TC0_MAP_MASK         (0x7U)
@@ -1061,16 +1500,16 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSICFGR1_TC7_MAP(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSICFGR1_TC7_MAP_SHIFT)) & ENETC_BASE_PSICFGR1_TC7_MAP_MASK)
 /*! @} */
 
-/*! @name PSICFGR2 - Port station interface 0 configuration register 2..Port station interface 5 configuration register 2 */
+/*! @name PSICFGR2 - Port station interface 0 configuration register 2..Port station interface 6 configuration register 2 */
 /*! @{ */
 
-#define ENETC_BASE_PSICFGR2_NUM_MSIX_MASK        (0x3FU)
+#define ENETC_BASE_PSICFGR2_NUM_MSIX_MASK        (0x7FU)
 #define ENETC_BASE_PSICFGR2_NUM_MSIX_SHIFT       (0U)
-#define ENETC_BASE_PSICFGR2_NUM_MSIX_WIDTH       (6U)
+#define ENETC_BASE_PSICFGR2_NUM_MSIX_WIDTH       (7U)
 #define ENETC_BASE_PSICFGR2_NUM_MSIX(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSICFGR2_NUM_MSIX_SHIFT)) & ENETC_BASE_PSICFGR2_NUM_MSIX_MASK)
 /*! @} */
 
-/*! @name PSIVMAFCFGR - Port station interface 0 VSI MAC address filtering configuration register..Port station interface 5 VSI MAC address filtering configuration register */
+/*! @name PSIVMAFCFGR - Port station interface 0 VSI MAC address filtering configuration register..Port station interface 6 VSI MAC address filtering configuration register */
 /*! @{ */
 
 #define ENETC_BASE_PSIVMAFCFGR_NUM_MAC_AFTE_MASK (0xFFU)
@@ -1079,7 +1518,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIVMAFCFGR_NUM_MAC_AFTE(x)   (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIVMAFCFGR_NUM_MAC_AFTE_SHIFT)) & ENETC_BASE_PSIVMAFCFGR_NUM_MAC_AFTE_MASK)
 /*! @} */
 
-/*! @name PSIVLANFCFGR - Port station interface 0 VLAN filtering configuration register..Port station interface 5 VLAN filtering configuration register */
+/*! @name PSIVLANFCFGR - Port station interface 0 VLAN filtering configuration register..Port station interface 6 VLAN filtering configuration register */
 /*! @{ */
 
 #define ENETC_BASE_PSIVLANFCFGR_NUM_VLAN_FTE_MASK (0xFFU)
@@ -1088,7 +1527,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIVLANFCFGR_NUM_VLAN_FTE(x)  (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIVLANFCFGR_NUM_VLAN_FTE_SHIFT)) & ENETC_BASE_PSIVLANFCFGR_NUM_VLAN_FTE_MASK)
 /*! @} */
 
-/*! @name PSIRFSCFGR - Port station interface 0 RFS configuration register..Port station interface 5 RFS configuration register */
+/*! @name PSIRFSCFGR - Port station interface 0 RFS configuration register..Port station interface 6 RFS configuration register */
 /*! @{ */
 
 #define ENETC_BASE_PSIRFSCFGR_NUM_RFS_MASK       (0x1FFU)
@@ -1097,7 +1536,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIRFSCFGR_NUM_RFS(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIRFSCFGR_NUM_RFS_SHIFT)) & ENETC_BASE_PSIRFSCFGR_NUM_RFS_MASK)
 /*! @} */
 
-/*! @name PSIUMHFR0 - Port station interface 0 unicast MAC hash filter register 0..Port station interface 5 unicast MAC hash filter register 0 */
+/*! @name PSIUMHFR0 - Port station interface 0 unicast MAC hash filter register 0..Port station interface 6 unicast MAC hash filter register 0 */
 /*! @{ */
 
 #define ENETC_BASE_PSIUMHFR0_MAC_HASH_FLT_LOW_MASK (0xFFFFFFFFU)
@@ -1106,7 +1545,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIUMHFR0_MAC_HASH_FLT_LOW(x) (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIUMHFR0_MAC_HASH_FLT_LOW_SHIFT)) & ENETC_BASE_PSIUMHFR0_MAC_HASH_FLT_LOW_MASK)
 /*! @} */
 
-/*! @name PSIUMHFR1 - Port station interface 0 unicast MAC hash filter register 1..Port station interface 5 unicast MAC hash filter register 1 */
+/*! @name PSIUMHFR1 - Port station interface 0 unicast MAC hash filter register 1..Port station interface 6 unicast MAC hash filter register 1 */
 /*! @{ */
 
 #define ENETC_BASE_PSIUMHFR1_MAC_HASH_FLT_HIGH_MASK (0xFFFFFFFFU)
@@ -1115,7 +1554,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIUMHFR1_MAC_HASH_FLT_HIGH(x) (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIUMHFR1_MAC_HASH_FLT_HIGH_SHIFT)) & ENETC_BASE_PSIUMHFR1_MAC_HASH_FLT_HIGH_MASK)
 /*! @} */
 
-/*! @name PSIMMHFR0 - Port station interface 0 multicast MAC hash filter register 0..Port station interface 5 multicast MAC hash filter register 0 */
+/*! @name PSIMMHFR0 - Port station interface 0 multicast MAC hash filter register 0..Port station interface 6 multicast MAC hash filter register 0 */
 /*! @{ */
 
 #define ENETC_BASE_PSIMMHFR0_MAC_HASH_FLT_LOW_MASK (0xFFFFFFFFU)
@@ -1124,7 +1563,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIMMHFR0_MAC_HASH_FLT_LOW(x) (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIMMHFR0_MAC_HASH_FLT_LOW_SHIFT)) & ENETC_BASE_PSIMMHFR0_MAC_HASH_FLT_LOW_MASK)
 /*! @} */
 
-/*! @name PSIMMHFR1 - Port station interface 0 multicast MAC hash filter register 1..Port station interface 5 multicast MAC hash filter register 1 */
+/*! @name PSIMMHFR1 - Port station interface 0 multicast MAC hash filter register 1..Port station interface 6 multicast MAC hash filter register 1 */
 /*! @{ */
 
 #define ENETC_BASE_PSIMMHFR1_MAC_HASH_FLT_HIGH_MASK (0xFFFFFFFFU)
@@ -1133,7 +1572,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIMMHFR1_MAC_HASH_FLT_HIGH(x) (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIMMHFR1_MAC_HASH_FLT_HIGH_SHIFT)) & ENETC_BASE_PSIMMHFR1_MAC_HASH_FLT_HIGH_MASK)
 /*! @} */
 
-/*! @name PSIVHFR0 - Port station interface 0 VLAN hash filter register 0..Port station interface 5 VLAN hash filter register 0 */
+/*! @name PSIVHFR0 - Port station interface 0 VLAN hash filter register 0..Port station interface 6 VLAN hash filter register 0 */
 /*! @{ */
 
 #define ENETC_BASE_PSIVHFR0_VLAN_HASH_FLT_LOW_MASK (0xFFFFFFFFU)
@@ -1142,7 +1581,7 @@ typedef struct ENETC_BASE_Struct {
 #define ENETC_BASE_PSIVHFR0_VLAN_HASH_FLT_LOW(x) (((uint32_t)(((uint32_t)(x)) << ENETC_BASE_PSIVHFR0_VLAN_HASH_FLT_LOW_SHIFT)) & ENETC_BASE_PSIVHFR0_VLAN_HASH_FLT_LOW_MASK)
 /*! @} */
 
-/*! @name PSIVHFR1 - Port station interface 0 VLAN hash filter register 1..Port station interface 5 VLAN hash filter register 1 */
+/*! @name PSIVHFR1 - Port station interface 0 VLAN hash filter register 1..Port station interface 6 VLAN hash filter register 1 */
 /*! @{ */
 
 #define ENETC_BASE_PSIVHFR1_VLAN_HASH_FLT_HIGH_MASK (0xFFFFFFFFU)

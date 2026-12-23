@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file       Clock_Ip_RegisterProtocol.c
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK driver implementations.
 *   @details CLOCK driver implementations.
@@ -35,8 +35,8 @@ extern "C"{
 #define CLOCK_IP_REGISTERPROTOCOL_AR_RELEASE_MAJOR_VERSION_C       4
 #define CLOCK_IP_REGISTERPROTOCOL_AR_RELEASE_MINOR_VERSION_C       9
 #define CLOCK_IP_REGISTERPROTOCOL_AR_RELEASE_REVISION_VERSION_C    0
-#define CLOCK_IP_REGISTERPROTOCOL_SW_MAJOR_VERSION_C               0
-#define CLOCK_IP_REGISTERPROTOCOL_SW_MINOR_VERSION_C               8
+#define CLOCK_IP_REGISTERPROTOCOL_SW_MAJOR_VERSION_C               1
+#define CLOCK_IP_REGISTERPROTOCOL_SW_MINOR_VERSION_C               0
 #define CLOCK_IP_REGISTERPROTOCOL_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -98,7 +98,6 @@ static boolean RegisterValidationFailed;
 #define MCU_STOP_SEC_VAR_CLEARED_BOOLEAN
 #include "Mcu_MemMap.h"
 
-
 /* Clock start initialized section data */
 #define MCU_START_SEC_VAR_CLEARED_UNSPECIFIED
 #include "Mcu_MemMap.h"
@@ -108,12 +107,9 @@ static Clock_Ip_RegisterType Clock_Ip_ExpectedRegisterValue;
 /* Clock stop initialized section data */
 #define MCU_STOP_SEC_VAR_CLEARED_UNSPECIFIED
 #include "Mcu_MemMap.h"
-
 /*==================================================================================================
 *                                        GLOBAL CONSTANTS
 ==================================================================================================*/
-
-
 
 /*==================================================================================================
 *                                        GLOBAL VARIABLES
@@ -136,57 +132,39 @@ static Clock_Ip_RegisterType Clock_Ip_ExpectedRegisterValue;
 #include "Mcu_MemMap.h"
 
 
-void RegisterAccess
+void RegisterAccess_WriteRead
 (
-	Clock_Ip_RegisterAccessOperationType RegOperation,
-	uint32 Offset1,
-	uint32 Offset2,
+    Clock_Ip_RegisterAccessOperationType RegOperation,
+    uint32 Offset1,
+    uint32 Offset2,
     Clock_Ip_RegisterAccessEventType EventToBeReported,
-    volatile uint32 *RegAddress,
-	volatile const uint32 *RegAddressRo,
-	uint32 RegMask,
-	uint32 RegVal,
-    Clock_Ip_NameType ClockName,
-	Clock_Ip_ResourceType ResourceType,
-	Clock_Ip_OperationRequestType OperationType,
-	uint32 ConfigurationIndex,
-	Clock_Ip_FunctionNameType FunctionName,
-	Clock_Ip_HwStateType CmdToBeProcessed
+    volatile const uint32 *RegAddress,
+    volatile const uint32 *RegAddressRo,
+    uint32 RegMask,
+    uint32 RegVal
 )
 {
-	(void)RegOperation;
-	(void)Offset1;
-	(void)Offset2;
-	(void)EventToBeReported;
-	(void)RegAddress;
-	(void)RegAddressRo;
-	(void)RegMask;
-	(void)RegVal;
-	(void)ClockName;
-	(void)ResourceType;
-	(void)OperationType;
-	(void)ConfigurationIndex;
-	(void)FunctionName;
-	(void)CmdToBeProcessed;
+    (void)RegOperation;
+    (void)Offset1;
+    (void)Offset2;
+    (void)EventToBeReported;
+    (void)RegAddress;
+    (void)RegAddressRo;
+    (void)RegMask;
+    (void)RegVal;
 
-	if (((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].RegisterAccessOperation == RegOperation) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BranchOffset1 == Offset1) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BranchOffset2 == Offset2) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Event == EventToBeReported) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Address == RegAddress) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ConstAddress == RegAddressRo) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Mask == RegMask) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Value == RegVal) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ClockName == ClockName) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ResourceType == ResourceType) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].OperationType == OperationType) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BufferIndex == ConfigurationIndex) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].FunctionName == FunctionName) &&
-		((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].State == CmdToBeProcessed) &&
-        RegisterValidationFailed == FALSE)
-	{
-		Clock_Ip_RegIndex++;
-	}
+    if (((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].RegisterAccessOperation == RegOperation) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BranchOffset1 == Offset1) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BranchOffset2 == Offset2) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Event == EventToBeReported) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Address == RegAddress) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ConstAddress == RegAddressRo) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Mask == RegMask) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Value == RegVal) &&
+        (RegisterValidationFailed == FALSE))
+    {
+        /*No implemented*/
+    }
     else
     {
         Clock_Ip_ExpectedRegisterValue.RegisterAccessOperation    = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].RegisterAccessOperation;
@@ -197,6 +175,55 @@ void RegisterAccess
         Clock_Ip_ExpectedRegisterValue.ConstAddress               = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ConstAddress;
         Clock_Ip_ExpectedRegisterValue.Mask                       = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Mask;
         Clock_Ip_ExpectedRegisterValue.Value                      = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Value;
+
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.RegisterAccessOperation == RegOperation);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.BranchOffset1 == Offset1);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.BranchOffset2 == Offset2);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.Event == EventToBeReported);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.Address == RegAddress);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.ConstAddress == RegAddressRo);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.Mask == RegMask);
+        CLOCK_IP_DEV_ASSERT(Clock_Ip_ExpectedRegisterValue.Value == RegVal);
+
+        Clock_Ip_RegIndex = 0U;
+        RegisterValidationFailed = TRUE;
+    }
+
+    (void)Clock_Ip_ExpectedRegisterValue;
+}
+
+void RegisterAccess_ClockContext
+(
+    Clock_Ip_NameType ClockName,
+    Clock_Ip_ResourceType ResourceType,
+    Clock_Ip_OperationRequestType OperationType,
+    uint32 ConfigurationIndex,
+    Clock_Ip_FunctionNameType FunctionName,
+    Clock_Ip_HwStateType CmdToBeProcessed
+)
+{
+     /* Suppress unused parameter warnings for all parameters */
+    (void)ClockName;
+    (void)ResourceType;
+    (void)OperationType;
+    (void)ConfigurationIndex;
+    (void)FunctionName;
+    (void)CmdToBeProcessed;
+
+    /* Validate all fields of current register access against expected configuration */
+    if (((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ClockName == ClockName) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ResourceType == ResourceType) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].OperationType == OperationType) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BufferIndex == ConfigurationIndex) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].FunctionName == FunctionName) &&
+        ((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].State == CmdToBeProcessed) &&
+        (RegisterValidationFailed == FALSE))
+    {
+        /* Validation passed, advance to next register in expected sequence */
+        Clock_Ip_RegIndex++;
+    }
+    else
+    {
         Clock_Ip_ExpectedRegisterValue.ClockName                  = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ClockName;
         Clock_Ip_ExpectedRegisterValue.ResourceType               = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ResourceType;
         Clock_Ip_ExpectedRegisterValue.OperationType              = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].OperationType;
@@ -204,14 +231,6 @@ void RegisterAccess
         Clock_Ip_ExpectedRegisterValue.FunctionName               = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].FunctionName;
         Clock_Ip_ExpectedRegisterValue.State                      = (*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].State;
 
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].RegisterAccessOperation == RegOperation));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BranchOffset1 == Offset1));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].BranchOffset2 == Offset2));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Event == EventToBeReported));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Address == RegAddress));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ConstAddress == RegAddressRo));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Mask == RegMask));
-        CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].Value == RegVal));
         CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ClockName == ClockName));
         CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].ResourceType == ResourceType));
         CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].OperationType == OperationType));
@@ -219,6 +238,7 @@ void RegisterAccess
         CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].FunctionName == FunctionName));
         CLOCK_IP_DEV_ASSERT(((*Clock_Ip_pxConfig->Registers)[Clock_Ip_RegIndex].State == CmdToBeProcessed));
 
+        /* Reset index and flag validation failure */
         Clock_Ip_RegIndex = 0U;
         RegisterValidationFailed = TRUE;
     }
@@ -227,14 +247,18 @@ void RegisterAccess
 }
 
 
-void Clock_Ip_ResetCountOfConfiguredRegisters()
+#if (defined(CLOCK_IP_DEV_ERROR_DETECT) && (CLOCK_IP_DEV_ERROR_DETECT == STD_ON))
+void Clock_Ip_ResetCountOfConfiguredRegisters(void)
 {
+    /* reset variables */
     Clock_Ip_RegIndex = 0U;
     RegisterValidationFailed = FALSE;
 }
+#endif
 
-uint32 Clock_Ip_GetCountOfConfiguredRegisters()
+uint32 Clock_Ip_GetCountOfConfiguredRegisters(void)
 {
+    /* return the Clock_Ip_RegIndex value */
     return Clock_Ip_RegIndex;
 }
 

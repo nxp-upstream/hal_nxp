@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CSTCU.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CSTCU
  *
  * This file contains register definitions and macros for easy access to their
@@ -72,8 +72,8 @@
 #define CSTCU_LRFSTAT_COUNT                       1u
 #define CSTCU_LUFSTAT_COUNT                       1u
 #define CSTCU_BYPLSTCU_COUNT                      1u
-#define CSTCU_LSTCU_MBSCH_COUNT                   12u
-#define CSTCU_LSTCU_LBSCH_COUNT                   12u
+#define CSTCU_LSTCU_MBSCH_COUNT                   10u
+#define CSTCU_LSTCU_LBSCH_COUNT                   10u
 
 /** CSTCU - Register Layout Typedef */
 typedef struct CSTCU_Struct {
@@ -101,7 +101,7 @@ typedef struct CSTCU_Struct {
   __IO uint32_t STAG;                              /**< Stagger, offset: 0x70 */
   uint8_t RESERVED_8[396];
   __IO uint32_t LMBPTR[CSTCU_LSTCU_MBSCH_COUNT];   /**< LSTCU MBIST Run Phase Scheduler Pointer, array offset: 0x200, array step: 0x4 */
-  uint8_t RESERVED_9[208];
+  uint8_t RESERVED_9[216];
   __IO uint32_t LLBPTR[CSTCU_LSTCU_LBSCH_COUNT];   /**< LSTCU LBIST Run phase Scheduler Pointer, array offset: 0x300, array step: 0x4 */
 } CSTCU_Type, *CSTCU_MemMapPtr;
 
@@ -272,16 +272,6 @@ typedef struct CSTCU_Struct {
 #define CSTCU_LRFSTAT_RFSLSTCU9_SHIFT            (9U)
 #define CSTCU_LRFSTAT_RFSLSTCU9_WIDTH            (1U)
 #define CSTCU_LRFSTAT_RFSLSTCU9(x)               (((uint32_t)(((uint32_t)(x)) << CSTCU_LRFSTAT_RFSLSTCU9_SHIFT)) & CSTCU_LRFSTAT_RFSLSTCU9_MASK)
-
-#define CSTCU_LRFSTAT_RFSLSTCU10_MASK            (0x400U)
-#define CSTCU_LRFSTAT_RFSLSTCU10_SHIFT           (10U)
-#define CSTCU_LRFSTAT_RFSLSTCU10_WIDTH           (1U)
-#define CSTCU_LRFSTAT_RFSLSTCU10(x)              (((uint32_t)(((uint32_t)(x)) << CSTCU_LRFSTAT_RFSLSTCU10_SHIFT)) & CSTCU_LRFSTAT_RFSLSTCU10_MASK)
-
-#define CSTCU_LRFSTAT_RFSLSTCU11_MASK            (0x800U)
-#define CSTCU_LRFSTAT_RFSLSTCU11_SHIFT           (11U)
-#define CSTCU_LRFSTAT_RFSLSTCU11_WIDTH           (1U)
-#define CSTCU_LRFSTAT_RFSLSTCU11(x)              (((uint32_t)(((uint32_t)(x)) << CSTCU_LRFSTAT_RFSLSTCU11_SHIFT)) & CSTCU_LRFSTAT_RFSLSTCU11_MASK)
 /*! @} */
 
 /*! @name LUFSTAT - LSTCU Unrecoverable Fault Status */
@@ -336,16 +326,6 @@ typedef struct CSTCU_Struct {
 #define CSTCU_LUFSTAT_UFSLSTCU9_SHIFT            (9U)
 #define CSTCU_LUFSTAT_UFSLSTCU9_WIDTH            (1U)
 #define CSTCU_LUFSTAT_UFSLSTCU9(x)               (((uint32_t)(((uint32_t)(x)) << CSTCU_LUFSTAT_UFSLSTCU9_SHIFT)) & CSTCU_LUFSTAT_UFSLSTCU9_MASK)
-
-#define CSTCU_LUFSTAT_UFSLSTCU10_MASK            (0x400U)
-#define CSTCU_LUFSTAT_UFSLSTCU10_SHIFT           (10U)
-#define CSTCU_LUFSTAT_UFSLSTCU10_WIDTH           (1U)
-#define CSTCU_LUFSTAT_UFSLSTCU10(x)              (((uint32_t)(((uint32_t)(x)) << CSTCU_LUFSTAT_UFSLSTCU10_SHIFT)) & CSTCU_LUFSTAT_UFSLSTCU10_MASK)
-
-#define CSTCU_LUFSTAT_UFSLSTCU11_MASK            (0x800U)
-#define CSTCU_LUFSTAT_UFSLSTCU11_SHIFT           (11U)
-#define CSTCU_LUFSTAT_UFSLSTCU11_WIDTH           (1U)
-#define CSTCU_LUFSTAT_UFSLSTCU11(x)              (((uint32_t)(((uint32_t)(x)) << CSTCU_LUFSTAT_UFSLSTCU11_SHIFT)) & CSTCU_LUFSTAT_UFSLSTCU11_MASK)
 /*! @} */
 
 /*! @name RDEN - Reset Domain Self-Test Enable */
@@ -427,16 +407,6 @@ typedef struct CSTCU_Struct {
 #define CSTCU_BYPLSTCU_BYP_L9_SHIFT              (9U)
 #define CSTCU_BYPLSTCU_BYP_L9_WIDTH              (1U)
 #define CSTCU_BYPLSTCU_BYP_L9(x)                 (((uint32_t)(((uint32_t)(x)) << CSTCU_BYPLSTCU_BYP_L9_SHIFT)) & CSTCU_BYPLSTCU_BYP_L9_MASK)
-
-#define CSTCU_BYPLSTCU_BYP_L10_MASK              (0x400U)
-#define CSTCU_BYPLSTCU_BYP_L10_SHIFT             (10U)
-#define CSTCU_BYPLSTCU_BYP_L10_WIDTH             (1U)
-#define CSTCU_BYPLSTCU_BYP_L10(x)                (((uint32_t)(((uint32_t)(x)) << CSTCU_BYPLSTCU_BYP_L10_SHIFT)) & CSTCU_BYPLSTCU_BYP_L10_MASK)
-
-#define CSTCU_BYPLSTCU_BYP_L11_MASK              (0x800U)
-#define CSTCU_BYPLSTCU_BYP_L11_SHIFT             (11U)
-#define CSTCU_BYPLSTCU_BYP_L11_WIDTH             (1U)
-#define CSTCU_BYPLSTCU_BYP_L11(x)                (((uint32_t)(((uint32_t)(x)) << CSTCU_BYPLSTCU_BYP_L11_SHIFT)) & CSTCU_BYPLSTCU_BYP_L11_MASK)
 /*! @} */
 
 /*! @name STAG - Stagger */

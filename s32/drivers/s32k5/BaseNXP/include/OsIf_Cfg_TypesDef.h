@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file OsIf_Cfg_TypesDef.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Driver header file.
 *   @details Specific driver header file
@@ -31,9 +31,9 @@ extern "C"{
 #include "OsIf_Cfg.h"
 
 #if STD_ON == OSIF_DEV_ERROR_DETECT
-#if (defined(USING_OS_AUTOSAROS) || defined(USING_OS_FREERTOS))
+#if (defined(USING_OS_AUTOSAROS) || defined(USING_OS_FREERTOS) || defined(USING_OS_PX5_RTOS))
 #include "Det.h"
-#endif /* (defined(USING_OS_AUTOSAROS) || defined(USING_OS_FREERTOS)) */
+#endif /* (defined(USING_OS_AUTOSAROS) || defined(USING_OS_FREERTOS) || defined(USING_OS_PX5_RTOS)) */
 #include "Devassert.h"
 #define OSIF_DEV_ASSERT(x) DevAssert(x)
 #else
@@ -47,8 +47,8 @@ extern "C"{
 #define OSIF_CFG_TYPESDEF_AR_RELEASE_MAJOR_VERSION     4
 #define OSIF_CFG_TYPESDEF_AR_RELEASE_MINOR_VERSION     9
 #define OSIF_CFG_TYPESDEF_AR_RELEASE_REVISION_VERSION  0
-#define OSIF_CFG_TYPESDEF_SW_MAJOR_VERSION             0
-#define OSIF_CFG_TYPESDEF_SW_MINOR_VERSION             8
+#define OSIF_CFG_TYPESDEF_SW_MAJOR_VERSION             1
+#define OSIF_CFG_TYPESDEF_SW_MINOR_VERSION             0
 #define OSIF_CFG_TYPESDEF_SW_PATCH_VERSION             0
 
 /*==================================================================================================

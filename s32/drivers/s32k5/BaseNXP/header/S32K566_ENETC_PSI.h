@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ENETC_PSI.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ENETC_PSI
  *
  * This file contains register definitions and macros for easy access to their
@@ -69,16 +69,18 @@
  */
 
 /** ENETC_PSI - Size of Registers Arrays */
-#define ENETC_PSI_MSGSR_PSI_A_VSI_NUM_COUNT       5u
-#define ENETC_PSI_TX_MSI_COUNT                    14u
-#define ENETC_PSI_RX_GRP_COUNT                    14u
-#define ENETC_PSI_BDR_NUM_COUNT                   14u
+#define ENETC_PSI_MSGSR_PSI_A_VSI_NUM_COUNT       6u
+#define ENETC_PSI_TX_MSI_COUNT                    20u
+#define ENETC_PSI_RX_GRP_COUNT                    20u
+#define ENETC_PSI_BDR_NUM_COUNT                   20u
 
 /** ENETC_PSI - Register Layout Typedef */
 typedef struct ENETC_PSI_Struct {
   __IO uint32_t SIMR;                              /**< Station interface mode register, offset: 0x0 */
   __I  uint32_t SISR;                              /**< Station interface status register, offset: 0x4 */
-  uint8_t RESERVED_0[16];
+  uint8_t RESERVED_0[8];
+  __I  uint32_t SIFRCR0;                           /**< Station interface free running counter register 0, offset: 0x10 */
+  __I  uint32_t SIFRCR1;                           /**< Station interface free running counter register 1, offset: 0x14 */
   __I  uint32_t SICTR0;                            /**< Station interface current time register 0, offset: 0x18 */
   __I  uint32_t SICTR1;                            /**< Station interface current time register 1, offset: 0x1C */
   __I  uint32_t SIPCAPR0;                          /**< Station interface port capability register 0, offset: 0x20 */
@@ -109,12 +111,12 @@ typedef struct ENETC_PSI_Struct {
       __IO uint32_t PSIMSGSR;                          /**< Physical station interface message send register, offset: 0x208 */
       uint8_t RESERVED_0[4];
       struct ENETC_PSI_MSGSR_PSI_A_VSI_NUM {           /* offset: 0x210, array step: 0x8 */
-        __IO uint32_t PSIVMSGRCVAR0;                     /**< PSI VSI 1 message receive address register 0..PSI VSI 5 message receive address register 0, array offset: 0x210, array step: 0x8 */
-        __IO uint32_t PSIVMSGRCVAR1;                     /**< PSI VSI 1 message receive address register 1..PSI VSI 5 message receive address register 1, array offset: 0x214, array step: 0x8 */
+        __IO uint32_t PSIVMSGRCVAR0;                     /**< PSI VSI 1 message receive address register 0..PSI VSI 6 message receive address register 0, array offset: 0x210, array step: 0x8 */
+        __IO uint32_t PSIVMSGRCVAR1;                     /**< PSI VSI 1 message receive address register 1..PSI VSI 6 message receive address register 1, array offset: 0x214, array step: 0x8 */
       } VSI_NUM[ENETC_PSI_MSGSR_PSI_A_VSI_NUM_COUNT];
     } PSI_A;
   } MSGSR;
-  uint8_t RESERVED_9[200];
+  uint8_t RESERVED_9[192];
   __I  uint32_t SIROCT0;                           /**< Station interface receive octets counter (ifInOctets) 0, offset: 0x300 */
   __I  uint32_t SIROCT1;                           /**< Station interface receive octets counter (ifInOctets) 1, offset: 0x304 */
   __I  uint32_t SIRFRM0;                           /**< Station interface receive frame counter (aFrameReceivedOK) 0, offset: 0x308 */
@@ -147,8 +149,7 @@ typedef struct ENETC_PSI_Struct {
   uint8_t RESERVED_13[88];
   __I  uint32_t SICAPR0;                           /**< Station interface capability register 0, offset: 0x900 */
   __I  uint32_t SICAPR1;                           /**< Station interface capability register 1, offset: 0x904 */
-  __I  uint32_t SICAPR2;                           /**< Station interface capability register 2, offset: 0x908 */
-  uint8_t RESERVED_14[244];
+  uint8_t RESERVED_14[248];
   union {                                          /* offset: 0xA00 */
     struct ENETC_PSI_INTERRUPT_PSI {                 /* offset: 0xA00 */
       __IO uint32_t PSIIER;                            /**< Physical station interface interrupt enable register, offset: 0xA00 */
@@ -158,7 +159,8 @@ typedef struct ENETC_PSI_Struct {
   } INTERRUPT;
   uint8_t RESERVED_15[12];
   __IO uint32_t SITXIDR0;                          /**< Station interface transmit interrupt detect register 0, offset: 0xA18 */
-  uint8_t RESERVED_16[12];
+  __IO uint32_t SITXIDR1;                          /**< Station interface transmit interrupt detect register 1, offset: 0xA1C */
+  uint8_t RESERVED_16[8];
   __IO uint32_t SIRXIDR0;                          /**< Station interface receive interrupt detect register 0, offset: 0xA28 */
   uint8_t RESERVED_17[4];
   __IO uint32_t SIMSIVR;                           /**< Station interface MSI-X vector register, offset: 0xA30 */
@@ -169,10 +171,10 @@ typedef struct ENETC_PSI_Struct {
   uint8_t RESERVED_19[4];
   __IO uint32_t SITMRMSIVR;                        /**< Station interface timer MSI-X vector register, offset: 0xA4C */
   uint8_t RESERVED_20[176];
-  __IO uint32_t SIMSITRVR[ENETC_PSI_TX_MSI_COUNT]; /**< Station interface MSI-X transmit ring 0 vector register..Station interface MSI-X transmit ring 13 vector register, array offset: 0xB00, array step: 0x4 */
-  uint8_t RESERVED_21[72];
-  __IO uint32_t SIMSIRRVR[ENETC_PSI_RX_GRP_COUNT]; /**< Station interface MSI-X receive ring 0 vector register..Station interface MSI-X receive ring 13 vector register, array offset: 0xB80, array step: 0x4 */
-  uint8_t RESERVED_22[584];
+  __IO uint32_t SIMSITRVR[ENETC_PSI_TX_MSI_COUNT]; /**< Station interface MSI-X transmit ring 0 vector register..Station interface MSI-X transmit ring 19 vector register, array offset: 0xB00, array step: 0x4 */
+  uint8_t RESERVED_21[48];
+  __IO uint32_t SIMSIRRVR[ENETC_PSI_RX_GRP_COUNT]; /**< Station interface MSI-X receive ring 0 vector register..Station interface MSI-X receive ring 19 vector register, array offset: 0xB80, array step: 0x4 */
+  uint8_t RESERVED_22[560];
   __IO uint32_t SICMECR;                           /**< Station interface correctable memory error configuration register, offset: 0xE00 */
   __IO uint32_t SICMESR;                           /**< Station interface correctable memory error status register, offset: 0xE04 */
   uint8_t RESERVED_23[4];
@@ -210,52 +212,56 @@ typedef struct ENETC_PSI_Struct {
   __I  uint32_t SIRFSCAPR;                         /**< Station interface RFS capability register, offset: 0x1200 */
   uint8_t RESERVED_32[28156];
   struct ENETC_PSI_BDR_NUM {                       /* offset: 0x8000, array step: 0x200 */
-    __IO uint32_t TBMR;                              /**< Tx BDR 0 mode register..Tx BDR 13 mode register, array offset: 0x8000, array step: 0x200 */
-    __IO uint32_t TBSR;                              /**< Tx BDR 0 status register..Tx BDR 13 status register, array offset: 0x8004, array step: 0x200 */
+    __IO uint32_t TBMR;                              /**< Tx BDR 0 mode register..Tx BDR 19 mode register, array offset: 0x8000, array step: 0x200 */
+    __IO uint32_t TBSR;                              /**< Tx BDR 0 status register..Tx BDR 19 status register, array offset: 0x8004, array step: 0x200 */
     uint8_t RESERVED_0[8];
-    __IO uint32_t TBBAR0;                            /**< Tx BDR 0 base address register 0..Tx BDR 13 base address register 0, array offset: 0x8010, array step: 0x200 */
-    __IO uint32_t TBBAR1;                            /**< Tx BDR 0 base address register 1..Tx BDR 13 base address register 1, array offset: 0x8014, array step: 0x200 */
-    __IO uint32_t TBPIR;                             /**< Tx BDR 0 producer index register..Tx BDR 13 producer index register, array offset: 0x8018, array step: 0x200 */
-    __IO uint32_t TBCIR;                             /**< Tx BDR 0 consumer index register..Tx BDR 13 consumer index register, array offset: 0x801C, array step: 0x200 */
-    __IO uint32_t TBLENR;                            /**< Tx BDR 0 length register..Tx BDR 13 length register, array offset: 0x8020, array step: 0x200 */
+    __IO uint32_t TBBAR0;                            /**< Tx BDR 0 base address register 0..Tx BDR 19 base address register 0, array offset: 0x8010, array step: 0x200 */
+    __IO uint32_t TBBAR1;                            /**< Tx BDR 0 base address register 1..Tx BDR 19 base address register 1, array offset: 0x8014, array step: 0x200 */
+    __IO uint32_t TBPIR;                             /**< Tx BDR 0 producer index register..Tx BDR 19 producer index register, array offset: 0x8018, array step: 0x200 */
+    __IO uint32_t TBCIR;                             /**< Tx BDR 0 consumer index register..Tx BDR 19 consumer index register, array offset: 0x801C, array step: 0x200 */
+    __IO uint32_t TBLENR;                            /**< Tx BDR 0 length register..Tx BDR 19 length register, array offset: 0x8020, array step: 0x200 */
     uint8_t RESERVED_1[124];
-    __IO uint32_t TBIER;                             /**< Tx BDR 0 interrupt enable register..Tx BDR 13 interrupt enable register, array offset: 0x80A0, array step: 0x200 */
-    __I  uint32_t TBIDR;                             /**< Tx BDR 0 interrupt detect register..Tx BDR 13 interrupt detect register, array offset: 0x80A4, array step: 0x200 */
-    __IO uint32_t TBICR0;                            /**< Tx BDR 0 interrupt coalescing register 0..Tx BDR 13 interrupt coalescing register 0, array offset: 0x80A8, array step: 0x200 */
-    __IO uint32_t TBICR1;                            /**< Tx BDR 0 interrupt coalescing register 1..Tx BDR 13 interrupt coalescing register 1, array offset: 0x80AC, array step: 0x200 */
+    __IO uint32_t TBIER;                             /**< Tx BDR 0 interrupt enable register..Tx BDR 19 interrupt enable register, array offset: 0x80A0, array step: 0x200 */
+    __I  uint32_t TBIDR;                             /**< Tx BDR 0 interrupt detect register..Tx BDR 19 interrupt detect register, array offset: 0x80A4, array step: 0x200 */
+    __IO uint32_t TBICR0;                            /**< Tx BDR 0 interrupt coalescing register 0..Tx BDR 19 interrupt coalescing register 0, array offset: 0x80A8, array step: 0x200 */
+    __IO uint32_t TBICR1;                            /**< Tx BDR 0 interrupt coalescing register 1..Tx BDR 19 interrupt coalescing register 1, array offset: 0x80AC, array step: 0x200 */
     uint8_t RESERVED_2[80];
-    __IO uint32_t RBMR;                              /**< Rx BDR 0 mode register..Rx BDR 13 mode register, array offset: 0x8100, array step: 0x200 */
-    __IO uint32_t RBSR;                              /**< Rx BDR 0 status register..Rx BDR 13 status register, array offset: 0x8104, array step: 0x200 */
-    __IO uint32_t RBBSR;                             /**< Rx BDR 0 buffer size register..Rx BDR 13 buffer size register, array offset: 0x8108, array step: 0x200 */
-    __IO uint32_t RBCIR;                             /**< Rx BDR 0 consumer index register..Rx BDR 13 consumer index register, array offset: 0x810C, array step: 0x200 */
-    __IO uint32_t RBBAR0;                            /**< Rx BDR 0 base address register 0..Rx BDR 13 base address register 0, array offset: 0x8110, array step: 0x200 */
-    __IO uint32_t RBBAR1;                            /**< Rx BDR 0 base address register 1..Rx BDR 13 base address register 1, array offset: 0x8114, array step: 0x200 */
-    __IO uint32_t RBPIR;                             /**< Rx BDR 0 producer index register..Rx BDR 13 producer index register, array offset: 0x8118, array step: 0x200 */
+    __IO uint32_t RBMR;                              /**< Rx BDR 0 mode register..Rx BDR 19 mode register, array offset: 0x8100, array step: 0x200 */
+    __IO uint32_t RBSR;                              /**< Rx BDR 0 status register..Rx BDR 19 status register, array offset: 0x8104, array step: 0x200 */
+    __IO uint32_t RBBSR;                             /**< Rx BDR 0 buffer size register..Rx BDR 19 buffer size register, array offset: 0x8108, array step: 0x200 */
+    __IO uint32_t RBCIR;                             /**< Rx BDR 0 consumer index register..Rx BDR 19 consumer index register, array offset: 0x810C, array step: 0x200 */
+    __IO uint32_t RBBAR0;                            /**< Rx BDR 0 base address register 0..Rx BDR 19 base address register 0, array offset: 0x8110, array step: 0x200 */
+    __IO uint32_t RBBAR1;                            /**< Rx BDR 0 base address register 1..Rx BDR 19 base address register 1, array offset: 0x8114, array step: 0x200 */
+    __IO uint32_t RBPIR;                             /**< Rx BDR 0 producer index register..Rx BDR 19 producer index register, array offset: 0x8118, array step: 0x200 */
     uint8_t RESERVED_3[4];
-    __IO uint32_t RBLENR;                            /**< Rx BDR 0 length register..Rx BDR 13 length register, array offset: 0x8120, array step: 0x200 */
+    __IO uint32_t RBLENR;                            /**< Rx BDR 0 length register..Rx BDR 19 length register, array offset: 0x8120, array step: 0x200 */
     uint8_t RESERVED_4[92];
-    __I  uint32_t RBDCR;                             /**< Rx BDR 0 drop count register..Rx BDR 13 drop count register, array offset: 0x8180, array step: 0x200 */
+    __I  uint32_t RBDCR;                             /**< Rx BDR 0 drop count register..Rx BDR 19 drop count register, array offset: 0x8180, array step: 0x200 */
     uint8_t RESERVED_5[28];
-    __IO uint32_t RBIER;                             /**< Rx BDR 0 interrupt enable register..Rx BDR 13 interrupt enable register, array offset: 0x81A0, array step: 0x200 */
-    __I  uint32_t RBIDR;                             /**< Rx BDR 0 interrupt detect register..Rx BDR 13 interrupt detect register, array offset: 0x81A4, array step: 0x200 */
-    __IO uint32_t RBICR0;                            /**< Rx BDR 0 interrupt coalescing register 0..Rx BDR 13 interrupt coalescing register 0, array offset: 0x81A8, array step: 0x200 */
-    __IO uint32_t RBICR1;                            /**< Rx BDR 0 interrupt coalescing register 1..Rx BDR 13 interrupt coalescing register 1, array offset: 0x81AC, array step: 0x200 */
+    __IO uint32_t RBIER;                             /**< Rx BDR 0 interrupt enable register..Rx BDR 19 interrupt enable register, array offset: 0x81A0, array step: 0x200 */
+    __I  uint32_t RBIDR;                             /**< Rx BDR 0 interrupt detect register..Rx BDR 19 interrupt detect register, array offset: 0x81A4, array step: 0x200 */
+    __IO uint32_t RBICR0;                            /**< Rx BDR 0 interrupt coalescing register 0..Rx BDR 19 interrupt coalescing register 0, array offset: 0x81A8, array step: 0x200 */
+    __IO uint32_t RBICR1;                            /**< Rx BDR 0 interrupt coalescing register 1..Rx BDR 19 interrupt coalescing register 1, array offset: 0x81AC, array step: 0x200 */
     uint8_t RESERVED_6[80];
   } BDR_NUM[ENETC_PSI_BDR_NUM_COUNT];
 } ENETC_PSI_Type, *ENETC_PSI_MemMapPtr;
 
 /** Number of instances of the ENETC_PSI module. */
-#define ENETC_PSI_INSTANCE_COUNT                 (1u)
+#define ENETC_PSI_INSTANCE_COUNT                 (2u)
 
 /* ENETC_PSI - Peripheral instance base addresses */
 /** Peripheral NETC__ENETC0_PSI base address */
 #define IP_NETC__ENETC0_PSI_BASE                 (0x6D080000u)
 /** Peripheral NETC__ENETC0_PSI base pointer */
 #define IP_NETC__ENETC0_PSI                      ((ENETC_PSI_Type *)IP_NETC__ENETC0_PSI_BASE)
+/** Peripheral NETC__ENETC1_PSI base address */
+#define IP_NETC__ENETC1_PSI_BASE                 (0x6D0C0000u)
+/** Peripheral NETC__ENETC1_PSI base pointer */
+#define IP_NETC__ENETC1_PSI                      ((ENETC_PSI_Type *)IP_NETC__ENETC1_PSI_BASE)
 /** Array initializer of ENETC_PSI peripheral base addresses */
-#define IP_ENETC_PSI_BASE_ADDRS                  { IP_NETC__ENETC0_PSI_BASE }
+#define IP_ENETC_PSI_BASE_ADDRS                  { IP_NETC__ENETC0_PSI_BASE, IP_NETC__ENETC1_PSI_BASE }
 /** Array initializer of ENETC_PSI peripheral base pointers */
-#define IP_ENETC_PSI_BASE_PTRS                   { IP_NETC__ENETC0_PSI }
+#define IP_ENETC_PSI_BASE_PTRS                   { IP_NETC__ENETC0_PSI, IP_NETC__ENETC1_PSI }
 
 /* ----------------------------------------------------------------------------
    -- ENETC_PSI Register Masks
@@ -294,9 +300,9 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SIMR_V2IPVE_WIDTH              (1U)
 #define ENETC_PSI_SIMR_V2IPVE(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIMR_V2IPVE_SHIFT)) & ENETC_PSI_SIMR_V2IPVE_MASK)
 
-#define ENETC_PSI_SIMR_DEFAULT_RX_GROUP_MASK     (0x10000U)
+#define ENETC_PSI_SIMR_DEFAULT_RX_GROUP_MASK     (0x30000U)
 #define ENETC_PSI_SIMR_DEFAULT_RX_GROUP_SHIFT    (16U)
-#define ENETC_PSI_SIMR_DEFAULT_RX_GROUP_WIDTH    (1U)
+#define ENETC_PSI_SIMR_DEFAULT_RX_GROUP_WIDTH    (2U)
 #define ENETC_PSI_SIMR_DEFAULT_RX_GROUP(x)       (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIMR_DEFAULT_RX_GROUP_SHIFT)) & ENETC_PSI_SIMR_DEFAULT_RX_GROUP_MASK)
 
 #define ENETC_PSI_SIMR_EN_MASK                   (0x80000000U)
@@ -332,6 +338,24 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SISR_VLAN_UTA_SHIFT            (4U)
 #define ENETC_PSI_SISR_VLAN_UTA_WIDTH            (1U)
 #define ENETC_PSI_SISR_VLAN_UTA(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SISR_VLAN_UTA_SHIFT)) & ENETC_PSI_SISR_VLAN_UTA_MASK)
+/*! @} */
+
+/*! @name SIFRCR0 - Station interface free running counter register 0 */
+/*! @{ */
+
+#define ENETC_PSI_SIFRCR0_COUNT_MASK             (0xFFFFFFFFU)
+#define ENETC_PSI_SIFRCR0_COUNT_SHIFT            (0U)
+#define ENETC_PSI_SIFRCR0_COUNT_WIDTH            (32U)
+#define ENETC_PSI_SIFRCR0_COUNT(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIFRCR0_COUNT_SHIFT)) & ENETC_PSI_SIFRCR0_COUNT_MASK)
+/*! @} */
+
+/*! @name SIFRCR1 - Station interface free running counter register 1 */
+/*! @{ */
+
+#define ENETC_PSI_SIFRCR1_COUNT_MASK             (0xFFFFFFFFU)
+#define ENETC_PSI_SIFRCR1_COUNT_SHIFT            (0U)
+#define ENETC_PSI_SIFRCR1_COUNT_WIDTH            (32U)
+#define ENETC_PSI_SIFRCR1_COUNT(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIFRCR1_COUNT_SHIFT)) & ENETC_PSI_SIFRCR1_COUNT_MASK)
 /*! @} */
 
 /*! @name SICTR0 - Station interface current time register 0 */
@@ -370,55 +394,25 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SIPCAPR0_RFS_WIDTH             (1U)
 #define ENETC_PSI_SIPCAPR0_RFS(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_RFS_SHIFT)) & ENETC_PSI_SIPCAPR0_RFS_MASK)
 
-#define ENETC_PSI_SIPCAPR0_FP_MASK               (0x8U)
-#define ENETC_PSI_SIPCAPR0_FP_SHIFT              (3U)
-#define ENETC_PSI_SIPCAPR0_FP_WIDTH              (1U)
-#define ENETC_PSI_SIPCAPR0_FP(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_FP_SHIFT)) & ENETC_PSI_SIPCAPR0_FP_MASK)
-
-#define ENETC_PSI_SIPCAPR0_TGS_MASK              (0x10U)
-#define ENETC_PSI_SIPCAPR0_TGS_SHIFT             (4U)
-#define ENETC_PSI_SIPCAPR0_TGS_WIDTH             (1U)
-#define ENETC_PSI_SIPCAPR0_TGS(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_TGS_SHIFT)) & ENETC_PSI_SIPCAPR0_TGS_MASK)
-
 #define ENETC_PSI_SIPCAPR0_TSD_MASK              (0x20U)
 #define ENETC_PSI_SIPCAPR0_TSD_SHIFT             (5U)
 #define ENETC_PSI_SIPCAPR0_TSD_WIDTH             (1U)
 #define ENETC_PSI_SIPCAPR0_TSD(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_TSD_SHIFT)) & ENETC_PSI_SIPCAPR0_TSD_MASK)
-
-#define ENETC_PSI_SIPCAPR0_CBS_MASK              (0x40U)
-#define ENETC_PSI_SIPCAPR0_CBS_SHIFT             (6U)
-#define ENETC_PSI_SIPCAPR0_CBS_WIDTH             (1U)
-#define ENETC_PSI_SIPCAPR0_CBS(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_CBS_SHIFT)) & ENETC_PSI_SIPCAPR0_CBS_MASK)
 
 #define ENETC_PSI_SIPCAPR0_RSS_MASK              (0x100U)
 #define ENETC_PSI_SIPCAPR0_RSS_SHIFT             (8U)
 #define ENETC_PSI_SIPCAPR0_RSS_WIDTH             (1U)
 #define ENETC_PSI_SIPCAPR0_RSS(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_RSS_SHIFT)) & ENETC_PSI_SIPCAPR0_RSS_MASK)
 
-#define ENETC_PSI_SIPCAPR0_PSFP_MASK             (0x200U)
-#define ENETC_PSI_SIPCAPR0_PSFP_SHIFT            (9U)
-#define ENETC_PSI_SIPCAPR0_PSFP_WIDTH            (1U)
-#define ENETC_PSI_SIPCAPR0_PSFP(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_PSFP_SHIFT)) & ENETC_PSI_SIPCAPR0_PSFP_MASK)
-
-#define ENETC_PSI_SIPCAPR0_IPFLT_MASK            (0x400U)
-#define ENETC_PSI_SIPCAPR0_IPFLT_SHIFT           (10U)
-#define ENETC_PSI_SIPCAPR0_IPFLT_WIDTH           (1U)
-#define ENETC_PSI_SIPCAPR0_IPFLT(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_IPFLT_SHIFT)) & ENETC_PSI_SIPCAPR0_IPFLT_MASK)
-
-#define ENETC_PSI_SIPCAPR0_RP_MASK               (0x800U)
-#define ENETC_PSI_SIPCAPR0_RP_SHIFT              (11U)
-#define ENETC_PSI_SIPCAPR0_RP_WIDTH              (1U)
-#define ENETC_PSI_SIPCAPR0_RP(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_RP_SHIFT)) & ENETC_PSI_SIPCAPR0_RP_MASK)
-
-#define ENETC_PSI_SIPCAPR0_WO_MASK               (0x2000U)
-#define ENETC_PSI_SIPCAPR0_WO_SHIFT              (13U)
-#define ENETC_PSI_SIPCAPR0_WO_WIDTH              (1U)
-#define ENETC_PSI_SIPCAPR0_WO(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_WO_SHIFT)) & ENETC_PSI_SIPCAPR0_WO_MASK)
-
 #define ENETC_PSI_SIPCAPR0_FS_MASK               (0x10000U)
 #define ENETC_PSI_SIPCAPR0_FS_SHIFT              (16U)
 #define ENETC_PSI_SIPCAPR0_FS_WIDTH              (1U)
 #define ENETC_PSI_SIPCAPR0_FS(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_FS_SHIFT)) & ENETC_PSI_SIPCAPR0_FS_MASK)
+
+#define ENETC_PSI_SIPCAPR0_FCSU_MASK             (0x20000U)
+#define ENETC_PSI_SIPCAPR0_FCSU_SHIFT            (17U)
+#define ENETC_PSI_SIPCAPR0_FCSU_WIDTH            (1U)
+#define ENETC_PSI_SIPCAPR0_FCSU(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR0_FCSU_SHIFT)) & ENETC_PSI_SIPCAPR0_FCSU_MASK)
 /*! @} */
 
 /*! @name SIPCAPR1 - Station interface port capability register 1 */
@@ -439,9 +433,9 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SIPCAPR1_NUM_UCH_WIDTH         (2U)
 #define ENETC_PSI_SIPCAPR1_NUM_UCH(x)            (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR1_NUM_UCH_SHIFT)) & ENETC_PSI_SIPCAPR1_NUM_UCH_MASK)
 
-#define ENETC_PSI_SIPCAPR1_NUM_MSIX_MASK         (0x3F000U)
+#define ENETC_PSI_SIPCAPR1_NUM_MSIX_MASK         (0x7F000U)
 #define ENETC_PSI_SIPCAPR1_NUM_MSIX_SHIFT        (12U)
-#define ENETC_PSI_SIPCAPR1_NUM_MSIX_WIDTH        (6U)
+#define ENETC_PSI_SIPCAPR1_NUM_MSIX_WIDTH        (7U)
 #define ENETC_PSI_SIPCAPR1_NUM_MSIX(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIPCAPR1_NUM_MSIX_SHIFT)) & ENETC_PSI_SIPCAPR1_NUM_MSIX_MASK)
 
 #define ENETC_PSI_SIPCAPR1_NUM_IPV_MASK          (0x80000000U)
@@ -467,9 +461,9 @@ typedef struct ENETC_PSI_Struct {
 /*! @name SIRBGCR - Station interface receive BDR group control register */
 /*! @{ */
 
-#define ENETC_PSI_SIRBGCR_NUM_GROUPS_MASK        (0x3U)
+#define ENETC_PSI_SIRBGCR_NUM_GROUPS_MASK        (0x7U)
 #define ENETC_PSI_SIRBGCR_NUM_GROUPS_SHIFT       (0U)
-#define ENETC_PSI_SIRBGCR_NUM_GROUPS_WIDTH       (2U)
+#define ENETC_PSI_SIRBGCR_NUM_GROUPS_WIDTH       (3U)
 #define ENETC_PSI_SIRBGCR_NUM_GROUPS(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRBGCR_NUM_GROUPS_SHIFT)) & ENETC_PSI_SIRBGCR_NUM_GROUPS_MASK)
 
 #define ENETC_PSI_SIRBGCR_RINGS_PER_GROUP_MASK   (0x70000U)
@@ -846,6 +840,11 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIMSGRR_MR5_WIDTH             (1U)
 #define ENETC_PSI_PSIMSGRR_MR5(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIMSGRR_MR5_SHIFT)) & ENETC_PSI_PSIMSGRR_MR5_MASK)
 
+#define ENETC_PSI_PSIMSGRR_MR6_MASK              (0x40U)
+#define ENETC_PSI_PSIMSGRR_MR6_SHIFT             (6U)
+#define ENETC_PSI_PSIMSGRR_MR6_WIDTH             (1U)
+#define ENETC_PSI_PSIMSGRR_MR6(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIMSGRR_MR6_SHIFT)) & ENETC_PSI_PSIMSGRR_MR6_MASK)
+
 #define ENETC_PSI_PSIMSGRR_MC_MASK               (0xFFFF0000U)
 #define ENETC_PSI_PSIMSGRR_MC_SHIFT              (16U)
 #define ENETC_PSI_PSIMSGRR_MC_WIDTH              (16U)
@@ -880,13 +879,18 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIMSGSR_MS5_WIDTH             (1U)
 #define ENETC_PSI_PSIMSGSR_MS5(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIMSGSR_MS5_SHIFT)) & ENETC_PSI_PSIMSGSR_MS5_MASK)
 
+#define ENETC_PSI_PSIMSGSR_MS6_MASK              (0x40U)
+#define ENETC_PSI_PSIMSGSR_MS6_SHIFT             (6U)
+#define ENETC_PSI_PSIMSGSR_MS6_WIDTH             (1U)
+#define ENETC_PSI_PSIMSGSR_MS6(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIMSGSR_MS6_SHIFT)) & ENETC_PSI_PSIMSGSR_MS6_MASK)
+
 #define ENETC_PSI_PSIMSGSR_MC_MASK               (0xFFFF0000U)
 #define ENETC_PSI_PSIMSGSR_MC_SHIFT              (16U)
 #define ENETC_PSI_PSIMSGSR_MC_WIDTH              (16U)
 #define ENETC_PSI_PSIMSGSR_MC(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIMSGSR_MC_SHIFT)) & ENETC_PSI_PSIMSGSR_MC_MASK)
 /*! @} */
 
-/*! @name PSIVMSGRCVAR0 - PSI VSI 1 message receive address register 0..PSI VSI 5 message receive address register 0 */
+/*! @name PSIVMSGRCVAR0 - PSI VSI 1 message receive address register 0..PSI VSI 6 message receive address register 0 */
 /*! @{ */
 
 #define ENETC_PSI_PSIVMSGRCVAR0_MSIZE_MASK       (0x1FU)
@@ -900,7 +904,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIVMSGRCVAR0_ADDRL(x)         (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIVMSGRCVAR0_ADDRL_SHIFT)) & ENETC_PSI_PSIVMSGRCVAR0_ADDRL_MASK)
 /*! @} */
 
-/*! @name PSIVMSGRCVAR1 - PSI VSI 1 message receive address register 1..PSI VSI 5 message receive address register 1 */
+/*! @name PSIVMSGRCVAR1 - PSI VSI 1 message receive address register 1..PSI VSI 6 message receive address register 1 */
 /*! @{ */
 
 #define ENETC_PSI_PSIVMSGRCVAR1_ADDRH_MASK       (0xFFFFFFFFU)
@@ -1171,15 +1175,6 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SICAPR1_NUM_RX_GRP(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SICAPR1_NUM_RX_GRP_SHIFT)) & ENETC_PSI_SICAPR1_NUM_RX_GRP_MASK)
 /*! @} */
 
-/*! @name SICAPR2 - Station interface capability register 2 */
-/*! @{ */
-
-#define ENETC_PSI_SICAPR2_VTP_MASK               (0xFU)
-#define ENETC_PSI_SICAPR2_VTP_SHIFT              (0U)
-#define ENETC_PSI_SICAPR2_VTP_WIDTH              (4U)
-#define ENETC_PSI_SICAPR2_VTP(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SICAPR2_VTP_SHIFT)) & ENETC_PSI_SICAPR2_VTP_MASK)
-/*! @} */
-
 /*! @name PSIIER - Physical station interface interrupt enable register */
 /*! @{ */
 
@@ -1208,6 +1203,11 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIIER_MR5IE_WIDTH             (1U)
 #define ENETC_PSI_PSIIER_MR5IE(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIER_MR5IE_SHIFT)) & ENETC_PSI_PSIIER_MR5IE_MASK)
 
+#define ENETC_PSI_PSIIER_MR6IE_MASK              (0x40U)
+#define ENETC_PSI_PSIIER_MR6IE_SHIFT             (6U)
+#define ENETC_PSI_PSIIER_MR6IE_WIDTH             (1U)
+#define ENETC_PSI_PSIIER_MR6IE(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIER_MR6IE_SHIFT)) & ENETC_PSI_PSIIER_MR6IE_MASK)
+
 #define ENETC_PSI_PSIIER_FLR1IE_MASK             (0x20000U)
 #define ENETC_PSI_PSIIER_FLR1IE_SHIFT            (17U)
 #define ENETC_PSI_PSIIER_FLR1IE_WIDTH            (1U)
@@ -1232,6 +1232,11 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIIER_FLR5IE_SHIFT            (21U)
 #define ENETC_PSI_PSIIER_FLR5IE_WIDTH            (1U)
 #define ENETC_PSI_PSIIER_FLR5IE(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIER_FLR5IE_SHIFT)) & ENETC_PSI_PSIIER_FLR5IE_MASK)
+
+#define ENETC_PSI_PSIIER_FLR6IE_MASK             (0x400000U)
+#define ENETC_PSI_PSIIER_FLR6IE_SHIFT            (22U)
+#define ENETC_PSI_PSIIER_FLR6IE_WIDTH            (1U)
+#define ENETC_PSI_PSIIER_FLR6IE(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIER_FLR6IE_SHIFT)) & ENETC_PSI_PSIIER_FLR6IE_MASK)
 /*! @} */
 
 /*! @name PSIIDR - Physical station interface interrupt detect register */
@@ -1267,6 +1272,11 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIIDR_MR5_WIDTH               (1U)
 #define ENETC_PSI_PSIIDR_MR5(x)                  (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIDR_MR5_SHIFT)) & ENETC_PSI_PSIIDR_MR5_MASK)
 
+#define ENETC_PSI_PSIIDR_MR6_MASK                (0x40U)
+#define ENETC_PSI_PSIIDR_MR6_SHIFT               (6U)
+#define ENETC_PSI_PSIIDR_MR6_WIDTH               (1U)
+#define ENETC_PSI_PSIIDR_MR6(x)                  (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIDR_MR6_SHIFT)) & ENETC_PSI_PSIIDR_MR6_MASK)
+
 #define ENETC_PSI_PSIIDR_RXR_MASK                (0x10000U)
 #define ENETC_PSI_PSIIDR_RXR_SHIFT               (16U)
 #define ENETC_PSI_PSIIDR_RXR_WIDTH               (1U)
@@ -1296,6 +1306,11 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_PSIIDR_FLR5_SHIFT              (21U)
 #define ENETC_PSI_PSIIDR_FLR5_WIDTH              (1U)
 #define ENETC_PSI_PSIIDR_FLR5(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIDR_FLR5_SHIFT)) & ENETC_PSI_PSIIDR_FLR5_MASK)
+
+#define ENETC_PSI_PSIIDR_FLR6_MASK               (0x400000U)
+#define ENETC_PSI_PSIIDR_FLR6_SHIFT              (22U)
+#define ENETC_PSI_PSIIDR_FLR6_WIDTH              (1U)
+#define ENETC_PSI_PSIIDR_FLR6(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_PSIIDR_FLR6_SHIFT)) & ENETC_PSI_PSIIDR_FLR6_MASK)
 /*! @} */
 
 /*! @name SITXIDR0 - Station interface transmit interrupt detect register 0 */
@@ -1371,6 +1386,16 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SITXIDR0_TXT13_WIDTH           (1U)
 #define ENETC_PSI_SITXIDR0_TXT13(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR0_TXT13_SHIFT)) & ENETC_PSI_SITXIDR0_TXT13_MASK)
 
+#define ENETC_PSI_SITXIDR0_TXT14_MASK            (0x4000U)
+#define ENETC_PSI_SITXIDR0_TXT14_SHIFT           (14U)
+#define ENETC_PSI_SITXIDR0_TXT14_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR0_TXT14(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR0_TXT14_SHIFT)) & ENETC_PSI_SITXIDR0_TXT14_MASK)
+
+#define ENETC_PSI_SITXIDR0_TXT15_MASK            (0x8000U)
+#define ENETC_PSI_SITXIDR0_TXT15_SHIFT           (15U)
+#define ENETC_PSI_SITXIDR0_TXT15_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR0_TXT15(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR0_TXT15_SHIFT)) & ENETC_PSI_SITXIDR0_TXT15_MASK)
+
 #define ENETC_PSI_SITXIDR0_TXF0_MASK             (0x10000U)
 #define ENETC_PSI_SITXIDR0_TXF0_SHIFT            (16U)
 #define ENETC_PSI_SITXIDR0_TXF0_WIDTH            (1U)
@@ -1440,6 +1465,60 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SITXIDR0_TXF13_SHIFT           (29U)
 #define ENETC_PSI_SITXIDR0_TXF13_WIDTH           (1U)
 #define ENETC_PSI_SITXIDR0_TXF13(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR0_TXF13_SHIFT)) & ENETC_PSI_SITXIDR0_TXF13_MASK)
+
+#define ENETC_PSI_SITXIDR0_TXF14_MASK            (0x40000000U)
+#define ENETC_PSI_SITXIDR0_TXF14_SHIFT           (30U)
+#define ENETC_PSI_SITXIDR0_TXF14_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR0_TXF14(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR0_TXF14_SHIFT)) & ENETC_PSI_SITXIDR0_TXF14_MASK)
+
+#define ENETC_PSI_SITXIDR0_TXF15_MASK            (0x80000000U)
+#define ENETC_PSI_SITXIDR0_TXF15_SHIFT           (31U)
+#define ENETC_PSI_SITXIDR0_TXF15_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR0_TXF15(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR0_TXF15_SHIFT)) & ENETC_PSI_SITXIDR0_TXF15_MASK)
+/*! @} */
+
+/*! @name SITXIDR1 - Station interface transmit interrupt detect register 1 */
+/*! @{ */
+
+#define ENETC_PSI_SITXIDR1_TXT16_MASK            (0x1U)
+#define ENETC_PSI_SITXIDR1_TXT16_SHIFT           (0U)
+#define ENETC_PSI_SITXIDR1_TXT16_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXT16(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXT16_SHIFT)) & ENETC_PSI_SITXIDR1_TXT16_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXT17_MASK            (0x2U)
+#define ENETC_PSI_SITXIDR1_TXT17_SHIFT           (1U)
+#define ENETC_PSI_SITXIDR1_TXT17_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXT17(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXT17_SHIFT)) & ENETC_PSI_SITXIDR1_TXT17_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXT18_MASK            (0x4U)
+#define ENETC_PSI_SITXIDR1_TXT18_SHIFT           (2U)
+#define ENETC_PSI_SITXIDR1_TXT18_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXT18(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXT18_SHIFT)) & ENETC_PSI_SITXIDR1_TXT18_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXT19_MASK            (0x8U)
+#define ENETC_PSI_SITXIDR1_TXT19_SHIFT           (3U)
+#define ENETC_PSI_SITXIDR1_TXT19_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXT19(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXT19_SHIFT)) & ENETC_PSI_SITXIDR1_TXT19_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXF16_MASK            (0x10000U)
+#define ENETC_PSI_SITXIDR1_TXF16_SHIFT           (16U)
+#define ENETC_PSI_SITXIDR1_TXF16_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXF16(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXF16_SHIFT)) & ENETC_PSI_SITXIDR1_TXF16_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXF17_MASK            (0x20000U)
+#define ENETC_PSI_SITXIDR1_TXF17_SHIFT           (17U)
+#define ENETC_PSI_SITXIDR1_TXF17_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXF17(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXF17_SHIFT)) & ENETC_PSI_SITXIDR1_TXF17_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXF18_MASK            (0x40000U)
+#define ENETC_PSI_SITXIDR1_TXF18_SHIFT           (18U)
+#define ENETC_PSI_SITXIDR1_TXF18_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXF18(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXF18_SHIFT)) & ENETC_PSI_SITXIDR1_TXF18_MASK)
+
+#define ENETC_PSI_SITXIDR1_TXF19_MASK            (0x80000U)
+#define ENETC_PSI_SITXIDR1_TXF19_SHIFT           (19U)
+#define ENETC_PSI_SITXIDR1_TXF19_WIDTH           (1U)
+#define ENETC_PSI_SITXIDR1_TXF19(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITXIDR1_TXF19_SHIFT)) & ENETC_PSI_SITXIDR1_TXF19_MASK)
 /*! @} */
 
 /*! @name SIRXIDR0 - Station interface receive interrupt detect register 0 */
@@ -1514,6 +1593,36 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SIRXIDR0_RX13_SHIFT            (13U)
 #define ENETC_PSI_SIRXIDR0_RX13_WIDTH            (1U)
 #define ENETC_PSI_SIRXIDR0_RX13(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX13_SHIFT)) & ENETC_PSI_SIRXIDR0_RX13_MASK)
+
+#define ENETC_PSI_SIRXIDR0_RX14_MASK             (0x4000U)
+#define ENETC_PSI_SIRXIDR0_RX14_SHIFT            (14U)
+#define ENETC_PSI_SIRXIDR0_RX14_WIDTH            (1U)
+#define ENETC_PSI_SIRXIDR0_RX14(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX14_SHIFT)) & ENETC_PSI_SIRXIDR0_RX14_MASK)
+
+#define ENETC_PSI_SIRXIDR0_RX15_MASK             (0x8000U)
+#define ENETC_PSI_SIRXIDR0_RX15_SHIFT            (15U)
+#define ENETC_PSI_SIRXIDR0_RX15_WIDTH            (1U)
+#define ENETC_PSI_SIRXIDR0_RX15(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX15_SHIFT)) & ENETC_PSI_SIRXIDR0_RX15_MASK)
+
+#define ENETC_PSI_SIRXIDR0_RX16_MASK             (0x10000U)
+#define ENETC_PSI_SIRXIDR0_RX16_SHIFT            (16U)
+#define ENETC_PSI_SIRXIDR0_RX16_WIDTH            (1U)
+#define ENETC_PSI_SIRXIDR0_RX16(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX16_SHIFT)) & ENETC_PSI_SIRXIDR0_RX16_MASK)
+
+#define ENETC_PSI_SIRXIDR0_RX17_MASK             (0x20000U)
+#define ENETC_PSI_SIRXIDR0_RX17_SHIFT            (17U)
+#define ENETC_PSI_SIRXIDR0_RX17_WIDTH            (1U)
+#define ENETC_PSI_SIRXIDR0_RX17(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX17_SHIFT)) & ENETC_PSI_SIRXIDR0_RX17_MASK)
+
+#define ENETC_PSI_SIRXIDR0_RX18_MASK             (0x40000U)
+#define ENETC_PSI_SIRXIDR0_RX18_SHIFT            (18U)
+#define ENETC_PSI_SIRXIDR0_RX18_WIDTH            (1U)
+#define ENETC_PSI_SIRXIDR0_RX18(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX18_SHIFT)) & ENETC_PSI_SIRXIDR0_RX18_MASK)
+
+#define ENETC_PSI_SIRXIDR0_RX19_MASK             (0x80000U)
+#define ENETC_PSI_SIRXIDR0_RX19_SHIFT            (19U)
+#define ENETC_PSI_SIRXIDR0_RX19_WIDTH            (1U)
+#define ENETC_PSI_SIRXIDR0_RX19(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRXIDR0_RX19_SHIFT)) & ENETC_PSI_SIRXIDR0_RX19_MASK)
 /*! @} */
 
 /*! @name SIMSIVR - Station interface MSI-X vector register */
@@ -1561,7 +1670,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SITMRMSIVR_VECTOR(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SITMRMSIVR_VECTOR_SHIFT)) & ENETC_PSI_SITMRMSIVR_VECTOR_MASK)
 /*! @} */
 
-/*! @name SIMSITRVR - Station interface MSI-X transmit ring 0 vector register..Station interface MSI-X transmit ring 13 vector register */
+/*! @name SIMSITRVR - Station interface MSI-X transmit ring 0 vector register..Station interface MSI-X transmit ring 19 vector register */
 /*! @{ */
 
 #define ENETC_PSI_SIMSITRVR_VECTOR_MASK          (0x3FU)
@@ -1570,7 +1679,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SIMSITRVR_VECTOR(x)            (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIMSITRVR_VECTOR_SHIFT)) & ENETC_PSI_SIMSITRVR_VECTOR_MASK)
 /*! @} */
 
-/*! @name SIMSIRRVR - Station interface MSI-X receive ring 0 vector register..Station interface MSI-X receive ring 13 vector register */
+/*! @name SIMSIRRVR - Station interface MSI-X receive ring 0 vector register..Station interface MSI-X receive ring 19 vector register */
 /*! @{ */
 
 #define ENETC_PSI_SIMSIRRVR_VECTOR_MASK          (0x3FU)
@@ -1948,7 +2057,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_SIRFSCAPR_VERSIONS(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_SIRFSCAPR_VERSIONS_SHIFT)) & ENETC_PSI_SIRFSCAPR_VERSIONS_MASK)
 /*! @} */
 
-/*! @name TBMR - Tx BDR 0 mode register..Tx BDR 13 mode register */
+/*! @name TBMR - Tx BDR 0 mode register..Tx BDR 19 mode register */
 /*! @{ */
 
 #define ENETC_PSI_TBMR_PRIO_MASK                 (0x7U)
@@ -1976,13 +2085,18 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBMR_FWB_WIDTH                 (1U)
 #define ENETC_PSI_TBMR_FWB(x)                    (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBMR_FWB_SHIFT)) & ENETC_PSI_TBMR_FWB_MASK)
 
+#define ENETC_PSI_TBMR_CRC_OPT_MASK              (0x2000000U)
+#define ENETC_PSI_TBMR_CRC_OPT_SHIFT             (25U)
+#define ENETC_PSI_TBMR_CRC_OPT_WIDTH             (1U)
+#define ENETC_PSI_TBMR_CRC_OPT(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBMR_CRC_OPT_SHIFT)) & ENETC_PSI_TBMR_CRC_OPT_MASK)
+
 #define ENETC_PSI_TBMR_EN_MASK                   (0x80000000U)
 #define ENETC_PSI_TBMR_EN_SHIFT                  (31U)
 #define ENETC_PSI_TBMR_EN_WIDTH                  (1U)
 #define ENETC_PSI_TBMR_EN(x)                     (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBMR_EN_SHIFT)) & ENETC_PSI_TBMR_EN_MASK)
 /*! @} */
 
-/*! @name TBSR - Tx BDR 0 status register..Tx BDR 13 status register */
+/*! @name TBSR - Tx BDR 0 status register..Tx BDR 19 status register */
 /*! @{ */
 
 #define ENETC_PSI_TBSR_BUSY_MASK                 (0x1U)
@@ -1996,7 +2110,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBSR_SBE(x)                    (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBSR_SBE_SHIFT)) & ENETC_PSI_TBSR_SBE_MASK)
 /*! @} */
 
-/*! @name TBBAR0 - Tx BDR 0 base address register 0..Tx BDR 13 base address register 0 */
+/*! @name TBBAR0 - Tx BDR 0 base address register 0..Tx BDR 19 base address register 0 */
 /*! @{ */
 
 #define ENETC_PSI_TBBAR0_ADDRL_MASK              (0xFFFFFF80U)
@@ -2005,7 +2119,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBBAR0_ADDRL(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBBAR0_ADDRL_SHIFT)) & ENETC_PSI_TBBAR0_ADDRL_MASK)
 /*! @} */
 
-/*! @name TBBAR1 - Tx BDR 0 base address register 1..Tx BDR 13 base address register 1 */
+/*! @name TBBAR1 - Tx BDR 0 base address register 1..Tx BDR 19 base address register 1 */
 /*! @{ */
 
 #define ENETC_PSI_TBBAR1_ADDRH_MASK              (0xFFFFFFFFU)
@@ -2014,7 +2128,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBBAR1_ADDRH(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBBAR1_ADDRH_SHIFT)) & ENETC_PSI_TBBAR1_ADDRH_MASK)
 /*! @} */
 
-/*! @name TBPIR - Tx BDR 0 producer index register..Tx BDR 13 producer index register */
+/*! @name TBPIR - Tx BDR 0 producer index register..Tx BDR 19 producer index register */
 /*! @{ */
 
 #define ENETC_PSI_TBPIR_BDR_INDEX_MASK           (0xFFFFU)
@@ -2023,7 +2137,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBPIR_BDR_INDEX(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBPIR_BDR_INDEX_SHIFT)) & ENETC_PSI_TBPIR_BDR_INDEX_MASK)
 /*! @} */
 
-/*! @name TBCIR - Tx BDR 0 consumer index register..Tx BDR 13 consumer index register */
+/*! @name TBCIR - Tx BDR 0 consumer index register..Tx BDR 19 consumer index register */
 /*! @{ */
 
 #define ENETC_PSI_TBCIR_BDR_INDEX_MASK           (0xFFFFU)
@@ -2042,7 +2156,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBCIR_SBE(x)                   (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBCIR_SBE_SHIFT)) & ENETC_PSI_TBCIR_SBE_MASK)
 /*! @} */
 
-/*! @name TBLENR - Tx BDR 0 length register..Tx BDR 13 length register */
+/*! @name TBLENR - Tx BDR 0 length register..Tx BDR 19 length register */
 /*! @{ */
 
 #define ENETC_PSI_TBLENR_LENGTH_MASK             (0x1FFF8U)
@@ -2051,7 +2165,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBLENR_LENGTH(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBLENR_LENGTH_SHIFT)) & ENETC_PSI_TBLENR_LENGTH_MASK)
 /*! @} */
 
-/*! @name TBIER - Tx BDR 0 interrupt enable register..Tx BDR 13 interrupt enable register */
+/*! @name TBIER - Tx BDR 0 interrupt enable register..Tx BDR 19 interrupt enable register */
 /*! @{ */
 
 #define ENETC_PSI_TBIER_TXTIE_MASK               (0x1U)
@@ -2065,7 +2179,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBIER_TXFIE(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBIER_TXFIE_SHIFT)) & ENETC_PSI_TBIER_TXFIE_MASK)
 /*! @} */
 
-/*! @name TBIDR - Tx BDR 0 interrupt detect register..Tx BDR 13 interrupt detect register */
+/*! @name TBIDR - Tx BDR 0 interrupt detect register..Tx BDR 19 interrupt detect register */
 /*! @{ */
 
 #define ENETC_PSI_TBIDR_TXT_MASK                 (0x1U)
@@ -2079,7 +2193,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBIDR_TXF(x)                   (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBIDR_TXF_SHIFT)) & ENETC_PSI_TBIDR_TXF_MASK)
 /*! @} */
 
-/*! @name TBICR0 - Tx BDR 0 interrupt coalescing register 0..Tx BDR 13 interrupt coalescing register 0 */
+/*! @name TBICR0 - Tx BDR 0 interrupt coalescing register 0..Tx BDR 19 interrupt coalescing register 0 */
 /*! @{ */
 
 #define ENETC_PSI_TBICR0_ICPT_MASK               (0xFU)
@@ -2093,7 +2207,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBICR0_ICEN(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBICR0_ICEN_SHIFT)) & ENETC_PSI_TBICR0_ICEN_MASK)
 /*! @} */
 
-/*! @name TBICR1 - Tx BDR 0 interrupt coalescing register 1..Tx BDR 13 interrupt coalescing register 1 */
+/*! @name TBICR1 - Tx BDR 0 interrupt coalescing register 1..Tx BDR 19 interrupt coalescing register 1 */
 /*! @{ */
 
 #define ENETC_PSI_TBICR1_ICTT_MASK               (0xFFFFFFFFU)
@@ -2102,7 +2216,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_TBICR1_ICTT(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_TBICR1_ICTT_SHIFT)) & ENETC_PSI_TBICR1_ICTT_MASK)
 /*! @} */
 
-/*! @name RBMR - Rx BDR 0 mode register..Rx BDR 13 mode register */
+/*! @name RBMR - Rx BDR 0 mode register..Rx BDR 19 mode register */
 /*! @{ */
 
 #define ENETC_PSI_RBMR_AL_MASK                   (0x1U)
@@ -2135,13 +2249,18 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBMR_CRC_WIDTH                 (1U)
 #define ENETC_PSI_RBMR_CRC(x)                    (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBMR_CRC_SHIFT)) & ENETC_PSI_RBMR_CRC_MASK)
 
+#define ENETC_PSI_RBMR_CRC_OPT_MASK              (0x200U)
+#define ENETC_PSI_RBMR_CRC_OPT_SHIFT             (9U)
+#define ENETC_PSI_RBMR_CRC_OPT_WIDTH             (1U)
+#define ENETC_PSI_RBMR_CRC_OPT(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBMR_CRC_OPT_SHIFT)) & ENETC_PSI_RBMR_CRC_OPT_MASK)
+
 #define ENETC_PSI_RBMR_EN_MASK                   (0x80000000U)
 #define ENETC_PSI_RBMR_EN_SHIFT                  (31U)
 #define ENETC_PSI_RBMR_EN_WIDTH                  (1U)
 #define ENETC_PSI_RBMR_EN(x)                     (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBMR_EN_SHIFT)) & ENETC_PSI_RBMR_EN_MASK)
 /*! @} */
 
-/*! @name RBSR - Rx BDR 0 status register..Rx BDR 13 status register */
+/*! @name RBSR - Rx BDR 0 status register..Rx BDR 19 status register */
 /*! @{ */
 
 #define ENETC_PSI_RBSR_EMPTY_MASK                (0x1U)
@@ -2155,7 +2274,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBSR_SBE(x)                    (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBSR_SBE_SHIFT)) & ENETC_PSI_RBSR_SBE_MASK)
 /*! @} */
 
-/*! @name RBBSR - Rx BDR 0 buffer size register..Rx BDR 13 buffer size register */
+/*! @name RBBSR - Rx BDR 0 buffer size register..Rx BDR 19 buffer size register */
 /*! @{ */
 
 #define ENETC_PSI_RBBSR_BSIZE_MASK               (0xFFFFU)
@@ -2164,7 +2283,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBBSR_BSIZE(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBBSR_BSIZE_SHIFT)) & ENETC_PSI_RBBSR_BSIZE_MASK)
 /*! @} */
 
-/*! @name RBCIR - Rx BDR 0 consumer index register..Rx BDR 13 consumer index register */
+/*! @name RBCIR - Rx BDR 0 consumer index register..Rx BDR 19 consumer index register */
 /*! @{ */
 
 #define ENETC_PSI_RBCIR_BDR_INDEX_MASK           (0xFFFFU)
@@ -2173,7 +2292,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBCIR_BDR_INDEX(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBCIR_BDR_INDEX_SHIFT)) & ENETC_PSI_RBCIR_BDR_INDEX_MASK)
 /*! @} */
 
-/*! @name RBBAR0 - Rx BDR 0 base address register 0..Rx BDR 13 base address register 0 */
+/*! @name RBBAR0 - Rx BDR 0 base address register 0..Rx BDR 19 base address register 0 */
 /*! @{ */
 
 #define ENETC_PSI_RBBAR0_ADDRL_MASK              (0xFFFFFF80U)
@@ -2182,7 +2301,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBBAR0_ADDRL(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBBAR0_ADDRL_SHIFT)) & ENETC_PSI_RBBAR0_ADDRL_MASK)
 /*! @} */
 
-/*! @name RBBAR1 - Rx BDR 0 base address register 1..Rx BDR 13 base address register 1 */
+/*! @name RBBAR1 - Rx BDR 0 base address register 1..Rx BDR 19 base address register 1 */
 /*! @{ */
 
 #define ENETC_PSI_RBBAR1_ADDRH_MASK              (0xFFFFFFFFU)
@@ -2191,7 +2310,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBBAR1_ADDRH(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBBAR1_ADDRH_SHIFT)) & ENETC_PSI_RBBAR1_ADDRH_MASK)
 /*! @} */
 
-/*! @name RBPIR - Rx BDR 0 producer index register..Rx BDR 13 producer index register */
+/*! @name RBPIR - Rx BDR 0 producer index register..Rx BDR 19 producer index register */
 /*! @{ */
 
 #define ENETC_PSI_RBPIR_BDR_INDEX_MASK           (0xFFFFU)
@@ -2205,7 +2324,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBPIR_SBE(x)                   (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBPIR_SBE_SHIFT)) & ENETC_PSI_RBPIR_SBE_MASK)
 /*! @} */
 
-/*! @name RBLENR - Rx BDR 0 length register..Rx BDR 13 length register */
+/*! @name RBLENR - Rx BDR 0 length register..Rx BDR 19 length register */
 /*! @{ */
 
 #define ENETC_PSI_RBLENR_LENGTH_MASK             (0x1FFF8U)
@@ -2214,7 +2333,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBLENR_LENGTH(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBLENR_LENGTH_SHIFT)) & ENETC_PSI_RBLENR_LENGTH_MASK)
 /*! @} */
 
-/*! @name RBDCR - Rx BDR 0 drop count register..Rx BDR 13 drop count register */
+/*! @name RBDCR - Rx BDR 0 drop count register..Rx BDR 19 drop count register */
 /*! @{ */
 
 #define ENETC_PSI_RBDCR_COUNT_MASK               (0xFFFFFFFFU)
@@ -2223,7 +2342,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBDCR_COUNT(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBDCR_COUNT_SHIFT)) & ENETC_PSI_RBDCR_COUNT_MASK)
 /*! @} */
 
-/*! @name RBIER - Rx BDR 0 interrupt enable register..Rx BDR 13 interrupt enable register */
+/*! @name RBIER - Rx BDR 0 interrupt enable register..Rx BDR 19 interrupt enable register */
 /*! @{ */
 
 #define ENETC_PSI_RBIER_RXTIE_MASK               (0x1U)
@@ -2232,7 +2351,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBIER_RXTIE(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBIER_RXTIE_SHIFT)) & ENETC_PSI_RBIER_RXTIE_MASK)
 /*! @} */
 
-/*! @name RBIDR - Rx BDR 0 interrupt detect register..Rx BDR 13 interrupt detect register */
+/*! @name RBIDR - Rx BDR 0 interrupt detect register..Rx BDR 19 interrupt detect register */
 /*! @{ */
 
 #define ENETC_PSI_RBIDR_RXT_MASK                 (0x1U)
@@ -2241,7 +2360,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBIDR_RXT(x)                   (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBIDR_RXT_SHIFT)) & ENETC_PSI_RBIDR_RXT_MASK)
 /*! @} */
 
-/*! @name RBICR0 - Rx BDR 0 interrupt coalescing register 0..Rx BDR 13 interrupt coalescing register 0 */
+/*! @name RBICR0 - Rx BDR 0 interrupt coalescing register 0..Rx BDR 19 interrupt coalescing register 0 */
 /*! @{ */
 
 #define ENETC_PSI_RBICR0_ICPT_MASK               (0x1FFU)
@@ -2255,7 +2374,7 @@ typedef struct ENETC_PSI_Struct {
 #define ENETC_PSI_RBICR0_ICEN(x)                 (((uint32_t)(((uint32_t)(x)) << ENETC_PSI_RBICR0_ICEN_SHIFT)) & ENETC_PSI_RBICR0_ICEN_MASK)
 /*! @} */
 
-/*! @name RBICR1 - Rx BDR 0 interrupt coalescing register 1..Rx BDR 13 interrupt coalescing register 1 */
+/*! @name RBICR1 - Rx BDR 0 interrupt coalescing register 1..Rx BDR 19 interrupt coalescing register 1 */
 /*! @{ */
 
 #define ENETC_PSI_RBICR1_ICTT_MASK               (0xFFFFFFFFU)

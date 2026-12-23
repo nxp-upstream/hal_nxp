@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_USDHC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_USDHC
  *
  * This file contains register definitions and macros for easy access to their
@@ -140,10 +140,14 @@ typedef struct USDHC_Struct {
 #define IP_USDHC_BASE                            (0x4011C000u)
 /** Peripheral USDHC base pointer */
 #define IP_USDHC                                 ((USDHC_Type *)IP_USDHC_BASE)
+/** Peripheral USDHC base address */
+#define IP_USDHC_Alias2_BASE                     (0x5011C000u)
+/** Peripheral USDHC base pointer */
+#define IP_USDHC_Alias2                          ((USDHC_Type *)IP_USDHC_Alias2_BASE)
 /** Array initializer of USDHC peripheral base addresses */
-#define IP_USDHC_BASE_ADDRS                      { IP_USDHC_BASE }
+#define IP_USDHC_BASE_ADDRS                      { IP_USDHC_BASE, IP_USDHC_Alias2_BASE }
 /** Array initializer of USDHC peripheral base pointers */
-#define IP_USDHC_BASE_PTRS                       { IP_USDHC }
+#define IP_USDHC_BASE_PTRS                       { IP_USDHC, IP_USDHC_Alias2 }
 
 /* ----------------------------------------------------------------------------
    -- USDHC Register Masks

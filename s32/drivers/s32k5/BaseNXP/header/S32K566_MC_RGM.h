@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_MC_RGM.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_MC_RGM
  *
  * This file contains register definitions and macros for easy access to their
@@ -82,7 +82,8 @@ typedef struct MC_RGM_Struct {
   __IO uint32_t FRET;                              /**< Functional Reset Escalation Threshold Register, offset: 0x18 */
   __IO uint32_t DRET;                              /**< Destructive Reset Escalation Threshold Register, offset: 0x1C */
   __IO uint32_t ERCTRL;                            /**< External Reset Control Register, offset: 0x20 */
-  uint8_t RESERVED_1[16];
+  __IO uint32_t RDSS;                              /**< Reset During Standby Status Register, offset: 0x24 */
+  uint8_t RESERVED_1[12];
   __IO uint32_t REDL;                              /**< Reset Event During LPRUN, offset: 0x34 */
   uint8_t RESERVED_2[8];
   __IO uint32_t PRST0_0;                           /**< Peripheral Reset, offset: 0x40 */
@@ -162,25 +163,25 @@ typedef struct MC_RGM_Struct {
 /*! @name DES - Destructive Event Status Register */
 /*! @{ */
 
-#define MC_RGM_DES_F_DR_0_MASK                   (0x1U)
-#define MC_RGM_DES_F_DR_0_SHIFT                  (0U)
-#define MC_RGM_DES_F_DR_0_WIDTH                  (1U)
-#define MC_RGM_DES_F_DR_0(x)                     (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_F_DR_0_SHIFT)) & MC_RGM_DES_F_DR_0_MASK)
+#define MC_RGM_DES_LPE_CMU_FC_x_CLK_FAIL_MASK    (0x1U)
+#define MC_RGM_DES_LPE_CMU_FC_x_CLK_FAIL_SHIFT   (0U)
+#define MC_RGM_DES_LPE_CMU_FC_x_CLK_FAIL_WIDTH   (1U)
+#define MC_RGM_DES_LPE_CMU_FC_x_CLK_FAIL(x)      (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_LPE_CMU_FC_x_CLK_FAIL_SHIFT)) & MC_RGM_DES_LPE_CMU_FC_x_CLK_FAIL_MASK)
 
-#define MC_RGM_DES_F_DR_1_MASK                   (0x2U)
-#define MC_RGM_DES_F_DR_1_SHIFT                  (1U)
-#define MC_RGM_DES_F_DR_1_WIDTH                  (1U)
-#define MC_RGM_DES_F_DR_1(x)                     (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_F_DR_1_SHIFT)) & MC_RGM_DES_F_DR_1_MASK)
+#define MC_RGM_DES_LPE_CMU_FC_y_CLK_FAIL_MASK    (0x2U)
+#define MC_RGM_DES_LPE_CMU_FC_y_CLK_FAIL_SHIFT   (1U)
+#define MC_RGM_DES_LPE_CMU_FC_y_CLK_FAIL_WIDTH   (1U)
+#define MC_RGM_DES_LPE_CMU_FC_y_CLK_FAIL(x)      (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_LPE_CMU_FC_y_CLK_FAIL_SHIFT)) & MC_RGM_DES_LPE_CMU_FC_y_CLK_FAIL_MASK)
 
-#define MC_RGM_DES_F_DR_2_MASK                   (0x4U)
-#define MC_RGM_DES_F_DR_2_SHIFT                  (2U)
-#define MC_RGM_DES_F_DR_2_WIDTH                  (1U)
-#define MC_RGM_DES_F_DR_2(x)                     (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_F_DR_2_SHIFT)) & MC_RGM_DES_F_DR_2_MASK)
+#define MC_RGM_DES_CMU_FC_x_CLK_FAIL_MASK        (0x4U)
+#define MC_RGM_DES_CMU_FC_x_CLK_FAIL_SHIFT       (2U)
+#define MC_RGM_DES_CMU_FC_x_CLK_FAIL_WIDTH       (1U)
+#define MC_RGM_DES_CMU_FC_x_CLK_FAIL(x)          (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_CMU_FC_x_CLK_FAIL_SHIFT)) & MC_RGM_DES_CMU_FC_x_CLK_FAIL_MASK)
 
-#define MC_RGM_DES_F_DR_3_MASK                   (0x8U)
-#define MC_RGM_DES_F_DR_3_SHIFT                  (3U)
-#define MC_RGM_DES_F_DR_3_WIDTH                  (1U)
-#define MC_RGM_DES_F_DR_3(x)                     (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_F_DR_3_SHIFT)) & MC_RGM_DES_F_DR_3_MASK)
+#define MC_RGM_DES_CPE_CMU_FC_x_MASK             (0x8U)
+#define MC_RGM_DES_CPE_CMU_FC_x_SHIFT            (3U)
+#define MC_RGM_DES_CPE_CMU_FC_x_WIDTH            (1U)
+#define MC_RGM_DES_CPE_CMU_FC_x(x)               (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_CPE_CMU_FC_x_SHIFT)) & MC_RGM_DES_CPE_CMU_FC_x_MASK)
 
 #define MC_RGM_DES_RGM_FRE_MASK                  (0x400U)
 #define MC_RGM_DES_RGM_FRE_SHIFT                 (10U)
@@ -212,25 +213,25 @@ typedef struct MC_RGM_Struct {
 #define MC_RGM_DES_DEBUG_DEST_RST_WIDTH          (1U)
 #define MC_RGM_DES_DEBUG_DEST_RST(x)             (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_DEBUG_DEST_RST_SHIFT)) & MC_RGM_DES_DEBUG_DEST_RST_MASK)
 
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_32k_RESET_REQ_B_MASK (0x10000U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_32k_RESET_REQ_B_SHIFT (16U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_32k_RESET_REQ_B_WIDTH (1U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_32k_RESET_REQ_B(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_HSE2_TOP__S4v1_LMDA_32k_RESET_REQ_B_SHIFT)) & MC_RGM_DES_HSE2_TOP__S4v1_LMDA_32k_RESET_REQ_B_MASK)
+#define MC_RGM_DES_Reserved_0_MASK               (0x10000U)
+#define MC_RGM_DES_Reserved_0_SHIFT              (16U)
+#define MC_RGM_DES_Reserved_0_WIDTH              (1U)
+#define MC_RGM_DES_Reserved_0(x)                 (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_Reserved_0_SHIFT)) & MC_RGM_DES_Reserved_0_MASK)
 
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_RESET_REQ_B_MASK (0x20000U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_RESET_REQ_B_SHIFT (17U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_RESET_REQ_B_WIDTH (1U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_RESET_REQ_B(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_HSE2_TOP__S4v1_LMDA_RESET_REQ_B_SHIFT)) & MC_RGM_DES_HSE2_TOP__S4v1_LMDA_RESET_REQ_B_MASK)
+#define MC_RGM_DES_Reserved_1_MASK               (0x20000U)
+#define MC_RGM_DES_Reserved_1_SHIFT              (17U)
+#define MC_RGM_DES_Reserved_1_WIDTH              (1U)
+#define MC_RGM_DES_Reserved_1(x)                 (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_Reserved_1_SHIFT)) & MC_RGM_DES_Reserved_1_MASK)
 
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_SYS_FAIL_MASK (0x40000U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_SYS_FAIL_SHIFT (18U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_SYS_FAIL_WIDTH (1U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_LMDA_SYS_FAIL(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_HSE2_TOP__S4v1_LMDA_SYS_FAIL_SHIFT)) & MC_RGM_DES_HSE2_TOP__S4v1_LMDA_SYS_FAIL_MASK)
+#define MC_RGM_DES_Reserved_2_MASK               (0x40000U)
+#define MC_RGM_DES_Reserved_2_SHIFT              (18U)
+#define MC_RGM_DES_Reserved_2_WIDTH              (1U)
+#define MC_RGM_DES_Reserved_2(x)                 (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_Reserved_2_SHIFT)) & MC_RGM_DES_Reserved_2_MASK)
 
-#define MC_RGM_DES_HSE2_TOP__S4v1_EVENT_SYS_RESET_REQ_MASK (0x80000U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_EVENT_SYS_RESET_REQ_SHIFT (19U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_EVENT_SYS_RESET_REQ_WIDTH (1U)
-#define MC_RGM_DES_HSE2_TOP__S4v1_EVENT_SYS_RESET_REQ(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_HSE2_TOP__S4v1_EVENT_SYS_RESET_REQ_SHIFT)) & MC_RGM_DES_HSE2_TOP__S4v1_EVENT_SYS_RESET_REQ_MASK)
+#define MC_RGM_DES_Reserved_3_MASK               (0x80000U)
+#define MC_RGM_DES_Reserved_3_SHIFT              (19U)
+#define MC_RGM_DES_Reserved_3_WIDTH              (1U)
+#define MC_RGM_DES_Reserved_3(x)                 (((uint32_t)(((uint32_t)(x)) << MC_RGM_DES_Reserved_3_SHIFT)) & MC_RGM_DES_Reserved_3_MASK)
 
 #define MC_RGM_DES_SYS_DIV_FAIL_MASK             (0x100000U)
 #define MC_RGM_DES_SYS_DIV_FAIL_SHIFT            (20U)
@@ -256,25 +257,25 @@ typedef struct MC_RGM_Struct {
 /*! @name DERD - Destructive Event Reset Disable Register */
 /*! @{ */
 
-#define MC_RGM_DERD_D_F_DR_0_MASK                (0x1U)
-#define MC_RGM_DERD_D_F_DR_0_SHIFT               (0U)
-#define MC_RGM_DERD_D_F_DR_0_WIDTH               (1U)
-#define MC_RGM_DERD_D_F_DR_0(x)                  (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_F_DR_0_SHIFT)) & MC_RGM_DERD_D_F_DR_0_MASK)
+#define MC_RGM_DERD_D_LPE_CMU_FC_x_CLK_FAIL_MASK (0x1U)
+#define MC_RGM_DERD_D_LPE_CMU_FC_x_CLK_FAIL_SHIFT (0U)
+#define MC_RGM_DERD_D_LPE_CMU_FC_x_CLK_FAIL_WIDTH (1U)
+#define MC_RGM_DERD_D_LPE_CMU_FC_x_CLK_FAIL(x)   (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_LPE_CMU_FC_x_CLK_FAIL_SHIFT)) & MC_RGM_DERD_D_LPE_CMU_FC_x_CLK_FAIL_MASK)
 
-#define MC_RGM_DERD_D_F_DR_1_MASK                (0x2U)
-#define MC_RGM_DERD_D_F_DR_1_SHIFT               (1U)
-#define MC_RGM_DERD_D_F_DR_1_WIDTH               (1U)
-#define MC_RGM_DERD_D_F_DR_1(x)                  (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_F_DR_1_SHIFT)) & MC_RGM_DERD_D_F_DR_1_MASK)
+#define MC_RGM_DERD_D_LPE_CMU_FC_y_CLK_FAIL_MASK (0x2U)
+#define MC_RGM_DERD_D_LPE_CMU_FC_y_CLK_FAIL_SHIFT (1U)
+#define MC_RGM_DERD_D_LPE_CMU_FC_y_CLK_FAIL_WIDTH (1U)
+#define MC_RGM_DERD_D_LPE_CMU_FC_y_CLK_FAIL(x)   (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_LPE_CMU_FC_y_CLK_FAIL_SHIFT)) & MC_RGM_DERD_D_LPE_CMU_FC_y_CLK_FAIL_MASK)
 
-#define MC_RGM_DERD_D_F_DR_2_MASK                (0x4U)
-#define MC_RGM_DERD_D_F_DR_2_SHIFT               (2U)
-#define MC_RGM_DERD_D_F_DR_2_WIDTH               (1U)
-#define MC_RGM_DERD_D_F_DR_2(x)                  (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_F_DR_2_SHIFT)) & MC_RGM_DERD_D_F_DR_2_MASK)
+#define MC_RGM_DERD_D_CMU_FC_x_CLK_FAIL_MASK     (0x4U)
+#define MC_RGM_DERD_D_CMU_FC_x_CLK_FAIL_SHIFT    (2U)
+#define MC_RGM_DERD_D_CMU_FC_x_CLK_FAIL_WIDTH    (1U)
+#define MC_RGM_DERD_D_CMU_FC_x_CLK_FAIL(x)       (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_CMU_FC_x_CLK_FAIL_SHIFT)) & MC_RGM_DERD_D_CMU_FC_x_CLK_FAIL_MASK)
 
-#define MC_RGM_DERD_D_F_DR_3_MASK                (0x8U)
-#define MC_RGM_DERD_D_F_DR_3_SHIFT               (3U)
-#define MC_RGM_DERD_D_F_DR_3_WIDTH               (1U)
-#define MC_RGM_DERD_D_F_DR_3(x)                  (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_F_DR_3_SHIFT)) & MC_RGM_DERD_D_F_DR_3_MASK)
+#define MC_RGM_DERD_D_CPE_CMU_FC_x_MASK          (0x8U)
+#define MC_RGM_DERD_D_CPE_CMU_FC_x_SHIFT         (3U)
+#define MC_RGM_DERD_D_CPE_CMU_FC_x_WIDTH         (1U)
+#define MC_RGM_DERD_D_CPE_CMU_FC_x(x)            (((uint32_t)(((uint32_t)(x)) << MC_RGM_DERD_D_CPE_CMU_FC_x_SHIFT)) & MC_RGM_DERD_D_CPE_CMU_FC_x_MASK)
 
 #define MC_RGM_DERD_D_PLL0_LOL_MASK              (0x800U)
 #define MC_RGM_DERD_D_PLL0_LOL_SHIFT             (11U)
@@ -305,25 +306,25 @@ typedef struct MC_RGM_Struct {
 #define MC_RGM_FES_PLL1_LOL_WIDTH                (1U)
 #define MC_RGM_FES_PLL1_LOL(x)                   (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_PLL1_LOL_SHIFT)) & MC_RGM_FES_PLL1_LOL_MASK)
 
-#define MC_RGM_FES_DEBUG_SUB_JTAGC_JTAG_RST_B_MASK (0x4U)
-#define MC_RGM_FES_DEBUG_SUB_JTAGC_JTAG_RST_B_SHIFT (2U)
-#define MC_RGM_FES_DEBUG_SUB_JTAGC_JTAG_RST_B_WIDTH (1U)
-#define MC_RGM_FES_DEBUG_SUB_JTAGC_JTAG_RST_B(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_DEBUG_SUB_JTAGC_JTAG_RST_B_SHIFT)) & MC_RGM_FES_DEBUG_SUB_JTAGC_JTAG_RST_B_MASK)
+#define MC_RGM_FES_JTAG_RST_MASK                 (0x4U)
+#define MC_RGM_FES_JTAG_RST_SHIFT                (2U)
+#define MC_RGM_FES_JTAG_RST_WIDTH                (1U)
+#define MC_RGM_FES_JTAG_RST(x)                   (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_JTAG_RST_SHIFT)) & MC_RGM_FES_JTAG_RST_MASK)
 
-#define MC_RGM_FES_LPE_MC_ME_o_FUNC_RESETSEQ_REQ_MASK (0x8U)
-#define MC_RGM_FES_LPE_MC_ME_o_FUNC_RESETSEQ_REQ_SHIFT (3U)
-#define MC_RGM_FES_LPE_MC_ME_o_FUNC_RESETSEQ_REQ_WIDTH (1U)
-#define MC_RGM_FES_LPE_MC_ME_o_FUNC_RESETSEQ_REQ(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_LPE_MC_ME_o_FUNC_RESETSEQ_REQ_SHIFT)) & MC_RGM_FES_LPE_MC_ME_o_FUNC_RESETSEQ_REQ_MASK)
+#define MC_RGM_FES_SW_FUNC_RST_MASK              (0x8U)
+#define MC_RGM_FES_SW_FUNC_RST_SHIFT             (3U)
+#define MC_RGM_FES_SW_FUNC_RST_WIDTH             (1U)
+#define MC_RGM_FES_SW_FUNC_RST(x)                (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_SW_FUNC_RST_SHIFT)) & MC_RGM_FES_SW_FUNC_RST_MASK)
 
-#define MC_RGM_FES_SWT_STARTUP_MASK              (0x100U)
-#define MC_RGM_FES_SWT_STARTUP_SHIFT             (8U)
-#define MC_RGM_FES_SWT_STARTUP_WIDTH             (1U)
-#define MC_RGM_FES_SWT_STARTUP(x)                (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_SWT_STARTUP_SHIFT)) & MC_RGM_FES_SWT_STARTUP_MASK)
+#define MC_RGM_FES_STARTUP_SWT_RST_MASK          (0x100U)
+#define MC_RGM_FES_STARTUP_SWT_RST_SHIFT         (8U)
+#define MC_RGM_FES_STARTUP_SWT_RST_WIDTH         (1U)
+#define MC_RGM_FES_STARTUP_SWT_RST(x)            (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_STARTUP_SWT_RST_SHIFT)) & MC_RGM_FES_STARTUP_SWT_RST_MASK)
 
-#define MC_RGM_FES_LPE_SWT_MASK                  (0x200U)
-#define MC_RGM_FES_LPE_SWT_SHIFT                 (9U)
-#define MC_RGM_FES_LPE_SWT_WIDTH                 (1U)
-#define MC_RGM_FES_LPE_SWT(x)                    (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_LPE_SWT_SHIFT)) & MC_RGM_FES_LPE_SWT_MASK)
+#define MC_RGM_FES_LPE_SWT_RST_MASK              (0x200U)
+#define MC_RGM_FES_LPE_SWT_RST_SHIFT             (9U)
+#define MC_RGM_FES_LPE_SWT_RST_WIDTH             (1U)
+#define MC_RGM_FES_LPE_SWT_RST(x)                (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_LPE_SWT_RST_SHIFT)) & MC_RGM_FES_LPE_SWT_RST_MASK)
 
 #define MC_RGM_FES_DEBUG_FUNC_RST_MASK           (0x400U)
 #define MC_RGM_FES_DEBUG_FUNC_RST_SHIFT          (10U)
@@ -335,20 +336,20 @@ typedef struct MC_RGM_Struct {
 #define MC_RGM_FES_ST_DONE_WIDTH                 (1U)
 #define MC_RGM_FES_ST_DONE(x)                    (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_ST_DONE_SHIFT)) & MC_RGM_FES_ST_DONE_MASK)
 
-#define MC_RGM_FES_FCCU_FUNC_RST_MASK            (0x1000U)
-#define MC_RGM_FES_FCCU_FUNC_RST_SHIFT           (12U)
-#define MC_RGM_FES_FCCU_FUNC_RST_WIDTH           (1U)
-#define MC_RGM_FES_FCCU_FUNC_RST(x)              (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_FCCU_FUNC_RST_SHIFT)) & MC_RGM_FES_FCCU_FUNC_RST_MASK)
+#define MC_RGM_FES_VFCCU_FUNC_RST_MASK           (0x1000U)
+#define MC_RGM_FES_VFCCU_FUNC_RST_SHIFT          (12U)
+#define MC_RGM_FES_VFCCU_FUNC_RST_WIDTH          (1U)
+#define MC_RGM_FES_VFCCU_FUNC_RST(x)             (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_VFCCU_FUNC_RST_SHIFT)) & MC_RGM_FES_VFCCU_FUNC_RST_MASK)
 
-#define MC_RGM_FES_HSE2_TOP__S4v1_LMDA_LIFECYCLE_BRICKED_MASK (0x10000U)
-#define MC_RGM_FES_HSE2_TOP__S4v1_LMDA_LIFECYCLE_BRICKED_SHIFT (16U)
-#define MC_RGM_FES_HSE2_TOP__S4v1_LMDA_LIFECYCLE_BRICKED_WIDTH (1U)
-#define MC_RGM_FES_HSE2_TOP__S4v1_LMDA_LIFECYCLE_BRICKED(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_HSE2_TOP__S4v1_LMDA_LIFECYCLE_BRICKED_SHIFT)) & MC_RGM_FES_HSE2_TOP__S4v1_LMDA_LIFECYCLE_BRICKED_MASK)
+#define MC_RGM_FES_Reserved_4_MASK               (0x10000U)
+#define MC_RGM_FES_Reserved_4_SHIFT              (16U)
+#define MC_RGM_FES_Reserved_4_WIDTH              (1U)
+#define MC_RGM_FES_Reserved_4(x)                 (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_Reserved_4_SHIFT)) & MC_RGM_FES_Reserved_4_MASK)
 
-#define MC_RGM_FES_HSE2_TOP__s4v1_WDOG_RESET_REQ_N_MASK (0x20000U)
-#define MC_RGM_FES_HSE2_TOP__s4v1_WDOG_RESET_REQ_N_SHIFT (17U)
-#define MC_RGM_FES_HSE2_TOP__s4v1_WDOG_RESET_REQ_N_WIDTH (1U)
-#define MC_RGM_FES_HSE2_TOP__s4v1_WDOG_RESET_REQ_N(x) (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_HSE2_TOP__s4v1_WDOG_RESET_REQ_N_SHIFT)) & MC_RGM_FES_HSE2_TOP__s4v1_WDOG_RESET_REQ_N_MASK)
+#define MC_RGM_FES_Reserved_5_MASK               (0x20000U)
+#define MC_RGM_FES_Reserved_5_SHIFT              (17U)
+#define MC_RGM_FES_Reserved_5_WIDTH              (1U)
+#define MC_RGM_FES_Reserved_5(x)                 (((uint32_t)(((uint32_t)(x)) << MC_RGM_FES_Reserved_5_SHIFT)) & MC_RGM_FES_Reserved_5_MASK)
 /*! @} */
 
 /*! @name FERD - Functional Event Reset Disable Register */
@@ -399,6 +400,20 @@ typedef struct MC_RGM_Struct {
 #define MC_RGM_ERCTRL_ERASSERT_SHIFT             (0U)
 #define MC_RGM_ERCTRL_ERASSERT_WIDTH             (1U)
 #define MC_RGM_ERCTRL_ERASSERT(x)                (((uint32_t)(((uint32_t)(x)) << MC_RGM_ERCTRL_ERASSERT_SHIFT)) & MC_RGM_ERCTRL_ERASSERT_MASK)
+/*! @} */
+
+/*! @name RDSS - Reset During Standby Status Register */
+/*! @{ */
+
+#define MC_RGM_RDSS_DES_RES_MASK                 (0x1U)
+#define MC_RGM_RDSS_DES_RES_SHIFT                (0U)
+#define MC_RGM_RDSS_DES_RES_WIDTH                (1U)
+#define MC_RGM_RDSS_DES_RES(x)                   (((uint32_t)(((uint32_t)(x)) << MC_RGM_RDSS_DES_RES_SHIFT)) & MC_RGM_RDSS_DES_RES_MASK)
+
+#define MC_RGM_RDSS_FES_RES_MASK                 (0x2U)
+#define MC_RGM_RDSS_FES_RES_SHIFT                (1U)
+#define MC_RGM_RDSS_FES_RES_WIDTH                (1U)
+#define MC_RGM_RDSS_FES_RES(x)                   (((uint32_t)(((uint32_t)(x)) << MC_RGM_RDSS_FES_RES_SHIFT)) & MC_RGM_RDSS_FES_RES_MASK)
 /*! @} */
 
 /*! @name REDL - Reset Event During LPRUN */

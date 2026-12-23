@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_MRAMC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_MRAMC
  *
  * This file contains register definitions and macros for easy access to their
@@ -95,14 +95,14 @@ typedef struct MRAMC_Struct {
   uint8_t RESERVED_5[12];
   __IO uint32_t SPLOCK;                            /**< Small Partition Lock, offset: 0x110 */
   uint8_t RESERVED_6[4];
-  __IO uint32_t LPOLOCK;                           /**< Large Partition OTP Lock, offset: 0x118 */
+  __IO uint32_t LPOLOCK;                           /**< OTP Lock, offset: 0x118 */
   __IO uint32_t UTLOCK;                            /**< UTest Lock, offset: 0x11C */
   uint8_t RESERVED_7[16];
   __IO uint32_t PLPLOCK[MRAMC_PLPLOCKN_COUNT];     /**< Protect Large Partition Lock, array offset: 0x130, array step: 0x4 */
   uint8_t RESERVED_8[12];
   __IO uint32_t PSPLOCK;                           /**< Protect Small Partition Lock, offset: 0x140 */
   uint8_t RESERVED_9[4];
-  __IO uint32_t PLPOLOCK;                          /**< Protect Large Partition OTP Lock, offset: 0x148 */
+  __IO uint32_t PLPOLOCK;                          /**< Protect OTP Lock, offset: 0x148 */
   __IO uint32_t PUTLOCK;                           /**< Protect UTest Lock, offset: 0x14C */
   uint8_t RESERVED_10[176];
   __I  uint32_t LPLOCKOW[MRAMC_LLOCKOWNERN_COUNT]; /**< Large Partition Lock Owner, array offset: 0x200, array step: 0x4 */
@@ -126,10 +126,10 @@ typedef struct MRAMC_Struct {
     uint8_t RESERVED_0[212];
   } WRL[MRAMC_WRL_COUNT];
   uint8_t RESERVED_16[2032];
-       uint32_t DBGSTAT0;                          /**< Debug Status 0, offset: 0xFF0 */
-       uint32_t DBGSTAT1;                          /**< Debug Status 1, offset: 0xFF4 */
-       uint32_t DBGSTAT2;                          /**< Debug Status 2, offset: 0xFF8 */
-       uint32_t DBGSTAT3;                          /**< Debug Status 3, offset: 0xFFC */
+  __I  uint32_t DBGSTAT0;                          /**< Debug Status 0, offset: 0xFF0 */
+  __I  uint32_t DBGSTAT1;                          /**< Debug Status 1, offset: 0xFF4 */
+  __I  uint32_t DBGSTAT2;                          /**< Debug Status 2, offset: 0xFF8 */
+  __I  uint32_t DBGSTAT3;                          /**< Debug Status 3, offset: 0xFFC */
 } MRAMC_Type, *MRAMC_MemMapPtr;
 
 /** Number of instances of the MRAMC module. */
@@ -361,7 +361,7 @@ typedef struct MRAMC_Struct {
 #define MRAMC_SPLOCK_LCK(x)                      (((uint32_t)(((uint32_t)(x)) << MRAMC_SPLOCK_LCK_SHIFT)) & MRAMC_SPLOCK_LCK_MASK)
 /*! @} */
 
-/*! @name LPOLOCK - Large Partition OTP Lock */
+/*! @name LPOLOCK - OTP Lock */
 /*! @{ */
 
 #define MRAMC_LPOLOCK_LCK_MASK                   (0x1U)
@@ -432,7 +432,7 @@ typedef struct MRAMC_Struct {
 #define MRAMC_PSPLOCK_PLCK(x)                    (((uint32_t)(((uint32_t)(x)) << MRAMC_PSPLOCK_PLCK_SHIFT)) & MRAMC_PSPLOCK_PLCK_MASK)
 /*! @} */
 
-/*! @name PLPOLOCK - Protect Large Partition OTP Lock */
+/*! @name PLPOLOCK - Protect OTP Lock */
 /*! @{ */
 
 #define MRAMC_PLPOLOCK_PLCK_MASK                 (0x3U)
@@ -758,6 +758,46 @@ typedef struct MRAMC_Struct {
 #define MRAMC_WSTAT_WID(x)                       (((uint32_t)(((uint32_t)(x)) << MRAMC_WSTAT_WID_SHIFT)) & MRAMC_WSTAT_WID_MASK)
 /*! @} */
 
+/*! @name DBGSTAT0 - Debug Status 0 */
+/*! @{ */
+
+#define MRAMC_DBGSTAT0_STAT_MASK                 (0x7U)
+#define MRAMC_DBGSTAT0_STAT_SHIFT                (0U)
+#define MRAMC_DBGSTAT0_STAT_WIDTH                (3U)
+#define MRAMC_DBGSTAT0_STAT(x)                   (((uint32_t)(((uint32_t)(x)) << MRAMC_DBGSTAT0_STAT_SHIFT)) & MRAMC_DBGSTAT0_STAT_MASK)
+/*! @} */
+
+/*! @name DBGSTAT1 - Debug Status 1 */
+/*! @{ */
+
+#define MRAMC_DBGSTAT1_STAT_MASK                 (0xFFU)
+#define MRAMC_DBGSTAT1_STAT_SHIFT                (0U)
+#define MRAMC_DBGSTAT1_STAT_WIDTH                (8U)
+#define MRAMC_DBGSTAT1_STAT(x)                   (((uint32_t)(((uint32_t)(x)) << MRAMC_DBGSTAT1_STAT_SHIFT)) & MRAMC_DBGSTAT1_STAT_MASK)
+/*! @} */
+
+/*! @name DBGSTAT2 - Debug Status 2 */
+/*! @{ */
+
+#define MRAMC_DBGSTAT2_SSTAT_MASK                (0x3FFFU)
+#define MRAMC_DBGSTAT2_SSTAT_SHIFT               (0U)
+#define MRAMC_DBGSTAT2_SSTAT_WIDTH               (14U)
+#define MRAMC_DBGSTAT2_SSTAT(x)                  (((uint32_t)(((uint32_t)(x)) << MRAMC_DBGSTAT2_SSTAT_SHIFT)) & MRAMC_DBGSTAT2_SSTAT_MASK)
+
+#define MRAMC_DBGSTAT2_OSTAT_MASK                (0x80000000U)
+#define MRAMC_DBGSTAT2_OSTAT_SHIFT               (31U)
+#define MRAMC_DBGSTAT2_OSTAT_WIDTH               (1U)
+#define MRAMC_DBGSTAT2_OSTAT(x)                  (((uint32_t)(((uint32_t)(x)) << MRAMC_DBGSTAT2_OSTAT_SHIFT)) & MRAMC_DBGSTAT2_OSTAT_MASK)
+/*! @} */
+
+/*! @name DBGSTAT3 - Debug Status 3 */
+/*! @{ */
+
+#define MRAMC_DBGSTAT3_STAT_MASK                 (0x1FFFFFFFU)
+#define MRAMC_DBGSTAT3_STAT_SHIFT                (0U)
+#define MRAMC_DBGSTAT3_STAT_WIDTH                (29U)
+#define MRAMC_DBGSTAT3_STAT(x)                   (((uint32_t)(((uint32_t)(x)) << MRAMC_DBGSTAT3_STAT_SHIFT)) & MRAMC_DBGSTAT3_STAT_MASK)
+/*! @} */
 
 /*!
  * @}

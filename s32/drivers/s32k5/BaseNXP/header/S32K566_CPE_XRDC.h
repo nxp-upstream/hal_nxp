@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CPE_XRDC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CPE_XRDC
  *
  * This file contains register definitions and macros for easy access to their
@@ -72,9 +72,9 @@
 #define CPE_XRDC_MDAC_COUNT                       4u
 #define CPE_XRDC_MRC_COUNT                        7u
 #define CPE_XRDC_DERRLOC_COUNT                    16u
-#define CPE_XRDC_DERRW0_COUNT                     18u
+#define CPE_XRDC_DERRW0_COUNT                     20u
 #define CPE_XRDC_PDAC_SLOT_PDACN_COUNT            46u
-#define CPE_XRDC_PDAC_SLOT_COUNT                  2u
+#define CPE_XRDC_PDAC_SLOT_COUNT                  4u
 #define CPE_XRDC_MRCN_COUNT                       7u
 #define CPE_XRDC_MRCN_MRGDN_COUNT                 16u
 
@@ -93,12 +93,12 @@ typedef struct CPE_XRDC_Struct {
   __I  uint32_t DERRLOC[CPE_XRDC_DERRLOC_COUNT];   /**< Domain Error Location, array offset: 0x200, array step: 0x4 */
   uint8_t RESERVED_4[448];
   struct CPE_XRDC_DERRW0 {                         /* offset: 0x400, array step: 0x10 */
-    __I  uint32_t DERR_W0;                           /**< Domain Error Word 0, array offset: 0x400, array step: 0x10, valid indices: [0-6, 16-17] */
-    __I  uint32_t DERR_W1;                           /**< Domain Error Word 1, array offset: 0x404, array step: 0x10, valid indices: [0-6, 16-17] */
+    __I  uint32_t DERR_W0;                           /**< Domain Error Word 0, array offset: 0x400, array step: 0x10, valid indices: [0-6, 16-19] */
+    __I  uint32_t DERR_W1;                           /**< Domain Error Word 1, array offset: 0x404, array step: 0x10, valid indices: [0-6, 16-19] */
     uint8_t RESERVED_0[4];
-    __IO uint32_t DERR_W3;                           /**< Domain Error Word 3, array offset: 0x40C, array step: 0x10, valid indices: [0-6, 16-17] */
+    __IO uint32_t DERR_W3;                           /**< Domain Error Word 3, array offset: 0x40C, array step: 0x10, valid indices: [0-6, 16-19] */
   } DERRW0[CPE_XRDC_DERRW0_COUNT];
-  uint8_t RESERVED_5[736];
+  uint8_t RESERVED_5[704];
   __IO uint32_t MDA_W0_0_DFMT1;                    /**< Master Domain Assignment, offset: 0x800 */
   __IO uint32_t MDA_W1_0_DFMT1;                    /**< Master Domain Assignment, offset: 0x804 */
   __IO uint32_t MDA_W2_0_DFMT1;                    /**< Master Domain Assignment, offset: 0x808 */
@@ -121,12 +121,11 @@ typedef struct CPE_XRDC_Struct {
   uint8_t RESERVED_9[1936];
   struct CPE_XRDC_PDAC_SLOT {                      /* offset: 0x1000, array step: 0x400 */
     struct CPE_XRDC_PDAC_SLOT_PDACN {                /* offset: 0x1000, array step: index*0x400, index2*0x8 */
-      __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x1000, array step: index*0x400, index2*0x8, valid indices: [0][1-36, 38, 40-45], [1][0-22] */
-      __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x1004, array step: index*0x400, index2*0x8, valid indices: [0][1-36, 38, 40-45], [1][0-22] */
+      __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x1000, array step: index*0x400, index2*0x8, valid indices: [0][2-19, 21-22, 34, 36-37], [1][1, 20, 23-33, 35, 38, 40-45], [2][0-14, 18], [3][15-17, 20-22] */
+      __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x1004, array step: index*0x400, index2*0x8, valid indices: [0][2-19, 21-22, 34, 36-37], [1][1, 20, 23-33, 35, 38, 40-45], [2][0-14, 18], [3][15-17, 20-22] */
     } PDACN[CPE_XRDC_PDAC_SLOT_PDACN_COUNT];
     uint8_t RESERVED_0[656];
   } PDAC_SLOT[CPE_XRDC_PDAC_SLOT_COUNT];
-  uint8_t RESERVED_10[2048];
   struct CPE_XRDC_MRGDN {                          /* offset: 0x2000, array step: index*0x200, index2*0x20 */
     __IO uint32_t XRDC_MRGD_W0;                      /**< Memory Region Descriptor Word 0, array offset: 0x2000, array step: index*0x200, index2*0x20 */
     __IO uint32_t XRDC_MRGD_W1;                      /**< Memory Region Descriptor Word 1, array offset: 0x2004, array step: index*0x200, index2*0x20 */

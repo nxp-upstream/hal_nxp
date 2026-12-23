@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_VFCCU_3.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_VFCCU_3
  *
  * This file contains register definitions and macros for easy access to their
@@ -133,10 +133,14 @@ typedef struct VFCCU_3_Struct {
 #define IP_VFCCU_3_BASE                          (0x400B4000u)
 /** Peripheral VFCCU_3 base pointer */
 #define IP_VFCCU_3                               ((VFCCU_3_Type *)IP_VFCCU_3_BASE)
+/** Peripheral VFCCU_3 base address */
+#define IP_VFCCU_3_Alias2_BASE                   (0x500B4000u)
+/** Peripheral VFCCU_3 base pointer */
+#define IP_VFCCU_3_Alias2                        ((VFCCU_3_Type *)IP_VFCCU_3_Alias2_BASE)
 /** Array initializer of VFCCU_3 peripheral base addresses */
-#define IP_VFCCU_3_BASE_ADDRS                    { IP_VFCCU_3_BASE }
+#define IP_VFCCU_3_BASE_ADDRS                    { IP_VFCCU_3_BASE, IP_VFCCU_3_Alias2_BASE }
 /** Array initializer of VFCCU_3 peripheral base pointers */
-#define IP_VFCCU_3_BASE_PTRS                     { IP_VFCCU_3 }
+#define IP_VFCCU_3_BASE_PTRS                     { IP_VFCCU_3, IP_VFCCU_3_Alias2 }
 
 /* ----------------------------------------------------------------------------
    -- VFCCU_3 Register Masks

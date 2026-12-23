@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_NETC_SW_COMMON.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_NETC_SW_COMMON
  *
  * This file contains register definitions and macros for easy access to their
@@ -83,8 +83,9 @@ typedef struct NETC_SW_COMMON_Struct {
   __IO uint32_t SWCR;                              /**< Switch configuration register, offset: 0x18 */
   __IO uint32_t NSTCR;                             /**< NS Tag configuration register, offset: 0x1C */
   uint8_t RESERVED_2[16];
-  __I  uint32_t MPCR;                              /**< Management port configuration register, offset: 0x30 */
-  uint8_t RESERVED_3[12];
+  __IO uint32_t MPCR;                              /**< Management port configuration register, offset: 0x30 */
+  __IO uint32_t DOPCR;                             /**< Datapath offload port configuration register, offset: 0x34 */
+  uint8_t RESERVED_3[8];
   __IO uint32_t CMECR;                             /**< Correctable memory error configuration register, offset: 0x40 */
   __IO uint32_t CMESR;                             /**< Correctable memory error status register, offset: 0x44 */
   uint8_t RESERVED_4[4];
@@ -313,11 +314,6 @@ typedef struct NETC_SW_COMMON_Struct {
 /*! @name EPCAPR - Egress port capability register */
 /*! @{ */
 
-#define NETC_SW_COMMON_EPCAPR_ET_MASK            (0x1U)
-#define NETC_SW_COMMON_EPCAPR_ET_SHIFT           (0U)
-#define NETC_SW_COMMON_EPCAPR_ET_WIDTH           (1U)
-#define NETC_SW_COMMON_EPCAPR_ET(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_EPCAPR_ET_SHIFT)) & NETC_SW_COMMON_EPCAPR_ET_MASK)
-
 #define NETC_SW_COMMON_EPCAPR_SDU_MASK           (0x1F00U)
 #define NETC_SW_COMMON_EPCAPR_SDU_SHIFT          (8U)
 #define NETC_SW_COMMON_EPCAPR_SDU_WIDTH          (5U)
@@ -355,9 +351,9 @@ typedef struct NETC_SW_COMMON_Struct {
 /*! @name SWCR - Switch configuration register */
 /*! @{ */
 
-#define NETC_SW_COMMON_SWCR_SWID_MASK            (0x7U)
+#define NETC_SW_COMMON_SWCR_SWID_MASK            (0xFU)
 #define NETC_SW_COMMON_SWCR_SWID_SHIFT           (0U)
-#define NETC_SW_COMMON_SWCR_SWID_WIDTH           (3U)
+#define NETC_SW_COMMON_SWCR_SWID_WIDTH           (4U)
 #define NETC_SW_COMMON_SWCR_SWID(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_SWCR_SWID_SHIFT)) & NETC_SW_COMMON_SWCR_SWID_MASK)
 /*! @} */
 
@@ -378,10 +374,24 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_MPCR_PORT_WIDTH           (5U)
 #define NETC_SW_COMMON_MPCR_PORT(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_MPCR_PORT_SHIFT)) & NETC_SW_COMMON_MPCR_PORT_MASK)
 
-#define NETC_SW_COMMON_MPCR_SWID_MASK            (0xE0U)
+#define NETC_SW_COMMON_MPCR_SWID_MASK            (0x1E0U)
 #define NETC_SW_COMMON_MPCR_SWID_SHIFT           (5U)
-#define NETC_SW_COMMON_MPCR_SWID_WIDTH           (3U)
+#define NETC_SW_COMMON_MPCR_SWID_WIDTH           (4U)
 #define NETC_SW_COMMON_MPCR_SWID(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_MPCR_SWID_SHIFT)) & NETC_SW_COMMON_MPCR_SWID_MASK)
+/*! @} */
+
+/*! @name DOPCR - Datapath offload port configuration register */
+/*! @{ */
+
+#define NETC_SW_COMMON_DOPCR_PORT_MASK           (0x1FU)
+#define NETC_SW_COMMON_DOPCR_PORT_SHIFT          (0U)
+#define NETC_SW_COMMON_DOPCR_PORT_WIDTH          (5U)
+#define NETC_SW_COMMON_DOPCR_PORT(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_DOPCR_PORT_SHIFT)) & NETC_SW_COMMON_DOPCR_PORT_MASK)
+
+#define NETC_SW_COMMON_DOPCR_SWID_MASK           (0x1E0U)
+#define NETC_SW_COMMON_DOPCR_SWID_SHIFT          (5U)
+#define NETC_SW_COMMON_DOPCR_SWID_WIDTH          (4U)
+#define NETC_SW_COMMON_DOPCR_SWID(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_DOPCR_SWID_SHIFT)) & NETC_SW_COMMON_DOPCR_SWID_MASK)
 /*! @} */
 
 /*! @name CMECR - Correctable memory error configuration register */
@@ -453,6 +463,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_UNMACECR_PORT5_SHIFT      (5U)
 #define NETC_SW_COMMON_UNMACECR_PORT5_WIDTH      (1U)
 #define NETC_SW_COMMON_UNMACECR_PORT5(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UNMACECR_PORT5_SHIFT)) & NETC_SW_COMMON_UNMACECR_PORT5_MASK)
+
+#define NETC_SW_COMMON_UNMACECR_PORT6_MASK       (0x40U)
+#define NETC_SW_COMMON_UNMACECR_PORT6_SHIFT      (6U)
+#define NETC_SW_COMMON_UNMACECR_PORT6_WIDTH      (1U)
+#define NETC_SW_COMMON_UNMACECR_PORT6(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UNMACECR_PORT6_SHIFT)) & NETC_SW_COMMON_UNMACECR_PORT6_MASK)
 /*! @} */
 
 /*! @name UNMACESR - Uncorrectable non-fatal MAC error status register */
@@ -487,6 +502,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_UNMACESR_PORT5_SHIFT      (5U)
 #define NETC_SW_COMMON_UNMACESR_PORT5_WIDTH      (1U)
 #define NETC_SW_COMMON_UNMACESR_PORT5(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UNMACESR_PORT5_SHIFT)) & NETC_SW_COMMON_UNMACESR_PORT5_MASK)
+
+#define NETC_SW_COMMON_UNMACESR_PORT6_MASK       (0x40U)
+#define NETC_SW_COMMON_UNMACESR_PORT6_SHIFT      (6U)
+#define NETC_SW_COMMON_UNMACESR_PORT6_WIDTH      (1U)
+#define NETC_SW_COMMON_UNMACESR_PORT6(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UNMACESR_PORT6_SHIFT)) & NETC_SW_COMMON_UNMACESR_PORT6_MASK)
 /*! @} */
 
 /*! @name UFMACECR - Uncorrectable fatal MAC error configuration register */
@@ -521,6 +541,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_UFMACECR_PORT5_SHIFT      (5U)
 #define NETC_SW_COMMON_UFMACECR_PORT5_WIDTH      (1U)
 #define NETC_SW_COMMON_UFMACECR_PORT5(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UFMACECR_PORT5_SHIFT)) & NETC_SW_COMMON_UFMACECR_PORT5_MASK)
+
+#define NETC_SW_COMMON_UFMACECR_PORT6_MASK       (0x40U)
+#define NETC_SW_COMMON_UFMACECR_PORT6_SHIFT      (6U)
+#define NETC_SW_COMMON_UFMACECR_PORT6_WIDTH      (1U)
+#define NETC_SW_COMMON_UFMACECR_PORT6(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UFMACECR_PORT6_SHIFT)) & NETC_SW_COMMON_UFMACECR_PORT6_MASK)
 /*! @} */
 
 /*! @name UFMACESR - Uncorrectable fatal MAC error status register */
@@ -555,6 +580,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_UFMACESR_PORT5_SHIFT      (5U)
 #define NETC_SW_COMMON_UFMACESR_PORT5_WIDTH      (1U)
 #define NETC_SW_COMMON_UFMACESR_PORT5(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UFMACESR_PORT5_SHIFT)) & NETC_SW_COMMON_UFMACESR_PORT5_MASK)
+
+#define NETC_SW_COMMON_UFMACESR_PORT6_MASK       (0x40U)
+#define NETC_SW_COMMON_UFMACESR_PORT6_SHIFT      (6U)
+#define NETC_SW_COMMON_UFMACESR_PORT6_WIDTH      (1U)
+#define NETC_SW_COMMON_UFMACESR_PORT6(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_UFMACESR_PORT6_SHIFT)) & NETC_SW_COMMON_UFMACESR_PORT6_MASK)
 /*! @} */
 
 /*! @name UNSBECR - Uncorrectable non-fatal system bus error configuration register */
@@ -852,6 +882,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_MIRR_PORT5_SHIFT          (5U)
 #define NETC_SW_COMMON_MIRR_PORT5_WIDTH          (1U)
 #define NETC_SW_COMMON_MIRR_PORT5(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_MIRR_PORT5_SHIFT)) & NETC_SW_COMMON_MIRR_PORT5_MASK)
+
+#define NETC_SW_COMMON_MIRR_PORT6_MASK           (0x40U)
+#define NETC_SW_COMMON_MIRR_PORT6_SHIFT          (6U)
+#define NETC_SW_COMMON_MIRR_PORT6_WIDTH          (1U)
+#define NETC_SW_COMMON_MIRR_PORT6(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_MIRR_PORT6_SHIFT)) & NETC_SW_COMMON_MIRR_PORT6_MASK)
 /*! @} */
 
 /*! @name MMSIVR - MAC MSI-X vector register */
@@ -895,6 +930,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_PCSIRR_PORT5_SHIFT        (5U)
 #define NETC_SW_COMMON_PCSIRR_PORT5_WIDTH        (1U)
 #define NETC_SW_COMMON_PCSIRR_PORT5(x)           (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_PCSIRR_PORT5_SHIFT)) & NETC_SW_COMMON_PCSIRR_PORT5_MASK)
+
+#define NETC_SW_COMMON_PCSIRR_PORT6_MASK         (0x40U)
+#define NETC_SW_COMMON_PCSIRR_PORT6_SHIFT        (6U)
+#define NETC_SW_COMMON_PCSIRR_PORT6_WIDTH        (1U)
+#define NETC_SW_COMMON_PCSIRR_PORT6(x)           (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_PCSIRR_PORT6_SHIFT)) & NETC_SW_COMMON_PCSIRR_PORT6_MASK)
 /*! @} */
 
 /*! @name PCSMSIVR - PCS MSI-X vector register */
@@ -938,6 +978,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_IMDIOIRR_PORT5_SHIFT      (5U)
 #define NETC_SW_COMMON_IMDIOIRR_PORT5_WIDTH      (1U)
 #define NETC_SW_COMMON_IMDIOIRR_PORT5(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_IMDIOIRR_PORT5_SHIFT)) & NETC_SW_COMMON_IMDIOIRR_PORT5_MASK)
+
+#define NETC_SW_COMMON_IMDIOIRR_PORT6_MASK       (0x40U)
+#define NETC_SW_COMMON_IMDIOIRR_PORT6_SHIFT      (6U)
+#define NETC_SW_COMMON_IMDIOIRR_PORT6_WIDTH      (1U)
+#define NETC_SW_COMMON_IMDIOIRR_PORT6(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_IMDIOIRR_PORT6_SHIFT)) & NETC_SW_COMMON_IMDIOIRR_PORT6_MASK)
 /*! @} */
 
 /*! @name IMDIOMSIVR - Internal MDIO MSI-X vector register */
@@ -981,6 +1026,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_EMDIOIRR_PORT5_SHIFT      (5U)
 #define NETC_SW_COMMON_EMDIOIRR_PORT5_WIDTH      (1U)
 #define NETC_SW_COMMON_EMDIOIRR_PORT5(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_EMDIOIRR_PORT5_SHIFT)) & NETC_SW_COMMON_EMDIOIRR_PORT5_MASK)
+
+#define NETC_SW_COMMON_EMDIOIRR_PORT6_MASK       (0x40U)
+#define NETC_SW_COMMON_EMDIOIRR_PORT6_SHIFT      (6U)
+#define NETC_SW_COMMON_EMDIOIRR_PORT6_WIDTH      (1U)
+#define NETC_SW_COMMON_EMDIOIRR_PORT6(x)         (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_EMDIOIRR_PORT6_SHIFT)) & NETC_SW_COMMON_EMDIOIRR_PORT6_MASK)
 /*! @} */
 
 /*! @name EMDIOMSIVR - External MDIO MSI-X vector register */
@@ -1052,6 +1102,11 @@ typedef struct NETC_SW_COMMON_Struct {
 #define NETC_SW_COMMON_TCRPIDR_TX_PORT5_SHIFT    (5U)
 #define NETC_SW_COMMON_TCRPIDR_TX_PORT5_WIDTH    (1U)
 #define NETC_SW_COMMON_TCRPIDR_TX_PORT5(x)       (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_TCRPIDR_TX_PORT5_SHIFT)) & NETC_SW_COMMON_TCRPIDR_TX_PORT5_MASK)
+
+#define NETC_SW_COMMON_TCRPIDR_TX_PORT6_MASK     (0x40U)
+#define NETC_SW_COMMON_TCRPIDR_TX_PORT6_SHIFT    (6U)
+#define NETC_SW_COMMON_TCRPIDR_TX_PORT6_WIDTH    (1U)
+#define NETC_SW_COMMON_TCRPIDR_TX_PORT6(x)       (((uint32_t)(((uint32_t)(x)) << NETC_SW_COMMON_TCRPIDR_TX_PORT6_SHIFT)) & NETC_SW_COMMON_TCRPIDR_TX_PORT6_MASK)
 
 #define NETC_SW_COMMON_TCRPIDR_TRANSMIT_MASK     (0x40000000U)
 #define NETC_SW_COMMON_TCRPIDR_TRANSMIT_SHIFT    (30U)

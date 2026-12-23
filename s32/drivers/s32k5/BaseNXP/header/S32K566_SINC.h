@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_SINC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_SINC
  *
  * This file contains register definitions and macros for easy access to their
@@ -182,11 +182,6 @@ typedef struct SINC_Struct {
 #define SINC_MCR_STRIG3_SHIFT                    (3U)
 #define SINC_MCR_STRIG3_WIDTH                    (1U)
 #define SINC_MCR_STRIG3(x)                       (((uint32_t)(((uint32_t)(x)) << SINC_MCR_STRIG3_SHIFT)) & SINC_MCR_STRIG3_MASK)
-
-#define SINC_MCR_DOZEN_MASK                      (0x400U)
-#define SINC_MCR_DOZEN_SHIFT                     (10U)
-#define SINC_MCR_DOZEN_WIDTH                     (1U)
-#define SINC_MCR_DOZEN(x)                        (((uint32_t)(((uint32_t)(x)) << SINC_MCR_DOZEN_SHIFT)) & SINC_MCR_DOZEN_MASK)
 
 #define SINC_MCR_RST_MASK                        (0x2000U)
 #define SINC_MCR_RST_SHIFT                       (13U)

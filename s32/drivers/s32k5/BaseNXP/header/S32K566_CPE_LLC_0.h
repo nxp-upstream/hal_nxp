@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CPE_LLC_0.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CPE_LLC_0
  *
  * This file contains register definitions and macros for easy access to their
@@ -530,9 +530,9 @@ typedef struct CPE_LLC_0_Struct {
 /*! @name CCUCMLR1 - Maintenance Location 1 */
 /*! @{ */
 
-#define CPE_LLC_0_CCUCMLR1_MNTADDR_MASK          (0xFFFFU)
+#define CPE_LLC_0_CCUCMLR1_MNTADDR_MASK          (0xFFFFFFFFU)
 #define CPE_LLC_0_CCUCMLR1_MNTADDR_SHIFT         (0U)
-#define CPE_LLC_0_CCUCMLR1_MNTADDR_WIDTH         (16U)
+#define CPE_LLC_0_CCUCMLR1_MNTADDR_WIDTH         (32U)
 #define CPE_LLC_0_CCUCMLR1_MNTADDR(x)            (((uint32_t)(((uint32_t)(x)) << CPE_LLC_0_CCUCMLR1_MNTADDR_SHIFT)) & CPE_LLC_0_CCUCMLR1_MNTADDR_MASK)
 /*! @} */
 

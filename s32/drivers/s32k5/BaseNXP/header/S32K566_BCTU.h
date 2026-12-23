@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_BCTU.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_BCTU
  *
  * This file contains register definitions and macros for easy access to their
@@ -83,13 +83,13 @@ typedef struct BCTU_Struct {
   uint8_t RESERVED_2[240];
   __IO uint32_t WRPROT;                            /**< Write Protection, offset: 0x228 */
   __IO uint32_t SFTRGR1;                           /**< Software Trigger 1, offset: 0x22C */
-  __IO uint32_t SFTRGR2;                           /**< Software Trigger 2, offset: 0x230, available only on: BCTU (missing on LPE_BCTU) */
-  __IO uint32_t SFTRGR3;                           /**< Software Trigger 3, offset: 0x234, available only on: BCTU (missing on LPE_BCTU) */
+  __IO uint32_t SFTRGR2;                           /**< Software Trigger 2, offset: 0x230, available only on: BCTU, BCTU_1 (missing on LPE_BCTU) */
+  __IO uint32_t SFTRGR3;                           /**< Software Trigger 3, offset: 0x234, available only on: BCTU, BCTU_1 (missing on LPE_BCTU) */
   uint8_t RESERVED_3[4];
-  __I  uint32_t ADCDR[BCTU_ADCDR_COUNT];           /**< ADC0 Result Data..ADC1 Result Data, array offset: 0x23C, array step: 0x4, irregular array, not all indices are valid */
+  __I  uint32_t ADCDR[BCTU_ADCDR_COUNT];           /**< ADC0 Result Data..ADC1 Result Data, array offset: 0x23C, array step: 0x4 */
   uint8_t RESERVED_4[8];
   __I  uint32_t LISTSTAR;                          /**< CL Size Status, offset: 0x24C */
-  __IO uint32_t LISTCHR[BCTU_LISTCHR_COUNT];       /**< CL Channel Address, array offset: 0x250, array step: 0x4, irregular array, not all indices are valid */
+  __IO uint32_t LISTCHR[BCTU_LISTCHR_COUNT];       /**< CL Channel Address, array offset: 0x250, array step: 0x4 */
   uint8_t RESERVED_5[448];
   __I  uint32_t FIFO1DR;                           /**< FIFO Result Data, offset: 0x450 */
   __I  uint32_t FIFO2DR;                           /**< FIFO Result Data, offset: 0x454 */
@@ -102,21 +102,25 @@ typedef struct BCTU_Struct {
 } BCTU_Type, *BCTU_MemMapPtr;
 
 /** Number of instances of the BCTU module. */
-#define BCTU_INSTANCE_COUNT                      (2u)
+#define BCTU_INSTANCE_COUNT                      (3u)
 
 /* BCTU - Peripheral instance base addresses */
 /** Peripheral BCTU base address */
 #define IP_BCTU_BASE                             (0x4069C000u)
 /** Peripheral BCTU base pointer */
 #define IP_BCTU                                  ((BCTU_Type *)IP_BCTU_BASE)
+/** Peripheral BCTU_1 base address */
+#define IP_BCTU_1_BASE                           (0x40888000u)
+/** Peripheral BCTU_1 base pointer */
+#define IP_BCTU_1                                ((BCTU_Type *)IP_BCTU_1_BASE)
 /** Peripheral LPE_BCTU base address */
 #define IP_LPE_BCTU_BASE                         (0x42154000u)
 /** Peripheral LPE_BCTU base pointer */
 #define IP_LPE_BCTU                              ((BCTU_Type *)IP_LPE_BCTU_BASE)
 /** Array initializer of BCTU peripheral base addresses */
-#define IP_BCTU_BASE_ADDRS                       { IP_BCTU_BASE, IP_LPE_BCTU_BASE }
+#define IP_BCTU_BASE_ADDRS                       { IP_BCTU_BASE, IP_BCTU_1_BASE, IP_LPE_BCTU_BASE }
 /** Array initializer of BCTU peripheral base pointers */
-#define IP_BCTU_BASE_PTRS                        { IP_BCTU, IP_LPE_BCTU }
+#define IP_BCTU_BASE_PTRS                        { IP_BCTU, IP_BCTU_1, IP_LPE_BCTU }
 
 /* ----------------------------------------------------------------------------
    -- BCTU Register Masks
@@ -827,14 +831,14 @@ typedef struct BCTU_Struct {
 /*! @name FIFOWM - FIFO Watermark Configuration */
 /*! @{ */
 
-#define BCTU_FIFOWM_WM_FIFO1_MASK                (0xFU)  /* Merged from fields with different position or width, of widths (3, 4), largest definition used */
+#define BCTU_FIFOWM_WM_FIFO1_MASK                (0xFU)
 #define BCTU_FIFOWM_WM_FIFO1_SHIFT               (0U)
 #define BCTU_FIFOWM_WM_FIFO1_WIDTH               (4U)
-#define BCTU_FIFOWM_WM_FIFO1(x)                  (((uint32_t)(((uint32_t)(x)) << BCTU_FIFOWM_WM_FIFO1_SHIFT)) & BCTU_FIFOWM_WM_FIFO1_MASK)  /* Merged from fields with different position or width, of widths (3, 4), largest definition used */
+#define BCTU_FIFOWM_WM_FIFO1(x)                  (((uint32_t)(((uint32_t)(x)) << BCTU_FIFOWM_WM_FIFO1_SHIFT)) & BCTU_FIFOWM_WM_FIFO1_MASK)
 
-#define BCTU_FIFOWM_WM_FIFO2_MASK                (0x700U)
+#define BCTU_FIFOWM_WM_FIFO2_MASK                (0xF00U)
 #define BCTU_FIFOWM_WM_FIFO2_SHIFT               (8U)
-#define BCTU_FIFOWM_WM_FIFO2_WIDTH               (3U)
+#define BCTU_FIFOWM_WM_FIFO2_WIDTH               (4U)
 #define BCTU_FIFOWM_WM_FIFO2(x)                  (((uint32_t)(((uint32_t)(x)) << BCTU_FIFOWM_WM_FIFO2_SHIFT)) & BCTU_FIFOWM_WM_FIFO2_MASK)
 /*! @} */
 
@@ -889,14 +893,14 @@ typedef struct BCTU_Struct {
 /*! @name FIFOCNTR - FIFO Counter */
 /*! @{ */
 
-#define BCTU_FIFOCNTR_CNTR_FIFO1_MASK            (0x1FU)  /* Merged from fields with different position or width, of widths (4, 5), largest definition used */
+#define BCTU_FIFOCNTR_CNTR_FIFO1_MASK            (0x1FU)
 #define BCTU_FIFOCNTR_CNTR_FIFO1_SHIFT           (0U)
 #define BCTU_FIFOCNTR_CNTR_FIFO1_WIDTH           (5U)
-#define BCTU_FIFOCNTR_CNTR_FIFO1(x)              (((uint32_t)(((uint32_t)(x)) << BCTU_FIFOCNTR_CNTR_FIFO1_SHIFT)) & BCTU_FIFOCNTR_CNTR_FIFO1_MASK)  /* Merged from fields with different position or width, of widths (4, 5), largest definition used */
+#define BCTU_FIFOCNTR_CNTR_FIFO1(x)              (((uint32_t)(((uint32_t)(x)) << BCTU_FIFOCNTR_CNTR_FIFO1_SHIFT)) & BCTU_FIFOCNTR_CNTR_FIFO1_MASK)
 
-#define BCTU_FIFOCNTR_CNTR_FIFO2_MASK            (0xF00U)
+#define BCTU_FIFOCNTR_CNTR_FIFO2_MASK            (0x1F00U)
 #define BCTU_FIFOCNTR_CNTR_FIFO2_SHIFT           (8U)
-#define BCTU_FIFOCNTR_CNTR_FIFO2_WIDTH           (4U)
+#define BCTU_FIFOCNTR_CNTR_FIFO2_WIDTH           (5U)
 #define BCTU_FIFOCNTR_CNTR_FIFO2(x)              (((uint32_t)(((uint32_t)(x)) << BCTU_FIFOCNTR_CNTR_FIFO2_SHIFT)) & BCTU_FIFOCNTR_CNTR_FIFO2_MASK)
 /*! @} */
 

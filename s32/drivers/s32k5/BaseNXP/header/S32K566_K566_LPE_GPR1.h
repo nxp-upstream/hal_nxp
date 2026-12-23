@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_K566_LPE_GPR1.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_K566_LPE_GPR1
  *
  * This file contains register definitions and macros for easy access to their
@@ -72,14 +72,26 @@
 typedef struct K566_LPE_GPR1_Struct {
   uint8_t RESERVED_0[4096];
   __IO uint32_t GPR_RWD_0;                         /**< Read Write DEST 0, offset: 0x1000 */
-  uint8_t RESERVED_1[12];
+  __I  uint32_t GPR_RWD_1;                         /**< Read Write DEST 1, offset: 0x1004 */
+  __I  uint32_t GPR_RWD_2;                         /**< Read Write DEST 2, offset: 0x1008 */
+  uint8_t RESERVED_1[4];
   __IO uint32_t GPR_RWD_4;                         /**< Read Write DEST 4, offset: 0x1010 */
   __IO uint32_t GPR_RWD_5;                         /**< Read Write DEST 5, offset: 0x1014 */
   __IO uint32_t GPR_RWD_6;                         /**< Read Write DEST 6, offset: 0x1018 */
-  uint8_t RESERVED_2[4068];
+  __IO uint32_t GPR_RWD_7;                         /**< Read Write DEST 4, offset: 0x101C */
+  uint8_t RESERVED_2[2016];
+  __I  uint32_t GPR_ROD_0;                         /**< Read Only DEST 0, offset: 0x1800 */
+  __I  uint32_t GPR_ROD_1;                         /**< Read Only DEST 1, offset: 0x1804 */
+  uint8_t RESERVED_3[2040];
   __IO uint32_t GPR_RWF_0;                         /**< Read Write FUNC 0, offset: 0x2000 */
-  uint8_t RESERVED_3[2044];
+  __I  uint32_t GPR_RWF_1;                         /**< Read Write FUNC 1, offset: 0x2004 */
+  __I  uint32_t GPR_RWF_2;                         /**< Read Write FUNC 2, offset: 0x2008 */
+  uint8_t RESERVED_4[4];
+  __IO uint32_t GPR_RWF_4;                         /**< Read Write FUNC 3, offset: 0x2010 */
+  uint8_t RESERVED_5[2028];
   __I  uint32_t GPR_ROF_0;                         /**< Read Only FUNC 0, offset: 0x2800 */
+  __I  uint32_t GPR_ROF_1;                         /**< Read Only FUNC 1, offset: 0x2804 */
+  __I  uint32_t GPR_ROF_2;                         /**< Read Only FUNC 2, offset: 0x2808 */
 } K566_LPE_GPR1_Type, *K566_LPE_GPR1_MemMapPtr;
 
 /** Number of instances of the K566_LPE_GPR1 module. */
@@ -615,6 +627,110 @@ typedef struct K566_LPE_GPR1_Struct {
 #define K566_LPE_GPR1_GPR_RWD_6_FAULT_CH_B_EN31(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_6_FAULT_CH_B_EN31_SHIFT)) & K566_LPE_GPR1_GPR_RWD_6_FAULT_CH_B_EN31_MASK)
 /*! @} */
 
+/*! @name GPR_RWD_7 - Read Write DEST 4 */
+/*! @{ */
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN0_MASK (0x1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN0_SHIFT (0U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN0_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN0(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN0_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN0_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN1_MASK (0x2U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN1_SHIFT (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN1_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN1(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN1_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN1_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN2_MASK (0x4U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN2_SHIFT (2U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN2_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN2(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN2_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN2_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN3_MASK (0x8U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN3_SHIFT (3U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN3_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN3(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN3_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN3_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN4_MASK (0x10U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN4_SHIFT (4U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN4_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN4(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN4_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN4_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN5_MASK (0x20U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN5_SHIFT (5U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN5_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN5(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN5_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN5_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN6_MASK (0x40U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN6_SHIFT (6U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN6_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN6(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN6_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN6_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN7_MASK (0x80U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN7_SHIFT (7U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN7_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN7(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN7_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN7_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN8_MASK (0x100U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN8_SHIFT (8U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN8_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN8(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN8_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN8_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN9_MASK (0x200U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN9_SHIFT (9U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN9_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN9(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN9_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_A_EN9_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN0_MASK (0x4000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN0_SHIFT (14U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN0_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN0(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN0_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN0_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN1_MASK (0x8000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN1_SHIFT (15U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN1_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN1(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN1_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN1_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN2_MASK (0x10000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN2_SHIFT (16U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN2_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN2(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN2_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN2_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN3_MASK (0x20000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN3_SHIFT (17U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN3_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN3(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN3_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN3_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN4_MASK (0x40000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN4_SHIFT (18U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN4_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN4(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN4_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN4_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN5_MASK (0x80000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN5_SHIFT (19U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN5_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN5(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN5_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN5_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN6_MASK (0x100000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN6_SHIFT (20U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN6_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN6(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN6_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN6_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN7_MASK (0x200000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN7_SHIFT (21U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN7_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN7(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN7_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN7_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN8_MASK (0x400000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN8_SHIFT (22U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN8_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN8(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN8_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN8_MASK)
+
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN9_MASK (0x800000U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN9_SHIFT (23U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN9_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN9(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN9_SHIFT)) & K566_LPE_GPR1_GPR_RWD_7_FAULT_CH_B_EN9_MASK)
+/*! @} */
+
 /*! @name GPR_RWF_0 - Read Write FUNC 0 */
 /*! @{ */
 
@@ -637,6 +753,21 @@ typedef struct K566_LPE_GPR1_Struct {
 #define K566_LPE_GPR1_GPR_RWF_0_CAN_TS_EN_SHIFT  (4U)
 #define K566_LPE_GPR1_GPR_RWF_0_CAN_TS_EN_WIDTH  (1U)
 #define K566_LPE_GPR1_GPR_RWF_0_CAN_TS_EN(x)     (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_CAN_TS_EN_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_CAN_TS_EN_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_0_MUX_SEL_GPIO_MASK (0x20U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_0_MUX_SEL_GPIO_SHIFT (5U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_0_MUX_SEL_GPIO_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_0_MUX_SEL_GPIO(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_FAULT_0_MUX_SEL_GPIO_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_FAULT_0_MUX_SEL_GPIO_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_1_MUX_SEL_GPIO_MASK (0x40U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_1_MUX_SEL_GPIO_SHIFT (6U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_1_MUX_SEL_GPIO_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_1_MUX_SEL_GPIO(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_FAULT_1_MUX_SEL_GPIO_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_FAULT_1_MUX_SEL_GPIO_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_2_MUX_SEL_GPIO_MASK (0x80U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_2_MUX_SEL_GPIO_SHIFT (7U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_2_MUX_SEL_GPIO_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_FAULT_2_MUX_SEL_GPIO(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_FAULT_2_MUX_SEL_GPIO_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_FAULT_2_MUX_SEL_GPIO_MASK)
 
 #define K566_LPE_GPR1_GPR_RWF_0_FPU_DISABLE_MASK (0x400U)
 #define K566_LPE_GPR1_GPR_RWF_0_FPU_DISABLE_SHIFT (10U)
@@ -697,6 +828,60 @@ typedef struct K566_LPE_GPR1_Struct {
 #define K566_LPE_GPR1_GPR_RWF_0_PHB_MUX_SEL_SHIFT (21U)
 #define K566_LPE_GPR1_GPR_RWF_0_PHB_MUX_SEL_WIDTH (1U)
 #define K566_LPE_GPR1_GPR_RWF_0_PHB_MUX_SEL(x)   (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PHB_MUX_SEL_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PHB_MUX_SEL_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_0_bypass_MASK (0x400000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_0_bypass_SHIFT (22U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_0_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_0_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_0_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_0_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_1_bypass_MASK (0x800000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_1_bypass_SHIFT (23U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_1_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_1_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_1_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_1_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_2_bypass_MASK (0x1000000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_2_bypass_SHIFT (24U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_2_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_2_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_2_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_2_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_3_bypass_MASK (0x2000000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_3_bypass_SHIFT (25U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_3_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_3_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_3_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_3_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_4_bypass_MASK (0x4000000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_4_bypass_SHIFT (26U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_4_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_4_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_4_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_4_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_5_bypass_MASK (0x8000000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_5_bypass_SHIFT (27U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_5_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_5_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_5_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_5_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_6_bypass_MASK (0x10000000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_6_bypass_SHIFT (28U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_6_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_6_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_6_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_6_bypass_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_7_bypass_MASK (0x20000000U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_7_bypass_SHIFT (29U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_7_bypass_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_7_bypass(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_7_bypass_SHIFT)) & K566_LPE_GPR1_GPR_RWF_0_PulseStretcher_pd2_trgmux_7_bypass_MASK)
+/*! @} */
+
+/*! @name GPR_RWF_4 - Read Write FUNC 3 */
+/*! @{ */
+
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_LPRUN_MASK (0x1U)
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_LPRUN_SHIFT (0U)
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_LPRUN_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_LPRUN(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_LPRUN_SHIFT)) & K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_LPRUN_MASK)
+
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_STANDBY_MASK (0x2U)
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_STANDBY_SHIFT (1U)
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_STANDBY_WIDTH (1U)
+#define K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_STANDBY(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_STANDBY_SHIFT)) & K566_LPE_GPR1_GPR_RWF_4_WFI_BYPASS_ACK_STANDBY_MASK)
 /*! @} */
 
 /*! @name GPR_ROF_0 - Read Only FUNC 0 */
@@ -732,6 +917,7 @@ typedef struct K566_LPE_GPR1_Struct {
 #define K566_LPE_GPR1_GPR_ROF_0_LPE_LPI2C_QACCEPT_STAT_WIDTH (1U)
 #define K566_LPE_GPR1_GPR_ROF_0_LPE_LPI2C_QACCEPT_STAT(x) (((uint32_t)(((uint32_t)(x)) << K566_LPE_GPR1_GPR_ROF_0_LPE_LPI2C_QACCEPT_STAT_SHIFT)) & K566_LPE_GPR1_GPR_ROF_0_LPE_LPI2C_QACCEPT_STAT_MASK)
 /*! @} */
+
 
 /*!
  * @}

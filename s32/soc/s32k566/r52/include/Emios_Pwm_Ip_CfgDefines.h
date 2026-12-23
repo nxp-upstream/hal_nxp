@@ -1,8 +1,25 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.9
+*   Platform             : CORTEXM
+*   Peripheral           : Emios Ftm Flexio
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.9.0
+*   Autosar Revision     : ASR_REL_4_9_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+*   Copyright 2024 - 2026 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 
 #ifndef EMIOS_PWM_IP_CFGDEFINES_H
 #define EMIOS_PWM_IP_CFGDEFINES_H
@@ -35,8 +52,8 @@ extern "C"{
 #define EMIOS_PWM_IP_CFGDEFINES_AR_RELEASE_MAJOR_VERSION     4
 #define EMIOS_PWM_IP_CFGDEFINES_AR_RELEASE_MINOR_VERSION     9
 #define EMIOS_PWM_IP_CFGDEFINES_AR_RELEASE_REVISION_VERSION  0
-#define EMIOS_PWM_IP_CFGDEFINES_SW_MAJOR_VERSION             0
-#define EMIOS_PWM_IP_CFGDEFINES_SW_MINOR_VERSION             8
+#define EMIOS_PWM_IP_CFGDEFINES_SW_MAJOR_VERSION             1
+#define EMIOS_PWM_IP_CFGDEFINES_SW_MINOR_VERSION             0
 #define EMIOS_PWM_IP_CFGDEFINES_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -60,6 +77,19 @@ extern "C"{
 
 /** @brief        Macros to indicate timer width */
 #define EMIOS_PWM_IP_TIMER_WIDTH_24BITS
+
+/** @brief        Macros to indicate eMIOS channels used. */
+/** @brief      Emios 0 Channel 0 used by PWM */
+#ifndef EMIOS_0_CH_0_USED
+    #define EMIOS_0_CH_0_USED
+#else
+    #error "Emios_0_CH_0 channel cannot be used by Pwm. Channel locked by another driver!"
+#endif
+
+/**
+* @brief        Macros used to enable ISR for eMIOS channel
+*
+*/
 
 /**
 * @brief        Macro to indicate that PWM driver can support call IP layer directly or must be using HLD (Autosar mode).

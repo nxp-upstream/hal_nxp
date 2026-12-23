@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_PHY_CTRL_EX.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_PHY_CTRL_EX
  *
  * This file contains register definitions and macros for easy access to their
@@ -227,6 +227,16 @@ typedef struct PHY_CTRL_EX_Struct {
 #define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_REF_CLKDET_EN_SHIFT (0U)
 #define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_REF_CLKDET_EN_WIDTH (1U)
 #define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_REF_CLKDET_EN(x) (((uint16_t)(((uint16_t)(x)) << PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_REF_CLKDET_EN_SHIFT)) & PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_REF_CLKDET_EN_MASK)
+
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_MASK (0x100U)
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_SHIFT (8U)
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_WIDTH (1U)
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD(x) (((uint16_t)(((uint16_t)(x)) << PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_SHIFT)) & PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_MASK)
+
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_EN_MASK (0x200U)
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_EN_SHIFT (9U)
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_EN_WIDTH (1U)
+#define PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_EN(x) (((uint16_t)(((uint16_t)(x)) << PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_EN_SHIFT)) & PHY_CTRL_EX_GLOBAL_CTRL_EX_5_PHY_RST_N_OVRD_EN_MASK)
 /*! @} */
 
 /*! @name MPLLA_CTRL_EX_0 - MPLLA extra control register */

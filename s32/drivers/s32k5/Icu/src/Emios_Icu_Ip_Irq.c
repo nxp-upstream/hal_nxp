@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -38,8 +38,8 @@ extern "C"{
 #define EMIOS_ICU_IP_IRQ_AR_RELEASE_MAJOR_VERSION_C        4
 #define EMIOS_ICU_IP_IRQ_AR_RELEASE_MINOR_VERSION_C        9
 #define EMIOS_ICU_IP_IRQ_AR_RELEASE_REVISION_VERSION_C     0
-#define EMIOS_ICU_IP_IRQ_SW_MAJOR_VERSION_C                0
-#define EMIOS_ICU_IP_IRQ_SW_MINOR_VERSION_C                8
+#define EMIOS_ICU_IP_IRQ_SW_MAJOR_VERSION_C                1
+#define EMIOS_ICU_IP_IRQ_SW_MINOR_VERSION_C                0
 #define EMIOS_ICU_IP_IRQ_SW_PATCH_VERSION_C                0
 
 /*==================================================================================================
@@ -192,20 +192,6 @@ static inline void Emios_Icu_Ip_ClearStatusFlags(const uint8 instance,
 
 #if (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)
 /**
-* @brief      Icu driver function that checks the overflow flag
-* @details    This function returns clock mode of channel
-*
-* @param[in]  instance  - eMIOS module index
-* @param[in]  hwChannel - hardware channel eMIOS
-*
-* @return     uint32
-*
-*/
-static inline uint32 Emios_Icu_Ip_GetChannelClockMode(const uint8 instance,
-                                                      const uint8 hwChannel
-                                                     );
-
-/**
 * @brief      This function will save the value of pulse width and period
 *
 * @param[in]  instance  - eMIOS module index
@@ -303,10 +289,11 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithSAICMode(const uint8 instan
 
 #if ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON))
 /**
-* @brief      Icu driver function that handles the masterbus interrupt of eMIOS channel.
+* @brief      Emios_Icu function that handles the masterbus interrupt of eMIOS channel.
 * @details    This function:
 *              - Report overflow to notify if necessary
 *
+* @param[in]  instance  - eMIOS module index
 * @param[in]  hwChannel - eMIOS hardware channel
 *
 */
@@ -319,6 +306,7 @@ static inline eMios_Icu_Ip_BusType Emios_Icu_Ip_ValidateChannelUsedMasterbus(con
 * @brief      Emios_Icu_Ip_GetStatusFlags
 * @details    Returns the flags set only for the enabled interrupts
 *
+* @param[in]   instance  - eMIOS module index
 * @param[in]   hwChannel - eMIOS Hardware Channel
 *
 * @return      uint32 - Flags set for enabled interrupts
@@ -329,10 +317,23 @@ static inline uint32 Emios_Icu_Ip_GetStatusFlags(const uint8 instance,
 
 #if ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON))
 /**
-* @brief      Icu driver function that handles the masterbus interrupt of eMIOS channel.
+* @brief      Emios_Icu function that handles the overflow callback for HLD and IPL of eMIOS channel.
 * @details    This function:
 *              - Report overflow to notify if necessary
 *
+* @param[in]  instance  - eMIOS module index
+* @param[in]  hwChannel - eMIOS hardware channel
+*/
+static inline void Emios_Icu_Ip_ProcessReportOverFlow(const uint8 instance,
+                                                      const uint8 hwChannel
+                                                      );
+
+/**
+* @brief      Emios_Icu function that handles the masterbus interrupt of eMIOS channel.
+* @details    This function:
+*              - Report overflow to notify if necessary
+*
+* @param[in]  instance  - eMIOS module index
 * @param[in]  hwChannel - eMIOS hardware channel
 */
 static inline void Emios_Icu_Ip_ProcessMasterBusInterrupt(const uint8 instance,
@@ -342,10 +343,11 @@ static inline void Emios_Icu_Ip_ProcessMasterBusInterrupt(const uint8 instance,
 
 #if (STD_ON == EMIOS_ICU_IP_TIMESTAMP_API )
 /**
- * @brief      Icu driver function that handles the timestamp measurement type interrupt.
+ * @brief      Emios_Icu function that handles the timestamp measurement type interrupt.
  * @details    This service is  called when an  interrupt is recognized  as a Timestamp
  *             Measurement type.
  *
+ * @param[in]  instance  - eMIOS module index
  * @param[in]  hwChannel - The index of ICU channel for current configuration structure
  * @param[in]  bOverflow        Parameter that indicates the source of report is an overflow
  * @implements Emios_Icu_Ip_TimestampHandler_Activity
@@ -393,16 +395,6 @@ static inline void Emios_Icu_Ip_ClearStatusFlags(const uint8 instance,
 }
 
 #if (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)
-static inline uint32 Emios_Icu_Ip_GetChannelClockMode(const uint8 instance,
-                                                      const uint8 hwChannel
-                                                     )
-{
-    /*return the value of mode selection*/
-    return (s_emiosBase[instance]->CH.UC[hwChannel].C & eMIOS_C_MODE_MASK);
-}
-#endif /* EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON */
-
-#if (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)
 static inline void Emios_Icu_Ip_SignalMeasurementStore(uint8  instance,
                                                        uint8  hwChannel,
                                                        eMios_Icu_ValueType activePulseWidth,
@@ -410,15 +402,16 @@ static inline void Emios_Icu_Ip_SignalMeasurementStore(uint8  instance,
                                                        boolean bOverflow
                                                       )
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     /* Saving measurement data into state variable for later usage */
-    eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aActivePulseWidth = activePulseWidth;
-    eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aPeriod = period;
+    eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aActivePulseWidth = activePulseWidth;
+    eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aPeriod = period;
 
 
     /* Calling HLD logical channel status changer */
-    if(NULL_PTR != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback)
+    if(NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback)
     {
-        eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, (1U << 1), TRUE);
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, (1U << 1), TRUE);
     }
 
     /* Calling HLD for reporting wakeup and overflow */
@@ -435,44 +428,24 @@ static inline uint32 Emios_Icu_Ip_ReadBusDiverseCounterBus(const uint8 instance,
 
     if (EMIOS_ICU_IP_CHANNEL_7 >= hwChannel)
     {
-        /* eMIOS Counter Bus_B Channel (EMIOS_ICU_IP_CHANNEL_0) is in Modulous counter buffer or
-        Modulous counter mode */
-        if (EMIOS_ICU_IP_MCB_INT_CLOCK_U32 == Emios_Icu_Ip_GetChannelClockMode(instance, EMIOS_ICU_IP_CHANNEL_0))
-        {
-            u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_0);
-        }
-        else
-        {
-            u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegB(instance, EMIOS_ICU_IP_CHANNEL_0);
-        }
+        /* eMIOS Counter Bus_B Channel (EMIOS_ICU_IP_CHANNEL_0) is in Modulous counter buffer or Modulous counter mode */
+        u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_0);
+
     }
     /* eMIOS Channel configured is using Counter Bus_C */
     else if (EMIOS_ICU_IP_CHANNEL_15 >= hwChannel)
     {
-        /* eMIOS Counter Bus_C Channel (EMIOS_ICU_IP_CHANNEL_8) is in Modulous counter buffer or
-         Modulous counter mode */
-        if (EMIOS_ICU_IP_MCB_INT_CLOCK_U32 == Emios_Icu_Ip_GetChannelClockMode(instance, EMIOS_ICU_IP_CHANNEL_8))
-        {
-            u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_8);
-        }
-        else
-        {
-            u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegB(instance, EMIOS_ICU_IP_CHANNEL_8);
-        }
+        /* eMIOS Counter Bus_C Channel (EMIOS_ICU_IP_CHANNEL_8) is in Modulous counter buffer or Modulous counter mode */
+        u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_8);
+
+
     }
     /* eMIOS Channel configured is using Counter Bus_D */
     else if (EMIOS_ICU_IP_CHANNEL_23 >= hwChannel )
     {
-        /* eMIOS Counter Bus_D Channel (EMIOS_ICU_IP_CHANNEL_16) is in Modulous counter buffer or
-         Modulous counter mode */
-        if (EMIOS_ICU_IP_MCB_INT_CLOCK_U32 == Emios_Icu_Ip_GetChannelClockMode(instance, EMIOS_ICU_IP_CHANNEL_16))
-        {
-            u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_16);
-        }
-        else
-        {
-            u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegB(instance, EMIOS_ICU_IP_CHANNEL_16);
-        }
+        /* eMIOS Counter Bus_D Channel (EMIOS_ICU_IP_CHANNEL_16) is in Modulous counter buffer or Modulous counter mode */
+         u32Period= (uint32)Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_16);
+
     }
 
     else
@@ -487,11 +460,11 @@ static inline uint32 Emios_Icu_Ip_ReadCounterBus(const uint8 instance,
                                                  const uint8 hwChannel
                                                 )
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     uint32 u32Period = (uint32)0u;
-    uint32 u32BusChannelClockMode = (uint32)0u;
 
     /* Get eMiosBus of hardware channel */
-    eMios_Icu_Ip_BusType u32ChannelEmiosBus = eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].BusSelected;
+    eMios_Icu_Ip_BusType u32ChannelEmiosBus = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].BusSelected;
 
     switch (u32ChannelEmiosBus)
     {
@@ -509,33 +482,13 @@ static inline uint32 Emios_Icu_Ip_ReadCounterBus(const uint8 instance,
 
         case EMIOS_ICU_BUS_A:
         {
-            /* Get clock mode */
-            u32BusChannelClockMode = Emios_Icu_Ip_GetChannelClockMode(instance, EMIOS_ICU_IP_CHANNEL_23);
-
-            if(EMIOS_ICU_IP_MCB_INT_CLOCK_U32 == u32BusChannelClockMode)
-            {
-                u32Period  = (uint32) Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_23);
-            }
-            else
-            {
-                u32Period  = (uint32) Emios_Icu_Ip_GetCaptureRegB(instance, EMIOS_ICU_IP_CHANNEL_23);
-            }
+            u32Period  = (uint32) Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_23);
         }
         break;
 
         case EMIOS_ICU_BUS_F:
         {
-            /* Get clock mode of bus F */
-            u32BusChannelClockMode = Emios_Icu_Ip_GetChannelClockMode(instance, EMIOS_ICU_IP_CHANNEL_22);
-
-            if(EMIOS_ICU_IP_MCB_INT_CLOCK_U32 == u32BusChannelClockMode)
-            {
-                u32Period  = (uint32) Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_22);
-            }
-            else
-            {
-                u32Period  = (uint32) Emios_Icu_Ip_GetCaptureRegB(instance, EMIOS_ICU_IP_CHANNEL_22);
-            }
+            u32Period  = (uint32) Emios_Icu_Ip_GetCaptureRegA(instance, EMIOS_ICU_IP_CHANNEL_22);
         }
         break;
 
@@ -557,11 +510,12 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithIPWMMode(const uint8 instan
                                                               boolean bOverflow
                                                              )
 {
-    uint8 u8ChIndex = eMios_Icu_Ip_u8IndexInChState[instance][hwChannel];
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
+    uint8 u8ChIndex = eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel];
     eMios_Icu_ValueType activePulseWidth;
     eMios_Icu_ValueType IcuPeriod;
     eMios_Icu_ValueType Bus_Period;
-    eMios_Icu_Ip_MeasType nMeasurement_property = eMios_Icu_Ip_axChState[u8ChIndex].measurement;
+    eMios_Icu_Ip_MeasType nMeasurement_property = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].measurement;
 
     eMios_Icu_ValueType IcuTempA = (eMios_Icu_ValueType)Emios_Icu_Ip_GetCaptureRegA(instance, hwChannel);
     eMios_Icu_ValueType IcuTempB = (eMios_Icu_ValueType)Emios_Icu_Ip_GetCaptureRegB(instance, hwChannel);
@@ -585,27 +539,27 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithIPWMMode(const uint8 instan
     else
     {
         /* Check if a complete signal was acquired */
-        if (EMIOS_ICU_MEASUREMENT_PENDING == eMios_Icu_Ip_aeInt_Counter[u8ChIndex])
+        if (EMIOS_ICU_MEASUREMENT_PENDING == eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex])
         {
             /* Mark that the complete signal was acquired */
-            eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_DUTY;
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_DUTY;
             /* Report event and possible overflow to HLD or IPL user overflow notification */
             Emios_Icu_Ip_ReportOverflow (instance, hwChannel, bOverflow);
         }
         else
         {
             /* Compute Period of the signal */
-            if (IcuTempB > eMios_Icu_Ip_auTimeStart[u8ChIndex])
+            if (IcuTempB > eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex])
             {
-                IcuPeriod = IcuTempB - eMios_Icu_Ip_auTimeStart[u8ChIndex];
+                IcuPeriod = IcuTempB - eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex];
             }
             else     /*Counter overflow Case */
             {
                 Bus_Period = (eMios_Icu_ValueType)Emios_Icu_Ip_ReadCounterBus(instance, hwChannel);
                 IcuPeriod = (eMios_Icu_ValueType)\
-                (IcuTempB + ((uint32)Bus_Period - eMios_Icu_Ip_auTimeStart[u8ChIndex]) + 1U);
+                (IcuTempB + ((uint32)Bus_Period - eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex]) + 1U);
             }
-            activePulseWidth = eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex];
+            activePulseWidth = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex];
 
             if (EMIOS_ICU_DUTY_CYCLE == nMeasurement_property)
             {
@@ -624,14 +578,14 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithIPWMMode(const uint8 instan
 
     if (IcuTempA > IcuTempB)
     {
-        eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] = (eMios_Icu_ValueType)(IcuTempA - IcuTempB);
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] = (eMios_Icu_ValueType)(IcuTempA - IcuTempB);
     }
     else /*Counter overflow Case */
     {
         Bus_Period = (eMios_Icu_ValueType)Emios_Icu_Ip_ReadCounterBus(instance, hwChannel);
-        eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] = (eMios_Icu_ValueType)(IcuTempA + ((uint32)Bus_Period - IcuTempB) + 1U);
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] = (eMios_Icu_ValueType)(IcuTempA + ((uint32)Bus_Period - IcuTempB) + 1U);
     }
-    eMios_Icu_Ip_auTimeStart[u8ChIndex] = (eMios_Icu_ValueType)IcuTempB;
+    eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex] = (eMios_Icu_ValueType)IcuTempB;
 }
 #endif /* EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON */
 
@@ -667,29 +621,30 @@ static inline void Emios_Icu_Ip_GetDuCyAndPeriodWithSAICMode(const uint8 instanc
                                                              boolean bOverflow
                                                             )
 {
-    uint8 u8ChIndex = eMios_Icu_Ip_u8IndexInChState[instance][hwChannel];
-    eMios_Icu_Ip_MeasType nMeasurement_property = eMios_Icu_Ip_axChState[u8ChIndex].measurement;
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
+    uint8 u8ChIndex = eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel];
+    eMios_Icu_Ip_MeasType nMeasurement_property = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].measurement;
     eMios_Icu_ValueType IcuPeriod;
     eMios_Icu_ValueType activePulseWidth;
 
     /* DUTYCYCLE or PERIOD measurement */
-    if (EMIOS_ICU_MEASUREMENT_DUTY == eMios_Icu_Ip_aeInt_Counter[u8ChIndex])
+    if (EMIOS_ICU_MEASUREMENT_DUTY == eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex])
     {
-        eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] = Pulse_Width;
-        eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_PERIOD;
-        if(eMios_Icu_Ip_axChState[u8ChIndex].callback != NULL_PTR)
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] = Pulse_Width;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_PERIOD;
+        if(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].callback != NULL_PTR)
         {
-            eMios_Icu_Ip_axChState[u8ChIndex].callback(eMios_Icu_Ip_axChState[u8ChIndex].callbackParam, bOverflow);
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].callback(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].callbackParam, bOverflow);
         }
     }
     else
     {
-        /* eMios_Icu_Ip_aeInt_Counter is for period */
-        IcuPeriod = eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] + Pulse_Width;
-        activePulseWidth = eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex];
+        /* eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter is for period */
+        IcuPeriod = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex] + Pulse_Width;
+        activePulseWidth = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auCapturedActivePulseWidth[u8ChIndex];
 
         /* set to Duty to find active pulse width next time */
-        eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_DUTY;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_DUTY;
         if (EMIOS_ICU_DUTY_CYCLE == nMeasurement_property)
         {
             Emios_Icu_Ip_SignalMeasurementStore(instance, hwChannel, activePulseWidth, IcuPeriod, bOverflow);
@@ -710,25 +665,26 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithSAICMode(const uint8 instan
                                                               boolean bOverflow
                                                              )
 {
-    uint8 u8ChIndex = eMios_Icu_Ip_u8IndexInChState[instance][hwChannel];
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
+    uint8 u8ChIndex = eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel];
     eMios_Icu_ValueType activePulseWidth;
     eMios_Icu_ValueType Bus_Period;
-    eMios_Icu_Ip_MeasType nMeasurement_property = eMios_Icu_Ip_axChState[u8ChIndex].measurement;
+    eMios_Icu_Ip_MeasType nMeasurement_property = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].measurement;
     eMios_Icu_ValueType IcuTempA = (eMios_Icu_ValueType)Emios_Icu_Ip_GetCaptureRegA(instance, hwChannel);
     eMios_Icu_ValueType Previous_Value;
     eMios_Icu_ValueType Pulse_Width;
 
     Emios_Icu_Ip_SetActivation (instance, hwChannel, EMIOS_OPPOSITE_EDGES);
 
-    if (EMIOS_ICU_MEASUREMENT_PENDING == eMios_Icu_Ip_aeInt_Counter[u8ChIndex])
+    if (EMIOS_ICU_MEASUREMENT_PENDING == eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex])
     {
         /* store the first value */
-        eMios_Icu_Ip_auTimeStart[u8ChIndex] = IcuTempA;
-        eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_DUTY;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex] = IcuTempA;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_DUTY;
     }
     else
     {
-        Previous_Value = eMios_Icu_Ip_auTimeStart[u8ChIndex];
+        Previous_Value = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex];
         /* if first value is greater than the second value */
         if (IcuTempA < Previous_Value)
         {
@@ -747,7 +703,7 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithSAICMode(const uint8 instan
         {
             activePulseWidth = Pulse_Width;
             /* clear to measure next LOW/HIGH pulse */
-            eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_PENDING;
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_aeInt_Counter[u8ChIndex] = EMIOS_ICU_MEASUREMENT_PENDING;
             Emios_Icu_Ip_SignalMeasurementStore(instance, hwChannel, activePulseWidth, (eMios_Icu_ValueType)0U, bOverflow);
         }
         /* Duty Cycle */
@@ -757,7 +713,7 @@ static inline void Emios_Icu_Ip_SignalMeasurementWithSAICMode(const uint8 instan
             Emios_Icu_Ip_GetDuCyAndPeriodWithSAICMode(instance, hwChannel, Pulse_Width, bOverflow);
 
             /* store for next time */
-            eMios_Icu_Ip_auTimeStart[u8ChIndex] = IcuTempA;
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auTimeStart[u8ChIndex] = IcuTempA;
         }
     }
 }
@@ -769,12 +725,13 @@ static inline eMios_Icu_Ip_BusType Emios_Icu_Ip_ValidateChannelUsedMasterbus(con
                                                                              const uint8 hwChannel
                                                                             )
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     eMios_Icu_Ip_BusType busResult = (eMios_Icu_Ip_BusType)EMIOS_ICU_BUS_INTERNAL_COUNTER;
 
     /*change bus if it is not the mode of no measurement*/
-    if (EMIOS_ICU_MODE_NO_MEASUREMENT != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].channelMode)
+    if (EMIOS_ICU_MODE_NO_MEASUREMENT != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].channelMode)
     {
-        busResult = (eMios_Icu_Ip_BusType)eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].BusSelected;
+        busResult = (eMios_Icu_Ip_BusType)eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].BusSelected;
     }
     return busResult;
 }
@@ -787,41 +744,45 @@ static void Emios_Icu_Ip_TimestampHandler(uint8        instance,
                                           boolean      bOverflow
                                          )
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     Emios_Icu_Ip_ReportOverflow(instance, hwChannel, bOverflow);
 
-    eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBuffer[eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex] = bufferPtr[0U];
-    eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex++;
-
-    if (eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex >= eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize)
+    if (NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBuffer)
     {
-        if(EMIOS_ICU_CIRCULAR_BUFFER == eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].timestampBufferType)
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBuffer[eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex] = bufferPtr[0U];
+    }
+
+    eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex++;
+
+    if (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex >= eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize)
+    {
+        if(EMIOS_ICU_CIRCULAR_BUFFER == eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].timestampBufferType)
         {
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex = 0U;
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex = 0U;
         }
         else
         {
             Emios_Icu_Ip_StopTimestamp(instance, hwChannel);
-            if (NULL_PTR != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback)
+            if (NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback)
             {
-                eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, (1U << 3), FALSE);
+                eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].logicChStateCallback(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, (1U << 3), FALSE);
             }
 
         }
     }
 
-    if (0U != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
+    if (0U != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
     {
-        eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount++;
-        if (eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount >= eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount++;
+        if (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount >= eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
         {
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount = 0U;
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount = 0U;
 
             /* Call User Notification Function for IPL and HLD */
-            if ((NULL_PTR != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification) && \
-                ((boolean)TRUE == eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].notificationEnable)
-               )
+            if ((NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification) && \
+                (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].notificationEnable))
             {
-                eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification();
+                eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification();
             }
         }
     }
@@ -829,18 +790,52 @@ static void Emios_Icu_Ip_TimestampHandler(uint8        instance,
 #endif  /* EMIOS_ICU_IP_TIMESTAMP_API */
 
 #if ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON))
+static inline void Emios_Icu_Ip_ProcessReportOverFlow(const uint8 instance,
+                                                      const uint8 hwChannel
+                                                      )
+{
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
+
+    eMios_Icu_Ip_ModeType nMeasMode = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].channelMode;
+
+    if((EMIOS_ICU_MODE_TIMESTAMP == nMeasMode) || (EMIOS_ICU_MODE_SIGNAL_MEASUREMENT == nMeasMode))
+    {
+        Emios_Icu_Ip_ReportOverflow(instance, hwChannel, TRUE);
+    }
+    else if(EMIOS_ICU_MODE_SIGNAL_EDGE_DETECT == nMeasMode)
+    {
+        /* Calling HLD Report wakeup and overflow for the logical channel */
+        if(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackOverflow != NULL_PTR)
+        {
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackOverflow(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, TRUE);
+        }
+        else
+        {
+            /* Calling User Overflow Notification for the IPL channel */
+            if (NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosOverflowNotification)
+            {
+                eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosOverflowNotification();
+            }
+        }
+    }
+    else
+    {
+        /* Do Nothing. */
+    }
+}
+
 static inline void Emios_Icu_Ip_ProcessMasterBusInterrupt(const uint8 instance,
                                                           const uint8 hwChannel
                                                          )
 {
     uint8 nCounter;
     boolean bOverflowUsingMasterbus = FALSE;
-    eMios_Icu_Ip_ModeType nMeasMode;
     eMios_Icu_Ip_BusType BusSelected;
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
 
     for(nCounter=0U; nCounter < EMIOS_ICU_IP_NUM_OF_CHANNELS; nCounter++)
     {
-        if (eMios_Icu_Ip_u8IndexInChState[instance][nCounter] < EMIOS_ICU_IP_NUM_OF_CHANNELS_USED)
+        if (eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][nCounter] < EMIOS_ICU_IP_NUM_OF_CHANNELS_USED)
         {
             bOverflowUsingMasterbus = FALSE;
             BusSelected = Emios_Icu_Ip_ValidateChannelUsedMasterbus(instance, nCounter);
@@ -848,11 +843,7 @@ static inline void Emios_Icu_Ip_ProcessMasterBusInterrupt(const uint8 instance,
             {
                 case EMIOS_ICU_BUS_DIVERSE:
                 {
-                    if
-                    (
-                        ((hwChannel % ((uint8)8U)) == 0U) && \
-                        (nCounter <= (hwChannel + ((uint8)7U))) && (nCounter >= (hwChannel + ((uint8)1U)))
-                    )
+                    if((nCounter <= (hwChannel + ((uint8)7U))) && (nCounter >= (hwChannel + ((uint8)1U))))
                     {
                         bOverflowUsingMasterbus = TRUE;
                     }
@@ -882,11 +873,7 @@ static inline void Emios_Icu_Ip_ProcessMasterBusInterrupt(const uint8 instance,
             }
             if(TRUE == bOverflowUsingMasterbus)
             {
-                nMeasMode = eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][nCounter]].channelMode;
-                if((EMIOS_ICU_MODE_TIMESTAMP == nMeasMode) || (EMIOS_ICU_MODE_SIGNAL_MEASUREMENT == nMeasMode) || (EMIOS_ICU_MODE_SIGNAL_EDGE_DETECT == nMeasMode))
-                {
-                    Emios_Icu_Ip_ReportOverflow(instance, nCounter, TRUE);
-                }
+                Emios_Icu_Ip_ProcessReportOverFlow(instance, nCounter);
             }
         }
     }
@@ -904,35 +891,37 @@ static inline uint32 Emios_Icu_Ip_GetStatusFlags(const uint8 instance,
 
 static inline void Emios_Icu_Ip_ReportEvents(uint8 instance, uint8 hwChannel, boolean bOverflow)
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     /* Calling HLD Report Events for the logical channel */
-    if(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback != NULL_PTR)
+    if(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback != NULL_PTR)
     {
-        eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, bOverflow);
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, bOverflow);
     }
     else
     {
         /* Calling Notification for the IPL channel */
-        if ((NULL_PTR != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification) && \
-           ((boolean)TRUE == eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].notificationEnable))
+        if ((NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification) && \
+           (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].notificationEnable))
         {
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification();
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification();
         }
     }
 }
 
 static inline void Emios_Icu_Ip_ReportOverflow(uint8 instance, uint8 hwChannel, boolean bOverflow)
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     /* Calling HLD Report wakeup and overflow for the logical channel */
-    if(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback != NULL_PTR)
+    if(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback != NULL_PTR)
     {
-        eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, bOverflow);
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callback(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].callbackParam, bOverflow);
     }
     else
     {
         /* Calling User Overflow Notification for the IPL channel */
-        if ((NULL_PTR != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosOverflowNotification) && bOverflow)
+        if ((NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosOverflowNotification) && bOverflow)
         {
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosOverflowNotification();
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosOverflowNotification();
         }
     }
 }
@@ -949,14 +938,15 @@ void Emios_Icu_Ip_SignalMeasurementHandler(const uint8 instance,
                                           )
 {
     eMios_Icu_Ip_UCModeType eMios_OperationMode;
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
 
 #if (STD_ON == EMIOS_ICU_IP_DEV_ERROR_DETECT)
     DevAssert(instance < EMIOS_ICU_IP_INSTANCE_COUNT);
     DevAssert(hwChannel < EMIOS_ICU_IP_NUM_OF_CHANNELS);
-    DevAssert(eMios_Icu_Ip_u8IndexInChState[instance][hwChannel] < EMIOS_ICU_IP_NUM_OF_CHANNELS_USED);
+    DevAssert(eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel] < EMIOS_ICU_IP_NUM_OF_CHANNELS_USED);
 #endif
 
-    eMios_OperationMode = eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].operationMode;
+    eMios_OperationMode = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].operationMode;
     switch(eMios_OperationMode)
     {
         case EMIOS_ICU_IPWM :
@@ -991,16 +981,14 @@ void Emios_Icu_Ip_IrqHandler(uint8 instance, uint8 channel)
 {
     eMios_Icu_Ip_ModeType nMeasMode;
     uint32      u32RegCSR;
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
 
 #if (STD_ON == EMIOS_ICU_IP_DEV_ERROR_DETECT)
     DevAssert(instance < EMIOS_ICU_IP_INSTANCE_COUNT);
     DevAssert(channel < EMIOS_ICU_IP_NUM_OF_CHANNELS);
 #endif
 
-    uint8 u8ChIndex = eMios_Icu_Ip_u8IndexInChState[instance][channel];
-#if ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON))
-    uint32 u32RegCCR = s_emiosBase[instance]->CH.UC[channel].C;
-#endif
+    uint8 u8ChIndex = eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][channel];
     boolean     bOverflow    = FALSE;
     boolean     bEnableInter = FALSE;
 
@@ -1009,7 +997,7 @@ void Emios_Icu_Ip_IrqHandler(uint8 instance, uint8 channel)
         /* Read UC Status Register */
         u32RegCSR = Emios_Icu_Ip_GetStatusFlags(instance, channel);
 
-        if (TRUE != eMios_Icu_Ip_axChState[u8ChIndex].channelsInitState)
+        if (TRUE != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].channelsInitState)
         {
             /* If the driver is not initialized, clear the interrupt status flag only for the enabled interrupts and return immediately. */
             if (eMIOS_C_FEN_MASK == (s_emiosBase[instance]->CH.UC[channel].C & eMIOS_C_FEN_MASK))
@@ -1034,12 +1022,12 @@ void Emios_Icu_Ip_IrqHandler(uint8 instance, uint8 channel)
         /* MCL common ISR checks for spurios interrupts already */
         if(u8ChIndex < (uint8)EMIOS_ICU_IP_NUM_OF_CHANNELS_USED)
         {
-            if((EMIOS_ICU_MODE_NO_MEASUREMENT != eMios_Icu_Ip_axChState[u8ChIndex].channelMode) && bEnableInter)
+            if(bEnableInter)
             {
 #if (EMIOS_ICU_IP_OVERFLOW_NOTIFICATION_API == STD_OFF)
                 bOverflow = ((eMIOS_S_OVFL_MASK == (u32RegCSR & eMIOS_S_OVFL_MASK)) ? TRUE : FALSE);
 #endif
-                nMeasMode = eMios_Icu_Ip_axChState[u8ChIndex].channelMode;
+                nMeasMode = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[u8ChIndex].channelMode;
                 switch (nMeasMode)
                 {
                     case EMIOS_ICU_MODE_SIGNAL_EDGE_DETECT:
@@ -1051,10 +1039,10 @@ void Emios_Icu_Ip_IrqHandler(uint8 instance, uint8 channel)
                     case EMIOS_ICU_MODE_TIMESTAMP:
                     {
                         /* Copy the Counter value in the Timestamp Buffer. */
-                        eMios_Icu_Ip_auBufferPtr[u8ChIndex] = (eMios_Icu_ValueType)(s_emiosBase[instance]->CH.UC[channel].A);
+                        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auBufferPtr[u8ChIndex] = (eMios_Icu_ValueType)(s_emiosBase[instance]->CH.UC[channel].A);
 
                         /* Call timestamp handler. */
-                        Emios_Icu_Ip_TimestampHandler(instance, channel, &eMios_Icu_Ip_auBufferPtr[u8ChIndex], bOverflow);
+                        Emios_Icu_Ip_TimestampHandler(instance, channel, &eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_auBufferPtr[u8ChIndex], bOverflow);
                     }
                     break;
 #endif /* EMIOS_ICU_IP_TIMESTAMP_API == STD_ON */
@@ -1090,13 +1078,7 @@ void Emios_Icu_Ip_IrqHandler(uint8 instance, uint8 channel)
 #if ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON))
         else if ((uint8)EMIOS_ICU_IP_MASTERBUS_CHANNEL_USED == u8ChIndex)
         {
-            if(((0U == (channel & (uint8)EMIOS_ICU_IP_CB_DIVERSE)) || \
-                (EMIOS_ICU_IP_CHANNEL_22 == channel) || \
-                (EMIOS_ICU_IP_CHANNEL_23 == channel)) \
-               && (EMIOS_ICU_IP_MCB_INT_CLOCK_U32 == (u32RegCCR & eMIOS_C_MODE_MASK)))
-            {
-                Emios_Icu_Ip_ProcessMasterBusInterrupt(instance, channel);
-            }
+            Emios_Icu_Ip_ProcessMasterBusInterrupt(instance, channel);
         }
 #endif
         else
@@ -1112,48 +1094,53 @@ void Emios_Icu_Ip_TimestampDmaProcessing(uint8 instance, uint8 hwChannel)
 {
     uint32 crtIterCount;
     uint16 noOfBufferElemToFill = 0U;
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
 
     Dma_Ip_LogicChannelTransferListType Dma_IpChUpdateDestAddress[1U];
     Dma_Ip_LogicChannelTransferListType Dma_IpChUpdateIterCount[2U];
 
-    Dma_Ip_GetLogicChannelParam(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_GET_BEGIN_ITER_COUNT, &crtIterCount);
+    Dma_Ip_GetLogicChannelParam(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_GET_BEGIN_ITER_COUNT, &crtIterCount);
 
-    eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex += (uint16)crtIterCount;
-    noOfBufferElemToFill = eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize - eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex;
+    eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex += (uint16)crtIterCount;
+    noOfBufferElemToFill = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize - eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex;
 
     /* Handling notification*/
-    if (0U != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
+    if (0U != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
     {
-        eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount += (uint16)crtIterCount;
-        if  (eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount == eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount += (uint16)crtIterCount;
+        if  (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount == eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
         {
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount = 0U;
-            /* Call User Notification Function and/or Wakeup Function */
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification();
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount = 0U;
+            /* Call the user notification function if it is valid. */
+            if ((NULL_PTR != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification) && \
+               (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].notificationEnable))
+            {
+                eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMiosChannelNotification();
+            }
         }
     }
 
     if (0U == noOfBufferElemToFill)
     {
-        if ((uint8) EMIOS_ICU_CIRCULAR_BUFFER ==  eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].timestampBufferType)
+        if ((uint8) EMIOS_ICU_CIRCULAR_BUFFER ==  eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].timestampBufferType)
         {
-            eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex = 0U;
-            if ((eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify < eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize) &&
-            (0U != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify))
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferIndex = 0U;
+            if ((eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify < eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize) &&
+            (0U != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify))
             {
                 Dma_IpChUpdateDestAddress[0U].Param = DMA_IP_CH_SET_DESTINATION_ADDRESS;
-                Dma_IpChUpdateDestAddress[0U].Value = (uint32)eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBuffer;
-                Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateDestAddress, 1U);
+                Dma_IpChUpdateDestAddress[0U].Value = (uint32)eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBuffer;
+                Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateDestAddress, 1U);
             }
 
-            if ((eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize > (eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify - eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount)) &&
-                (0U != eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify))
+            if ((eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferSize > (eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify - eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount)) &&
+                (0U != eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify))
             {
                 Dma_IpChUpdateIterCount[0U].Param = DMA_IP_CH_SET_MAJORLOOP_COUNT;
-                Dma_IpChUpdateIterCount[0U].Value = (uint32)eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify - (uint32)eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount;
+                Dma_IpChUpdateIterCount[0U].Value = (uint32)eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify - (uint32)eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aNotifyCount;
                 Dma_IpChUpdateIterCount[1U].Param = DMA_IP_CH_SET_DESTINATION_SIGNED_LAST_ADDR_ADJ;
                 Dma_IpChUpdateIterCount[1U].Value = (uint32)0U;
-                Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 2U);
+                Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 2U);
             }
         }
         else /* if linear buffer stop the timestamp*/
@@ -1163,17 +1150,17 @@ void Emios_Icu_Ip_TimestampDmaProcessing(uint8 instance, uint8 hwChannel)
     }
     else
     {
-        if (crtIterCount < eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
+        if (crtIterCount < eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
         {
             Dma_IpChUpdateIterCount[0U].Param = DMA_IP_CH_SET_MAJORLOOP_COUNT;
-            Dma_IpChUpdateIterCount[0U].Value = eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify;
-            Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 1U);
+            Dma_IpChUpdateIterCount[0U].Value = eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify;
+            Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 1U);
         }
-        if (noOfBufferElemToFill < eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
+        if (noOfBufferElemToFill < eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].eMios_Icu_Ip_aBufferNotify)
         {
             Dma_IpChUpdateIterCount[0U].Param = DMA_IP_CH_SET_MAJORLOOP_COUNT;
             Dma_IpChUpdateIterCount[0U].Value = noOfBufferElemToFill;
-            Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 1U);
+            Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 1U);
         }
     }
 }
@@ -1183,6 +1170,7 @@ void Emios_Icu_Ip_TimestampDmaProcessing(uint8 instance, uint8 hwChannel)
 /*   @implements  Emios_Icu_Ip_TimestampDmaProcessing */
 void Emios_Icu_Ip_SignalMeasurementDmaProcessing(uint8 instance, uint8 hwChannel)
 {
+    uint32 u32PartitionId = Emios_Icu_Ip_GetUserID();
     uint8 u8index;
     uint32 BufferValue1;
     uint32 BufferValue2;
@@ -1193,17 +1181,17 @@ void Emios_Icu_Ip_SignalMeasurementDmaProcessing(uint8 instance, uint8 hwChannel
     uint32 Emios_Icu_Ip_aActivePulseWidth;
     uint32 Emios_Icu_Ip_aPeriod;
 
-    Dma_Ip_SetLogicChannelCommand(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_CLEAR_HARDWARE_REQUEST);
+    Dma_Ip_SetLogicChannelCommand(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_CLEAR_HARDWARE_REQUEST);
 
-    if ((uint32)1 == Emios_Icu_Ip_aIsSecondInterrupt[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]])
+    if ((uint32)1 == eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aIsSecondInterrupt[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]])
     {
-        BufferValue1 = Emios_Icu_Ip_aFirstEdgeTimeStamp[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]];
-        BufferValue2 = Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
-        BufferValue3 = Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][1] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
+        BufferValue1 = eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aFirstEdgeTimeStamp[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]];
+        BufferValue2 = eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
+        BufferValue3 = eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][1] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
         Dma_IpChUpdateDestAddress[0U].Param = DMA_IP_CH_SET_DESTINATION_ADDRESS;
-        Dma_IpChUpdateDestAddress[0U].Value = (uint32)&Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0];
-        Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateDestAddress, 1U);
-        Dma_Ip_SetLogicChannelCommand(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_SET_HARDWARE_REQUEST);
+        Dma_IpChUpdateDestAddress[0U].Value = (uint32)&eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0];
+        Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateDestAddress, 1U);
+        Dma_Ip_SetLogicChannelCommand(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_SET_HARDWARE_REQUEST);
 
         /* Store the aPeriod value */
 
@@ -1227,27 +1215,27 @@ void Emios_Icu_Ip_SignalMeasurementDmaProcessing(uint8 instance, uint8 hwChannel
         }
         Emios_Icu_Ip_SetPWandPeriod(instance, hwChannel, Emios_Icu_Ip_aActivePulseWidth, Emios_Icu_Ip_aPeriod);
 
-        Emios_Icu_Ip_aFirstEdgeTimeStamp[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]] = Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][1] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aFirstEdgeTimeStamp[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]] = eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][1] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
     }
     else
     {
-        Emios_Icu_Ip_aIsSecondInterrupt[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]] = (uint16)1;
-        Emios_Icu_Ip_aFirstEdgeTimeStamp[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]] = Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aIsSecondInterrupt[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]] = (uint16)1;
+        eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aFirstEdgeTimeStamp[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]] = eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0] & EMIOS_ICU_IP_SHADOW_REGISTER_MAX_MASK;
         Dma_IpChUpdateDestAddress[0U].Param = DMA_IP_CH_SET_DESTINATION_ADDRESS;
-        Dma_IpChUpdateDestAddress[0U].Value = (uint32)&Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0];
-        Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateDestAddress, 1U);
+        Dma_IpChUpdateDestAddress[0U].Value = (uint32)&eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][0];
+        Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateDestAddress, 1U);
         Dma_IpChUpdateIterCount[0U].Param = DMA_IP_CH_SET_MAJORLOOP_COUNT;
         Dma_IpChUpdateIterCount[0U].Value = (uint16)EMIOS_ICU_IP_DMA_MAJORLOOP_COUNT;
-        Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 1U);
-        Dma_Ip_SetLogicChannelCommand(eMios_Icu_Ip_axChState[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_SET_HARDWARE_REQUEST);
+        Dma_Ip_SetLogicChannelTransferList(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, Dma_IpChUpdateIterCount, 1U);
+        Dma_Ip_SetLogicChannelCommand(eMios_Icu_Ip_apGlobalState[u32PartitionId]->eMios_Icu_Ip_axChState[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]].dmaChannel, DMA_IP_CH_SET_HARDWARE_REQUEST);
         for(u8index = 0U; u8index < EMIOS_ICU_IP_DMA_MAJORLOOP_COUNT; u8index++)
         {
-            Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][u8index] = (uint16)0;
+            eMios_Icu_Ip_apGlobalState[u32PartitionId]->Emios_Icu_Ip_aDmaBuffer[eMios_Icu_Ip_apChannelIndex[u32PartitionId]->eMios_Icu_Ip_u8IndexInChState[instance][hwChannel]][u8index] = (uint16)0;
         }
         Emios_Icu_Ip_SetActivation(instance, hwChannel, EMIOS_ICU_BOTH_EDGES);
     }
 }
-#endif
+#endif /* STD_ON == EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA_IPL */
 
 #define ICU_STOP_SEC_CODE
 #include "Icu_MemMap.h"

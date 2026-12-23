@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -23,6 +23,9 @@ extern "C"{
 ==================================================================================================*/
 #include "OsIf.h"
 #include "Adc_Sar_Ip_Irq.h"
+#if (STD_ON == ADC_SAR_IP_BCTU_IP_PRESENT)
+#include "Bctu_Ip_Irq.h"
+#endif
 
 /*==================================================================================================
 *                              SOURCE FILE VERSION INFORMATION
@@ -31,8 +34,8 @@ extern "C"{
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION_IRQ_C       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION_IRQ_C       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION_IRQ_C    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION_IRQ_C               0
-#define ADC_SAR_IP_SW_MINOR_VERSION_IRQ_C               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION_IRQ_C               1
+#define ADC_SAR_IP_SW_MINOR_VERSION_IRQ_C               0
 #define ADC_SAR_IP_SW_PATCH_VERSION_IRQ_C               0
 
 /*==================================================================================================
@@ -85,6 +88,10 @@ ISR(Adc_Sar_0_Isr)
 {
     /* Call IRQ handler with the correct instance */
     Adc_Sar_Ip_IRQHandler(0UL);
+
+#if ((STD_ON == ADC_SAR_IP_BCTU_IP_PRESENT) && (BCTU_INSTANCE_COUNT > 0U))
+    Bctu_Ip_IRQHandler(0UL);
+#endif
 }
 #endif /* (ADC_SAR_IP_INSTANCE_COUNT >= 1U) */
 #if (ADC_SAR_IP_INSTANCE_COUNT >= 2U)
@@ -92,6 +99,10 @@ ISR(Adc_Sar_1_Isr)
 {
     /* Call IRQ handler with the correct instance */
     Adc_Sar_Ip_IRQHandler(1UL);
+
+#if ((STD_ON == ADC_SAR_IP_BCTU_IP_PRESENT) && (BCTU_INSTANCE_COUNT > 1U))
+    Bctu_Ip_IRQHandler(1UL);
+#endif
 }
 #endif /* (ADC_SAR_IP_INSTANCE_COUNT >= 2U) */
 #if (ADC_SAR_IP_INSTANCE_COUNT >= 3U)
@@ -99,6 +110,10 @@ ISR(Adc_Sar_2_Isr)
 {
     /* Call IRQ handler with the correct instance */
     Adc_Sar_Ip_IRQHandler(2UL);
+
+#if ((STD_ON == ADC_SAR_IP_BCTU_IP_PRESENT) && (BCTU_INSTANCE_COUNT > 2U))
+    Bctu_Ip_IRQHandler(2UL);
+#endif
 }
 #endif /* (ADC_SAR_IP_INSTANCE_COUNT >= 3U) */
 

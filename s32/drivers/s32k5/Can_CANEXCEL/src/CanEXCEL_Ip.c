@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -15,42 +15,55 @@
 #include "CanEXCEL_Ip_HwAccess.h"
 #include "SchM_Can_43_CANEXCEL.h"
 
-#define MAX_CAN_FD_FRAME_SIZE                   (uint8)(64u)
-
-#define CAN_43_CANEXCEL_START_SEC_VAR_INIT_UNSPECIFIED
-#include "Can_43_CANEXCEL_MemMap.h"
-
-
-static CANXL_SIC_Type * SIC_PTR[] = IP_CANXL_SIC_BASE_PTRS;
-static CANXL_MRU_Type * MRU_PTR[] = IP_CANXL_MRU_BASE_PTRS;
-static CANXL_GRP_CONTROL_Type * GRP_PTR[] = IP_CANXL_GRP_CONTROL_BASE_PTRS;
-static CANXL_DSC_CONTROL_Type * DESC_CTR_PTR[] = IP_CANXL_DSC_CONTROL_BASE_PTRS;
-static CANXL_MSG_DESCRIPTORS_Type * MSGD_PTR[] = IP_CANXL_MSG_DESCRIPTORS_BASE_PTRS;
-static CANXL_RXFIFO_CONTROL_Type * RXF_CNT_PTR[] = IP_CANXL_RXFIFO_CONTROL_BASE_PTRS;
-static CANXL_RXFIFO_Type * RXFIFO_PTR[] = IP_CANXL_RXFIFO_BASE_PTRS;
-static CANXL_FILTER_BANK_Type * FILTER_PTR[] = IP_CANXL_FILTER_BANK_BASE_PTRS;
-#if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
-static CAN_TBS_Type * TBS_PTR[] = IP_CANXL_TBS_BASE_PTRS;
+#if (CANXL_MULTIPARTITION_ENABLED == STD_ON)
+    /* @violates @ref Can_43_CANEXCEL_c_REF_3 MISRA 2012 Advisory Rule 4.9 */
+    #define CanXL_GetUserId()       ((uint32)OsIf_GetUserId())
+#else
+    /* @violates @ref Can_43_CANEXCEL_c_REF_3 MISRA 2012 Advisory Rule 4.9 */
+    #define CanXL_GetUserId()       ((uint32)0UL)
 #endif
 
-#define CAN_43_CANEXCEL_STOP_SEC_VAR_INIT_UNSPECIFIED
+
+#define MAX_CAN_FD_FRAME_SIZE                   (64u)
+
+#define CAN_43_CANEXCEL_START_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Can_43_CANEXCEL_MemMap.h"
 
-#define CAN_43_CANEXCEL_START_SEC_VAR_CLEARED_UNSPECIFIED
+
+static CANXL_SIC_Type * const SIC_PTR[] = IP_CANXL_SIC_BASE_PTRS;
+static CANXL_MRU_Type * const MRU_PTR[] = IP_CANXL_MRU_BASE_PTRS;
+static CANXL_GRP_CONTROL_Type * const GRP_PTR[] = IP_CANXL_GRP_CONTROL_BASE_PTRS;
+static CANXL_DSC_CONTROL_Type * const DESC_CTR_PTR[] = IP_CANXL_DSC_CONTROL_BASE_PTRS;
+static CANXL_MSG_DESCRIPTORS_Type * const MSGD_PTR[] = IP_CANXL_MSG_DESCRIPTORS_BASE_PTRS;
+static CANXL_RXFIFO_CONTROL_Type * const RXF_CNT_PTR[] = IP_CANXL_RXFIFO_CONTROL_BASE_PTRS;
+static CANXL_RXFIFO_Type * const RXFIFO_PTR[] = IP_CANXL_RXFIFO_BASE_PTRS;
+static CANXL_FILTER_BANK_Type * const FILTER_PTR[] = IP_CANXL_FILTER_BANK_BASE_PTRS;
+#if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
+static CAN_TBS_Type * const TBS_PTR[] = IP_CANXL_TBS_BASE_PTRS;
+#endif
+
+#define CAN_43_CANEXCEL_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Can_43_CANEXCEL_MemMap.h"
 
-static CANEXCEL_StructType CANEXCEL;
+#define CAN_43_CANEXCEL_START_SEC_CONST_UNSPECIFIED
+#include "Can_43_CANEXCEL_MemMap.h"
 
-/* Pointer to runtime state structure.*/
-static Canexcel_Ip_StateType * Canexcel_Ip_apxState[CANXL_SIC_INSTANCE_COUNT];
+#if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
+static CANEXCEL_StructType CANEXCEL = {SIC_PTR, MRU_PTR, GRP_PTR, DESC_CTR_PTR, MSGD_PTR, RXF_CNT_PTR, RXFIFO_PTR, FILTER_PTR, TBS_PTR};
+#else
+static CANEXCEL_StructType CANEXCEL = {SIC_PTR, MRU_PTR, GRP_PTR, DESC_CTR_PTR, MSGD_PTR, RXF_CNT_PTR, RXFIFO_PTR, FILTER_PTR};
+#endif
 
-#define CAN_43_CANEXCEL_STOP_SEC_VAR_CLEARED_UNSPECIFIED
+
+#define CAN_43_CANEXCEL_STOP_SEC_CONST_UNSPECIFIED
 #include "Can_43_CANEXCEL_MemMap.h"
 
 #define CAN_43_CANEXCEL_START_SEC_CODE
 #include "Can_43_CANEXCEL_MemMap.h"
 
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 static void Canexcel_Ip_MainFunction(uint8 instance, uint8 mb_idx);
+#endif
 
 static Canexcel_Ip_StatusType Canexcel_GetControllerMRU(uint8 instance, uint32 * pValue, uint8 command);
 
@@ -58,8 +71,23 @@ static void Canexcel_Ip_ConfInit(uint8 instance, const Canexcel_Ip_ConfigType * 
 
 static void Canexcel_ProcessErrIRQ(uint8 instance,const Canexcel_Ip_StateType * state, uint32 bcanXlStatus, uint32 sysStatus);
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 static uint8 Canexcel_Ip_GetNumOfRxFifoBuffAvailable(uint8 u8Instance);
+#endif
 
+static void Canexcel_Ip_SetRxFilters(uint8 instance, uint8 descNo, const Canexcel_Ip_RxMdConfigType * info);
+
+#if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
+static void  Canexcel_ConfigTimeStamp(uint8 instance, const Canexcel_Ip_TimeStampConf_Type * time_stamp);
+#endif
+
+static void Canexcel_SetupTxFdMsg(uint32 id, const Canexcel_Ip_TxDataInfoType * info, uint32 * TxMsg);
+
+static Canexcel_Ip_StatusType Canexcel_SetupRxDescriptor(uint8 instance, uint8 descNo, uint32 rxPtrList);
+
+static boolean Canexcel_IsDescStateValid(uint8 instance, uint8 descN);
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  *  @brief     Get the number of RX FIFO buffers with completed tranfser
  *  @details   This function returns the total number of buffers completed transfer.
@@ -72,7 +100,8 @@ static uint8 Canexcel_Ip_GetNumOfRxFifoBuffAvailable(uint8 u8Instance);
 /* implements Canexcel_Ip_GetNumOfRxFifoBuffAvailable_Activity */
 static uint8 Canexcel_Ip_GetNumOfRxFifoBuffAvailable(uint8 u8Instance)
 {
-    const Canexcel_Ip_RXFIFOhandleType * pRxFifoState = &Canexcel_Ip_apxState[u8Instance]->rxFifo;
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_RXFIFOhandleType * pRxFifoState = &Canexcel_Ip_apxState[u32PartitionId][u8Instance]->rxFifo;
     uint8 u8NumPtr = 0U;
     uint8 u8QueueDepth = (uint8)((CANEXCEL.RXF_CNT[u8Instance]->RXFC & CANXL_RXFIFO_CONTROL_RXFC_RXFD_MASK) + 1u);
     uint8 u8CurrentHwIdx = 0U;
@@ -100,6 +129,7 @@ static uint8 Canexcel_Ip_GetNumOfRxFifoBuffAvailable(uint8 u8Instance)
 
     return u8NumPtr;
 }
+#endif
 
 
  /*!
@@ -220,6 +250,7 @@ static inline void CanXL_SetTDCOffsetXL(CANXL_SIC_Type * base, boolean TDCEnable
     base->BTDCC |= (CANXL_SIC_BTDCC_XTDCEN(TDCEnable ? 1UL : 0UL) | CANXL_SIC_BTDCC_XTDMDIS(TDCMEnable ? 1UL : 0UL) | CANXL_SIC_BTDCC_XTDCOFF(Offset));
     SchM_Exit_Can_43_CANEXCEL_CAN_EXCLUSIVE_AREA_11();
 }
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_GetControllerMRU
@@ -235,8 +266,8 @@ static Canexcel_Ip_StatusType Canexcel_GetControllerMRU(uint8 instance, uint32 *
     uint32 timeStart = 0U;
     uint32 timeElapsed = 0U;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(pValue != NULL_PTR));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(pValue != NULL_PTR));
 #endif
     CanXL_MruEnable(base);
     /* Check the is available MRU Mailbox */
@@ -275,6 +306,8 @@ static Canexcel_Ip_StatusType Canexcel_GetControllerMRU(uint8 instance, uint32 *
     CanXL_MruDisable(base);
     return status;
 }
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_MainFunction
@@ -284,9 +317,15 @@ static Canexcel_Ip_StatusType Canexcel_GetControllerMRU(uint8 instance, uint32 *
  *END**************************************************************************/
 static void Canexcel_Ip_MainFunction(uint8 instance, uint8 mb_idx)
 {
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     uint32 flag_reg;
-    uint8 total_mb = (uint8)((((CANEXCEL.SIC[instance]->SYSMCFG & CANXL_SIC_SYSMCFG_MAXTXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXTXMB_SHIFT) + ((CANEXCEL.SIC[instance]->SYSMCFG & CANXL_SIC_SYSMCFG_MAXRXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXRXMB_SHIFT)));
+    uint32 sysmcfg = CANEXCEL.SIC[instance]->SYSMCFG;
+
+    uint8 total_mb = (uint8)(((sysmcfg & CANXL_SIC_SYSMCFG_MAXTXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXTXMB_SHIFT) +
+                             ((sysmcfg & CANXL_SIC_SYSMCFG_MAXRXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXRXMB_SHIFT)
+                            );
+
 
     /* Check if instance initialized */
     if ((NULL_PTR != state) && (mb_idx <= total_mb))
@@ -333,6 +372,8 @@ static void Canexcel_Ip_MainFunction(uint8 instance, uint8 mb_idx)
         }
     }
 }
+#endif
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_InitBaudrate
@@ -380,6 +421,7 @@ static void Canexcel_Ip_ConfInit(uint8 instance, const Canexcel_Ip_ConfigType * 
 static void Canexcel_InitRxFIFO(uint8 instance, const Canexcel_Ip_ConfigType * Config)
 {
     uint16 dlcValue = 0u;
+    uint32 u32PartitionId = CanXL_GetUserId();
 
     CANEXCEL.RXF_CNT[instance]->RXFC = CANXL_RXFIFO_CONTROL_RXFC_RXFD((uint32)Config->pRxFifoConfig.Rx_Fifo_Depth-1U)|CANXL_RXFIFO_CONTROL_RXFC_RXFWTM((uint32)Config->pRxFifoConfig.Rx_Fifo_Watermark - 1U);
 
@@ -387,14 +429,161 @@ static void Canexcel_InitRxFIFO(uint8 instance, const Canexcel_Ip_ConfigType * C
     const uint32 *RxFifoMsgBuff = Config->pRxFifoConfig.MsgBuffersPtr;
     for (uint8 idx = 0u; idx < Config->pRxFifoConfig.Rx_Fifo_Depth; idx++)
     {
-        CANEXCEL.RXFIFO[instance]->RXFMBP[idx] = (uint32)&RxFifoMsgBuff[idx * (CANEXCEL_IP_MAX_SIZEOF_FIFO_OBJ_HEADER + (Config->pRxFifoConfig.Rx_Fifo_Msg_Size / sizeof(uint32)))];
+        CANEXCEL.RXFIFO[instance]->RXFMBP[idx] = (uint32)&RxFifoMsgBuff[idx * (CANEXCEL_IP_MAX_SIZEOF_FIFO_OBJ_HEADER + (Config->pRxFifoConfig.Rx_Fifo_Msg_Size / 4u))];
     }
 
     uint8 aux = (Config->pRxFifoConfig.Rx_Fifo_KeepLast == FALSE) ? 0U : 1U;
     CANEXCEL.RXFIFO[instance]->RXFFCTR = (CANXL_RXFIFO_RXFFCTR_MBSIZE((uint32)dlcValue) | CANXL_RXFIFO_RXFFCTR_KEEPLST((uint32)aux));
     /* Activate RxFifo */
     CANEXCEL.RXF_CNT[instance]->RXFSYSACT = CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK;
-    Canexcel_Ip_apxState[instance]->rxFifo.isPolling = Config->pRxFifoConfig.isPolling;
+    Canexcel_Ip_apxState[u32PartitionId][instance]->rxFifo.isPolling = Config->pRxFifoConfig.isPolling;
+
+}
+
+#if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
+/*FUNCTION**********************************************************************
+ *
+ * Function Name : Canexcel_ConfigTimeStamp
+ * Description   : Setup time base source and time stamp capture time.
+ *
+ *END**************************************************************************/
+static void  Canexcel_ConfigTimeStamp(uint8 instance, const Canexcel_Ip_TimeStampConf_Type * time_stamp)
+{
+        CanXL_SetTimeStampCaputre(CANEXCEL.SIC[instance], time_stamp->capture);
+        /* If ts64bit True will enable the timestamp as 64 bits if false will set to 32 bits */
+        CANEXCEL.SIC[instance]->BCFG2 |= (TRUE == time_stamp->ts64bit) ? CANXL_SIC_BCFG2_TSS(1U) : CANXL_SIC_BCFG2_TSS(0U);
+        CanXL_SetTimeBaseSource(CANEXCEL.TBS[instance], time_stamp->src);
+}
+#endif
+
+/*FUNCTION**********************************************************************
+ *
+ * Function Name : Canexcel_SetupTxFdMsg
+ * Description   : Config the MessageBuffer for Tx with CAN FD Format and the desired parameters from DataInfoType
+ *
+ *END**************************************************************************/
+static void Canexcel_SetupTxFdMsg(uint32 id, const Canexcel_Ip_TxDataInfoType * info, uint32 * TxMsg)
+{
+    uint16 dlcValue = 0U;
+    uint8 fdMsgDataLen = MAX_CAN_FD_FRAME_SIZE;
+    /* Initialize a fixed value for timestamp in order to check if the frame is transmitted successfully or not after CANEXCEL completed transfer(HwPointer is updated):
+     * - timeStampL and timeStampH are remained -> frame was aborted (due to retransmission counter exhaust)
+     * - timeStampL and timeStampH are overwritten to a different value -> Frame Transmitted Successfully
+     */
+    TxMsg[TX_TIMESTAMPL] = CANXL_IP_TX_TIMESTAMPL_INIT_VALUE;
+    TxMsg[TX_TIMESTAMPH] = CANXL_IP_TX_TIMESTAMPH_INIT_VALUE;
+    TxMsg[TX_WORD3] = 0U;
+    TxMsg[TX_WORD2] = 0U;
+    TxMsg[TX_WORD4] = 0U;
+    TxMsg[TX_WORD2] = CANXL_TX_HEADER_MODE_MASK | (((uint32)info->priority << CANXL_TX_HEADER_PRIO_SHIFT) & CANXL_TX_HEADER_PRIO_MASK)
+                       | (((uint32)info->retransmission << CANXL_TX_HEADER_RETR_SHIFT) & CANXL_TX_HEADER_RETR_MASK);
+    if (CANEXCEL_MSG_ID_EXT == info->idType)
+    {
+        TxMsg[TX_WORD3] = CANXL_TX_HEADER_IDE_MASK | (id & CANXL_IP_ID_EXT_MASK);
+    }
+    else
+    {
+        TxMsg[TX_WORD3] = ((id << CANXL_IP_ID_STD_SHIFT) & CANXL_IP_ID_STD_MASK);
+    }
+
+    if(info->dataLength < MAX_CAN_FD_FRAME_SIZE)
+    {
+        fdMsgDataLen = (uint8)info->dataLength;
+    }
+
+    dlcValue = (uint16)CAN_ComputeDLCValue(fdMsgDataLen);
+    if (CANEXCEL_FD_FRAME == info->frame)
+    {
+        if (TRUE == info->enable_brs)
+        {
+            TxMsg[TX_WORD4] = CANXL_TX_HEADER_BRS_MASK | CANXL_TX_HEADER_FDF_MASK | (((uint32)dlcValue << CANXL_TX_HEADER_DLC_SHIFT) & CANXL_TX_HEADER_DLC_MASK);
+        }
+        else
+        {
+            TxMsg[TX_WORD4] = CANXL_TX_HEADER_FDF_MASK | (((uint32)dlcValue << CANXL_TX_HEADER_DLC_SHIFT) & CANXL_TX_HEADER_DLC_MASK);
+        }
+    }
+    else
+    {
+        TxMsg[TX_WORD4] = (((uint32)dlcValue << CANXL_TX_HEADER_DLC_SHIFT) & CANXL_TX_HEADER_DLC_MASK);
+    }
+}
+
+/*FUNCTION**********************************************************************
+ *
+ * Function Name : Canexcel_SetupRxDescriptor
+ * Description   : Push the new memory location for the Rx Message Buffer on the desired Descriptor.
+ *
+ *END**************************************************************************/
+static Canexcel_Ip_StatusType Canexcel_SetupRxDescriptor(uint8 instance, uint8 descNo, uint32 rxPtrList)
+{
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType *state = Canexcel_Ip_apxState[u32PartitionId][instance];
+    Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
+
+    /* Check if the descriptor is empty, notfull or inactive */
+    if (CanXL_GetDesciptorState(CANEXCEL.DESC_CTR[instance], descNo) <= CANEXCEL_DESC_STATE_NOTFULL)
+    {
+        uint8 noOfPtrList = (uint8)((CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descNo].DCSTA & CANXL_DSC_CONTROL_DCSTA_SYSPOINTER_MASK) >> CANXL_DSC_CONTROL_DCSTA_SYSPOINTER_SHIFT);
+
+        if (noOfPtrList >= (CanXL_GetMDQueueDepth(CANEXCEL.GRP[instance], descNo) + 1U))
+        {
+            /* Roll Over */
+            noOfPtrList = 0U;
+        }
+        /* The buffer must be processed in MainFunction/ISR before using it */
+        if (FALSE == state->msgDescListPtr[descNo].isPending[noOfPtrList])
+        {
+            state->msgDescListPtr[descNo].isPending[noOfPtrList] = TRUE;
+            state->msgDescListPtr[descNo].list[noOfPtrList] = rxPtrList;
+            CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descNo].DCSYSPUSH = 0U;
+        }
+        else
+        {
+            returnResult = CANEXCEL_STATUS_BUSY;
+        }
+    }
+    else
+    {
+        returnResult = CANEXCEL_STATUS_BUSY;
+    }
+
+    return returnResult;
+}
+
+
+/*FUNCTION**********************************************************************
+ *
+ * Function Name : Canexcel_IsDescStateValid
+ * Description   : Check for valid conditions before setting up a Rx Descriptor
+ *
+ *END**************************************************************************/
+static boolean Canexcel_IsDescStateValid(uint8 instance, uint8 descN)
+{
+    uint8 Active = 0U;
+    boolean bSysLock = FALSE;
+    boolean isDescStateValid = FALSE;
+
+#if (CANEXCEL_IP_FEATURE_HAS_MSGDESC_RXCTRL_MODE == (STD_ON))
+    /* Check if previous was called the ConfigRx API, the MODE bit was cleared and Descriptor was ACTIVE and release system lock  */
+    if (CANXL_MSG_DESCRIPTORS_RXCTRL_MODE_MASK == (CANEXCEL.MSGD[instance]->MSGDSC[descN].CTRL.RXCTRL & CANXL_MSG_DESCRIPTORS_RXCTRL_MODE_MASK))
+    {
+        isDescStateValid = FALSE;
+    }
+    else
+#endif
+    {
+        Active = (uint8)(CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descN].DCACT & CANXL_DSC_CONTROL_DCACT_ACT_MASK);
+        bSysLock = (CANEXCEL_DESCNTSTATUS_LOCKED_SYS == CanXL_GetDescControlStatus(CANEXCEL.DESC_CTR[instance], descN)) ? TRUE : FALSE;
+
+        /* Push without syslock and the descriptor must be activated first, require to call ConfigRx first */
+        if ((1U == Active) && (FALSE == bSysLock))
+        {
+            isDescStateValid = TRUE;
+        }
+    }
+
+    return isDescStateValid;
 }
 
 /*FUNCTION**********************************************************************
@@ -407,13 +596,15 @@ static void Canexcel_InitRxFIFO(uint8 instance, const Canexcel_Ip_ConfigType * C
 boolean Canexcel_Ip_GetStartMode(uint8 instance)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     const CANXL_SIC_Type * base = CANEXCEL.SIC[instance];
     return ((0U == (base->SYSS & CANXL_SIC_SYSS_NTRDY_MASK))? TRUE : FALSE);
 }
 
+
 #if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ConfigTimeStamp
@@ -425,20 +616,19 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTimeStamp(uint8 instance, const Canexce
 {
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_ERROR;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
 
     if (TRUE == CanXL_IsFreezeMode(CANEXCEL.SIC[instance]))
     {
-        CanXL_SetTimeStampCaputre(CANEXCEL.SIC[instance], time_stamp->capture);
-        /* If ts64bit True will enable the timestamp as 64 bits if false will set to 32 bits */
-        CANEXCEL.SIC[instance]->BCFG2 |= (TRUE == time_stamp->ts64bit) ? CANXL_SIC_BCFG2_TSS(1U) : CANXL_SIC_BCFG2_TSS(0U);
         returnResult = CANEXCEL_STATUS_SUCCESS;
-        CanXL_SetTimeBaseSource(CANEXCEL.TBS[instance], time_stamp->src);
+        Canexcel_ConfigTimeStamp(instance, time_stamp);
     }
     return returnResult;
 }
 #endif
+#endif
+
 
 
 
@@ -453,7 +643,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTimeStamp(uint8 instance, const Canexce
 Canexcel_Ip_StatusType Canexcel_Ip_SetStopMode(uint8 instance)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     CANXL_SIC_Type * base = CANEXCEL.SIC[instance];
     Canexcel_Ip_StatusType status;
@@ -511,28 +701,17 @@ static Canexcel_Ip_StatusType Canexcel_ResetController(uint8 instance)
  *
  *END**************************************************************************/
  /* implements Canexcel_Ip_Init_Activity */
-Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_ConfigType * Config, Canexcel_Ip_StateType * pState)
+Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_ConfigType * Config, Canexcel_Ip_StateType * const pState)
 {
-
-  CANEXCEL.SIC = SIC_PTR;
-  CANEXCEL.MRU = MRU_PTR;
-  CANEXCEL.GRP = GRP_PTR;
-  CANEXCEL.DESC_CTR = DESC_CTR_PTR;
-  CANEXCEL.MSGD = MSGD_PTR;
-  CANEXCEL.RXFIFO = RXFIFO_PTR;
-  CANEXCEL.RXF_CNT = RXF_CNT_PTR;
-  CANEXCEL.FILTER = FILTER_PTR;
-#if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
-  CANEXCEL.TBS = TBS_PTR;
-#endif
   Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(Config != NULL_PTR));
-    DevAssert((boolean volatile)(pState != NULL_PTR));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Config != NULL_PTR));
+    DevAssert((boolean)(pState != NULL_PTR));
 #endif
   uint8 u8MdCnt = 0U;
   uint8 u8MbCnt = 0U;
+  uint32 u32PartitionId = CanXL_GetUserId();
 
   pState->msgDescListPtr = Config->allocatedMsgDescList;
 
@@ -554,7 +733,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_Config
       returnResult = CanXL_ConfigCtrlOptions(CANEXCEL.SIC[instance], Config->ctrlOptions);
       if (CANEXCEL_STATUS_SUCCESS == returnResult)
       {
-        Canexcel_Ip_apxState[instance] = pState;
+        Canexcel_Ip_apxState[u32PartitionId][instance] = pState;
         for (u8MdCnt = 0U; u8MdCnt<Config->tx_mbdesc; u8MdCnt++)
         {
             /* Better to be moved at init because requires Freeze mode */
@@ -572,29 +751,123 @@ Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_Config
         }
         CanXL_ResetImaskBuff(CANEXCEL.GRP[instance]);
         /* Clear Callbacks in case of autovariables garbage */
-        Canexcel_Ip_apxState[instance]->callback = Config->Callback;
-        Canexcel_Ip_apxState[instance]->callbackParam = NULL_PTR;
-        Canexcel_Ip_apxState[instance]->error_callback = Config->ErrorCallback;
-        Canexcel_Ip_apxState[instance]->errorCallbackParam = NULL_PTR;
-        Canexcel_Ip_apxState[instance]->isIntActive = FALSE;
+        Canexcel_Ip_apxState[u32PartitionId][instance]->callback = Config->Callback;
+        Canexcel_Ip_apxState[u32PartitionId][instance]->callbackParam = NULL_PTR;
+        Canexcel_Ip_apxState[u32PartitionId][instance]->error_callback = Config->ErrorCallback;
+        Canexcel_Ip_apxState[u32PartitionId][instance]->errorCallbackParam = NULL_PTR;
+        Canexcel_Ip_apxState[u32PartitionId][instance]->isIntActive = FALSE;
         /* Clear all pending flags */
         for (u8MdCnt = 0U; u8MdCnt < (Config->rx_mbdesc + Config->tx_mbdesc); u8MdCnt++)
         {
-            Canexcel_Ip_apxState[instance]->msgDescListPtr[u8MdCnt].lastHwIdex = 0U;
-            Canexcel_Ip_apxState[instance]->msgDescListPtr[u8MdCnt].noPointers = 0U;
-            Canexcel_Ip_apxState[instance]->msgDescListPtr[u8MdCnt].currBufferIdx = 0U;
+            Canexcel_Ip_apxState[u32PartitionId][instance]->msgDescListPtr[u8MdCnt].lastHwIdex = 0U;
+            Canexcel_Ip_apxState[u32PartitionId][instance]->msgDescListPtr[u8MdCnt].noPointers = 0U;
+            Canexcel_Ip_apxState[u32PartitionId][instance]->msgDescListPtr[u8MdCnt].currBufferIdx = 0U;
             for (u8MbCnt = 0U; u8MbCnt < 16U; u8MbCnt++)
             {
-                Canexcel_Ip_apxState[instance]->msgDescListPtr[u8MdCnt].isPending[u8MbCnt] = FALSE;
+                Canexcel_Ip_apxState[u32PartitionId][instance]->msgDescListPtr[u8MdCnt].isPending[u8MbCnt] = FALSE;
             }
         }
         #if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
-        returnResult = Canexcel_Ip_ConfigTimeStamp(instance, &Config->TimestampConfig);
+        Canexcel_ConfigTimeStamp(instance, &Config->TimestampConfig);
         #endif
       }
   }
   return returnResult;
 }
+
+static void Canexcel_Ip_SetRxFilters(uint8 instance, uint8 descNo, const Canexcel_Ip_RxMdConfigType * info)
+{
+    uint16 dlcValue = 0U;
+    uint8 stdFRameMbSize = MAX_CAN_FD_FRAME_SIZE;
+    uint8 RTRRRSMask = (TRUE == info->RTRRRSMask) ? 1U : 0U;
+    uint8 IDEMask = (TRUE == info->IDEMask) ? 1U : 0U;
+    uint8 MskRNG = (CANEXCEL_IP_RX_FIFO_MASK_FILTER == info->IdFilterType) ? 0U : 1U;
+    uint8 RTRRRS = (TRUE == info->RTRRRS) ? 1U : 0U;
+    uint32 RXCTRLTemp = 0U;
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
+
+    if (info->frame == CANEXCEL_XL_FRAME)
+    {
+        state->msgDescListPtr[descNo].isXLFrame = TRUE;
+        RXCTRLTemp = CANXL_MSG_DESCRIPTORS_RXCTRL_RXXLFRM_MASK;
+        dlcValue = info->MbSize - (uint16)1U;
+        if (info->idType == CANEXCEL_MSG_ID_EXT)
+        {
+#if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
+            /* CanXL frame type supports only STD ID frame types */
+            DevAssert((boolean)(FALSE));
+#endif
+        }
+        else
+        {
+#if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
+            /* Must provide XlParamsFilterPtr when configuring CANEXCEL_XL_FRAME */
+            DevAssert((boolean)(NULL_PTR != info->XlParamsFilterPtr));
+#endif
+            CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG1.MDFLT1XL = CANXL_MSG_DESCRIPTORS_MDFLT1XL_SECMSK((TRUE == info->XlParamsFilterPtr->SecMask) ? 1U : 0U) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_RRSMSK(RTRRRSMask) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_IDEMSK(IDEMask) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_MSKRNG(MskRNG) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_IDSTDa_L(info->IdL) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_FBSEL(info->XlParamsFilterPtr->FilterBankSel) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_ACCPT_ADDR(info->XlParamsFilterPtr->AccptAddrPos) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_ACCPT_SDU(info->XlParamsFilterPtr->AccptSduPos) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT1XL_ACCPT_VCAN(info->XlParamsFilterPtr->AccptVcanPos);
+
+            CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG2.MDFLT2XL = CANXL_MSG_DESCRIPTORS_MDFLT2XL_SEC((TRUE == info->XlParamsFilterPtr->Sec) ? 1U : 0U) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT2XL_RRS(RTRRRS) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT2XL_IDSTDa_H(info->IdH) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT2XL_RJCT_ADDR(info->XlParamsFilterPtr->RejAddrPos) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT2XL_RJCT_SDU(info->XlParamsFilterPtr->RejSduPos) |
+                                                                    CANXL_MSG_DESCRIPTORS_MDFLT2XL_RJCT_VCAN(info->XlParamsFilterPtr->RejVcanPos);
+
+            RXCTRLTemp |= CANXL_MSG_DESCRIPTORS_RXCTRL_ADDRROA((TRUE == info->XlParamsFilterPtr->AddrRoa) ? 1U : 0U);
+            RXCTRLTemp |= CANXL_MSG_DESCRIPTORS_RXCTRL_SDUROA((TRUE == info->XlParamsFilterPtr->SduRoa) ? 1U : 0U);
+            RXCTRLTemp |= CANXL_MSG_DESCRIPTORS_RXCTRL_VCANROA((TRUE == info->XlParamsFilterPtr->VcanRoa) ? 1U : 0U);
+        }
+    }
+    else
+    {
+        state->msgDescListPtr[descNo].isXLFrame = FALSE;
+
+        if (CANEXCEL_FD_FRAME == info->frame)
+        {
+            RXCTRLTemp = CANXL_MSG_DESCRIPTORS_RXCTRL_RXFDFRM_MASK;
+        }
+#if (CANEXCEL_IP_FEATURE_HAS_MSGDESC_RXCTRL_FDMODSEL == STD_ON)
+        else if (CANEXCEL_CLASIC_FD_FRAME == info->frame)
+        {
+            RXCTRLTemp = CANXL_MSG_DESCRIPTORS_RXCTRL_FDMODSEL_MASK;
+        }
+#endif
+        else
+        {
+            /* CANEXCEL_CLASIC_FRAME, nothing to do, RXCTRLTemp = 0 */
+        }
+
+        if(info->MbSize < MAX_CAN_FD_FRAME_SIZE)
+        {
+            stdFRameMbSize = (uint8)(info->MbSize);
+        }
+
+        dlcValue = (uint16)CAN_ComputeDLCValue(stdFRameMbSize);
+
+        CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG1.MDFLT1FD = CANXL_MSG_DESCRIPTORS_MDFLT1FD_RTRMSK(RTRRRSMask) |
+                                                                CANXL_MSG_DESCRIPTORS_MDFLT1FD_IDEMSK(IDEMask) |
+                                                                CANXL_MSG_DESCRIPTORS_MDFLT1FD_MSKRNG(MskRNG) |
+                                                                ((CANEXCEL_MSG_ID_EXT == info->idType) ? info->IdL : CANXL_MSG_DESCRIPTORS_MDFLT1FD_IDSTDa_L(info->IdL));
+
+        CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG2.MDFLT2FD = CANXL_MSG_DESCRIPTORS_MDFLT2FD_RTR(RTRRRS) |
+                                                                ((CANEXCEL_MSG_ID_EXT == info->idType) ? (info->IdH | CANXL_MSG_DESCRIPTORS_MDFLT2FD_IDE_MASK) : CANXL_MSG_DESCRIPTORS_MDFLT2FD_IDSTDa_H(info->IdH));
+    }
+
+    SchM_Enter_Can_43_CANEXCEL_CAN_EXCLUSIVE_AREA_03();
+    CANEXCEL.MSGD[instance]->MSGDSC[descNo].CTRL.RXCTRL = RXCTRLTemp | CANXL_MSG_DESCRIPTORS_RXCTRL_MBSIZE(dlcValue);
+    SchM_Exit_Can_43_CANEXCEL_CAN_EXCLUSIVE_AREA_03();
+}
+
+
 
 /*FUNCTION**********************************************************************
  *
@@ -606,21 +879,14 @@ Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_Config
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigRx(uint8 instance, uint8 descNo, const Canexcel_Ip_RxMdConfigType * info)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(descNo < CANXL_DSC_CONTROL_DSCMBCTRLAR_COUNT));
-    DevAssert((boolean volatile)(NULL_PTR != info));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(descNo < CANXL_DSC_CONTROL_DSCMBCTRLAR_COUNT));
+    DevAssert((boolean)(NULL_PTR != info));
 #endif
-    uint16 dlcValue = 0U;
     uint32 timeStart = 0U;
     uint32 uS2Ticks = 0U;
     uint32 timeElapsed = 0U;
-    uint8 RTRRRSMask = (TRUE == info->RTRRRSMask) ? 1U : 0U;
-    uint8 IDEMask = (TRUE == info->IDEMask) ? 1U : 0U;
-    uint8 MskRNG = (CANEXCEL_IP_RX_FIFO_MASK_FILTER == info->IdFilterType) ? 0U : 1U;
-    uint8 RTRRRS = (TRUE == info->RTRRRS) ? 1U : 0U;
-    uint32 RXCTRLTemp = 0U;
 
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
 
     /* TODO: consider to remove this check */
@@ -663,79 +929,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRx(uint8 instance, uint8 descNo, const 
 
     if (CANEXCEL_STATUS_SUCCESS == returnResult)
     {
-        if (info->frame == CANEXCEL_XL_FRAME)
-        {
-            state->msgDescListPtr[descNo].isXLFrame = TRUE;
-            RXCTRLTemp = CANXL_MSG_DESCRIPTORS_RXCTRL_RXXLFRM_MASK;
-            dlcValue = info->MbSize - (uint16)1U;
-            if (info->idType == CANEXCEL_MSG_ID_EXT)
-            {
-#if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-                /* CanXL frame type supports only STD ID frame types */
-                DevAssert((boolean volatile)(FALSE));
-#endif
-            }
-            else
-            {
-#if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-                /* Must provide XlParamsFilterPtr when configuring CANEXCEL_XL_FRAME */
-                DevAssert((boolean volatile)(NULL_PTR != info->XlParamsFilterPtr));
-#endif
-                CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG1.MDFLT1XL = CANXL_MSG_DESCRIPTORS_MDFLT1XL_SECMSK((TRUE == info->XlParamsFilterPtr->SecMask) ? 1U : 0U) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_RRSMSK(RTRRRSMask) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_IDEMSK(IDEMask) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_MSKRNG(MskRNG) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_IDSTDa_L(info->IdL) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_FBSEL(info->XlParamsFilterPtr->FilterBankSel) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_ACCPT_ADDR(info->XlParamsFilterPtr->AccptAddrPos) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_ACCPT_SDU(info->XlParamsFilterPtr->AccptSduPos) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT1XL_ACCPT_VCAN(info->XlParamsFilterPtr->AccptVcanPos);
-
-                CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG2.MDFLT2XL = CANXL_MSG_DESCRIPTORS_MDFLT2XL_SEC((TRUE == info->XlParamsFilterPtr->Sec) ? 1U : 0U) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT2XL_RRS(RTRRRS) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT2XL_IDSTDa_H(info->IdH) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT2XL_RJCT_ADDR(info->XlParamsFilterPtr->RejAddrPos) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT2XL_RJCT_SDU(info->XlParamsFilterPtr->RejSduPos) | \
-                                                                            CANXL_MSG_DESCRIPTORS_MDFLT2XL_RJCT_VCAN(info->XlParamsFilterPtr->RejVcanPos);
-
-                RXCTRLTemp |= CANXL_MSG_DESCRIPTORS_RXCTRL_ADDRROA((TRUE == info->XlParamsFilterPtr->AddrRoa) ? 1U : 0U);
-                RXCTRLTemp |= CANXL_MSG_DESCRIPTORS_RXCTRL_SDUROA((TRUE == info->XlParamsFilterPtr->SduRoa) ? 1U : 0U);
-                RXCTRLTemp |= CANXL_MSG_DESCRIPTORS_RXCTRL_VCANROA((TRUE == info->XlParamsFilterPtr->VcanRoa) ? 1U : 0U);
-            }
-        }
-        else
-        {
-            state->msgDescListPtr[descNo].isXLFrame = FALSE;
-
-            if (CANEXCEL_FD_FRAME == info->frame)
-            {
-                RXCTRLTemp = CANXL_MSG_DESCRIPTORS_RXCTRL_RXFDFRM_MASK;
-            }
-        #if (CANEXCEL_IP_FEATURE_HAS_MSGDESC_RXCTRL_FDMODSEL == STD_ON)
-            else if (CANEXCEL_CLASIC_FD_FRAME == info->frame)
-            {
-                RXCTRLTemp = CANXL_MSG_DESCRIPTORS_RXCTRL_FDMODSEL_MASK;
-            }
-        #endif
-            else
-            {
-                /* CANEXCEL_CLASIC_FRAME, nothing to do, RXCTRLTemp = 0 */
-            }
-
-            dlcValue = (uint16)CAN_ComputeDLCValue((info->MbSize < MAX_CAN_FD_FRAME_SIZE)?(uint8)(info->MbSize):MAX_CAN_FD_FRAME_SIZE);
-
-            CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG1.MDFLT1FD = CANXL_MSG_DESCRIPTORS_MDFLT1FD_RTRMSK(RTRRRSMask) | \
-                                                                        CANXL_MSG_DESCRIPTORS_MDFLT1FD_IDEMSK(IDEMask) | \
-                                                                        CANXL_MSG_DESCRIPTORS_MDFLT1FD_MSKRNG(MskRNG) | \
-                                                                        ((CANEXCEL_MSG_ID_EXT == info->idType) ? info->IdL : CANXL_MSG_DESCRIPTORS_MDFLT1FD_IDSTDa_L(info->IdL));
-
-            CANEXCEL.MSGD[instance]->MSGDSC[descNo].CFG2.MDFLT2FD = CANXL_MSG_DESCRIPTORS_MDFLT2FD_RTR(RTRRRS) | \
-                                                                        ((CANEXCEL_MSG_ID_EXT == info->idType) ? (info->IdH | CANXL_MSG_DESCRIPTORS_MDFLT2FD_IDE_MASK) : CANXL_MSG_DESCRIPTORS_MDFLT2FD_IDSTDa_H(info->IdH));
-        }
-
-        SchM_Enter_Can_43_CANEXCEL_CAN_EXCLUSIVE_AREA_03();
-        CANEXCEL.MSGD[instance]->MSGDSC[descNo].CTRL.RXCTRL = RXCTRLTemp | CANXL_MSG_DESCRIPTORS_RXCTRL_MBSIZE(dlcValue);
-        SchM_Exit_Can_43_CANEXCEL_CAN_EXCLUSIVE_AREA_03();
+        Canexcel_Ip_SetRxFilters(instance, descNo, info);
 
         /* Activate the Descriptor */
         CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descNo].DCACT = 1U;
@@ -750,7 +944,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRx(uint8 instance, uint8 descNo, const 
     return returnResult;
 }
 
-
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 
 /*FUNCTION**********************************************************************
  *
@@ -787,9 +981,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_RxFifoPop(uint8 instance)
     }
     return returnResult;
 }
+#endif
 
-
-
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_RxDescriptor
@@ -799,60 +993,24 @@ Canexcel_Ip_StatusType Canexcel_Ip_RxFifoPop(uint8 instance)
  /* implements Canexcel_Ip_RxDescriptor_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_RxDescriptor(uint8 instance, uint8 descNo, uint32 rxPtrList)
 {
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
-    uint8 Active = 0U;
-    boolean bSysLock = FALSE;
 
-#if (CANEXCEL_IP_FEATURE_HAS_MSGDESC_RXCTRL_MODE == (STD_ON))
-    /* Check if previous was called the ConfigRx API, the MODE bit was cleared and Descriptor was ACTIVE and release system lock  */
-    if (CANXL_MSG_DESCRIPTORS_RXCTRL_MODE_MASK == (CANEXCEL.MSGD[instance]->MSGDSC[descNo].CTRL.RXCTRL & CANXL_MSG_DESCRIPTORS_RXCTRL_MODE_MASK))
+    /* Push without syslock and the descriptor must be activated first, require to call ConfigRx first */
+    if (Canexcel_IsDescStateValid(instance, descNo) == TRUE)
+    {
+        returnResult = Canexcel_SetupRxDescriptor(instance, descNo, rxPtrList);
+    }
+    else
     {
         returnResult = CANEXCEL_STATUS_ERROR;
     }
-    else
-#endif
-    {
-        Active = (uint8)(CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descNo].DCACT & CANXL_DSC_CONTROL_DCACT_ACT_MASK);
-        bSysLock = (CANEXCEL_DESCNTSTATUS_LOCKED_SYS == CanXL_GetDescControlStatus(CANEXCEL.DESC_CTR[instance], descNo)) ? TRUE : FALSE;
 
-        /* Push without syslock and the descriptor must be activated first, require to call ConfigRx first */
-        if ((1U == Active) && (FALSE == bSysLock))
-        {
-            /* Check if the descriptor is empty, notfull or inactive */
-            if (CanXL_GetDesciptorState(CANEXCEL.DESC_CTR[instance], descNo) <= CANEXCEL_DESC_STATE_NOTFULL)
-            {
-                uint8 noOfPtrList = (uint8)((CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descNo].DCSTA & CANXL_DSC_CONTROL_DCSTA_SYSPOINTER_MASK) >> CANXL_DSC_CONTROL_DCSTA_SYSPOINTER_SHIFT);
-
-                if (noOfPtrList >= (CanXL_GetMDQueueDepth(CANEXCEL.GRP[instance], descNo)+1U))
-                {
-                    /* Roll Over */
-                    noOfPtrList = 0U;
-                }
-                /* The buffer must be processed in MainFunction/ISR before using it */
-                if (FALSE == state->msgDescListPtr[descNo].isPending[noOfPtrList])
-                {
-                    state->msgDescListPtr[descNo].isPending[noOfPtrList] = TRUE;
-                    state->msgDescListPtr[descNo].list[noOfPtrList] = rxPtrList;
-                    CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descNo].DCSYSPUSH = 0U;
-                }
-                else
-                {
-                    returnResult = CANEXCEL_STATUS_BUSY;
-                }
-            }
-            else
-            {
-                returnResult = CANEXCEL_STATUS_BUSY;
-            }
-        }
-        else
-        {
-            returnResult = CANEXCEL_STATUS_ERROR;
-        }
-    }
     return returnResult;
 }
+#endif
+
+
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ReceiveFD
@@ -862,11 +1020,22 @@ Canexcel_Ip_StatusType Canexcel_Ip_RxDescriptor(uint8 instance, uint8 descNo, ui
  /* implements Canexcel_Ip_ReceiveFD_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_ReceiveFD(uint8 instance, uint8 descNo, const uint32 * RxMsg)
 {
-    Canexcel_Ip_StatusType returnResult;
-    returnResult = Canexcel_Ip_RxDescriptor(instance, descNo, (uint32)RxMsg);
+    Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
+
+    /* Push without syslock and the descriptor must be activated first, require to call ConfigRx first */
+    if (Canexcel_IsDescStateValid(instance, descNo) == TRUE)
+    {
+        returnResult = Canexcel_SetupRxDescriptor(instance, descNo, (uint32)RxMsg);
+    }
+    else
+    {
+        returnResult = CANEXCEL_STATUS_ERROR;
+    }
 
     return returnResult;
 }
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ReceiveXL
@@ -876,11 +1045,21 @@ Canexcel_Ip_StatusType Canexcel_Ip_ReceiveFD(uint8 instance, uint8 descNo, const
  /* implements Canexcel_Ip_ReceiveXL_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_ReceiveXL(uint8 instance, uint8 descNo, const uint32 * RxMsg)
 {
-    Canexcel_Ip_StatusType returnResult;
-    returnResult = Canexcel_Ip_RxDescriptor(instance, descNo, (uint32)RxMsg);
+    Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
+
+    /* Push without syslock and the descriptor must be activated first, require to call ConfigRx first */
+    if (Canexcel_IsDescStateValid(instance, descNo) == TRUE)
+    {
+        returnResult = Canexcel_SetupRxDescriptor(instance, descNo, (uint32)RxMsg);
+    }
+    else
+    {
+        returnResult = CANEXCEL_STATUS_ERROR;
+    }
 
     return returnResult;
 }
+#endif
 
 /*FUNCTION**********************************************************************
  *
@@ -891,7 +1070,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_ReceiveXL(uint8 instance, uint8 descNo, const
  /* implements Canexcel_Ip_TxDescriptor_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_TxDescriptor(uint8 instance, uint8 descNo, uint32 txPtrList)
 {
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
 
     /* Ensure that the buffer given was already configured by Canexcel_Ip_ConfigXlTx/Canexcel_Ip_ConfigFdTx before start the transmission */
@@ -943,6 +1123,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_TxDescriptor(uint8 instance, uint8 descNo, ui
     return returnResult;
 }
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ConfigXlTx
@@ -953,14 +1134,14 @@ Canexcel_Ip_StatusType Canexcel_Ip_TxDescriptor(uint8 instance, uint8 descNo, ui
 void Canexcel_Ip_ConfigXlTx(uint32 id,const Canexcel_Ip_TxDataInfoType * info, uint32 * TxMsg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(NULL_PTR != info));
-    DevAssert((boolean volatile)(NULL_PTR != info->XlParamsPtr));
-    DevAssert((boolean volatile)(NULL_PTR != TxMsg));
+    DevAssert((boolean)(NULL_PTR != info));
+    DevAssert((boolean)(NULL_PTR != info->XlParamsPtr));
+    DevAssert((boolean)(NULL_PTR != TxMsg));
     #ifdef ERR_IPV_CANEXCEL_E052084
     /* System must program retransmission counter greater than 0. */
-    DevAssert((boolean volatile)(info->retransmission > 0U));
+    DevAssert((boolean)(info->retransmission > 0U));
     #endif
-    DevAssert((boolean volatile)(CANEXCEL_XL_FRAME == info->frame));
+    DevAssert((boolean)(CANEXCEL_XL_FRAME == info->frame));
 #endif
     /* Initialize a fixed value for timestamp in order to check if the frame is transmitted successfully or not after CANEXCEL completed transfer(HwPointer is updated):
      * - timeStampL and timeStampH are remained -> frame was aborted (due to retransmission counter exhaust)
@@ -985,7 +1166,9 @@ void Canexcel_Ip_ConfigXlTx(uint32 id,const Canexcel_Ip_TxDataInfoType * info, u
     TxMsg[TX_WORD4] |= info->XlParamsPtr->VCID | (((uint32)((TRUE == info->XlParamsPtr->SEC) ? 1U : 0U) << CANXL_TX_HEADER_SEC_SHIFT) & CANXL_TX_HEADER_SEC_MASK);
     TxMsg[TX_XL_AF] = info->XlParamsPtr->AF;
 }
+#endif
 
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ConfigFdTx
@@ -996,52 +1179,18 @@ void Canexcel_Ip_ConfigXlTx(uint32 id,const Canexcel_Ip_TxDataInfoType * info, u
 void Canexcel_Ip_ConfigFdTx(uint32 id, const Canexcel_Ip_TxDataInfoType * info, uint32 * TxMsg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(NULL_PTR != info));
-    DevAssert((boolean volatile)(NULL_PTR != TxMsg));
+    DevAssert((boolean)(NULL_PTR != info));
+    DevAssert((boolean)(NULL_PTR != TxMsg));
     #ifdef ERR_IPV_CANEXCEL_E052084
     /* System must program retransmission counter greater than 0. */
-    DevAssert((boolean volatile)(info->retransmission > 0U));
+    DevAssert((boolean)(info->retransmission > 0U));
     #endif
-    DevAssert((boolean volatile)((CANEXCEL_FD_FRAME == info->frame) || (CANEXCEL_CLASIC_FRAME == info->frame)));
+    DevAssert((boolean)((CANEXCEL_FD_FRAME == info->frame) || (CANEXCEL_CLASIC_FRAME == info->frame)));
 #endif
-    uint16 dlcValue = 0U;
-    /* Initialize a fixed value for timestamp in order to check if the frame is transmitted successfully or not after CANEXCEL completed transfer(HwPointer is updated):
-     * - timeStampL and timeStampH are remained -> frame was aborted (due to retransmission counter exhaust)
-     * - timeStampL and timeStampH are overwritten to a different value -> Frame Transmitted Successfully
-     */
-    TxMsg[TX_TIMESTAMPL] = CANXL_IP_TX_TIMESTAMPL_INIT_VALUE;
-    TxMsg[TX_TIMESTAMPH] = CANXL_IP_TX_TIMESTAMPH_INIT_VALUE;
-    TxMsg[TX_WORD3] = 0U;
-    TxMsg[TX_WORD2] = 0U;
-    TxMsg[TX_WORD4] = 0U;
-    TxMsg[TX_WORD2] = CANXL_TX_HEADER_MODE_MASK | (((uint32)info->priority << CANXL_TX_HEADER_PRIO_SHIFT) & CANXL_TX_HEADER_PRIO_MASK)
-                       | (((uint32)info->retransmission << CANXL_TX_HEADER_RETR_SHIFT) & CANXL_TX_HEADER_RETR_MASK);
-    if (CANEXCEL_MSG_ID_EXT == info->idType)
-    {
-        TxMsg[TX_WORD3] = CANXL_TX_HEADER_IDE_MASK | (id & CANXL_IP_ID_EXT_MASK);
-    }
-    else
-    {
-        TxMsg[TX_WORD3] = ((id << CANXL_IP_ID_STD_SHIFT) & CANXL_IP_ID_STD_MASK);
-    }
-
-    dlcValue = (uint16)CAN_ComputeDLCValue((info->dataLength < MAX_CAN_FD_FRAME_SIZE)?(uint8)(info->dataLength):MAX_CAN_FD_FRAME_SIZE);
-    if (CANEXCEL_FD_FRAME == info->frame)
-    {
-        if (TRUE == info->enable_brs)
-        {
-            TxMsg[TX_WORD4] = CANXL_TX_HEADER_BRS_MASK | CANXL_TX_HEADER_FDF_MASK | (((uint32)dlcValue << CANXL_TX_HEADER_DLC_SHIFT) & CANXL_TX_HEADER_DLC_MASK);
-        }
-        else
-        {
-            TxMsg[TX_WORD4] = CANXL_TX_HEADER_FDF_MASK | (((uint32)dlcValue << CANXL_TX_HEADER_DLC_SHIFT) & CANXL_TX_HEADER_DLC_MASK);
-        }
-    }
-    else
-    {
-        TxMsg[TX_WORD4] = (((uint32)dlcValue << CANXL_TX_HEADER_DLC_SHIFT) & CANXL_TX_HEADER_DLC_MASK);
-    }
+    Canexcel_SetupTxFdMsg(id, info, TxMsg);
 }
+#endif
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_SendFDMsg
@@ -1051,19 +1200,25 @@ void Canexcel_Ip_ConfigFdTx(uint32 id, const Canexcel_Ip_TxDataInfoType * info, 
  /* implements Canexcel_Ip_SendFDMsg_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_SendFDMsg(uint8 instance, uint8 mbIdx,const Canexcel_Ip_TxDataInfoType * info, uint32 id,const uint8 * dataPtr, uint32 * TxMsg)
 {
+#if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
+    DevAssert((boolean)(NULL_PTR != info));
+    DevAssert((boolean)(NULL_PTR != TxMsg));
+    #ifdef ERR_IPV_CANEXCEL_E052084
+    /* System must program retransmission counter greater than 0. */
+    DevAssert((boolean)(info->retransmission > 0U));
+    #endif
+    DevAssert((boolean)((CANEXCEL_FD_FRAME == info->frame) || (CANEXCEL_CLASIC_FRAME == info->frame)));
+#endif
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_ERROR;
 
-    if (!CanXL_IsListenOnlyModeEnabled(CANEXCEL.SIC[instance]))
+    if (!CanXL_IsListenOnlyModeEnabled(CANEXCEL.SIC[instance]) && (CANEXCEL_XL_FRAME != info->frame))
     {
         if (FALSE == CanXL_IsPwmModeEnable(CANEXCEL.SIC[instance]))
         {
-            if (NULL_PTR != info)
+            Canexcel_SetupTxFdMsg(id, info, TxMsg);
+            if (NULL_PTR != dataPtr)
             {
-                Canexcel_Ip_ConfigFdTx(id, info, TxMsg);
-                if (NULL_PTR != dataPtr)
-                {
-                    CanXL_SetTxMsgBuffData(info, dataPtr, &TxMsg[TX_FD_DATA]);
-                }
+                CanXL_SetTxMsgBuffData(info, dataPtr, &TxMsg[TX_FD_DATA]);
             }
 
             returnResult = Canexcel_Ip_TxDescriptor(instance, mbIdx, (uint32)TxMsg);
@@ -1071,6 +1226,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_SendFDMsg(uint8 instance, uint8 mbIdx,const C
     }
     return returnResult;
 }
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_SendXLMsg
@@ -1080,6 +1237,14 @@ Canexcel_Ip_StatusType Canexcel_Ip_SendFDMsg(uint8 instance, uint8 mbIdx,const C
  /* implements Canexcel_Ip_SendXLMsg_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_SendXLMsg(uint8 instance, uint8 mbIdx,const Canexcel_Ip_TxDataInfoType * info, uint32 id,const uint8 * dataPtr, uint32 * TxMsg)
 {
+    #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
+    if (NULL_PTR != info)
+    {
+        DevAssert((boolean)(CANEXCEL_XL_FRAME == info->frame));
+        DevAssert((boolean)(CANEXCEL_MSG_ID_STD == info->idType));
+    }
+    #endif
+
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_ERROR;
     if (!CanXL_IsListenOnlyModeEnabled(CANEXCEL.SIC[instance]))
     {
@@ -1095,6 +1260,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_SendXLMsg(uint8 instance, uint8 mbIdx,const C
     }
     return returnResult;
 }
+#endif
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_GetTransferStatus
@@ -1106,8 +1274,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetTransferStatus(uint8 instance, uint8 descI
 {
         Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_NO_TRANSFER_IN_PROGRESS;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(descIdx < CANXL_DSC_CONTROL_DSCMBCTRLAR_COUNT));
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(descIdx < CANXL_DSC_CONTROL_DSCMBCTRLAR_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     /* Check if the descriptor is active */
     if (CANEXCEL.DESC_CTR[instance]->DSCMBCTRLAR[descIdx].DCACT == CANXL_DSC_CONTROL_DCACT_ACT_MASK)
@@ -1142,6 +1310,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetTransferStatus(uint8 instance, uint8 descI
     }
     return returnResult;
 }
+#endif
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_EnterFreezeMode
@@ -1173,13 +1343,14 @@ Canexcel_Ip_StatusType Canexcel_Ip_ExitFreezeMode(uint8 instance)
  /* implements Canexcel_Ip_EnableInterrupts_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_EnableInterrupts(uint8 u8Instance)
 {
-    Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u8Instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][u8Instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_ERROR;
 
     if (TRUE == CanXL_IsFreezeMode(CANEXCEL.SIC[u8Instance]))
     {
         CanXL_EnableInterrupts(CANEXCEL.SIC[u8Instance]);
-        if ((CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK == (CANEXCEL.RXF_CNT[u8Instance]->RXFSYSACT & CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK)) && (FALSE == Canexcel_Ip_apxState[u8Instance]->rxFifo.isPolling))
+        if ((CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK == (CANEXCEL.RXF_CNT[u8Instance]->RXFSYSACT & CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK)) && (FALSE == Canexcel_Ip_apxState[u32PartitionId][u8Instance]->rxFifo.isPolling))
         {
             /* Activate RxFifo Interrupts */
             CANEXCEL.RXF_CNT[u8Instance]->RXFIEN = CANXL_RXFIFO_CONTROL_RXFIEN_RXFIE_MASK | CANXL_RXFIFO_CONTROL_RXFIEN_RXFEIE_MASK;
@@ -1190,6 +1361,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_EnableInterrupts(uint8 u8Instance)
 
     return returnResult;
 }
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_DisableInterrupts
@@ -1199,13 +1372,14 @@ Canexcel_Ip_StatusType Canexcel_Ip_EnableInterrupts(uint8 u8Instance)
  /* implements Canexcel_Ip_DisableInterrupts_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_DisableInterrupts(uint8 u8Instance)
 {
-    Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u8Instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][u8Instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_ERROR;
 
     if (TRUE == CanXL_IsFreezeMode(CANEXCEL.SIC[u8Instance]))
     {
         CanXL_DisableInterrupts(CANEXCEL.SIC[u8Instance]);
-        if (((CANEXCEL.RXF_CNT[u8Instance]->RXFSYSACT & CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK) == CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK) && (FALSE == Canexcel_Ip_apxState[u8Instance]->rxFifo.isPolling))
+        if (((CANEXCEL.RXF_CNT[u8Instance]->RXFSYSACT & CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK) == CANXL_RXFIFO_CONTROL_RXFSYSACT_ACT_MASK) && (FALSE == Canexcel_Ip_apxState[u32PartitionId][u8Instance]->rxFifo.isPolling))
         {
             /* Clear RxFifo Interrupts */
             CANEXCEL.RXF_CNT[u8Instance]->RXFIEN = ~(CANXL_RXFIFO_CONTROL_RXFIEN_RXFIE_MASK | CANXL_RXFIFO_CONTROL_RXFIEN_RXFEIE_MASK);
@@ -1215,7 +1389,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_DisableInterrupts(uint8 u8Instance)
     }
     return returnResult;
 }
-
+#endif
 
 
 /*FUNCTION**********************************************************************
@@ -1227,7 +1401,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_DisableInterrupts(uint8 u8Instance)
  /* implements Canexcel_Ip_GetNumOfBuffAvailable_Activity */
 uint8 Canexcel_Ip_GetNumOfBuffAvailable(uint8 u8Instance, uint8 u8DescNo)
 {
-    const Canexcel_Ip_MDhandleType * pDcState = &Canexcel_Ip_apxState[u8Instance]->msgDescListPtr[u8DescNo];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_MDhandleType * pDcState = &Canexcel_Ip_apxState[u32PartitionId][u8Instance]->msgDescListPtr[u8DescNo];
     uint8 u8NumPtr = 0U;
     uint8 u8QueueDepth = CanXL_GetMDQueueDepth(CANEXCEL.GRP[u8Instance], (uint8)u8DescNo) + 1U;
     uint8 u8CurrentHwIdx = 0U;
@@ -1271,8 +1446,9 @@ uint8 Canexcel_Ip_GetNumOfBuffAvailable(uint8 u8Instance, uint8 u8DescNo)
  /* implements Canexcel_Ip_GetTxBuffStatus_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_GetTxBuffStatus(uint8 u8Instance, uint8 u8DescNo, uint32 * pTxPtrList, Canexcel_Ip_TxBuffStatusType * pTxBuffStatus)
 {
+    uint32 u32PartitionId = CanXL_GetUserId();
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_NO_DATA_AVAILABLE;
-    Canexcel_Ip_MDhandleType * pDcState = &Canexcel_Ip_apxState[u8Instance]->msgDescListPtr[u8DescNo];
+    Canexcel_Ip_MDhandleType * pDcState = &Canexcel_Ip_apxState[u32PartitionId][u8Instance]->msgDescListPtr[u8DescNo];
     uint8 u8NumPtr = 0U;
 
     u8NumPtr = Canexcel_Ip_GetNumOfBuffAvailable(u8Instance, u8DescNo);
@@ -1326,6 +1502,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetTxBuffStatus(uint8 u8Instance, uint8 u8Des
 }
 
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 
 /*FUNCTION**********************************************************************
  *
@@ -1336,8 +1513,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetTxBuffStatus(uint8 u8Instance, uint8 u8Des
  /* implements Canexcel_Ip_GetRxFifoStatus_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_GetRxFifoStatus(uint8 u8Instance, uint32 * pRxPtrList, Canexcel_Ip_RxDataInfoType * pRxBuffInfor, boolean checkForSpecificFrameType)
 {
+    uint32 u32PartitionId = CanXL_GetUserId();
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_NO_DATA_AVAILABLE;
-    Canexcel_Ip_RXFIFOhandleType * pRxFifoState = &Canexcel_Ip_apxState[u8Instance]->rxFifo;
+    Canexcel_Ip_RXFIFOhandleType * pRxFifoState = &Canexcel_Ip_apxState[u32PartitionId][u8Instance]->rxFifo;
     uint8 u8NumPtr = 0U;
     uint16 TimestampWordOff = 0U;
     Canexcel_Ip_FrameType frameTypeToCheckFor = CANEXCEL_CLASIC_FRAME;
@@ -1467,7 +1645,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetRxFifoStatus(uint8 u8Instance, uint32 * pR
     return RetVal;
 }
 
-
+#endif
 
 /*FUNCTION**********************************************************************
  *
@@ -1478,8 +1656,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetRxFifoStatus(uint8 u8Instance, uint32 * pR
  /* implements Canexcel_Ip_GetRxBuffStatus_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_GetRxBuffStatus(uint8 u8Instance, uint8 u8DescNo, uint32 * pRxPtrList, Canexcel_Ip_RxDataInfoType * pRxBuffInfor, uint8 ** pData)
 {
+    uint32 u32PartitionId = CanXL_GetUserId();
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_NO_DATA_AVAILABLE;
-    Canexcel_Ip_MDhandleType * pDcState = &Canexcel_Ip_apxState[u8Instance]->msgDescListPtr[u8DescNo];
+    Canexcel_Ip_MDhandleType * pDcState = &Canexcel_Ip_apxState[u32PartitionId][u8Instance]->msgDescListPtr[u8DescNo];
     uint8 u8NumPtr = 0U;
     uint16 TimestampWordOff = 0U;
 
@@ -1618,10 +1797,15 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetRxBuffStatus(uint8 u8Instance, uint8 u8Des
 /* implements CAN_X_MB_Y_ISR_Activity */
 void Canexcel_Ip_RxTxIRQHandler(uint8 instance)
 {
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     uint32 flag_reg;
     uint8 mb_idx = 0U;
-    uint8 total_mb = (uint8)((((CANEXCEL.SIC[instance]->SYSMCFG & CANXL_SIC_SYSMCFG_MAXTXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXTXMB_SHIFT) + ((CANEXCEL.SIC[instance]->SYSMCFG & CANXL_SIC_SYSMCFG_MAXRXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXRXMB_SHIFT)));
+    uint32 sysmcfg = CANEXCEL.SIC[instance]->SYSMCFG;
+
+    uint8 total_mb = (uint8)(((sysmcfg & CANXL_SIC_SYSMCFG_MAXTXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXTXMB_SHIFT) +
+                             ((sysmcfg & CANXL_SIC_SYSMCFG_MAXRXMB_MASK) >> CANXL_SIC_SYSMCFG_MAXRXMB_SHIFT)
+                            );
 
     /* Check if instance initialized */
     if (NULL_PTR != state)
@@ -1762,7 +1946,8 @@ static void Canexcel_ProcessErrIRQ(uint8 instance, const Canexcel_Ip_StateType *
 /* implements  CAN_X_BUSOFF_ERROR_ISR_Activity */
 void Canexcel_Ip_ErrIRQHandler(uint8 instance)
 {
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     uint32 sysStatus = CANEXCEL.SIC[instance]->SYSS;
     uint32 bcanXlStatus = 0U;
     /* Process CANEXCEL Error */
@@ -1871,6 +2056,7 @@ void Canexcel_Ip_SetErrorInt(uint8 u8Instance, Canexcel_Ip_ErrorIntType type, bo
     }
 }
 
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_MainFunctionRead
@@ -1896,6 +2082,7 @@ void Canexcel_Ip_MainFunctionWrite(uint8 instance, uint8 mb_idx)
 {
     Canexcel_Ip_MainFunction(instance, mb_idx);
 }
+#endif
 
 /*FUNCTION**********************************************************************
  *
@@ -1907,7 +2094,7 @@ void Canexcel_Ip_MainFunctionWrite(uint8 instance, uint8 mb_idx)
 boolean Canexcel_Ip_GetStopMode(uint8 instance)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     const CANXL_SIC_Type * base = CANEXCEL.SIC[instance];
     return ((CANXL_SIC_SYSS_NTRDY_MASK == (base->SYSS & CANXL_SIC_SYSS_NTRDY_MASK)) ? TRUE : FALSE);
@@ -1920,11 +2107,12 @@ boolean Canexcel_Ip_GetStopMode(uint8 instance)
  *                 Error status cleared after read complete.
  *
  *END**************************************************************************/
+/* implements Canexcel_Ip_GetMdUnderrunError_Activity */
 boolean Canexcel_Ip_GetMdUnderrunError(uint8 instance)
 {
     boolean isCMDUERR = FALSE;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     isCMDUERR = ((CANXL_SIC_SYSS_CMDUERR_MASK == (CANEXCEL.SIC[instance]->SYSS & CANXL_SIC_SYSS_CMDUERR_MASK)) ? TRUE : FALSE);
     CANEXCEL.SIC[instance]->SYSS = CANXL_SIC_SYSS_CMDUERR_MASK;
@@ -1932,6 +2120,7 @@ boolean Canexcel_Ip_GetMdUnderrunError(uint8 instance)
     return isCMDUERR;
 }
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_GetRxFifoOverrunError
@@ -1939,18 +2128,19 @@ boolean Canexcel_Ip_GetMdUnderrunError(uint8 instance)
  *                 Error status cleared after read complete.
  *
  *END**************************************************************************/
+/* implements Canexcel_Ip_GetRxFifoOverrunError_Activity */
 boolean Canexcel_Ip_GetRxFifoOverrunError(uint8 instance)
 {
     boolean isRXFEF = FALSE;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     isRXFEF = ((CANXL_RXFIFO_CONTROL_RXFS_RXFEF_MASK == (CANEXCEL.RXF_CNT[instance]->RXFS & CANXL_RXFIFO_CONTROL_RXFS_RXFEF_MASK)) ? TRUE : FALSE);
     CANEXCEL.RXF_CNT[instance]->RXFS = CANXL_RXFIFO_CONTROL_RXFS_RXFEF_MASK;
 
     return isRXFEF;
 }
-
+#endif
 
 /*FUNCTION**********************************************************************
  *
@@ -1959,11 +2149,12 @@ boolean Canexcel_Ip_GetRxFifoOverrunError(uint8 instance)
  *                 Error status cleared after read complete.
  *
  *END**************************************************************************/
+/* implements Canexcel_Ip_Get_RX_SMB_OverrunError_Activity */
 boolean Canexcel_Ip_Get_RX_SMB_OverrunError(uint8 instance)
 {
     boolean isCRXOERR = FALSE;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
 
     isCRXOERR = ((CANXL_SIC_SYSS_CRXOERR_MASK == (CANEXCEL.SIC[instance]->SYSS & CANXL_SIC_SYSS_CRXOERR_MASK)) ? TRUE : FALSE);
@@ -1982,11 +2173,11 @@ boolean Canexcel_Ip_Get_RX_SMB_OverrunError(uint8 instance)
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigRxFifo(uint8 instance,const Canexcel_Ip_RxFifoFilter * filterConfig)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(filterConfig->noActAddrFilters < CANXL_RXFIFO_ADDRACPTFLTAR_COUNT));
-    DevAssert((boolean volatile)(filterConfig->noIdFilters < CANXL_RXFIFO_IDACPTFLTAR_COUNT));
-    DevAssert((boolean volatile)(filterConfig->noSduFilters < CANXL_RXFIFO_SDUACPTFLTAR_COUNT));
-    DevAssert((boolean volatile)(filterConfig->noVcanFilters < CANXL_RXFIFO_VCANACPTFLTAR_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(filterConfig->noActAddrFilters <= CANXL_RXFIFO_ADDRACPTFLTAR_COUNT));
+    DevAssert((boolean)(filterConfig->noIdFilters <= CANXL_RXFIFO_IDACPTFLTAR_COUNT));
+    DevAssert((boolean)(filterConfig->noSduFilters <= (CANXL_RXFIFO_SDUACPTFLTAR_COUNT * 2u)));
+    DevAssert((boolean)(filterConfig->noVcanFilters <= (CANXL_RXFIFO_VCANACPTFLTAR_COUNT * 2u)));
 #endif
     Canexcel_Ip_StatusType status = CANEXCEL_STATUS_SUCCESS;
     CANXL_RXFIFO_Type * base = CANEXCEL.RXFIFO[instance];
@@ -2069,10 +2260,12 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRxFifo(uint8 instance,const Canexcel_Ip
  * Function Name : Canexcel_Ip_IsXLFrameType
  * Description   : Check if a MessageDescritptor is set for receive XL frame type
  *END**************************************************************************/
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /* implements Canexcel_Ip_IsXLFrameType_Activity */
 boolean Canexcel_Ip_IsXLFrameType(uint8 instance, uint8 descNo,  uint8 maxNoOfMbDesc)
 {
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     boolean retVal = FALSE;
     if (descNo < maxNoOfMbDesc)
     {
@@ -2080,6 +2273,7 @@ boolean Canexcel_Ip_IsXLFrameType(uint8 instance, uint8 descNo,  uint8 maxNoOfMb
     }
     return retVal;
 }
+#endif
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_GetControllerTxErrorCounter
@@ -2129,12 +2323,13 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetControllerStatus(uint8 instance, uint8 * p
 /* implements Canexcel_Ip_MainFunctionBusOff_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_MainFunctionBusOff(uint8 instance)
 {
+    uint32 u32PartitionId = CanXL_GetUserId();
     Canexcel_Ip_StatusType eRetVal = CANEXCEL_STATUS_ERROR;
     CANXL_SIC_Type * base = CANEXCEL.SIC[instance];;
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     uint32 u32StatusError =0U;
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     if (0U != (base->SYSS & CANXL_SIC_SYSS_CBOFF_MASK))
     {
@@ -2167,6 +2362,7 @@ void Canexcel_Ip_ClearErrorStatus(uint8 instance, uint32 error)
     base->SYSS = error;
 }
 
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ManualBusOffRecovery
@@ -2190,6 +2386,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ManualBusOffRecovery(uint8 instance)
     }
     return eRetVal;
 }
+#endif
 
 /*FUNCTION**********************************************************************
  *
@@ -2204,8 +2401,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetFDBaudRate(uint8 Instance, const Canexcel_
     CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(TimeSeg != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(TimeSeg != NULL_PTR));
 #endif
 
     if (TRUE == CanXL_IsFreezeMode(Base))
@@ -2234,8 +2431,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetXLBaudRate(uint8 Instance, const Canexcel_
     CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(TimeSeg != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(TimeSeg != NULL_PTR));
 #endif
 
     if (TRUE == CanXL_IsFreezeMode(Base))
@@ -2262,8 +2459,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetBaudRate(uint8 Instance, const Canexcel_Ip
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_ERROR;
     CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(TimeSeg != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(TimeSeg != NULL_PTR));
 #endif
     if (TRUE == CanXL_IsFreezeMode(Base))
     {
@@ -2284,8 +2481,8 @@ void Canexcel_Ip_GetFDBaudRate(uint8 Instance, Canexcel_Ip_TimeSegmentType * Tim
     const CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(TimeSeg != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(TimeSeg != NULL_PTR));
 #endif
     CanXL_GetFDBaudRate(Base, TimeSeg);
 }
@@ -2301,8 +2498,8 @@ void Canexcel_Ip_GetXLBaudRate(uint8 Instance, Canexcel_Ip_TimeSegmentType * Tim
 {
     const CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(TimeSeg != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(TimeSeg != NULL_PTR));
 #endif
     CanXL_GetXLBaudRate(Base, TimeSeg);
 }
@@ -2318,8 +2515,8 @@ void Canexcel_Ip_GetBaudRate(uint8 Instance, Canexcel_Ip_TimeSegmentType * TimeS
 {
     const CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(TimeSeg != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(TimeSeg != NULL_PTR));
 #endif
     CanXL_GetBaudRate(Base, TimeSeg);
 }
@@ -2336,7 +2533,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetListenOnlyMode(uint8 Instance, boolean Ena
     CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     if (TRUE == CanXL_IsFreezeMode((const CANXL_SIC_Type *)Base))
     {
@@ -2357,7 +2554,7 @@ boolean Canexcel_Ip_GetListenOnlyMode(uint8 Instance)
     const CANXL_SIC_Type * Base = CANEXCEL.SIC[Instance];
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
 
     return CanXL_IsListenOnlyModeEnabled(Base);
@@ -2376,9 +2573,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetTDCOffsetFD(uint8 Instance, boolean TDCEna
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_ERROR;
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
     /* When TDC disabled, TDC Measurement has no meaning! */
-    DevAssert((boolean volatile)(!((FALSE == TDCEnable) && (TRUE == TDCMEnable))));
+    DevAssert((boolean)(!((FALSE == TDCEnable) && (TRUE == TDCMEnable))));
 #endif
     if (TRUE == CanXL_IsFreezeMode(Base))
     {
@@ -2402,9 +2599,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetTDCOffsetXL(uint8 Instance, boolean TDCEna
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_ERROR;
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
     /* When TDC disabled, TDC Measurement has no meaning! */
-    DevAssert((boolean volatile)(!((FALSE == TDCEnable) && (TRUE == TDCMEnable))));
+    DevAssert((boolean)(!((FALSE == TDCEnable) && (TRUE == TDCMEnable))));
 #endif
 
     if (TRUE == CanXL_IsFreezeMode(Base))
@@ -2428,16 +2625,16 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTransceiverMode(uint8 Instance, const C
     Canexcel_Ip_StatusType RetVal = CANEXCEL_STATUS_ERROR;
 
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(NULL_PTR != Config));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(NULL_PTR != Config));
     /* when PWM mode enabled, protocol exception must be enabled */
-    DevAssert((boolean volatile)(!((TRUE == Config->PwmModeEnable) && (FALSE == Config->ProtocolExceptionEnable))));
+    DevAssert((boolean)(!((TRUE == Config->PwmModeEnable) && (FALSE == Config->ProtocolExceptionEnable))));
     /* when PWM mode enabled, PWMS must be in range [1:63] */
-    DevAssert((boolean volatile)(!((TRUE == Config->PwmModeEnable) && ((0U == Config->PwmShortPhase) || (Config->PwmShortPhase > 63U)))));
+    DevAssert((boolean)(!((TRUE == Config->PwmModeEnable) && ((0U == Config->PwmShortPhase) || (Config->PwmShortPhase > 63U)))));
     /* when PWM mode enabled, PWML must be in range [1:63] */
-    DevAssert((boolean volatile)(!((TRUE == Config->PwmModeEnable) && ((0U == Config->PwmLongPhase) || (Config->PwmLongPhase > 63U)))));
+    DevAssert((boolean)(!((TRUE == Config->PwmModeEnable) && ((0U == Config->PwmLongPhase) || (Config->PwmLongPhase > 63U)))));
     /* when PWM mode enabled, PWMO must be in range [0:63] */
-    DevAssert((boolean volatile)(!((TRUE == Config->PwmModeEnable) && (Config->PwmOffset > 63U))));
+    DevAssert((boolean)(!((TRUE == Config->PwmModeEnable) && (Config->PwmOffset > 63U))));
 #endif
     if (TRUE == CanXL_IsFreezeMode(Base))
     {
@@ -2450,6 +2647,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTransceiverMode(uint8 Instance, const C
     }
     return RetVal;
 }
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ConfigAccFltBank0
@@ -2460,10 +2659,10 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTransceiverMode(uint8 Instance, const C
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank0(uint8 Instance, const Canexcel_Ip_BankFilter * Config)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
 #endif
     Canexcel_Ip_StatusType status = CANEXCEL_STATUS_SUCCESS;
     uint8 idx;
@@ -2502,6 +2701,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank0(uint8 Instance, const Canex
     }
     return status;
 }
+
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ConfigAccFltBank1
@@ -2512,10 +2713,10 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank0(uint8 Instance, const Canex
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank1(uint8 Instance, const Canexcel_Ip_BankFilter * Config)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
 #endif
     Canexcel_Ip_StatusType status = CANEXCEL_STATUS_SUCCESS;
     uint8 idx;
@@ -2556,6 +2757,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank1(uint8 Instance, const Canex
     }
     return status;
 }
+#endif
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_ConfigRejFltBank0
@@ -2566,10 +2770,10 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank1(uint8 Instance, const Canex
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigRejFltBank0(uint8 Instance, const Canexcel_Ip_BankFilter * Config)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
 #endif
     Canexcel_Ip_StatusType status = CANEXCEL_STATUS_SUCCESS;
     uint8 idx;
@@ -2618,10 +2822,10 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRejFltBank0(uint8 Instance, const Canex
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigRejFltBank1(uint8 Instance, const Canexcel_Ip_BankFilter * Config)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
-    DevAssert((boolean volatile)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Config->noActAddrFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noSduFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
+    DevAssert((boolean)(Config->noVcanFilters <= CANEXCEL_IP_MAX_FILTER_BANK));
 #endif
     Canexcel_Ip_StatusType status = CANEXCEL_STATUS_SUCCESS;
     uint8 idx;
@@ -2672,9 +2876,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRejFltBank1(uint8 Instance, const Canex
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccAddrFilter(uint8 Instance,const Canexcel_Ip_RxFifoFilterID_ADDR * filterValue, uint8 * filterNo)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
-    DevAssert((boolean volatile)(filterValue != NULL_PTR));
-    DevAssert((boolean volatile)(filterNo != NULL_PTR));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(filterValue != NULL_PTR));
+    DevAssert((boolean)(filterNo != NULL_PTR));
 #endif
     Canexcel_Ip_StatusType status = CANEXCEL_STATUS_SUCCESS;
     uint8 noFilter = 0U;
@@ -2731,6 +2935,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccAddrFilter(uint8 Instance,const Cane
     }
     return status;
 }
+#endif
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_GetDescriptorStatus
@@ -2740,7 +2946,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccAddrFilter(uint8 Instance,const Cane
 Canexcel_Ip_DescState Canexcel_Ip_GetDescriptorStatus(uint8 Instance, uint8 descNo, uint8 * sysPoint, uint8 * hwPoint)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(Instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
 
     return CanXL_GetDesciptorStatus(CANEXCEL.DESC_CTR[Instance], descNo, sysPoint, hwPoint);
@@ -2763,7 +2969,7 @@ void Canexcel_Ip_SetMsgDescInterrupt(uint8 instance, uint8 descNo, boolean enabl
     }
 }
 
-
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Canexcel_Ip_GetMsgDescInterrupt
@@ -2784,21 +2990,24 @@ boolean Canexcel_Ip_GetMsgDescInterrupt(uint8 instance, uint8 descNo)
 uint8 Canexcel_Ip_GetMsgDescIntStatusFlag(uint8 instance, uint8 descNo)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     const CANXL_GRP_CONTROL_Type * Base = CANEXCEL.GRP[instance];
     return CanXL_GetMsgDescIntStatusFlag(Base, descNo);
 }
+#endif
 
 #if (CANXL_IP_HAS_ABORT == STD_ON)
+/* implements  Canexcel_Ip_AbortMD_Activity */
 Canexcel_Ip_StatusType Canexcel_Ip_AbortMD(uint8 instance, uint8 descNo)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
+    uint32 u32PartitionId = CanXL_GetUserId();
     uint32 timeStart = 0U;
     uint32 timeElapsed = 0U;
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
     uint32 uS2Ticks = OsIf_MicrosToTicks(CANEXCEL_IP_TIMEOUT_DURATION, CANEXCEL_IP_SERVICE_TIMEOUT_TYPE);
     uint8 u8MbCnt = 0U;
@@ -2866,11 +3075,12 @@ Canexcel_Ip_StatusType Canexcel_Ip_AbortMD(uint8 instance, uint8 descNo)
 Canexcel_Ip_StatusType Canexcel_Ip_DeactivateMD(uint8 instance, uint8 descNo)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     uint32 timeStart = 0U;
     uint32 timeElapsed = 0U;
-    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[instance];
+    uint32 u32PartitionId = CanXL_GetUserId();
+    const Canexcel_Ip_StateType * state = Canexcel_Ip_apxState[u32PartitionId][instance];
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
     uint32 uS2Ticks = OsIf_MicrosToTicks(CANEXCEL_IP_TIMEOUT_DURATION, CANEXCEL_IP_SERVICE_TIMEOUT_TYPE);
     uint8 u8MbCnt = 0U;
@@ -2948,10 +3158,11 @@ Canexcel_Ip_StatusType Canexcel_Ip_DeactivateMD(uint8 instance, uint8 descNo)
 Canexcel_Ip_StatusType Canexcel_Ip_DeactivateRXFIFO(uint8 instance)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     uint32 timeStart = 0U;
     uint32 timeElapsed = 0U;
+    uint32 u32PartitionId = CanXL_GetUserId();
     Canexcel_Ip_StatusType returnResult = CANEXCEL_STATUS_SUCCESS;
     uint32 uS2Ticks = OsIf_MicrosToTicks(CANEXCEL_IP_TIMEOUT_DURATION, CANEXCEL_IP_SERVICE_TIMEOUT_TYPE);
 
@@ -3001,7 +3212,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_DeactivateRXFIFO(uint8 instance)
         /* Clear IFLAG */
         CANEXCEL.RXF_CNT[instance]->RXFS |= CANXL_RXFIFO_CONTROL_RXFS_RXFF_MASK;
         /* Reset currBufferIdx */
-        Canexcel_Ip_apxState[instance]->rxFifo.currBufferIdx = 0U;
+        Canexcel_Ip_apxState[u32PartitionId][instance]->rxFifo.currBufferIdx = 0U;
     }
 
     return returnResult;
@@ -3017,7 +3228,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_DeactivateRXFIFO(uint8 instance)
 Canexcel_Ip_StatusType Canexcel_Ip_Deinit(uint8 u8Instance)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(u8Instance < CANXL_SIC_INSTANCE_COUNT));
+    DevAssert((boolean)(u8Instance < CANXL_SIC_INSTANCE_COUNT));
 #endif
     Canexcel_Ip_StatusType retVal;
 

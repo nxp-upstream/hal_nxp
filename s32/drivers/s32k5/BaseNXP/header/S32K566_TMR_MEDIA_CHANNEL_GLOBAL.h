@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_TMR_MEDIA_CHANNEL_GLOBAL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_TMR_MEDIA_CHANNEL_GLOBAL
  *
  * This file contains register definitions and macros for easy access to their
@@ -134,7 +134,7 @@ typedef struct TMR_MEDIA_CHANNEL_GLOBAL_Struct {
 
 /* TMR_MEDIA_CHANNEL_GLOBAL - Peripheral instance base addresses */
 /** Peripheral NETC__TMR_MEDIA_CHANNEL0_GLOBAL base address */
-#define IP_NETC__TMR_MEDIA_CHANNEL0_GLOBAL_BASE  (0x6D0F0000u)
+#define IP_NETC__TMR_MEDIA_CHANNEL0_GLOBAL_BASE  (0x6D130000u)
 /** Peripheral NETC__TMR_MEDIA_CHANNEL0_GLOBAL base pointer */
 #define IP_NETC__TMR_MEDIA_CHANNEL0_GLOBAL       ((TMR_MEDIA_CHANNEL_GLOBAL_Type *)IP_NETC__TMR_MEDIA_CHANNEL0_GLOBAL_BASE)
 /** Array initializer of TMR_MEDIA_CHANNEL_GLOBAL peripheral base addresses */

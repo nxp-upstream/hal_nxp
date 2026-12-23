@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_NETC_SW_BASE.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_NETC_SW_BASE
  *
  * This file contains register definitions and macros for easy access to their
@@ -69,6 +69,7 @@
  */
 
 /** NETC_SW_BASE - Size of Registers Arrays */
+#define NETC_SW_BASE_EXT_SW_INST_COUNT            16u
 #define NETC_SW_BASE_NUM_PORT_GRP_COUNT           1u
 #define NETC_SW_BASE_NUM_CBDR_COUNT               2u
 #define NETC_SW_BASE_NUM_CBDR_INT_COUNT           2u
@@ -101,16 +102,20 @@ typedef struct NETC_SW_BASE_Struct {
   __I  uint32_t ATSQSOR;                           /**< ATS queue set operational register, offset: 0x124 */
   __IO uint32_t ATSCR;                             /**< ATS configuration register, offset: 0x128 */
   uint8_t RESERVED_6[596];
-  __I  uint32_t SWID0PMR;                          /**< Switch ID 0 to port mapping register, offset: 0x380 */
-  uint8_t RESERVED_7[124];
+  __IO uint32_t SWIDPMR[NETC_SW_BASE_EXT_SW_INST_COUNT]; /**< Switch ID 0 to port mapping register..Switch ID 15 to port mapping register, array offset: 0x380, array step: 0x4 */
+  uint8_t RESERVED_7[64];
   __I  uint32_t PGCAPR;                            /**< Port group capability register, offset: 0x400 */
   __I  uint32_t PGOR[NETC_SW_BASE_NUM_PORT_GRP_COUNT]; /**< Port group 1 operational register, array offset: 0x404, array step: 0x4 */
   uint8_t RESERVED_8[24];
   __IO uint32_t IMDCR0;                            /**< Ingress mirror destination configuration register 0, offset: 0x420 */
   __IO uint32_t IMDCR1;                            /**< Ingress mirror destination configuration register 1, offset: 0x424 */
-  uint8_t RESERVED_9[24];
+  uint8_t RESERVED_9[8];
+  __IO uint32_t EMDCR0;                            /**< Egress mirror destination configuration register 0, offset: 0x430 */
+  __IO uint32_t EMDCR1;                            /**< Egress mirror destination configuration register 1, offset: 0x434 */
+  __I  uint32_t EMICDCR;                           /**< Egress mirror internal congestion drop count register, offset: 0x438 */
+  uint8_t RESERVED_10[4];
   __IO uint32_t CTFCR;                             /**< Cut-through forwarding count register, offset: 0x440 */
-  uint8_t RESERVED_10[956];
+  uint8_t RESERVED_11[956];
   struct NETC_SW_BASE_NUM_CBDR {                   /* offset: 0x800, array step: 0x30 */
     __IO uint32_t CBDRMR;                            /**< Command BDR 0 mode register..Command BDR 1 mode register, array offset: 0x800, array step: 0x30 */
     __I  uint32_t CBDRSR;                            /**< Command BDR 0 status register..Command BDR 1 status register, array offset: 0x804, array step: 0x30 */
@@ -122,34 +127,34 @@ typedef struct NETC_SW_BASE_Struct {
     __IO uint32_t CBDRLENR;                          /**< Command BDR 0 length register..Command BDR 1 length register, array offset: 0x820, array step: 0x30 */
     uint8_t RESERVED_1[12];
   } NUM_CBDR[NETC_SW_BASE_NUM_CBDR_COUNT];
-  uint8_t RESERVED_11[64];
+  uint8_t RESERVED_12[64];
   struct NETC_SW_BASE_NUM_CBDR_INT {               /* offset: 0x8A0, array step: 0x10 */
     __IO uint32_t CBDRIER;                           /**< Command BDR 0 interrupt enable register..Command BDR 1 interrupt enable register, array offset: 0x8A0, array step: 0x10 */
     __IO uint32_t CBDRIDR;                           /**< Command BDR 0 interrupt detect register..Command BDR 1 interrupt detect register, array offset: 0x8A4, array step: 0x10 */
     __IO uint32_t CBDRMSIVR;                         /**< Command BDR 0 MSI-X vector register..Command BDR 1 MSI-X vector register, array offset: 0x8A8, array step: 0x10 */
     uint8_t RESERVED_0[4];
   } NUM_CBDR_INT[NETC_SW_BASE_NUM_CBDR_INT_COUNT];
-  uint8_t RESERVED_12[64];
+  uint8_t RESERVED_13[64];
   struct NETC_SW_BASE_MAP_PCP {                    /* offset: 0x900, array step: 0x20 */
     __IO uint32_t QOSVLANMPR[NETC_SW_BASE_MAP_PCP_MAP_IPV_COUNT];   /**< QoS to VLAN mapping profile 0 register 0..QoS to VLAN mapping profile 1 register 3, array offset: 0x900, array step: index*0x20, index2*0x4 */
     uint8_t RESERVED_0[16];
   } MAP_PCP[NETC_SW_BASE_MAP_PCP_COUNT];
-  uint8_t RESERVED_13[448];
+  uint8_t RESERVED_14[448];
   __IO uint32_t PCP2PCPMPR[NETC_SW_BASE_NUM_PCP2PCPMPR_COUNT]; /**< PCP to PCP mapping profile 0 register..PCP to PCP mapping profile 1 register, array offset: 0xB00, array step: 0x4 */
-  uint8_t RESERVED_14[5368];
+  uint8_t RESERVED_15[5368];
   __I  uint32_t BRCAPR;                            /**< Bridge capability register, offset: 0x2000 */
-  uint8_t RESERVED_15[4];
+  uint8_t RESERVED_16[4];
   __I  uint32_t VFHTCAPR;                          /**< VLAN filter hash table capability register, offset: 0x2008 */
   __I  uint32_t VFHTOR;                            /**< VLAN filter hash table operational register, offset: 0x200C */
   __IO uint32_t VFHTDECR0;                         /**< VLAN Filter (hash) table default entry configuration registers 0, offset: 0x2010 */
   __IO uint32_t VFHTDECR1;                         /**< VLAN filter hash table default entry configuration registers 1, offset: 0x2014 */
   __IO uint32_t VFHTDECR2;                         /**< VLAN filter hash table default entry configuration registers 2, offset: 0x2018 */
-  uint8_t RESERVED_16[4];
+  uint8_t RESERVED_17[4];
   __I  uint32_t FDBHTCAPR;                         /**< FDB hash table capability register, offset: 0x2020 */
   __IO uint32_t FDBHTMCR;                          /**< FDB hash table memory configuration register, offset: 0x2024 */
   __I  uint32_t FDBHTOR0;                          /**< FDB hash table operational register 0, offset: 0x2028 */
   __I  uint32_t FDBHTOR1;                          /**< FDB hash table operational register 1, offset: 0x202C */
-  uint8_t RESERVED_17[16];
+  uint8_t RESERVED_18[16];
   __I  uint32_t IPMFHTCAPR;                        /**< IP multicast filter hash table capability register, offset: 0x2040 */
   __I  uint32_t IPV4MFHTOR;                        /**< IPv4 multicast filter hash table operation register, offset: 0x2044 */
 } NETC_SW_BASE_Type, *NETC_SW_BASE_MemMapPtr;
@@ -460,18 +465,18 @@ typedef struct NETC_SW_BASE_Struct {
 #define NETC_SW_BASE_ATSCR_PDELAY(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_ATSCR_PDELAY_SHIFT)) & NETC_SW_BASE_ATSCR_PDELAY_MASK)
 /*! @} */
 
-/*! @name SWID0PMR - Switch ID 0 to port mapping register */
+/*! @name SWIDPMR - Switch ID 0 to port mapping register..Switch ID 15 to port mapping register */
 /*! @{ */
 
-#define NETC_SW_BASE_SWID0PMR_PORT_MASK          (0x1FU)
-#define NETC_SW_BASE_SWID0PMR_PORT_SHIFT         (0U)
-#define NETC_SW_BASE_SWID0PMR_PORT_WIDTH         (5U)
-#define NETC_SW_BASE_SWID0PMR_PORT(x)            (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_SWID0PMR_PORT_SHIFT)) & NETC_SW_BASE_SWID0PMR_PORT_MASK)
+#define NETC_SW_BASE_SWIDPMR_PORT_MASK           (0x1FU)
+#define NETC_SW_BASE_SWIDPMR_PORT_SHIFT          (0U)
+#define NETC_SW_BASE_SWIDPMR_PORT_WIDTH          (5U)
+#define NETC_SW_BASE_SWIDPMR_PORT(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_SWIDPMR_PORT_SHIFT)) & NETC_SW_BASE_SWIDPMR_PORT_MASK)
 
-#define NETC_SW_BASE_SWID0PMR_VALID_MASK         (0x80000000U)
-#define NETC_SW_BASE_SWID0PMR_VALID_SHIFT        (31U)
-#define NETC_SW_BASE_SWID0PMR_VALID_WIDTH        (1U)
-#define NETC_SW_BASE_SWID0PMR_VALID(x)           (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_SWID0PMR_VALID_SHIFT)) & NETC_SW_BASE_SWID0PMR_VALID_MASK)
+#define NETC_SW_BASE_SWIDPMR_VALID_MASK          (0x80000000U)
+#define NETC_SW_BASE_SWIDPMR_VALID_SHIFT         (31U)
+#define NETC_SW_BASE_SWIDPMR_VALID_WIDTH         (1U)
+#define NETC_SW_BASE_SWIDPMR_VALID(x)            (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_SWIDPMR_VALID_SHIFT)) & NETC_SW_BASE_SWIDPMR_VALID_MASK)
 /*! @} */
 
 /*! @name PGCAPR - Port group capability register */
@@ -520,9 +525,9 @@ typedef struct NETC_SW_BASE_Struct {
 #define NETC_SW_BASE_IMDCR0_PORT_WIDTH           (5U)
 #define NETC_SW_BASE_IMDCR0_PORT(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_IMDCR0_PORT_SHIFT)) & NETC_SW_BASE_IMDCR0_PORT_MASK)
 
-#define NETC_SW_BASE_IMDCR0_SWID_MASK            (0xE000U)
+#define NETC_SW_BASE_IMDCR0_SWID_MASK            (0x1E000U)
 #define NETC_SW_BASE_IMDCR0_SWID_SHIFT           (13U)
-#define NETC_SW_BASE_IMDCR0_SWID_WIDTH           (3U)
+#define NETC_SW_BASE_IMDCR0_SWID_WIDTH           (4U)
 #define NETC_SW_BASE_IMDCR0_SWID(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_IMDCR0_SWID_SHIFT)) & NETC_SW_BASE_IMDCR0_SWID_MASK)
 /*! @} */
 
@@ -538,6 +543,63 @@ typedef struct NETC_SW_BASE_Struct {
 #define NETC_SW_BASE_IMDCR1_EFM_LEN_CHANGE_SHIFT (16U)
 #define NETC_SW_BASE_IMDCR1_EFM_LEN_CHANGE_WIDTH (7U)
 #define NETC_SW_BASE_IMDCR1_EFM_LEN_CHANGE(x)    (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_IMDCR1_EFM_LEN_CHANGE_SHIFT)) & NETC_SW_BASE_IMDCR1_EFM_LEN_CHANGE_MASK)
+/*! @} */
+
+/*! @name EMDCR0 - Egress mirror destination configuration register 0 */
+/*! @{ */
+
+#define NETC_SW_BASE_EMDCR0_MIREN_MASK           (0x1U)
+#define NETC_SW_BASE_EMDCR0_MIREN_SHIFT          (0U)
+#define NETC_SW_BASE_EMDCR0_MIREN_WIDTH          (1U)
+#define NETC_SW_BASE_EMDCR0_MIREN(x)             (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR0_MIREN_SHIFT)) & NETC_SW_BASE_EMDCR0_MIREN_MASK)
+
+#define NETC_SW_BASE_EMDCR0_MIRDEST_MASK         (0x2U)
+#define NETC_SW_BASE_EMDCR0_MIRDEST_SHIFT        (1U)
+#define NETC_SW_BASE_EMDCR0_MIRDEST_WIDTH        (1U)
+#define NETC_SW_BASE_EMDCR0_MIRDEST(x)           (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR0_MIRDEST_SHIFT)) & NETC_SW_BASE_EMDCR0_MIRDEST_MASK)
+
+#define NETC_SW_BASE_EMDCR0_IPV_MASK             (0x1CU)
+#define NETC_SW_BASE_EMDCR0_IPV_SHIFT            (2U)
+#define NETC_SW_BASE_EMDCR0_IPV_WIDTH            (3U)
+#define NETC_SW_BASE_EMDCR0_IPV(x)               (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR0_IPV_SHIFT)) & NETC_SW_BASE_EMDCR0_IPV_MASK)
+
+#define NETC_SW_BASE_EMDCR0_DR_MASK              (0xC0U)
+#define NETC_SW_BASE_EMDCR0_DR_SHIFT             (6U)
+#define NETC_SW_BASE_EMDCR0_DR_WIDTH             (2U)
+#define NETC_SW_BASE_EMDCR0_DR(x)                (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR0_DR_SHIFT)) & NETC_SW_BASE_EMDCR0_DR_MASK)
+
+#define NETC_SW_BASE_EMDCR0_PORT_MASK            (0x1F00U)
+#define NETC_SW_BASE_EMDCR0_PORT_SHIFT           (8U)
+#define NETC_SW_BASE_EMDCR0_PORT_WIDTH           (5U)
+#define NETC_SW_BASE_EMDCR0_PORT(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR0_PORT_SHIFT)) & NETC_SW_BASE_EMDCR0_PORT_MASK)
+
+#define NETC_SW_BASE_EMDCR0_SWID_MASK            (0x1E000U)
+#define NETC_SW_BASE_EMDCR0_SWID_SHIFT           (13U)
+#define NETC_SW_BASE_EMDCR0_SWID_WIDTH           (4U)
+#define NETC_SW_BASE_EMDCR0_SWID(x)              (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR0_SWID_SHIFT)) & NETC_SW_BASE_EMDCR0_SWID_MASK)
+/*! @} */
+
+/*! @name EMDCR1 - Egress mirror destination configuration register 1 */
+/*! @{ */
+
+#define NETC_SW_BASE_EMDCR1_EFMEID_MASK          (0xFFFFU)
+#define NETC_SW_BASE_EMDCR1_EFMEID_SHIFT         (0U)
+#define NETC_SW_BASE_EMDCR1_EFMEID_WIDTH         (16U)
+#define NETC_SW_BASE_EMDCR1_EFMEID(x)            (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR1_EFMEID_SHIFT)) & NETC_SW_BASE_EMDCR1_EFMEID_MASK)
+
+#define NETC_SW_BASE_EMDCR1_EFM_LEN_CHANGE_MASK  (0x7F0000U)
+#define NETC_SW_BASE_EMDCR1_EFM_LEN_CHANGE_SHIFT (16U)
+#define NETC_SW_BASE_EMDCR1_EFM_LEN_CHANGE_WIDTH (7U)
+#define NETC_SW_BASE_EMDCR1_EFM_LEN_CHANGE(x)    (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMDCR1_EFM_LEN_CHANGE_SHIFT)) & NETC_SW_BASE_EMDCR1_EFM_LEN_CHANGE_MASK)
+/*! @} */
+
+/*! @name EMICDCR - Egress mirror internal congestion drop count register */
+/*! @{ */
+
+#define NETC_SW_BASE_EMICDCR_COUNT_MASK          (0xFFFFFFFFU)
+#define NETC_SW_BASE_EMICDCR_COUNT_SHIFT         (0U)
+#define NETC_SW_BASE_EMICDCR_COUNT_WIDTH         (32U)
+#define NETC_SW_BASE_EMICDCR_COUNT(x)            (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_EMICDCR_COUNT_SHIFT)) & NETC_SW_BASE_EMICDCR_COUNT_MASK)
 /*! @} */
 
 /*! @name CTFCR - Cut-through forwarding count register */
@@ -937,6 +999,11 @@ typedef struct NETC_SW_BASE_Struct {
 #define NETC_SW_BASE_VFHTDECR0_PORT5_WIDTH       (1U)
 #define NETC_SW_BASE_VFHTDECR0_PORT5(x)          (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_VFHTDECR0_PORT5_SHIFT)) & NETC_SW_BASE_VFHTDECR0_PORT5_MASK)
 
+#define NETC_SW_BASE_VFHTDECR0_PORT6_MASK        (0x40U)
+#define NETC_SW_BASE_VFHTDECR0_PORT6_SHIFT       (6U)
+#define NETC_SW_BASE_VFHTDECR0_PORT6_WIDTH       (1U)
+#define NETC_SW_BASE_VFHTDECR0_PORT6(x)          (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_VFHTDECR0_PORT6_SHIFT)) & NETC_SW_BASE_VFHTDECR0_PORT6_MASK)
+
 #define NETC_SW_BASE_VFHTDECR0_STG_ID_MASK       (0xF000000U)
 #define NETC_SW_BASE_VFHTDECR0_STG_ID_SHIFT      (24U)
 #define NETC_SW_BASE_VFHTDECR0_STG_ID_WIDTH      (4U)
@@ -1009,6 +1076,11 @@ typedef struct NETC_SW_BASE_Struct {
 #define NETC_SW_BASE_VFHTDECR2_ETA_PORT5_SHIFT   (5U)
 #define NETC_SW_BASE_VFHTDECR2_ETA_PORT5_WIDTH   (1U)
 #define NETC_SW_BASE_VFHTDECR2_ETA_PORT5(x)      (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_VFHTDECR2_ETA_PORT5_SHIFT)) & NETC_SW_BASE_VFHTDECR2_ETA_PORT5_MASK)
+
+#define NETC_SW_BASE_VFHTDECR2_ETA_PORT6_MASK    (0x40U)
+#define NETC_SW_BASE_VFHTDECR2_ETA_PORT6_SHIFT   (6U)
+#define NETC_SW_BASE_VFHTDECR2_ETA_PORT6_WIDTH   (1U)
+#define NETC_SW_BASE_VFHTDECR2_ETA_PORT6(x)      (((uint32_t)(((uint32_t)(x)) << NETC_SW_BASE_VFHTDECR2_ETA_PORT6_SHIFT)) & NETC_SW_BASE_VFHTDECR2_ETA_PORT6_MASK)
 
 #define NETC_SW_BASE_VFHTDECR2_MLO_MASK          (0x7000000U)
 #define NETC_SW_BASE_VFHTDECR2_MLO_SHIFT         (24U)

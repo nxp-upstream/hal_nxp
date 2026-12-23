@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_LPI2C.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_LPI2C
  *
  * This file contains register definitions and macros for easy access to their
@@ -128,6 +128,10 @@ typedef struct LPI2C_Struct {
 #define IP_LPI2C_0_BASE                          (0x400D4000u)
 /** Peripheral LPI2C_0 base pointer */
 #define IP_LPI2C_0                               ((LPI2C_Type *)IP_LPI2C_0_BASE)
+/** Peripheral LPI2C_0 base address */
+#define IP_LPI2C_0_Alias2_BASE                   (0x500D4000u)
+/** Peripheral LPI2C_0 base pointer */
+#define IP_LPI2C_0_Alias2                        ((LPI2C_Type *)IP_LPI2C_0_Alias2_BASE)
 /** Peripheral LPI2C_1 base address */
 #define IP_LPI2C_1_BASE                          (0x406BC000u)
 /** Peripheral LPI2C_1 base pointer */
@@ -141,9 +145,9 @@ typedef struct LPI2C_Struct {
 /** Peripheral LPI2C_3 base pointer */
 #define IP_LPI2C_3                               ((LPI2C_Type *)IP_LPI2C_3_BASE)
 /** Array initializer of LPI2C peripheral base addresses */
-#define IP_LPI2C_BASE_ADDRS                      { IP_LPE_LPI2C_BASE, IP_LPI2C_0_BASE, IP_LPI2C_1_BASE, IP_LPI2C_2_BASE, IP_LPI2C_3_BASE }
+#define IP_LPI2C_BASE_ADDRS                      { IP_LPE_LPI2C_BASE, IP_LPI2C_0_BASE, IP_LPI2C_0_Alias2_BASE, IP_LPI2C_1_BASE, IP_LPI2C_2_BASE, IP_LPI2C_3_BASE }
 /** Array initializer of LPI2C peripheral base pointers */
-#define IP_LPI2C_BASE_PTRS                       { IP_LPE_LPI2C, IP_LPI2C_0, IP_LPI2C_1, IP_LPI2C_2, IP_LPI2C_3 }
+#define IP_LPI2C_BASE_PTRS                       { IP_LPE_LPI2C, IP_LPI2C_0, IP_LPI2C_0_Alias2, IP_LPI2C_1, IP_LPI2C_2, IP_LPI2C_3 }
 
 /* ----------------------------------------------------------------------------
    -- LPI2C Register Masks

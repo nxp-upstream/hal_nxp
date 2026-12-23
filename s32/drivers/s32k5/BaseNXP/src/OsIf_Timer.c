@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file Osif_Timer.c
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Implements the driver functionality.
 *   @details Implements the Osif APIs.
@@ -46,8 +46,8 @@ extern "C"{
 #define OSIF_TIMER_AR_RELEASE_MAJOR_VERSION_C     4
 #define OSIF_TIMER_AR_RELEASE_MINOR_VERSION_C     9
 #define OSIF_TIMER_AR_RELEASE_REVISION_VERSION_C  0
-#define OSIF_TIMER_SW_MAJOR_VERSION_C             0
-#define OSIF_TIMER_SW_MINOR_VERSION_C             8
+#define OSIF_TIMER_SW_MAJOR_VERSION_C             1
+#define OSIF_TIMER_SW_MINOR_VERSION_C             0
 #define OSIF_TIMER_SW_PATCH_VERSION_C             0
 
 /*==================================================================================================
@@ -266,22 +266,7 @@ uint8 OsIf_GetPhysicalCoreIdPrivileged(void)
 {
     uint8 u8CoreId = 0U;
 #if (OSIF_GET_PHYSICAL_CORE_ID_RUNTIME == STD_ON)
-#ifdef MCAL_PLATFORM_ARM
-#if (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
-    uint32 u32Mpidr = 0U;
-
-    /* Reads MPIDR register */
-/*LDRA_NOANALYSIS*/
-    ASMV_KEYWORD("MRC p15, 0, %0, c0, c0, 5" : "=r" (u32Mpidr));
-/*LDRA_ANALYSIS*/
-    /* u8CoreId equal to AFF0 */
-    u8CoreId = ((uint8)((u32Mpidr & OSIF_MPIDR_AFF0_MASK) >> OSIF_MPIDR_AFF0_SHIFT));
-#else
     u8CoreId = ((uint8)(IP_MSCM->CPXNUM & MSCM_CPXNUM_CPN_MASK));
-#endif /* #if (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH) */
-#else
-    u8CoreId = ((uint8)(IP_MSCM->CPXNUM & MSCM_CPXNUM_CPN_MASK));
-#endif /* #ifdef MCAL_PLATFORM_ARM */
 #else
     /* OSIF_PHYSICAL_CORE_ID is generated base on OsIfPhysicalCoreId configuration */
     u8CoreId = OSIF_PHYSICAL_CORE_ID;

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,7 +9,7 @@
 
 /**
 *   @file    Clock_Ip_Types.h
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK IP type header file.
 *   @details CLOCK IP type header file.
@@ -37,8 +37,8 @@ extern "C"{
 #define CLOCK_IP_TYPES_AR_RELEASE_MAJOR_VERSION        4
 #define CLOCK_IP_TYPES_AR_RELEASE_MINOR_VERSION        9
 #define CLOCK_IP_TYPES_AR_RELEASE_REVISION_VERSION     0
-#define CLOCK_IP_TYPES_SW_MAJOR_VERSION                0
-#define CLOCK_IP_TYPES_SW_MINOR_VERSION                8
+#define CLOCK_IP_TYPES_SW_MAJOR_VERSION                1
+#define CLOCK_IP_TYPES_SW_MINOR_VERSION                0
 #define CLOCK_IP_TYPES_SW_PATCH_VERSION                0
 
 /*==================================================================================================
@@ -89,9 +89,13 @@ typedef enum {
 
 #if defined(CLOCK_IP_HAS_RUN_MODE)
     RUN_MODE                              = CLOCK_IP_HAS_RUN_MODE,
-    VLPR_MODE                             = 1U,
-    VLPS_MODE                             = 2U,
-    HSRUN_MODE                            = 3U,
+    STANDBY_MODE                          = 6U,
+    LPRUN_MODE                            = 7U,
+    LPSTOP1_MODE                          = 8U,
+    LPSTOP2_MODE                          = 9U,
+    DEST_RESET_MODE                       = 10U,
+    FUNC_RESET_MODE                       = 11U,
+    FULL_WAKEUP_MODE                      = 12U,
 #endif
 } Clock_Ip_PowerModesType;
 
@@ -107,6 +111,7 @@ typedef enum {
 
 /** @brief Clock names. */
 typedef enum {
+    CLOCK_IS_OFF              = 0U,
 
 #if defined(CLOCK_IP_HAS_gated_clk)
     gated_clk             = CLOCK_IP_HAS_gated_clk,
@@ -483,6 +488,30 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_slow_crystal_oscillator)
     slow_crystal_oscillator   = CLOCK_IP_HAS_slow_crystal_oscillator,
 #endif
+#if defined(CLOCK_IP_HAS_dig_phy0_mii_rx_clk)
+    dig_phy0_mii_rx_clk       = CLOCK_IP_HAS_dig_phy0_mii_rx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy1_mii_rx_clk)
+    dig_phy1_mii_rx_clk       = CLOCK_IP_HAS_dig_phy1_mii_rx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy2_mii_rx_clk)
+    dig_phy2_mii_rx_clk       = CLOCK_IP_HAS_dig_phy2_mii_rx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy3_mii_rx_clk)
+    dig_phy3_mii_rx_clk       = CLOCK_IP_HAS_dig_phy3_mii_rx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy0_mii_tx_clk)
+    dig_phy0_mii_tx_clk       = CLOCK_IP_HAS_dig_phy0_mii_tx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy1_mii_tx_clk)
+    dig_phy1_mii_tx_clk       = CLOCK_IP_HAS_dig_phy1_mii_tx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy2_mii_tx_clk)
+    dig_phy2_mii_tx_clk       = CLOCK_IP_HAS_dig_phy2_mii_tx_clk,
+#endif
+#if defined(CLOCK_IP_HAS_dig_phy3_mii_tx_clk)
+    dig_phy3_mii_tx_clk       = CLOCK_IP_HAS_dig_phy3_mii_tx_clk,
+#endif
 #if defined(CLOCK_IP_HAS_serdes_pipe_clk)
     serdes_pipe_clk             = CLOCK_IP_HAS_serdes_pipe_clk,
 #endif
@@ -570,26 +599,17 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_ts_1588_clk)
     ts_1588_clk               = CLOCK_IP_HAS_ts_1588_clk,
 #endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+    PLL0_VCO_CLK              = CLOCK_IP_HAS_PLL0_VCO_CLK,
+#endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
     PLL0_CLK                  = CLOCK_IP_HAS_PLL0_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_PLL0_DIV_CLK)
-    PLL0_DIV_CLK              = CLOCK_IP_HAS_PLL0_DIV_CLK,
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DIV0_CLK)
     PLL0_DIV0_CLK             = CLOCK_IP_HAS_PLL0_DIV0_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL0_DIV1_CLK)
-    PLL0_DIV1_CLK             = CLOCK_IP_HAS_PLL0_DIV1_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_PLL0_DIV2_CLK)
-    PLL0_DIV2_CLK             = CLOCK_IP_HAS_PLL0_DIV2_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_PLL0_DIV3_CLK)
-    PLL0_DIV3_CLK             = CLOCK_IP_HAS_PLL0_DIV3_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_PLL0_DIV4_CLK)
-    PLL0_DIV4_CLK             = CLOCK_IP_HAS_PLL0_DIV4_CLK,
+#if defined(CLOCK_IP_HAS_PLL0_DIV0_CLK_DivBy4)
+    PLL0_DIV0_CLK_DivBy4      = CLOCK_IP_HAS_PLL0_DIV0_CLK_DivBy4,
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS0_CLK)
     PLL0_DFS0_CLK             = CLOCK_IP_HAS_PLL0_DFS0_CLK,
@@ -603,50 +623,53 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
     PLL0_DFS3_CLK             = CLOCK_IP_HAS_PLL0_DFS3_CLK,
 #endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+    PLL1_VCO_CLK              = CLOCK_IP_HAS_PLL1_VCO_CLK,
+#endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
     PLL1_CLK                  = CLOCK_IP_HAS_PLL1_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_PLL1_DIV_CLK)
-    PLL1_DIV_CLK              = CLOCK_IP_HAS_PLL1_DIV_CLK,
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_DIV0_CLK)
     PLL1_DIV0_CLK             = CLOCK_IP_HAS_PLL1_DIV0_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DIV1_CLK)
-    PLL1_DIV1_CLK             = CLOCK_IP_HAS_PLL1_DIV1_CLK,
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+    CPEPLL_VCO_CLK            = CLOCK_IP_HAS_CPEPLL_VCO_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DIV2_CLK)
-    PLL1_DIV2_CLK             = CLOCK_IP_HAS_PLL1_DIV2_CLK,
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+    CPEPLL_CLK                = CLOCK_IP_HAS_CPEPLL_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DIV3_CLK)
-    PLL1_DIV3_CLK             = CLOCK_IP_HAS_PLL1_DIV3_CLK,
+#if defined(CLOCK_IP_HAS_CPEPLL_DIV0_CLK)
+    CPEPLL_DIV0_CLK           = CLOCK_IP_HAS_CPEPLL_DIV0_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DIV4_CLK)
-    PLL1_DIV4_CLK             = CLOCK_IP_HAS_PLL1_DIV4_CLK,
+#if defined(CLOCK_IP_HAS_CPE_CLK)
+    CPE_CLK                   = CLOCK_IP_HAS_CPE_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DIV5_CLK)
-    PLL1_DIV5_CLK             = CLOCK_IP_HAS_PLL1_DIV5_CLK,
+#if defined(CLOCK_IP_HAS_CPE_DIV1_CLK)
+    CPE_DIV1_CLK              = CLOCK_IP_HAS_CPE_DIV1_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DFS0_CLK)
-    PLL1_DFS0_CLK             = CLOCK_IP_HAS_PLL1_DFS0_CLK,
+#if defined(CLOCK_IP_HAS_CPE_DIV2_CLK)
+    CPE_DIV2_CLK              = CLOCK_IP_HAS_CPE_DIV2_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DFS1_CLK)
-    PLL1_DFS1_CLK             = CLOCK_IP_HAS_PLL1_DFS1_CLK,
+#if defined(CLOCK_IP_HAS_CPE_DIV4_CLK)
+    CPE_DIV4_CLK              = CLOCK_IP_HAS_CPE_DIV4_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DFS2_CLK)
-    PLL1_DFS2_CLK             = CLOCK_IP_HAS_PLL1_DFS2_CLK,
+#if defined(CLOCK_IP_HAS_CPE_DIV8_CLK)
+    CPE_DIV8_CLK              = CLOCK_IP_HAS_CPE_DIV8_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_PLL1_DFS3_CLK)
-    PLL1_DFS3_CLK             = CLOCK_IP_HAS_PLL1_DFS3_CLK,
+#if defined(CLOCK_IP_HAS_LPE_CLK)
+    LPE_CLK                   = CLOCK_IP_HAS_LPE_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-    CPE_PLL_CLK               = CLOCK_IP_HAS_CPE_PLL_CLK,
+#if defined(CLOCK_IP_HAS_LPE_DIV1_CLK)
+    LPE_DIV1_CLK              = CLOCK_IP_HAS_LPE_DIV1_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_CPE_DIV_CLK)
-    CPE_DIV_CLK               = CLOCK_IP_HAS_CPE_DIV_CLK,
+#if defined(CLOCK_IP_HAS_LPE_DIV2_CLK)
+    LPE_DIV2_CLK              = CLOCK_IP_HAS_LPE_DIV2_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_CPE_DIV0_CLK)
-    CPE_DIV0_CLK              = CLOCK_IP_HAS_CPE_DIV0_CLK,
+#if defined(CLOCK_IP_HAS_LPE_DIV4_CLK)
+    LPE_DIV4_CLK              = CLOCK_IP_HAS_LPE_DIV4_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_DIV8_CLK)
+    LPE_DIV8_CLK              = CLOCK_IP_HAS_LPE_DIV8_CLK,
 #endif
 #if defined(CLOCK_IP_HAS_PLT_CLK)
     PLT_CLK                   = CLOCK_IP_HAS_PLT_CLK,
@@ -689,6 +712,12 @@ typedef enum {
 #endif
 #if defined(CLOCK_IP_HAS_CLKBIST_IPG_CLK)
     CLKBIST_IPG_CLK           = CLOCK_IP_HAS_CLKBIST_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_STM0_CLK)
+    CPE_STM0_CLK              = CLOCK_IP_HAS_CPE_STM0_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_STM1_CLK)
+    CPE_STM1_CLK              = CLOCK_IP_HAS_CPE_STM1_CLK,
 #endif
 #if defined(CLOCK_IP_HAS_CRC0_IPG_CLK)
     CRC0_IPG_CLK              = CLOCK_IP_HAS_CRC0_IPG_CLK,
@@ -987,9 +1016,6 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_GPR1_IPG_CLK)
     GPR1_IPG_CLK              = CLOCK_IP_HAS_GPR1_IPG_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_INTM_IPG_CLK)
-    INTM_IPG_CLK              = CLOCK_IP_HAS_INTM_IPG_CLK,
-#endif
 #if defined(CLOCK_IP_HAS_IPSYNC_CSSI_MC_CGM_MASTER_CLK)
     IPSYNC_CSSI_MC_CGM_MASTER_CLK = CLOCK_IP_HAS_IPSYNC_CSSI_MC_CGM_MASTER_CLK,
 #endif
@@ -1134,9 +1160,6 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_LCU1_IPG_CLK)
     LCU1_IPG_CLK              = CLOCK_IP_HAS_LCU1_IPG_CLK,
 #endif
-#if defined(CLOCK_IP_HAS_LMEM_HCLK_CLK)
-    LMEM_HCLK_CLK             = CLOCK_IP_HAS_LMEM_HCLK_CLK,
-#endif
 #if defined(CLOCK_IP_HAS_LPE_ADC_IPG_CLK)
     LPE_ADC_IPG_CLK           = CLOCK_IP_HAS_LPE_ADC_IPG_CLK,
 #endif
@@ -1166,21 +1189,6 @@ typedef enum {
 #endif
 #if defined(CLOCK_IP_HAS_LPE_CXPI1_PE_CLK)
     LPE_CXPI1_PE_CLK          = CLOCK_IP_HAS_LPE_CXPI1_PE_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_LPE_CLK)
-    LPE_CLK                   = CLOCK_IP_HAS_LPE_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_LPE_DIV1_CLK)
-    LPE_DIV1_CLK              = CLOCK_IP_HAS_LPE_DIV1_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_LPE_DIV2_CLK)
-    LPE_DIV2_CLK              = CLOCK_IP_HAS_LPE_DIV2_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_LPE_DIV4_CLK)
-    LPE_DIV4_CLK              = CLOCK_IP_HAS_LPE_DIV4_CLK,
-#endif
-#if defined(CLOCK_IP_HAS_LPE_DIV8_CLK)
-    LPE_DIV8_CLK              = CLOCK_IP_HAS_LPE_DIV8_CLK,
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV1_UNGATED_CLK)
     LPE_DIV1_UNGATED_CLK      = CLOCK_IP_HAS_LPE_DIV1_UNGATED_CLK,
@@ -1719,6 +1727,21 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_SRC_FXOSC_CLK)
     SRC_FXOSC_CLK             = CLOCK_IP_HAS_SRC_FXOSC_CLK,
 #endif
+#if defined(CLOCK_IP_HAS_SRC_CPE_CLK)
+    SRC_CPE_CLK          = CLOCK_IP_HAS_SRC_CPE_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SRC_CPE_DIV1_CLK)
+    SRC_CPE_DIV1_CLK          = CLOCK_IP_HAS_SRC_CPE_DIV1_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SRC_CPE_DIV2_CLK)
+    SRC_CPE_DIV2_CLK          = CLOCK_IP_HAS_SRC_CPE_DIV2_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SRC_CPE_DIV4_CLK)
+    SRC_CPE_DIV4_CLK          = CLOCK_IP_HAS_SRC_CPE_DIV4_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SRC_CPE_DIV8_CLK)
+    SRC_CPE_DIV8_CLK          = CLOCK_IP_HAS_SRC_CPE_DIV8_CLK,
+#endif
 #if defined(CLOCK_IP_HAS_SRC_LPE_CLK)
     SRC_LPE_CLK          = CLOCK_IP_HAS_SRC_LPE_CLK,
 #endif
@@ -1748,6 +1771,9 @@ typedef enum {
 #endif
 #if defined(CLOCK_IP_HAS_SRC_PLTDIV4_CLK)
     SRC_PLTDIV4_CLK           = CLOCK_IP_HAS_SRC_PLTDIV4_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SRC_SAFE_CLK)
+    SRC_SAFE_CLK              = CLOCK_IP_HAS_SRC_SAFE_CLK,
 #endif
 #if defined(CLOCK_IP_HAS_SRC_SIRC_CLK)
     SRC_SIRC_CLK              = CLOCK_IP_HAS_SRC_SIRC_CLK,
@@ -1989,6 +2015,243 @@ typedef enum {
 #if defined(CLOCK_IP_HAS_SRC_PERIPHPLL_DFS3_CLK)
     SRC_PERIPHPLL_DFS3_CLK        = CLOCK_IP_HAS_SRC_PERIPHPLL_DFS3_CLK,
 #endif
+#if defined(CLOCK_IP_HAS_AES_ACCEL_IPG_CLK)
+    AES_ACCEL_IPG_CLK             = CLOCK_IP_HAS_AES_ACCEL_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_BCTU_1_IPG_CLK)
+    BCTU_1_IPG_CLK                = CLOCK_IP_HAS_BCTU_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CANEXCEL_0_IPG_CLK)
+    CANEXCEL_0_IPG_CLK            = CLOCK_IP_HAS_CANEXCEL_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CANEXCEL_1_IPG_CLK)
+    CANEXCEL_1_IPG_CLK            = CLOCK_IP_HAS_CANEXCEL_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CML_2CMOS_IPG_CLK)
+    CML_2CMOS_IPG_CLK             = CLOCK_IP_HAS_CML_2CMOS_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_CRC_1_IPG_CLK)
+    CPE_CRC_1_IPG_CLK             = CLOCK_IP_HAS_CPE_CRC_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_EIM_IPG_CLK)
+    CPE_EIM_IPG_CLK               = CLOCK_IP_HAS_CPE_EIM_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_LLC_0_FSC_IPG_CLK)
+    CPE_LLC_0_FSC_IPG_CLK         = CLOCK_IP_HAS_CPE_LLC_0_FSC_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_LLC_1_FSC_IPG_CLK)
+    CPE_LLC_1_FSC_IPG_CLK         = CLOCK_IP_HAS_CPE_LLC_1_FSC_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_MRU_0_IPG_CLK)
+    CPE_MRU_0_IPG_CLK             = CLOCK_IP_HAS_CPE_MRU_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_MRU_1_IPG_CLK)
+    CPE_MRU_1_IPG_CLK             = CLOCK_IP_HAS_CPE_MRU_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_MRU_3_IPG_CLK)
+    CPE_MRU_3_IPG_CLK             = CLOCK_IP_HAS_CPE_MRU_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_OMU_0_IPG_CLK)
+    CPE_OMU_0_IPG_CLK             = CLOCK_IP_HAS_CPE_OMU_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_PIT_0_IPG_CLK)
+    CPE_PIT_0_IPG_CLK             = CLOCK_IP_HAS_CPE_PIT_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_PIT_1_IPG_CLK)
+    CPE_PIT_1_IPG_CLK             = CLOCK_IP_HAS_CPE_PIT_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_SEMA42_IPG_CLK)
+    CPE_SEMA42_IPG_CLK            = CLOCK_IP_HAS_CPE_SEMA42_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_STM_0_IPG_CLK)
+    CPE_STM_0_IPG_CLK             = CLOCK_IP_HAS_CPE_STM_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_STM_1_IPG_CLK)
+    CPE_STM_1_IPG_CLK             = CLOCK_IP_HAS_CPE_STM_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_SWT_0_IPG_CLK)
+    CPE_SWT_0_IPG_CLK             = CLOCK_IP_HAS_CPE_SWT_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_SWT_1_IPG_CLK)
+    CPE_SWT_1_IPG_CLK             = CLOCK_IP_HAS_CPE_SWT_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_DMA_CRC_IPG_CLK)
+    DMA_CRC_IPG_CLK               = CLOCK_IP_HAS_DMA_CRC_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_DSP_0_IPG_CLK)
+    DSP_0_IPG_CLK                 = CLOCK_IP_HAS_DSP_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_DSP_1_IPG_CLK)
+    DSP_1_IPG_CLK                 = CLOCK_IP_HAS_DSP_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_DSP_2_IPG_CLK)
+    DSP_2_IPG_CLK                 = CLOCK_IP_HAS_DSP_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_DSP_3_IPG_CLK)
+    DSP_3_IPG_CLK                 = CLOCK_IP_HAS_DSP_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_ENET_PHY_WRAPPER_IPG_CLK)
+    ENET_PHY_WRAPPER_IPG_CLK      = CLOCK_IP_HAS_ENET_PHY_WRAPPER_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_FLEXRAY_IPG_CLK)
+    FLEXRAY_IPG_CLK               = CLOCK_IP_HAS_FLEXRAY_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_DEBUG_APB_IPG_CLK)
+    LPE_DEBUG_APB_IPG_CLK         = CLOCK_IP_HAS_LPE_DEBUG_APB_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_ERM_IPG_CLK)
+    LPE_ERM_IPG_CLK               = CLOCK_IP_HAS_LPE_ERM_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_MRU_IPG_CLK)
+    LPE_MRU_IPG_CLK               = CLOCK_IP_HAS_LPE_MRU_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_EDMA3_TCD4_5_IPG_CLK)
+    LPE_EDMA3_TCD4_5_IPG_CLK      = CLOCK_IP_HAS_LPE_EDMA3_TCD4_5_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_EDMA3_TCD6_7_IPG_CLK)
+    LPE_EDMA3_TCD6_7_IPG_CLK      = CLOCK_IP_HAS_LPE_EDMA3_TCD6_7_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_LPE_EDMA3_TCD8_9_IPG_CLK)
+    LPE_EDMA3_TCD8_9_IPG_CLK      = CLOCK_IP_HAS_LPE_EDMA3_TCD8_9_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_0_IPG_CLK)
+    MRU_0_IPG_CLK                 = CLOCK_IP_HAS_MRU_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_1_IPG_CLK)
+    MRU_1_IPG_CLK                 = CLOCK_IP_HAS_MRU_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_2_IPG_CLK)
+    MRU_2_IPG_CLK                 = CLOCK_IP_HAS_MRU_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_3_IPG_CLK)
+    MRU_3_IPG_CLK                 = CLOCK_IP_HAS_MRU_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_4_IPG_CLK)
+    MRU_4_IPG_CLK                 = CLOCK_IP_HAS_MRU_4_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_5_IPG_CLK)
+    MRU_5_IPG_CLK                 = CLOCK_IP_HAS_MRU_5_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_6_IPG_CLK)
+    MRU_6_IPG_CLK                 = CLOCK_IP_HAS_MRU_6_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_MRU_7_IPG_CLK)
+    MRU_7_IPG_CLK                 = CLOCK_IP_HAS_MRU_7_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_OMU_0_IPG_CLK)
+    OMU_0_IPG_CLK                 = CLOCK_IP_HAS_OMU_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_OMU_1_IPG_CLK)
+    OMU_1_IPG_CLK                 = CLOCK_IP_HAS_OMU_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_OMU_2_IPG_CLK)
+    OMU_2_IPG_CLK                 = CLOCK_IP_HAS_OMU_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_PLL_0_IPG_CLK)
+    PLL_0_IPG_CLK                 = CLOCK_IP_HAS_PLL_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_PLL_1_IPG_CLK)
+    PLL_1_IPG_CLK                 = CLOCK_IP_HAS_PLL_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_PLL_2_IPG_CLK)
+    PLL_2_IPG_CLK                 = CLOCK_IP_HAS_PLL_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_0_IPG_CLK)
+    SENTMU_0_IPG_CLK              = CLOCK_IP_HAS_SENTMU_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_1_IPG_CLK)
+    SENTMU_1_IPG_CLK              = CLOCK_IP_HAS_SENTMU_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_2_IPG_CLK)
+    SENTMU_2_IPG_CLK              = CLOCK_IP_HAS_SENTMU_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_3_IPG_CLK)
+    SENTMU_3_IPG_CLK              = CLOCK_IP_HAS_SENTMU_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_4_IPG_CLK)
+    SENTMU_4_IPG_CLK              = CLOCK_IP_HAS_SENTMU_4_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_5_IPG_CLK)
+    SENTMU_5_IPG_CLK              = CLOCK_IP_HAS_SENTMU_5_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_6_IPG_CLK)
+    SENTMU_6_IPG_CLK              = CLOCK_IP_HAS_SENTMU_6_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENTMU_7_IPG_CLK)
+    SENTMU_7_IPG_CLK              = CLOCK_IP_HAS_SENTMU_7_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENT_0_IPG_CLK)
+    SENT_0_IPG_CLK                = CLOCK_IP_HAS_SENT_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENT_1_IPG_CLK)
+    SENT_1_IPG_CLK                = CLOCK_IP_HAS_SENT_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENT_2_IPG_CLK)
+    SENT_2_IPG_CLK                = CLOCK_IP_HAS_SENT_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_SENT_3_IPG_CLK)
+    SENT_3_IPG_CLK                = CLOCK_IP_HAS_SENT_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_TS_0_IPG_CLK)
+    TS_0_IPG_CLK                  = CLOCK_IP_HAS_TS_0_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_TS_2_IPG_CLK)
+    TS_2_IPG_CLK                  = CLOCK_IP_HAS_TS_2_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_TS_3_IPG_CLK)
+    TS_3_IPG_CLK                  = CLOCK_IP_HAS_TS_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_VWRAP_3_REG_PDAC_IPG_CLK)
+    VWRAP_3_REG_PDAC_IPG_CLK      = CLOCK_IP_HAS_VWRAP_3_REG_PDAC_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD0_1_IPG_CLK)
+    EDMA5_TCD0_1_IPG_CLK          = CLOCK_IP_HAS_EDMA5_TCD0_1_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD10_11_IPG_CLK)
+    EDMA5_TCD10_11_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD10_11_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD12_13_IPG_CLK)
+    EDMA5_TCD12_13_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD12_13_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD14_15_IPG_CLK)
+    EDMA5_TCD14_15_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD14_15_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD16_17_IPG_CLK)
+    EDMA5_TCD16_17_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD16_17_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD18_19_IPG_CLK)
+    EDMA5_TCD18_19_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD18_19_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD20_21_IPG_CLK)
+    EDMA5_TCD20_21_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD20_21_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD22_23_IPG_CLK)
+    EDMA5_TCD22_23_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD22_23_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD24_25_IPG_CLK)
+    EDMA5_TCD24_25_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD24_25_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD26_27_IPG_CLK)
+    EDMA5_TCD26_27_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD26_27_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD28_29_IPG_CLK)
+    EDMA5_TCD28_29_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD28_29_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD2_3_IPG_CLK)
+    EDMA5_TCD2_3_IPG_CLK          = CLOCK_IP_HAS_EDMA5_TCD2_3_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD30_31_IPG_CLK)
+    EDMA5_TCD30_31_IPG_CLK        = CLOCK_IP_HAS_EDMA5_TCD30_31_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD4_5_IPG_CLK)
+    EDMA5_TCD4_5_IPG_CLK          = CLOCK_IP_HAS_EDMA5_TCD4_5_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD6_7_IPG_CLK)
+    EDMA5_TCD6_7_IPG_CLK          = CLOCK_IP_HAS_EDMA5_TCD6_7_IPG_CLK,
+#endif
+#if defined(CLOCK_IP_HAS_EDMA5_TCD8_9_IPG_CLK)
+    EDMA5_TCD8_9_IPG_CLK          = CLOCK_IP_HAS_EDMA5_TCD8_9_IPG_CLK,
+#endif
 #if defined(CLOCK_IP_HAS_ZYX_THE_LAST_MCU_CLK)
     ZYX_THE_LAST_MCU_CLK      = CLOCK_IP_HAS_ZYX_THE_LAST_MCU_CLK,
 #endif
@@ -2032,6 +2295,95 @@ typedef enum
 } Clock_Ip_NotificationType;
 
 
+
+/** @brief Clock monitor maximum allowed frequency deviation. */
+typedef enum
+{
+    CLOCK_LLD_MAXIMUM_5_PERCENTAGE_DEVIATION            = 500U,       /**< @brief Maximum 5% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_9_PERCENTAGE_DEVIATION    = 490U,       /**< @brief Maximum 4.9% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_8_PERCENTAGE_DEVIATION    = 480U,       /**< @brief Maximum 4.8% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_7_PERCENTAGE_DEVIATION    = 470U,       /**< @brief Maximum 4.7% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_6_PERCENTAGE_DEVIATION    = 460U,       /**< @brief Maximum 4.6% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_5_PERCENTAGE_DEVIATION    = 450U,       /**< @brief Maximum 4.5% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_4_PERCENTAGE_DEVIATION    = 440U,       /**< @brief Maximum 4.4% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_3_PERCENTAGE_DEVIATION    = 430U,       /**< @brief Maximum 4.3% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_2_PERCENTAGE_DEVIATION    = 420U,       /**< @brief Maximum 4.2% variation. */
+    CLOCK_LLD_MAXIMUM_4_POINT_1_PERCENTAGE_DEVIATION    = 410U,       /**< @brief Maximum 4.1% variation. */
+    CLOCK_LLD_MAXIMUM_4_PERCENTAGE_DEVIATION            = 400U,       /**< @brief Maximum 4.0% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_9_PERCENTAGE_DEVIATION    = 390U,       /**< @brief Maximum 3.9% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_8_PERCENTAGE_DEVIATION    = 380U,       /**< @brief Maximum 3.8% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_7_PERCENTAGE_DEVIATION    = 370U,       /**< @brief Maximum 3.7% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_6_PERCENTAGE_DEVIATION    = 360U,       /**< @brief Maximum 3.6% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_5_PERCENTAGE_DEVIATION    = 350U,       /**< @brief Maximum 3.5% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_4_PERCENTAGE_DEVIATION    = 340U,       /**< @brief Maximum 3.4% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_3_PERCENTAGE_DEVIATION    = 330U,       /**< @brief Maximum 3.3% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_2_PERCENTAGE_DEVIATION    = 320U,       /**< @brief Maximum 3.2% variation. */
+    CLOCK_LLD_MAXIMUM_3_POINT_1_PERCENTAGE_DEVIATION    = 310U,       /**< @brief Maximum 3.1% variation. */
+    CLOCK_LLD_MAXIMUM_3_PERCENTAGE_DEVIATION            = 300U,       /**< @brief Maximum 3.0% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_9_PERCENTAGE_DEVIATION    = 290U,       /**< @brief Maximum 2.9% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_8_PERCENTAGE_DEVIATION    = 280U,       /**< @brief Maximum 2.8% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_7_PERCENTAGE_DEVIATION    = 270U,       /**< @brief Maximum 2.7% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_6_PERCENTAGE_DEVIATION    = 260U,       /**< @brief Maximum 2.6% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_5_PERCENTAGE_DEVIATION    = 250U,       /**< @brief Maximum 2.5% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_4_PERCENTAGE_DEVIATION    = 240U,       /**< @brief Maximum 2.4% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_3_PERCENTAGE_DEVIATION    = 230U,       /**< @brief Maximum 2.3% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_2_PERCENTAGE_DEVIATION    = 220U,       /**< @brief Maximum 2.2% variation. */
+    CLOCK_LLD_MAXIMUM_2_POINT_1_PERCENTAGE_DEVIATION    = 210U,       /**< @brief Maximum 2.1% variation. */
+    CLOCK_LLD_MAXIMUM_2_PERCENTAGE_DEVIATION            = 200U,       /**< @brief Maximum 2.0% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_9_PERCENTAGE_DEVIATION    = 190U,       /**< @brief Maximum 1.9% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_8_PERCENTAGE_DEVIATION    = 180U,       /**< @brief Maximum 1.8% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_7_PERCENTAGE_DEVIATION    = 170U,       /**< @brief Maximum 1.7% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_6_PERCENTAGE_DEVIATION    = 160U,       /**< @brief Maximum 1.6% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_5_PERCENTAGE_DEVIATION    = 150U,       /**< @brief Maximum 1.5% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_4_PERCENTAGE_DEVIATION    = 140U,       /**< @brief Maximum 1.4% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_3_PERCENTAGE_DEVIATION    = 130U,       /**< @brief Maximum 1.3% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_2_PERCENTAGE_DEVIATION    = 120U,       /**< @brief Maximum 1.2% variation. */
+    CLOCK_LLD_MAXIMUM_1_POINT_1_PERCENTAGE_DEVIATION    = 110U,       /**< @brief Maximum 1.1% variation. */
+    CLOCK_LLD_MAXIMUM_1_PERCENTAGE_DEVIATION            = 100U,       /**< @brief Maximum 1.0% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_9_PERCENTAGE_DEVIATION    = 90U,        /**< @brief Maximum 0.9% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_8_PERCENTAGE_DEVIATION    = 80U,        /**< @brief Maximum 0.8% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_7_PERCENTAGE_DEVIATION    = 70U,        /**< @brief Maximum 0.7% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_6_PERCENTAGE_DEVIATION    = 60U,        /**< @brief Maximum 0.6% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_5_PERCENTAGE_DEVIATION    = 50U,        /**< @brief Maximum 0.5% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_4_PERCENTAGE_DEVIATION    = 40U,        /**< @brief Maximum 0.4% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_3_PERCENTAGE_DEVIATION    = 30U,        /**< @brief Maximum 0.3% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_2_PERCENTAGE_DEVIATION    = 20U,        /**< @brief Maximum 0.2% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_1_PERCENTAGE_DEVIATION    = 10U,        /**< @brief Maximum 0.1% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_09_PERCENTAGE_DEVIATION   = 9U,         /**< @brief Maximum 0.09% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_08_PERCENTAGE_DEVIATION   = 8U,         /**< @brief Maximum 0.08% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_07_PERCENTAGE_DEVIATION   = 7U,         /**< @brief Maximum 0.07% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_06_PERCENTAGE_DEVIATION   = 6U,         /**< @brief Maximum 0.06% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_05_PERCENTAGE_DEVIATION   = 5U,         /**< @brief Maximum 0.05% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_04_PERCENTAGE_DEVIATION   = 4U,         /**< @brief Maximum 0.04% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_03_PERCENTAGE_DEVIATION   = 3U,         /**< @brief Maximum 0.03% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_02_PERCENTAGE_DEVIATION   = 2U,         /**< @brief Maximum 0.02% variation. */
+    CLOCK_LLD_MAXIMUM_0_POINT_01_PERCENTAGE_DEVIATION   = 1U,         /**< @brief Maximum 0.01% variation. */
+
+} ClockLLD_CmuDeviationType;
+
+/** @brief Clock ip latency of clock monitor reaction. */
+typedef enum
+{
+    CLOCK_LLD_LOWEST_LATENCY                 = 0U,         /**< @brief Clock monitor is configured to react as fast as possible. A clock failure is detected by clock monitor unit in less than one microsecond. */
+    CLOCK_LLD_LOW_LATENCY_1US                = 1U,         /**< @brief Clock monitor reaction is taking 1us. A clock failure is detected by clock monitor unit in one microsecond. */
+    CLOCK_LLD_MEDIUM_LATENCY_10US            = 10U,        /**< @brief Clock monitor reaction is taking 10us. A clock failure is detected by clock monitor unit in 10 microseconds. */
+    CLOCK_LLD_HIGH_LATENCY_100US             = 100U,       /**< @brief Clock monitor reaction is taking 100us. A clock failure is detected by clock monitor unit in 100 microseconds. */
+    CLOCK_LLD_VERY_HIGH_LATENCY_1MS          = 1000U,       /**< @brief Clock monitor reaction is taking 1ms. A clock failure is detected by clock monitor unit in 1 milisecond. */
+
+} ClockLLD_CmuLatencyType;
+
+
+/*! @brief Clock parameter identifier types.
+ */
+typedef enum
+{
+    CLOCK_LLD_XOSC_SINGLE_ENDED_MODE                                   = 0x00U,    /*!< Xosc single ended mode */
+    CLOCK_LLD_XOSC_BYPASS_MODE                                         = 0x01U,    /*!< Xosc bypass mode */
+    CLOCK_LLD_XOSC_DIFFERENTIAL_MODE                                   = 0x02U,    /*!< Xosc diffirential mode */
+    CLOCK_LLD_XOSC_CRYSTAL_MODE                                        = 0x03U,    /*!< Xosc crystal mode */
+
+} ClockLLD_XoscModeType;
+
 /*==================================================================================================
 *                                  STRUCTURES AND OTHER TYPEDEFS
 ==================================================================================================*/
@@ -2054,7 +2406,7 @@ typedef struct
 
     uint32                  Freq;                   /**< External oscillator frequency. */
 
-    uint8                   Mode;           /**< XOSC operation mode (single ended mode, bypass mode, differention mode, crystal mode) */
+    ClockLLD_XoscModeType   Mode;           /**< XOSC operation mode (single ended mode, bypass mode, differention mode, crystal mode) */
     uint16                  StartupDelay;           /**< Startup stabilization time. */
     uint8                   TransConductance;       /**< Crystal overdrive protection */
 
@@ -2073,8 +2425,10 @@ typedef struct
     Clock_Ip_NameType        InputReference;                 /**< Input reference. */
 
     uint16                   Predivider;                     /**< Input clock predivider. */
-    float                    Multiplier;                     /**< Clock multiplier.  */
+    float32                  Multiplier;                     /**< Clock multiplier.  */
     uint16                   Postdivider;                    /**< Postdivider. */
+
+    uint32                   ExtendedParams[CLOCK_IP_PLL_EXTRA_PARAMS_NO];    /**< Extended configuration structure for PLL. */
 
 } Clock_Ip_PllConfigType;
 
@@ -2108,7 +2462,7 @@ typedef struct
 typedef struct
 {
     Clock_Ip_NameType         Name;                           /**< Clock name associated to fractional divider. */
-    float                     Value;                          /**< Divider value - if value is zero then divider is disabled. */
+    float32                   Value;                          /**< Divider value - if value is zero then divider is disabled. */
 
 } Clock_Ip_FracDivConfigType;
 
@@ -2135,6 +2489,16 @@ typedef struct
 
 } Clock_Ip_GateConfigType;
 
+
+/* Check or update hardware state */
+typedef enum
+{
+	CLOCK_IP_DISABLE_MONITOR = 0x0000,
+	CLOCK_IP_ENABLE_MONITOR = 0x0001,
+	CLOCK_IP_ENABLE_MONITOR_WITH_RESET = 0x0002
+
+} Clock_Ip_EnableMonitorType;
+
 /*!
  * @brief Clock cmu configuration structure.
  * Implements Clock_Ip_CmuConfigType_Class
@@ -2142,7 +2506,9 @@ typedef struct
 typedef struct
 {
     Clock_Ip_NameType               Name;                           /**< Clock name associated to clock monitor. */
-    uint8                           Enable;                         /**< Enable/disable clock monitor */
+    Clock_Ip_EnableMonitorType      Enable;                         /**< Enable/disable clock monitor */
+	ClockLLD_CmuDeviationType       Deviation;                      /**< Deviation. */
+	ClockLLD_CmuLatencyType         Latency;                        /**< Latency. */
     uint32                          MonitoredClockFrequency;        /**< Frequency of the clock source from which ramp-down and to which ramp-up are processed. */
 } Clock_Ip_CmuConfigType;
 
@@ -2186,8 +2552,8 @@ typedef enum
 /* Check or update hardware state */
 typedef enum
 {
-	CLOCK_IP_SetCmuFcFceRefCntLfrefHfref_TYPE = 0x0000,
-	CLOCK_IP_EnableCmuFcFceRefCntLfrefHfref_TYPE = 0x0001,
+	CLOCK_IP_SetCmuFcFceRefCntLfrefHfrefRs_TYPE = 0x0000,
+	CLOCK_IP_EnableCmuFcFceRefCntLfrefHfrefRs_TYPE = 0x0001,
 	CLOCK_IP_ClockSetGateClockControlEnableGprPctl_TYPE = 0x0002,
 	CLOCK_IP_SetCgmXCscCssClkswRampupRampdownSwip_TYPE = 0x0003,
     CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE = 0x0004,
@@ -2300,6 +2666,18 @@ typedef struct
     const Clock_Ip_ConfiguredFrequencyType   (*ConfiguredFrequencies)[];                /**< Configured frequency values */
 
     const Clock_Ip_RegisterType   (*Registers)[];                /**< Configured frequency values */
+
+    uint32 CLKOUT_RUN_GPR_CONTROL;
+    uint32 CLKOUT_RUN_GPR_MUX_VALUE;
+    uint32 CLKOUT_RUN_GPR_DIV_VALUE;
+
+    uint32 CLKOUT_LPE_RUN_GPR_CONTROL;
+    uint32 CLKOUT_LPE_RUN_GPR_MUX_VALUE;
+    uint32 CLKOUT_LPE_RUN_GPR_DIV_VALUE;
+
+    uint32 CLKOUT_STANDBY_GPR_CONTROL;
+    uint32 CLKOUT_STANDBY_GPR_MUX_VALUE;
+    uint32 CLKOUT_STANDBY_GPR_DIV_VALUE;
 
 } Clock_Ip_ClockConfigType;
 

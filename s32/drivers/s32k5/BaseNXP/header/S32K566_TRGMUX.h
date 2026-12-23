@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_TRGMUX.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_TRGMUX
  *
  * This file contains register definitions and macros for easy access to their
@@ -103,11 +103,14 @@ typedef struct TRGMUX_Struct {
   __IO uint32_t REG_30;                            /**< TRGMUX REG_30, offset: 0x78, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
   __IO uint32_t REG_31;                            /**< TRGMUX REG_31, offset: 0x7C, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
   __IO uint32_t REG_32;                            /**< TRGMUX REG_32, offset: 0x80, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
-  uint8_t RESERVED_0[32];
+  uint8_t RESERVED_0[28];
+  __IO uint32_t REG_40;                            /**< TRGMUX REG_40, offset: 0xA0, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
   __IO uint32_t REG_41;                            /**< TRGMUX REG_41, offset: 0xA4, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
   __IO uint32_t REG_42;                            /**< TRGMUX REG_42, offset: 0xA8, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
   __IO uint32_t REG_43;                            /**< TRGMUX REG_43, offset: 0xAC, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
   __IO uint32_t REG_44;                            /**< TRGMUX REG_44, offset: 0xB0, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
+  __IO uint32_t REG_45;                            /**< TRGMUX REG_45, offset: 0xB4, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
+  __IO uint32_t REG_46;                            /**< TRGMUX REG_46, offset: 0xB8, available only on: TRGMUX_0 (missing on LPE_TRGMUX, TRGMUX_1) */
 } TRGMUX_Type, *TRGMUX_MemMapPtr;
 
 /** Number of instances of the TRGMUX module. */
@@ -925,6 +928,30 @@ typedef struct TRGMUX_Struct {
 #define TRGMUX_REG_32_SEL2_SHIFT                 (16U)
 #define TRGMUX_REG_32_SEL2_WIDTH                 (8U)
 #define TRGMUX_REG_32_SEL2(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_32_SEL2_SHIFT)) & TRGMUX_REG_32_SEL2_MASK)
+
+#define TRGMUX_REG_32_SEL3_MASK                  (0xFF000000U)
+#define TRGMUX_REG_32_SEL3_SHIFT                 (24U)
+#define TRGMUX_REG_32_SEL3_WIDTH                 (8U)
+#define TRGMUX_REG_32_SEL3(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_32_SEL3_SHIFT)) & TRGMUX_REG_32_SEL3_MASK)
+/*! @} */
+
+/*! @name REG_40 - TRGMUX REG_40 */
+/*! @{ */
+
+#define TRGMUX_REG_40_SEL1_MASK                  (0xFF00U)
+#define TRGMUX_REG_40_SEL1_SHIFT                 (8U)
+#define TRGMUX_REG_40_SEL1_WIDTH                 (8U)
+#define TRGMUX_REG_40_SEL1(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_40_SEL1_SHIFT)) & TRGMUX_REG_40_SEL1_MASK)
+
+#define TRGMUX_REG_40_SEL2_MASK                  (0xFF0000U)
+#define TRGMUX_REG_40_SEL2_SHIFT                 (16U)
+#define TRGMUX_REG_40_SEL2_WIDTH                 (8U)
+#define TRGMUX_REG_40_SEL2(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_40_SEL2_SHIFT)) & TRGMUX_REG_40_SEL2_MASK)
+
+#define TRGMUX_REG_40_SEL3_MASK                  (0xFF000000U)
+#define TRGMUX_REG_40_SEL3_SHIFT                 (24U)
+#define TRGMUX_REG_40_SEL3_WIDTH                 (8U)
+#define TRGMUX_REG_40_SEL3(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_40_SEL3_SHIFT)) & TRGMUX_REG_40_SEL3_MASK)
 /*! @} */
 
 /*! @name REG_41 - TRGMUX REG_41 */
@@ -1006,6 +1033,44 @@ typedef struct TRGMUX_Struct {
 #define TRGMUX_REG_44_SEL0_SHIFT                 (0U)
 #define TRGMUX_REG_44_SEL0_WIDTH                 (8U)
 #define TRGMUX_REG_44_SEL0(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_44_SEL0_SHIFT)) & TRGMUX_REG_44_SEL0_MASK)
+
+#define TRGMUX_REG_44_SEL3_MASK                  (0xFF000000U)
+#define TRGMUX_REG_44_SEL3_SHIFT                 (24U)
+#define TRGMUX_REG_44_SEL3_WIDTH                 (8U)
+#define TRGMUX_REG_44_SEL3(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_44_SEL3_SHIFT)) & TRGMUX_REG_44_SEL3_MASK)
+/*! @} */
+
+/*! @name REG_45 - TRGMUX REG_45 */
+/*! @{ */
+
+#define TRGMUX_REG_45_SEL0_MASK                  (0xFFU)
+#define TRGMUX_REG_45_SEL0_SHIFT                 (0U)
+#define TRGMUX_REG_45_SEL0_WIDTH                 (8U)
+#define TRGMUX_REG_45_SEL0(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_45_SEL0_SHIFT)) & TRGMUX_REG_45_SEL0_MASK)
+
+#define TRGMUX_REG_45_SEL1_MASK                  (0xFF00U)
+#define TRGMUX_REG_45_SEL1_SHIFT                 (8U)
+#define TRGMUX_REG_45_SEL1_WIDTH                 (8U)
+#define TRGMUX_REG_45_SEL1(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_45_SEL1_SHIFT)) & TRGMUX_REG_45_SEL1_MASK)
+
+#define TRGMUX_REG_45_SEL2_MASK                  (0xFF0000U)
+#define TRGMUX_REG_45_SEL2_SHIFT                 (16U)
+#define TRGMUX_REG_45_SEL2_WIDTH                 (8U)
+#define TRGMUX_REG_45_SEL2(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_45_SEL2_SHIFT)) & TRGMUX_REG_45_SEL2_MASK)
+
+#define TRGMUX_REG_45_SEL3_MASK                  (0xFF000000U)
+#define TRGMUX_REG_45_SEL3_SHIFT                 (24U)
+#define TRGMUX_REG_45_SEL3_WIDTH                 (8U)
+#define TRGMUX_REG_45_SEL3(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_45_SEL3_SHIFT)) & TRGMUX_REG_45_SEL3_MASK)
+/*! @} */
+
+/*! @name REG_46 - TRGMUX REG_46 */
+/*! @{ */
+
+#define TRGMUX_REG_46_SEL0_MASK                  (0xFFU)
+#define TRGMUX_REG_46_SEL0_SHIFT                 (0U)
+#define TRGMUX_REG_46_SEL0_WIDTH                 (8U)
+#define TRGMUX_REG_46_SEL0(x)                    (((uint32_t)(((uint32_t)(x)) << TRGMUX_REG_46_SEL0_SHIFT)) & TRGMUX_REG_46_SEL0_MASK)
 /*! @} */
 
 /*!

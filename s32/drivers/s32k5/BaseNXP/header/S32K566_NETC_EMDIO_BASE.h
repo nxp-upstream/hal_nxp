@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_NETC_EMDIO_BASE.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_NETC_EMDIO_BASE
  *
  * This file contains register definitions and macros for easy access to their
@@ -83,7 +83,8 @@ typedef struct NETC_EMDIO_BASE_Struct {
   __IO uint32_t PHY_STATUS_ADDR;                   /**< PHY status register address register, offset: 0x1C2C */
   __IO uint32_t PHY_STATUS_EVENT;                  /**< PHY status event register, offset: 0x1C30 */
   __IO uint32_t PHY_STATUS_MASK;                   /**< PHY status mask register, offset: 0x1C34 */
-  uint8_t RESERVED_2[8];
+  __IO uint32_t PHY_INT_EVENT;                     /**< PHY interrupt event register, offset: 0x1C38 */
+  __IO uint32_t PHY_INT_MASK;                      /**< PHY interrupt mask register, offset: 0x1C3C */
   __I  uint32_t MDIO_CFG;                          /**< MDIO configuration register, offset: 0x1C40 */
 } NETC_EMDIO_BASE_Type, *NETC_EMDIO_BASE_MemMapPtr;
 
@@ -92,7 +93,7 @@ typedef struct NETC_EMDIO_BASE_Struct {
 
 /* NETC_EMDIO_BASE - Peripheral instance base addresses */
 /** Peripheral NETC__EMDIO_BASE base address */
-#define IP_NETC__EMDIO_BASE_BASE                 (0x6D100000u)
+#define IP_NETC__EMDIO_BASE_BASE                 (0x6D140000u)
 /** Peripheral NETC__EMDIO_BASE base pointer */
 #define IP_NETC__EMDIO_BASE                      ((NETC_EMDIO_BASE_Type *)IP_NETC__EMDIO_BASE_BASE)
 /** Array initializer of NETC_EMDIO_BASE peripheral base addresses */
@@ -285,6 +286,16 @@ typedef struct NETC_EMDIO_BASE_Struct {
 #define NETC_EMDIO_BASE_PHY_STATUS_CTL_PORT_ADDR_SHIFT (5U)
 #define NETC_EMDIO_BASE_PHY_STATUS_CTL_PORT_ADDR_WIDTH (5U)
 #define NETC_EMDIO_BASE_PHY_STATUS_CTL_PORT_ADDR(x) (((uint32_t)(((uint32_t)(x)) << NETC_EMDIO_BASE_PHY_STATUS_CTL_PORT_ADDR_SHIFT)) & NETC_EMDIO_BASE_PHY_STATUS_CTL_PORT_ADDR_MASK)
+
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_LVL_MASK (0x40000000U)
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_LVL_SHIFT (30U)
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_LVL_WIDTH (1U)
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_LVL(x) (((uint32_t)(((uint32_t)(x)) << NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_LVL_SHIFT)) & NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_LVL_MASK)
+
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_POL_MASK (0x80000000U)
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_POL_SHIFT (31U)
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_POL_WIDTH (1U)
+#define NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_POL(x) (((uint32_t)(((uint32_t)(x)) << NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_POL_SHIFT)) & NETC_EMDIO_BASE_PHY_STATUS_CTL_PHY_INT_POL_MASK)
 /*! @} */
 
 /*! @name PHY_STATUS_DATA - PHY status data register */
@@ -336,6 +347,24 @@ typedef struct NETC_EMDIO_BASE_Struct {
 #define NETC_EMDIO_BASE_PHY_STATUS_MASK_STATUS_MASK_LH_SHIFT (16U)
 #define NETC_EMDIO_BASE_PHY_STATUS_MASK_STATUS_MASK_LH_WIDTH (16U)
 #define NETC_EMDIO_BASE_PHY_STATUS_MASK_STATUS_MASK_LH(x) (((uint32_t)(((uint32_t)(x)) << NETC_EMDIO_BASE_PHY_STATUS_MASK_STATUS_MASK_LH_SHIFT)) & NETC_EMDIO_BASE_PHY_STATUS_MASK_STATUS_MASK_LH_MASK)
+/*! @} */
+
+/*! @name PHY_INT_EVENT - PHY interrupt event register */
+/*! @{ */
+
+#define NETC_EMDIO_BASE_PHY_INT_EVENT_PHY_INT_EVENT_MASK (0x1U)
+#define NETC_EMDIO_BASE_PHY_INT_EVENT_PHY_INT_EVENT_SHIFT (0U)
+#define NETC_EMDIO_BASE_PHY_INT_EVENT_PHY_INT_EVENT_WIDTH (1U)
+#define NETC_EMDIO_BASE_PHY_INT_EVENT_PHY_INT_EVENT(x) (((uint32_t)(((uint32_t)(x)) << NETC_EMDIO_BASE_PHY_INT_EVENT_PHY_INT_EVENT_SHIFT)) & NETC_EMDIO_BASE_PHY_INT_EVENT_PHY_INT_EVENT_MASK)
+/*! @} */
+
+/*! @name PHY_INT_MASK - PHY interrupt mask register */
+/*! @{ */
+
+#define NETC_EMDIO_BASE_PHY_INT_MASK_PHY_INT_MASK_MASK (0x1U)
+#define NETC_EMDIO_BASE_PHY_INT_MASK_PHY_INT_MASK_SHIFT (0U)
+#define NETC_EMDIO_BASE_PHY_INT_MASK_PHY_INT_MASK_WIDTH (1U)
+#define NETC_EMDIO_BASE_PHY_INT_MASK_PHY_INT_MASK(x) (((uint32_t)(((uint32_t)(x)) << NETC_EMDIO_BASE_PHY_INT_MASK_PHY_INT_MASK_SHIFT)) & NETC_EMDIO_BASE_PHY_INT_MASK_PHY_INT_MASK_MASK)
 /*! @} */
 
 /*! @name MDIO_CFG - MDIO configuration register */

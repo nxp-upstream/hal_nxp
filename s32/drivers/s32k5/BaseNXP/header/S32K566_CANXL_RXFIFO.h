@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL_RXFIFO.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL_RXFIFO
  *
  * This file contains register definitions and macros for easy access to their
@@ -101,17 +101,21 @@ typedef struct CANXL_RXFIFO_Struct {
 } CANXL_RXFIFO_Type, *CANXL_RXFIFO_MemMapPtr;
 
 /** Number of instances of the CANXL_RXFIFO module. */
-#define CANXL_RXFIFO_INSTANCE_COUNT              (1u)
+#define CANXL_RXFIFO_INSTANCE_COUNT              (2u)
 
 /* CANXL_RXFIFO - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__RXFIFO base address */
-#define IP_CANEXCEL__RXFIFO_BASE                 (0x6A023000u)
-/** Peripheral CANEXCEL__RXFIFO base pointer */
-#define IP_CANEXCEL__RXFIFO                      ((CANXL_RXFIFO_Type *)IP_CANEXCEL__RXFIFO_BASE)
+/** Peripheral CANEXCEL0__RXFIFO base address */
+#define IP_CANEXCEL0__RXFIFO_BASE                (0x6A023000u)
+/** Peripheral CANEXCEL0__RXFIFO base pointer */
+#define IP_CANEXCEL0__RXFIFO                     ((CANXL_RXFIFO_Type *)IP_CANEXCEL0__RXFIFO_BASE)
+/** Peripheral CANEXCEL1__RXFIFO base address */
+#define IP_CANEXCEL1__RXFIFO_BASE                (0x6A423000u)
+/** Peripheral CANEXCEL1__RXFIFO base pointer */
+#define IP_CANEXCEL1__RXFIFO                     ((CANXL_RXFIFO_Type *)IP_CANEXCEL1__RXFIFO_BASE)
 /** Array initializer of CANXL_RXFIFO peripheral base addresses */
-#define IP_CANXL_RXFIFO_BASE_ADDRS               { IP_CANEXCEL__RXFIFO_BASE }
+#define IP_CANXL_RXFIFO_BASE_ADDRS               { IP_CANEXCEL0__RXFIFO_BASE, IP_CANEXCEL1__RXFIFO_BASE }
 /** Array initializer of CANXL_RXFIFO peripheral base pointers */
-#define IP_CANXL_RXFIFO_BASE_PTRS                { IP_CANEXCEL__RXFIFO }
+#define IP_CANXL_RXFIFO_BASE_PTRS                { IP_CANEXCEL0__RXFIFO, IP_CANEXCEL1__RXFIFO }
 
 /* ----------------------------------------------------------------------------
    -- CANXL_RXFIFO Register Masks

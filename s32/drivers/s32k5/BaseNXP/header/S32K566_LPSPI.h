@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_LPSPI.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_LPSPI
  *
  * This file contains register definitions and macros for easy access to their
@@ -120,10 +120,18 @@ typedef struct LPSPI_Struct {
 #define IP_LPSPI_0_BASE                          (0x400D8000u)
 /** Peripheral LPSPI_0 base pointer */
 #define IP_LPSPI_0                               ((LPSPI_Type *)IP_LPSPI_0_BASE)
+/** Peripheral LPSPI_0 base address */
+#define IP_LPSPI_0_Alias2_BASE                   (0x500D8000u)
+/** Peripheral LPSPI_0 base pointer */
+#define IP_LPSPI_0_Alias2                        ((LPSPI_Type *)IP_LPSPI_0_Alias2_BASE)
 /** Peripheral LPSPI_1 base address */
 #define IP_LPSPI_1_BASE                          (0x400DC000u)
 /** Peripheral LPSPI_1 base pointer */
 #define IP_LPSPI_1                               ((LPSPI_Type *)IP_LPSPI_1_BASE)
+/** Peripheral LPSPI_1 base address */
+#define IP_LPSPI_1_Alias2_BASE                   (0x500DC000u)
+/** Peripheral LPSPI_1 base pointer */
+#define IP_LPSPI_1_Alias2                        ((LPSPI_Type *)IP_LPSPI_1_Alias2_BASE)
 /** Peripheral LPSPI_2 base address */
 #define IP_LPSPI_2_BASE                          (0x402B4000u)
 /** Peripheral LPSPI_2 base pointer */
@@ -141,9 +149,9 @@ typedef struct LPSPI_Struct {
 /** Peripheral LPSPI_5 base pointer */
 #define IP_LPSPI_5                               ((LPSPI_Type *)IP_LPSPI_5_BASE)
 /** Array initializer of LPSPI peripheral base addresses */
-#define IP_LPSPI_BASE_ADDRS                      { IP_LPE_LPSPI_0_BASE, IP_LPE_LPSPI_1_BASE, IP_LPSPI_0_BASE, IP_LPSPI_1_BASE, IP_LPSPI_2_BASE, IP_LPSPI_3_BASE, IP_LPSPI_4_BASE, IP_LPSPI_5_BASE }
+#define IP_LPSPI_BASE_ADDRS                      { IP_LPE_LPSPI_0_BASE, IP_LPE_LPSPI_1_BASE, IP_LPSPI_0_BASE, IP_LPSPI_0_Alias2_BASE, IP_LPSPI_1_BASE, IP_LPSPI_1_Alias2_BASE, IP_LPSPI_2_BASE, IP_LPSPI_3_BASE, IP_LPSPI_4_BASE, IP_LPSPI_5_BASE }
 /** Array initializer of LPSPI peripheral base pointers */
-#define IP_LPSPI_BASE_PTRS                       { IP_LPE_LPSPI_0, IP_LPE_LPSPI_1, IP_LPSPI_0, IP_LPSPI_1, IP_LPSPI_2, IP_LPSPI_3, IP_LPSPI_4, IP_LPSPI_5 }
+#define IP_LPSPI_BASE_PTRS                       { IP_LPE_LPSPI_0, IP_LPE_LPSPI_1, IP_LPSPI_0, IP_LPSPI_0_Alias2, IP_LPSPI_1, IP_LPSPI_1_Alias2, IP_LPSPI_2, IP_LPSPI_3, IP_LPSPI_4, IP_LPSPI_5 }
 
 /* ----------------------------------------------------------------------------
    -- LPSPI Register Masks

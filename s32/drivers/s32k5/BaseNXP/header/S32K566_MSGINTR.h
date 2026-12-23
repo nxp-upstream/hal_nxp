@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_MSGINTR.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_MSGINTR
  *
  * This file contains register definitions and macros for easy access to their
@@ -79,41 +79,85 @@ typedef struct MSGINTR_Struct {
 } MSGINTR_Type, *MSGINTR_MemMapPtr;
 
 /** Number of instances of the MSGINTR module. */
-#define MSGINTR_INSTANCE_COUNT                   (7u)
+#define MSGINTR_INSTANCE_COUNT                   (9u)
 
 /* MSGINTR - Peripheral instance base addresses */
 /** Peripheral MSGINTR_0 base address */
 #define IP_MSGINTR_0_BASE                        (0x400F0000u)
 /** Peripheral MSGINTR_0 base pointer */
 #define IP_MSGINTR_0                             ((MSGINTR_Type *)IP_MSGINTR_0_BASE)
+/** Peripheral MSGINTR_0 base address */
+#define IP_MSGINTR_0_Alias2_BASE                 (0x500F0000u)
+/** Peripheral MSGINTR_0 base pointer */
+#define IP_MSGINTR_0_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_0_Alias2_BASE)
 /** Peripheral MSGINTR_1 base address */
 #define IP_MSGINTR_1_BASE                        (0x400F4000u)
 /** Peripheral MSGINTR_1 base pointer */
 #define IP_MSGINTR_1                             ((MSGINTR_Type *)IP_MSGINTR_1_BASE)
+/** Peripheral MSGINTR_1 base address */
+#define IP_MSGINTR_1_Alias2_BASE                 (0x500F4000u)
+/** Peripheral MSGINTR_1 base pointer */
+#define IP_MSGINTR_1_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_1_Alias2_BASE)
 /** Peripheral MSGINTR_2 base address */
 #define IP_MSGINTR_2_BASE                        (0x400F8000u)
 /** Peripheral MSGINTR_2 base pointer */
 #define IP_MSGINTR_2                             ((MSGINTR_Type *)IP_MSGINTR_2_BASE)
+/** Peripheral MSGINTR_2 base address */
+#define IP_MSGINTR_2_Alias2_BASE                 (0x500F8000u)
+/** Peripheral MSGINTR_2 base pointer */
+#define IP_MSGINTR_2_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_2_Alias2_BASE)
 /** Peripheral MSGINTR_3 base address */
 #define IP_MSGINTR_3_BASE                        (0x400FC000u)
 /** Peripheral MSGINTR_3 base pointer */
 #define IP_MSGINTR_3                             ((MSGINTR_Type *)IP_MSGINTR_3_BASE)
+/** Peripheral MSGINTR_3 base address */
+#define IP_MSGINTR_3_Alias2_BASE                 (0x500FC000u)
+/** Peripheral MSGINTR_3 base pointer */
+#define IP_MSGINTR_3_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_3_Alias2_BASE)
 /** Peripheral MSGINTR_4 base address */
 #define IP_MSGINTR_4_BASE                        (0x40100000u)
 /** Peripheral MSGINTR_4 base pointer */
 #define IP_MSGINTR_4                             ((MSGINTR_Type *)IP_MSGINTR_4_BASE)
+/** Peripheral MSGINTR_4 base address */
+#define IP_MSGINTR_4_Alias2_BASE                 (0x50100000u)
+/** Peripheral MSGINTR_4 base pointer */
+#define IP_MSGINTR_4_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_4_Alias2_BASE)
 /** Peripheral MSGINTR_5 base address */
 #define IP_MSGINTR_5_BASE                        (0x40104000u)
 /** Peripheral MSGINTR_5 base pointer */
 #define IP_MSGINTR_5                             ((MSGINTR_Type *)IP_MSGINTR_5_BASE)
+/** Peripheral MSGINTR_5 base address */
+#define IP_MSGINTR_5_Alias2_BASE                 (0x50104000u)
+/** Peripheral MSGINTR_5 base pointer */
+#define IP_MSGINTR_5_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_5_Alias2_BASE)
 /** Peripheral MSGINTR_6 base address */
 #define IP_MSGINTR_6_BASE                        (0x40108000u)
 /** Peripheral MSGINTR_6 base pointer */
 #define IP_MSGINTR_6                             ((MSGINTR_Type *)IP_MSGINTR_6_BASE)
+/** Peripheral MSGINTR_6 base address */
+#define IP_MSGINTR_6_Alias2_BASE                 (0x50108000u)
+/** Peripheral MSGINTR_6 base pointer */
+#define IP_MSGINTR_6_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_6_Alias2_BASE)
+/** Peripheral MSGINTR_7 base address */
+#define IP_MSGINTR_7_BASE                        (0x4010C000u)
+/** Peripheral MSGINTR_7 base pointer */
+#define IP_MSGINTR_7                             ((MSGINTR_Type *)IP_MSGINTR_7_BASE)
+/** Peripheral MSGINTR_7 base address */
+#define IP_MSGINTR_7_Alias2_BASE                 (0x5010C000u)
+/** Peripheral MSGINTR_7 base pointer */
+#define IP_MSGINTR_7_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_7_Alias2_BASE)
+/** Peripheral MSGINTR_8 base address */
+#define IP_MSGINTR_8_BASE                        (0x40118000u)
+/** Peripheral MSGINTR_8 base pointer */
+#define IP_MSGINTR_8                             ((MSGINTR_Type *)IP_MSGINTR_8_BASE)
+/** Peripheral MSGINTR_8 base address */
+#define IP_MSGINTR_8_Alias2_BASE                 (0x50118000u)
+/** Peripheral MSGINTR_8 base pointer */
+#define IP_MSGINTR_8_Alias2                      ((MSGINTR_Type *)IP_MSGINTR_8_Alias2_BASE)
 /** Array initializer of MSGINTR peripheral base addresses */
-#define IP_MSGINTR_BASE_ADDRS                    { IP_MSGINTR_0_BASE, IP_MSGINTR_1_BASE, IP_MSGINTR_2_BASE, IP_MSGINTR_3_BASE, IP_MSGINTR_4_BASE, IP_MSGINTR_5_BASE, IP_MSGINTR_6_BASE }
+#define IP_MSGINTR_BASE_ADDRS                    { IP_MSGINTR_0_BASE, IP_MSGINTR_0_Alias2_BASE, IP_MSGINTR_1_BASE, IP_MSGINTR_1_Alias2_BASE, IP_MSGINTR_2_BASE, IP_MSGINTR_2_Alias2_BASE, IP_MSGINTR_3_BASE, IP_MSGINTR_3_Alias2_BASE, IP_MSGINTR_4_BASE, IP_MSGINTR_4_Alias2_BASE, IP_MSGINTR_5_BASE, IP_MSGINTR_5_Alias2_BASE, IP_MSGINTR_6_BASE, IP_MSGINTR_6_Alias2_BASE, IP_MSGINTR_7_BASE, IP_MSGINTR_7_Alias2_BASE, IP_MSGINTR_8_BASE, IP_MSGINTR_8_Alias2_BASE }
 /** Array initializer of MSGINTR peripheral base pointers */
-#define IP_MSGINTR_BASE_PTRS                     { IP_MSGINTR_0, IP_MSGINTR_1, IP_MSGINTR_2, IP_MSGINTR_3, IP_MSGINTR_4, IP_MSGINTR_5, IP_MSGINTR_6 }
+#define IP_MSGINTR_BASE_PTRS                     { IP_MSGINTR_0, IP_MSGINTR_0_Alias2, IP_MSGINTR_1, IP_MSGINTR_1_Alias2, IP_MSGINTR_2, IP_MSGINTR_2_Alias2, IP_MSGINTR_3, IP_MSGINTR_3_Alias2, IP_MSGINTR_4, IP_MSGINTR_4_Alias2, IP_MSGINTR_5, IP_MSGINTR_5_Alias2, IP_MSGINTR_6, IP_MSGINTR_6_Alias2, IP_MSGINTR_7, IP_MSGINTR_7_Alias2, IP_MSGINTR_8, IP_MSGINTR_8_Alias2 }
 
 /* ----------------------------------------------------------------------------
    -- MSGINTR Register Masks

@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file       Clock_Ip_Frequency.c
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK driver implementations.
 *   @details CLOCK driver implementations.
@@ -41,8 +41,8 @@ extern "C"{
 #define CLOCK_IP_FREQUENCY_AR_RELEASE_MAJOR_VERSION_C       4
 #define CLOCK_IP_FREQUENCY_AR_RELEASE_MINOR_VERSION_C       9
 #define CLOCK_IP_FREQUENCY_AR_RELEASE_REVISION_VERSION_C    0
-#define CLOCK_IP_FREQUENCY_SW_MAJOR_VERSION_C               0
-#define CLOCK_IP_FREQUENCY_SW_MINOR_VERSION_C               8
+#define CLOCK_IP_FREQUENCY_SW_MAJOR_VERSION_C               1
+#define CLOCK_IP_FREQUENCY_SW_MINOR_VERSION_C               0
 #define CLOCK_IP_FREQUENCY_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -83,7 +83,6 @@ typedef struct{
 *                                       LOCAL MACROS
 ==================================================================================================*/
 
-
 #define CLOCK_IP_SELECTOR_SOURCE_NO                        64U
 #define CLOCK_IP_DFS_MASK_0_CHANNEL                        1U
 #define CLOCK_IP_DFS_MASK_1_CHANNEL                        2U
@@ -99,26 +98,34 @@ typedef struct{
 #define CLOCK_IP_MUL_BY_2                                  1U
 #define CLOCK_IP_DISABLED                                  0U
 #define CLOCK_IP_ENABLED                                   0xFFFFFFFFFFFFFFFFU
-#define CLOCK_IP_gated_clk_INDEX_ENTRY                     0U
-#define CLOCK_IP_fast_crystal_oscillator_INDEX_ENTRY       1U
-#define CLOCK_IP_slow_crystal_oscillator_INDEX_ENTRY       2U
-#define CLOCK_IP_eth0_mii_rx_ext_clk_INDEX_ENTRY           3U
-#define CLOCK_IP_eth0_mii_tx_ext_clk_INDEX_ENTRY           4U
-#define CLOCK_IP_eth0_rgmii_rx_ext_clk_INDEX_ENTRY         5U
-#define CLOCK_IP_eth0_rgmii_tx_ext_clk_INDEX_ENTRY         6U
-#define CLOCK_IP_eth0_rmii_ref_ext_clk_INDEX_ENTRY         7U
-#define CLOCK_IP_eth1_mii_rx_ext_clk_INDEX_ENTRY           8U
-#define CLOCK_IP_eth1_mii_tx_ext_clk_INDEX_ENTRY           9U
-#define CLOCK_IP_eth1_rgmii_rx_ext_clk_INDEX_ENTRY         10U
-#define CLOCK_IP_eth1_rgmii_tx_ext_clk_INDEX_ENTRY         11U
-#define CLOCK_IP_eth1_rmii_ref_ext_clk_INDEX_ENTRY         12U
-#define CLOCK_IP_eth2_mii_rx_ext_clk_INDEX_ENTRY           13U
-#define CLOCK_IP_eth2_mii_tx_ext_clk_INDEX_ENTRY           14U
-#define CLOCK_IP_eth2_rgmii_rx_ext_clk_INDEX_ENTRY         15U
-#define CLOCK_IP_eth2_rgmii_tx_ext_clk_INDEX_ENTRY         16U
-#define CLOCK_IP_eth2_rmii_ref_ext_clk_INDEX_ENTRY         17U
-#define CLOCK_IP_ts_1588_clk_INDEX_ENTRY                   18U
-#define CLOCK_IP_EXT_SIGNALS_NO                            19U
+#define CLOCK_IP_gated_clk_INDEX_ENTRY                               0U
+#define CLOCK_IP_fast_crystal_oscillator_INDEX_ENTRY                 1U
+#define CLOCK_IP_slow_crystal_oscillator_INDEX_ENTRY                 2U
+#define CLOCK_IP_dig_phy0_mii_rx_clk_INDEX_ENTRY                     3U
+#define CLOCK_IP_dig_phy1_mii_rx_clk_INDEX_ENTRY                     4U
+#define CLOCK_IP_dig_phy2_mii_rx_clk_INDEX_ENTRY                     5U
+#define CLOCK_IP_dig_phy3_mii_rx_clk_INDEX_ENTRY                     6U
+#define CLOCK_IP_dig_phy0_mii_tx_clk_INDEX_ENTRY                     7U
+#define CLOCK_IP_dig_phy1_mii_tx_clk_INDEX_ENTRY                     8U
+#define CLOCK_IP_dig_phy2_mii_tx_clk_INDEX_ENTRY                     9U
+#define CLOCK_IP_dig_phy3_mii_tx_clk_INDEX_ENTRY                     10U
+#define CLOCK_IP_eth0_mii_rx_ext_clk_INDEX_ENTRY                     11U
+#define CLOCK_IP_eth0_mii_tx_ext_clk_INDEX_ENTRY                     12U
+#define CLOCK_IP_eth0_rgmii_rx_ext_clk_INDEX_ENTRY                   13U
+#define CLOCK_IP_eth0_rgmii_tx_ext_clk_INDEX_ENTRY                   14U
+#define CLOCK_IP_eth0_rmii_ref_ext_clk_INDEX_ENTRY                   15U
+#define CLOCK_IP_eth1_mii_rx_ext_clk_INDEX_ENTRY                     16U
+#define CLOCK_IP_eth1_mii_tx_ext_clk_INDEX_ENTRY                     17U
+#define CLOCK_IP_eth1_rgmii_rx_ext_clk_INDEX_ENTRY                   18U
+#define CLOCK_IP_eth1_rgmii_tx_ext_clk_INDEX_ENTRY                   19U
+#define CLOCK_IP_eth1_rmii_ref_ext_clk_INDEX_ENTRY                   20U
+#define CLOCK_IP_eth2_mii_rx_ext_clk_INDEX_ENTRY                     21U
+#define CLOCK_IP_eth2_mii_tx_ext_clk_INDEX_ENTRY                     22U
+#define CLOCK_IP_eth2_rgmii_rx_ext_clk_INDEX_ENTRY                   23U
+#define CLOCK_IP_eth2_rgmii_tx_ext_clk_INDEX_ENTRY                   24U
+#define CLOCK_IP_eth2_rmii_ref_ext_clk_INDEX_ENTRY                   25U
+#define CLOCK_IP_ts_1588_clk_INDEX_ENTRY                             26U
+#define CLOCK_IP_EXT_SIGNALS_NO                                                27U
 
 /*==================================================================================================
                                    GLOBAL FUNCTION PROTOTYPES
@@ -144,6 +151,14 @@ static uint64 Clock_Ip_Get_SXOSC_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_gated_clk_Frequency(void);
 static uint64 Clock_Ip_Get_fast_crystal_oscillator_Frequency(void);
 static uint64 Clock_Ip_Get_slow_crystal_oscillator_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy0_mii_rx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy1_mii_rx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy2_mii_rx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy3_mii_rx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy0_mii_tx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy1_mii_tx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy2_mii_tx_clk_Frequency(void);
+static uint64 Clock_Ip_Get_dig_phy3_mii_tx_clk_Frequency(void);
 static uint64 Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency(void);
 static uint64 Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency(void);
 static uint64 Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency(void);
@@ -160,10 +175,10 @@ static uint64 Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency(void);
 static uint64 Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency(void);
 static uint64 Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency(void);
 static uint64 Clock_Ip_Get_ts_1588_clk_Frequency(void);
+static uint64 Clock_Ip_Get_PLL0_VCO_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_PLL0_CLK_Frequency(void);
-static uint64 Clock_Ip_Get_PLL0_DIV_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_PLL0_DIV0_CLK_Frequency(void);
-static uint64 Clock_Ip_Get_PLL0_DIV4_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_PLL0_DIV0_CLK_DivBy4_Frequency(void);
 static uint64 Clock_Ip_Get_PLL0_DFS0_CLK_Frequency(void);
 #if defined(CLOCK_IP_HAS_PLL0_DFS1_CLK)
 static uint64 Clock_Ip_Get_PLL0_DFS1_CLK_Frequency(void);
@@ -174,12 +189,25 @@ static uint64 Clock_Ip_Get_PLL0_DFS2_CLK_Frequency(void);
 #if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
 static uint64 Clock_Ip_Get_PLL0_DFS3_CLK_Frequency(void);
 #endif
+static uint64 Clock_Ip_Get_PLL1_VCO_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_PLL1_CLK_Frequency(void);
-static uint64 Clock_Ip_Get_PLL1_DIV_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_PLL1_DIV0_CLK_Frequency(void);
-static uint64 Clock_Ip_Get_CPE_PLL_CLK_Frequency(void);
-static uint64 Clock_Ip_Get_CPE_DIV_CLK_Frequency(void);
-static uint64 Clock_Ip_Get_CPE_DIV0_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_CPEPLL_VCO_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_CPEPLL_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_CPEPLL_DIV0_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_CPE_CLK_Frequency(void);
+#if defined(CLOCK_IP_HAS_CPE_DIV1_CLK)
+static uint64 Clock_Ip_Get_CPE_DIV1_CLK_Frequency(void);
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV2_CLK)
+static uint64 Clock_Ip_Get_CPE_DIV2_CLK_Frequency(void);
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV4_CLK)
+static uint64 Clock_Ip_Get_CPE_DIV4_CLK_Frequency(void);
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV8_CLK)
+static uint64 Clock_Ip_Get_CPE_DIV8_CLK_Frequency(void);
+#endif
 static uint64 Clock_Ip_Get_LPE_CLK_Frequency(void);
 #if defined(CLOCK_IP_HAS_LPE_DIV1_CLK)
 static uint64 Clock_Ip_Get_LPE_DIV1_CLK_Frequency(void);
@@ -207,6 +235,8 @@ static uint64 Clock_Ip_Get_PLTDIV2_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_PLTDIV4_CLK_Frequency(void);
 #endif
 static uint64 Clock_Ip_Get_CAN_PE_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_CPE_STM0_CLK_Frequency(void);
+static uint64 Clock_Ip_Get_CPE_STM1_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_DFT_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_DSPI_CLK_Frequency(void);
 static uint64 Clock_Ip_Get_ETH_TS_CLK_Frequency(void);
@@ -265,255 +295,247 @@ static uint64 Clock_Ip_Get_TRACE_CLK_Frequency(void);
 
 
 
-/* static const uint64 Clock_Ip_au32EnableClock[2U] = {CLOCK_IP_DISABLED,CLOCK_IP_ENABLED}; */
 static const uint64 Clock_Ip_au32EnableDivider[2U] = {CLOCK_IP_DISABLED,CLOCK_IP_ENABLED};
-/* static const uint64 Clock_Ip_u32EnableGate[2U] = {CLOCK_IP_DISABLED,CLOCK_IP_ENABLED}; */
 
 typedef uint64 (*getFreqType)(void);
 
 
 
 
-static const getFreqType Clock_Ip_apfFreqSrcTable[3U][64U] =
+static const getFreqType Clock_Ip_apfFreqSrcTable[CLOCK_IP_CLOCK_PARTITIONS_NO][64U] =
 {
    /* ALL    */
    {
-    Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
-    Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
-    Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 2  hardware value */
-    Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
-    Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 4  hardware value */
-    Clock_Ip_Get_FIRC_CLK_Frequency,                      /* clock name for 5  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
-    Clock_Ip_Get_PLL1_CLK_Frequency,                      /* clock name for 7  hardware value */
-    Clock_Ip_Get_PLL0_DIV4_CLK_Frequency,                 /* clock name for 8  hardware value */
-    Clock_Ip_Get_PLL0_CLK_Frequency,                      /* clock name for 9  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
+    &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
+    &Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 2  hardware value */
+    &Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
+    &Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 4  hardware value */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                      /* clock name for 5  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
+    &Clock_Ip_Get_PLL1_DIV0_CLK_Frequency,                 /* clock name for 7  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_DivBy4_Frequency,          /* clock name for 8  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_Frequency,                 /* clock name for 9  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
 #if defined(CLOCK_IP_HAS_LPE_DIV2_CLK)
-    Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                  /* clock name for 11 hardware value */
+    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                  /* clock name for 11 hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
-    Clock_Ip_Get_PLL0_DFS0_CLK_Frequency,                 /* clock name for 13 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
+    &Clock_Ip_Get_PLL0_DFS0_CLK_Frequency,                 /* clock name for 13 hardware value */
 #if defined(CLOCK_IP_HAS_PLL0_DFS1_CLK)
-    Clock_Ip_Get_PLL0_DFS1_CLK_Frequency,                 /* clock name for 14 hardware value */
+    &Clock_Ip_Get_PLL0_DFS1_CLK_Frequency,                 /* clock name for 14 hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS2_CLK)
-    Clock_Ip_Get_PLL0_DFS2_CLK_Frequency,                 /* clock name for 15 hardware value */
+    &Clock_Ip_Get_PLL0_DFS2_CLK_Frequency,                 /* clock name for 15 hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
-    Clock_Ip_Get_PLL0_DFS3_CLK_Frequency,                 /* clock name for 16 hardware value */
+    &Clock_Ip_Get_PLL0_DFS3_CLK_Frequency,                 /* clock name for 16 hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV1_CLK)
-    Clock_Ip_Get_PLTDIV1_CLK_Frequency,                   /* clock name for 17 hardware value */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                   /* clock name for 17 hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV2_CLK)
-    Clock_Ip_Get_PLTDIV2_CLK_Frequency,                   /* clock name for 18 hardware value */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                   /* clock name for 18 hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
-    Clock_Ip_Get_ts_1588_clk_Frequency,                   /* clock name for 20 hardware value */
-    Clock_Ip_Get_eth0_rmii_ref_ext_clk_Frequency,         /* clock name for 21 hardware value */
-    Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency,           /* clock name for 22 hardware value */
-    Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency,           /* clock name for 23 hardware value */
-    Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency,         /* clock name for 24 hardware value */
-    Clock_Ip_Get_eth0_rgmii_tx_ext_clk_Frequency,         /* clock name for 25 hardware value */
-    Clock_Ip_Get_eth1_rmii_ref_ext_clk_Frequency,         /* clock name for 26 hardware value */
-    Clock_Ip_Get_eth1_mii_rx_ext_clk_Frequency,           /* clock name for 27 hardware value */
-    Clock_Ip_Get_eth1_mii_tx_ext_clk_Frequency,           /* clock name for 28 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 29 hardware value */
-    Clock_Ip_Get_eth1_rgmii_tx_ext_clk_Frequency,         /* clock name for 30 hardware value */
-    Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency,         /* clock name for 31 hardware value */
-    Clock_Ip_Get_eth2_mii_rx_ext_clk_Frequency,           /* clock name for 32 hardware value */
-    Clock_Ip_Get_eth2_mii_tx_ext_clk_Frequency,           /* clock name for 33 hardware value */
-    Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency,         /* clock name for 34 hardware value */
-    Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency,         /* clock name for 35 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 39 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 40 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 41 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 42 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 43 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 44 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 45 hardware value */
-    Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 46 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
+    &Clock_Ip_Get_ts_1588_clk_Frequency,                   /* clock name for 20 hardware value */
+    &Clock_Ip_Get_eth0_rmii_ref_ext_clk_Frequency,         /* clock name for 21 hardware value */
+    &Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency,           /* clock name for 22 hardware value */
+    &Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency,           /* clock name for 23 hardware value */
+    &Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency,         /* clock name for 24 hardware value */
+    &Clock_Ip_Get_eth0_rgmii_tx_ext_clk_Frequency,         /* clock name for 25 hardware value */
+    &Clock_Ip_Get_eth1_rmii_ref_ext_clk_Frequency,         /* clock name for 26 hardware value */
+    &Clock_Ip_Get_eth1_mii_rx_ext_clk_Frequency,           /* clock name for 27 hardware value */
+    &Clock_Ip_Get_eth1_mii_tx_ext_clk_Frequency,           /* clock name for 28 hardware value */
+    &Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 29 hardware value */
+    &Clock_Ip_Get_eth1_rgmii_tx_ext_clk_Frequency,         /* clock name for 30 hardware value */
+    &Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency,         /* clock name for 31 hardware value */
+    &Clock_Ip_Get_eth2_mii_rx_ext_clk_Frequency,           /* clock name for 32 hardware value */
+    &Clock_Ip_Get_eth2_mii_tx_ext_clk_Frequency,           /* clock name for 33 hardware value */
+    &Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency,         /* clock name for 34 hardware value */
+    &Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency,         /* clock name for 35 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
+    &Clock_Ip_Get_dig_phy3_mii_tx_clk_Frequency,           /* clock name for 39 hardware value */
+    &Clock_Ip_Get_dig_phy2_mii_tx_clk_Frequency,           /* clock name for 40 hardware value */
+    &Clock_Ip_Get_dig_phy1_mii_tx_clk_Frequency,           /* clock name for 41 hardware value */
+    &Clock_Ip_Get_dig_phy0_mii_tx_clk_Frequency,           /* clock name for 42 hardware value */
+    &Clock_Ip_Get_dig_phy3_mii_rx_clk_Frequency,           /* clock name for 43 hardware value */
+    &Clock_Ip_Get_dig_phy2_mii_rx_clk_Frequency,           /* clock name for 44 hardware value */
+    &Clock_Ip_Get_dig_phy1_mii_rx_clk_Frequency,           /* clock name for 45 hardware value */
+    &Clock_Ip_Get_dig_phy0_mii_rx_clk_Frequency,           /* clock name for 46 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
     },
-   /* LPE    */
+   /* CPE_STM    */
    {
-    Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
-    Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
-    Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 2  hardware value */
-    Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
-    Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 4  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 5  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 7  hardware value */
-    Clock_Ip_Get_PLL0_DIV4_CLK_Frequency,                 /* clock name for 8  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 9  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
-#if defined(CLOCK_IP_HAS_LPE_DIV2_CLK)
-    Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                  /* clock name for 11 hardware value */
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
+    &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
+    &Clock_Ip_Get_CPEPLL_DIV0_CLK_Frequency,               /* clock name for 2  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_Frequency,                 /* clock name for 3  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 4  hardware value */
+    &Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 5  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 7  hardware value */
+#if defined(CLOCK_IP_HAS_CPE_DIV8_CLK)
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                  /* clock name for 8  hardware value */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 13 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 14 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 15 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 16 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 17 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 18 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 20 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 21 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 22 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 23 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 24 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 25 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 26 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 27 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 28 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 29 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 30 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 31 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 32 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 33 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 34 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 35 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 39 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 40 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 41 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 42 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 43 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 44 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 45 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 46 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 9  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 11 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 13 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 14 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 15 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 16 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 17 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 18 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 20 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 21 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 22 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 23 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 24 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 25 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 26 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 27 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 28 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 29 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 30 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 31 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 32 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 33 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 34 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 35 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 39 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 40 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 41 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 42 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 43 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 44 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 45 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 46 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
     },
-   /* CPE    */
+   /* RR_RTC    */
    {
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 0  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 1  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 2  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 3  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 4  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 5  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 7  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 8  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 9  hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 11 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 13 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 14 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 15 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 16 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 17 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 18 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 20 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 21 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 22 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 23 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 24 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 25 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 26 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 27 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 28 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 29 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 30 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 31 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 32 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 33 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 34 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 35 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 39 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 40 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 41 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 42 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 43 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 44 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 45 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 46 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
-    Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
+    &Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 0  hardware value */
+    &Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 1  hardware value */
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 2  hardware value */
+    &Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 4  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 5  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 7  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 8  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 9  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 11 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 13 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 14 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 15 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 16 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 17 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 18 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 20 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 21 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 22 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 23 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 24 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 25 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 26 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 27 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 28 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 29 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 30 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 31 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 32 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 33 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 34 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 35 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 39 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 40 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 41 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 42 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 43 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 44 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 45 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 46 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
     },
 };
 
-static const getFreqType Clock_Ip_apfFreqSrcRtcTable[4U] =
-{
-    Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 0  hardware value */
-    Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 1  hardware value */
-    Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 2  hardware value */
-    Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
-};
+
 
 static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
 {
@@ -526,6 +548,14 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_gated_clk_Frequency,                                                   /* gated_clk                                        */
     &Clock_Ip_Get_fast_crystal_oscillator_Frequency,                                     /* fast_crystal_oscillator                          */
     &Clock_Ip_Get_slow_crystal_oscillator_Frequency,                                     /* slow_crystal_oscillator                          */
+    &Clock_Ip_Get_dig_phy0_mii_rx_clk_Frequency,                                         /* dig_phy0_mii_rx_clk                              */
+    &Clock_Ip_Get_dig_phy1_mii_rx_clk_Frequency,                                         /* dig_phy1_mii_rx_clk                              */
+    &Clock_Ip_Get_dig_phy2_mii_rx_clk_Frequency,                                         /* dig_phy2_mii_rx_clk                              */
+    &Clock_Ip_Get_dig_phy3_mii_rx_clk_Frequency,                                         /* dig_phy3_mii_rx_clk                              */
+    &Clock_Ip_Get_dig_phy0_mii_tx_clk_Frequency,                                         /* dig_phy0_mii_tx_clk                              */
+    &Clock_Ip_Get_dig_phy1_mii_tx_clk_Frequency,                                         /* dig_phy1_mii_tx_clk                              */
+    &Clock_Ip_Get_dig_phy2_mii_tx_clk_Frequency,                                         /* dig_phy2_mii_tx_clk                              */
+    &Clock_Ip_Get_dig_phy3_mii_tx_clk_Frequency,                                         /* dig_phy3_mii_tx_clk                              */
     &Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency,                                         /* eth0_mii_rx_ext_clk                              */
     &Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency,                                         /* eth0_mii_tx_ext_clk                              */
     &Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency,                                       /* eth0_rgmii_rx_ext_clk                            */
@@ -542,84 +572,126 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency,                                       /* eth2_rgmii_tx_ext_clk                            */
     &Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency,                                       /* eth2_rmii_ref_ext_clk                            */
     &Clock_Ip_Get_ts_1588_clk_Frequency,                                                 /* ts_1588_clk                                      */
+    &Clock_Ip_Get_PLL0_VCO_CLK_Frequency,                                                /* PLL0_VCO_CLK                                     */
     &Clock_Ip_Get_PLL0_CLK_Frequency,                                                    /* PLL0_CLK                                         */
-    &Clock_Ip_Get_PLL0_DIV_CLK_Frequency,                                                /* PLL0_DIV_CLK                                     */
     &Clock_Ip_Get_PLL0_DIV0_CLK_Frequency,                                               /* PLL0_DIV0_CLK                                    */
-    &Clock_Ip_Get_PLL0_DIV4_CLK_Frequency,                                               /* PLL0_DIV4_CLK                                    */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_DivBy4_Frequency,                                        /* PLL0_DIV0_CLK_DivBy4                             */
     &Clock_Ip_Get_PLL0_DFS0_CLK_Frequency,                                               /* PLL0_DFS0_CLK                                    */
 #if defined(CLOCK_IP_HAS_PLL0_DFS1_CLK)
     &Clock_Ip_Get_PLL0_DFS1_CLK_Frequency,                                               /* PLL0_DFS1_CLK                                    */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS2_CLK)
     &Clock_Ip_Get_PLL0_DFS2_CLK_Frequency,                                               /* PLL0_DFS2_CLK                                    */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
     &Clock_Ip_Get_PLL0_DFS3_CLK_Frequency,                                               /* PLL0_DFS3_CLK                                    */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
+    &Clock_Ip_Get_PLL1_VCO_CLK_Frequency,                                                /* PLL1_VCO_CLK                                     */
     &Clock_Ip_Get_PLL1_CLK_Frequency,                                                    /* PLL1_CLK                                         */
-    &Clock_Ip_Get_PLL1_DIV_CLK_Frequency,                                                /* PLL1_DIV_CLK                                     */
     &Clock_Ip_Get_PLL1_DIV0_CLK_Frequency,                                               /* PLL1_DIV0_CLK                                    */
-    &Clock_Ip_Get_CPE_PLL_CLK_Frequency,                                                 /* CPE_PLL_CLK                                      */
-    &Clock_Ip_Get_CPE_DIV_CLK_Frequency,                                                 /* CPE_DIV_CLK                                      */
-    &Clock_Ip_Get_CPE_DIV0_CLK_Frequency,                                                /* CPE_DIV0_CLK                                     */
+    &Clock_Ip_Get_CPEPLL_VCO_CLK_Frequency,                                              /* CPEPLL_VCO_CLK                                   */
+    &Clock_Ip_Get_CPEPLL_CLK_Frequency,                                                  /* CPEPLL_CLK                                       */
+    &Clock_Ip_Get_CPEPLL_DIV0_CLK_Frequency,                                             /* CPEPLL_DIV0_CLK                                  */
+    &Clock_Ip_Get_CPE_CLK_Frequency,                                                     /* CPE_CLK                                          */
+#if defined(CLOCK_IP_HAS_CPE_DIV1_CLK)
+    &Clock_Ip_Get_CPE_DIV1_CLK_Frequency,                                                /* CPE_DIV1_CLK                                     */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV2_CLK)
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_DIV2_CLK                                     */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV4_CLK)
+    &Clock_Ip_Get_CPE_DIV4_CLK_Frequency,                                                /* CPE_DIV4_CLK                                     */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV8_CLK)
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_DIV8_CLK                                     */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
     &Clock_Ip_Get_LPE_CLK_Frequency,                                                     /* LPE_CLK                                          */
 #if defined(CLOCK_IP_HAS_LPE_DIV1_CLK)
     &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* LPE_DIV1_CLK                                     */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV2_CLK)
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_DIV2_CLK                                     */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV4_CLK)
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_DIV4_CLK                                     */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV8_CLK)
     &Clock_Ip_Get_LPE_DIV8_CLK_Frequency,                                                /* LPE_DIV8_CLK                                     */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
     &Clock_Ip_Get_PLT_CLK_Frequency,                                                     /* PLT_CLK                                          */
 #if defined(CLOCK_IP_HAS_PLTCORE_CLK)
     &Clock_Ip_Get_PLTCORE_CLK_Frequency,                                                 /* PLTCORE_CLK                                      */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV1_CLK)
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* PLTDIV1_CLK                                      */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV2_CLK)
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* PLTDIV2_CLK                                      */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV4_CLK)
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* PLTDIV4_CLK                                      */
 #else
-    Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
 #endif
                        &Clock_Ip_Get_Zero_Frequency,                                     /* THE_LAST_PRODUCER_CLK                            */
     &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* ACP_DMA3_H_CLK                                   */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* ACP_DMA3_IPG_CLK                                 */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* ADC0_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* ADC1_IPG_CLK                                     */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* AES_ACCEL_IPG_CLK                                */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* BCTU_1_IPG_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* BCTU_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* BCTU_IPS_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* CAN_HUB_IPG_CLK                                  */
     &Clock_Ip_Get_CAN_PE_CLK_Frequency,                                                  /* CAN_PE_CLK                                       */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* CANEXCEL_0_IPG_CLK                               */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* CANEXCEL_1_IPG_CLK                               */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* CLKBIST_IPG_CLK                                  */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_CRC_1_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_EIM_IPG_CLK                                  */
+    &Clock_Ip_Get_CPE_DIV1_CLK_Frequency,                                                /* CPE_LLC_0_FSC_IPG_CLK                            */
+    &Clock_Ip_Get_CPE_DIV1_CLK_Frequency,                                                /* CPE_LLC_1_FSC_IPG_CLK                            */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_MRU_0_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_MRU_1_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_MRU_3_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_OMU_0_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_PIT_0_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_PIT_1_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* CPE_SEMA42_IPG_CLK                               */
+    &Clock_Ip_Get_CPE_STM0_CLK_Frequency,                                                /* CPE_STM0_CLK                                     */
+    &Clock_Ip_Get_CPE_STM1_CLK_Frequency,                                                /* CPE_STM1_CLK                                     */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_STM_0_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_STM_1_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_SWT_0_IPG_CLK                                */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* CPE_SWT_1_IPG_CLK                                */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* CRC0_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* CRC1_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* CSTCU_IPG_CLK                                    */
@@ -632,9 +704,30 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* DMA4_AXI_CLK                                     */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* DMA4_IPG_S_CLK                                   */
     &Clock_Ip_Get_DFT_CLK_Frequency,                                                     /* DFT_CLK                                          */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* DMA_CRC_IPG_CLK                                  */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* DSP_0_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* DSP_1_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* DSP_2_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* DSP_3_IPG_CLK                                    */
     &Clock_Ip_Get_DSPI_CLK_Frequency,                                                    /* DSPI_CLK                                         */
     &Clock_Ip_Get_DSPI_CLK_Frequency,                                                    /* DSPI0_IPG_CLK                                    */
     &Clock_Ip_Get_DSPI_CLK_Frequency,                                                    /* DSPI1_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD0_1_IPG_CLK                             */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD2_3_IPG_CLK                             */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD4_5_IPG_CLK                             */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD6_7_IPG_CLK                             */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD8_9_IPG_CLK                             */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD10_11_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD12_13_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD14_15_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD16_17_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD18_19_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD20_21_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD22_23_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD24_25_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD26_27_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD28_29_IPG_CLK                           */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EDMA5_TCD30_31_IPG_CLK                           */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* EDMA_TCD_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* EIM0_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* EIM1_IPG_CLK                                     */
@@ -643,6 +736,7 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EMIOS0_IPG_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EMIOS1_IPG_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* EMIOS2_IPG_CLK                                   */
+    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* ENET_PHY_WRAPPER_IPG_CLK                         */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* ERM0_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* ERM1_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* ERM2_IPG_CLK                                     */
@@ -717,58 +811,9 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_FLEXIO_CLK_Frequency,                                                  /* FLEXIO0_PE_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* FLEXIO1_IPG_CLK                                  */
     &Clock_Ip_Get_FLEXIO_CLK_Frequency,                                                  /* FLEXIO1_PE_CLK                                   */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* GPR0_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* GPR1_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* INTM_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_CSSI_MC_CGM_MASTER_CLK                    */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_CSSI_MC_CGM_SLAVE_CLK                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_CVFCCU_MASTER_CLK                         */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_CVFCCU_SLAVE_CLK                          */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_DSPI_IPI_0_MASTER_CLK                     */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_DSPI_IPI_1_MASTER_CLK                     */
-    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* IPSYNC_LPE_D_IP_FLEXCAN3_SYN_MASTER_CLK          */
-    &Clock_Ip_Get_LPE_FLEXCAN_PE_CLK_Frequency,                                          /* IPSYNC_LPE_D_IP_FLEXCAN3_SYN_SLAVE_CLK           */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* IPSYNC_LPE_D_IP_LOGIC_UNIT_SYN_MASTER_CLK         */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LPE_D_IP_LOGIC_UNIT_SYN_SLAVE_CLK         */
-    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* IPSYNC_LPE_DA_IP_TEMPSENSE_C16FFC_MASTER_CLK         */
-    &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                                                /* IPSYNC_LPE_DA_IP_TEMPSENSE_C16FFC_SLAVE_CLK         */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* IPSYNC_LPE_LVFCCU_MASTER_CLK                     */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LPE_LVFCCU_SLAVE_CLK                      */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* IPSYNC_LPE_MC_CGM_MASTER_CLK                     */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LPE_MC_CGM_SLAVE_CLK                      */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* IPSYNC_LPE_MC_RGM_MASTER_CLK                     */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LPE_MC_RGM_SLAVE_CLK                      */
-    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* IPSYNC_LPE_STM_MASTER_CLK                        */
-    &Clock_Ip_Get_LPE_STM_CLK_Frequency,                                                 /* IPSYNC_LPE_STM_SLAVE_CLK                         */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_LVFCCU0_MASTER_CLK                        */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LVFCCU0_SLAVE_CLK                         */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_LVFCCU1_MASTER_CLK                        */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LVFCCU1_SLAVE_CLK                         */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_LVFCCU2_MASTER_CLK                        */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_LVFCCU2_SLAVE_CLK                         */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_MC_CGM_MASTER_CLK                         */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_MC_CGM_SLAVE_CLK                          */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_NETC_MC_CGM_MASTER_CLK                    */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_NETC_MC_CGM_SLAVE_CLK                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_PERI_MC_CGM_MASTER_CLK                    */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_PERI_MC_CGM_SLAVE_CLK                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_SAI0_MC_CGM_MASTER_CLK                    */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_SAI0_MC_CGM_SLAVE_CLK                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* IPSYNC_SAI1_MC_CGM_MASTER_CLK                    */
-    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* IPSYNC_SAI1_MC_CGM_SLAVE_CLK                     */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_STM0_MASTER_CLK                           */
-    &Clock_Ip_Get_STM0_CLK_Frequency,                                                    /* IPSYNC_STM0_SLAVE_CLK                            */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_STM1_MASTER_CLK                           */
-    &Clock_Ip_Get_STM1_CLK_Frequency,                                                    /* IPSYNC_STM1_SLAVE_CLK                            */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_STM2_MASTER_CLK                           */
-    &Clock_Ip_Get_STM2_CLK_Frequency,                                                    /* IPSYNC_STM2_SLAVE_CLK                            */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_STM3_MASTER_CLK                           */
-    &Clock_Ip_Get_STM3_CLK_Frequency,                                                    /* IPSYNC_STM3_SLAVE_CLK                            */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_XSPI_MASTER_CLK                           */
-    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* IPSYNC_XSPI_SLAVE_CLK                            */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* FLEXRAY_IPG_CLK                                  */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* LCU0_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* LCU1_IPG_CLK                                     */
-    &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* LMEM_HCLK_CLK                                    */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_ADC_IPG_CLK                                  */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_BCTU_IPG_CLK                                 */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_BCTU_IPG_CLK_S                               */
@@ -779,19 +824,22 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_LPE_CXPI_PE_CLK_Frequency,                                             /* LPE_CXPI0_PE_CLK                                 */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_CXPI1_IPG_CLK                                */
     &Clock_Ip_Get_LPE_CXPI_PE_CLK_Frequency,                                             /* LPE_CXPI1_PE_CLK                                 */
+    &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* LPE_DEBUG_APB_IPG_CLK                            */
     &Clock_Ip_Get_LPE_DIV1_UNGATED_CLK_Frequency,                                        /* LPE_DIV1_UNGATED_CLK                             */
     &Clock_Ip_Get_LPE_DIV2_UNGATED_CLK_Frequency,                                        /* LPE_DIV2_UNGATED_CLK                             */
     &Clock_Ip_Get_LPE_DIV3_UNGATED_CLK_Frequency,                                        /* LPE_DIV3_UNGATED_CLK                             */
     &Clock_Ip_Get_LPE_DIV4_UNGATED_CLK_Frequency,                                        /* LPE_DIV4_UNGATED_CLK                             */
     &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* LPE_DMA_CH_MUX_IPG_CLK                           */
+    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_EDMA3_TCD4_5_IPG_CLK                         */
+    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_EDMA3_TCD6_7_IPG_CLK                         */
+    &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_EDMA3_TCD8_9_IPG_CLK                         */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_EIM_IPG_CLK                                  */
+    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_ERM_IPG_CLK                                  */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_FIRC_IPG_CLK                                 */
     &Clock_Ip_Get_LPE_FLEXCAN_PE_CLK_Frequency,                                          /* LPE_FLEXCAN_MOD_CLK                              */
     &Clock_Ip_Get_LPE_FLEXCAN_PE_CLK_Frequency,                                          /* LPE_FLEXCAN_PE_CLK                               */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_FTM_IPG_CLK                                  */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_FXOSC_IPG_CLK                                */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_GPR0_IPG_CLK                                 */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_GPR1_IPG_CLK                                 */
     &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* LPE_LCU_IPG_CLK                                  */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_LPCMP0_IPG_CLK                               */
     &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* LPE_LPCMP0_RR_CLK                                */
@@ -818,6 +866,7 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_LPE_LPUART_MOD_CLK_Frequency,                                          /* LPE_LPUART2_CLK                                  */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_LPUART2_pCLK                                 */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_LSTCU_IPG_CLK                                */
+    &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* LPE_MRU_IPG_CLK                                  */
     &Clock_Ip_Get_SIRC_CLK_Frequency,                                                    /* LPE_PIT_RTI_IPG_CLK_OSC_RTI                      */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_PIT_RTI_IPG_CLK_SYNC                         */
     &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* LPE_RTC_API_FIRC_CLK                             */
@@ -832,7 +881,6 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_SWT_IPG_CLK                                  */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_SXOSC_IPG_CLK                                */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_TRGMUX_IPG_CLK                               */
-    &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* LPE_TSPC_IPG_CLK                                 */
     &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                                                /* LPE_TSU_NS_IPG_CLK                               */
     &Clock_Ip_Get_LPE_UNGATED_CLK_Frequency,                                             /* LPE_UNGATED_CLK                                  */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* LPE_VIRT_IPG_CLK                                 */
@@ -904,9 +952,14 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* LSTCU_PBRIDGE3_IPG_CLK                           */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* LSTCU_PBRIDGE4_IPG_CLK                           */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* LSTCU_REST_IPG_CLK                               */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* MRAM_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRAMC_IPG_CLK                                    */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* MRAMC_IPG_CLK_S                                  */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_0_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_1_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_2_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_3_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_4_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_5_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_6_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MRU_7_IPG_CLK                                    */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* MSCM_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MSGINTR0_APB_CLK                                 */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MSGINTR1_APB_CLK                                 */
@@ -916,6 +969,9 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MSGINTR5_APB_CLK                                 */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MSGINTR6_APB_CLK                                 */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* MSGINTR7_APB_CLK                                 */
+    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* OMU_0_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* OMU_1_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* OMU_2_IPG_CLK                                    */
     &Clock_Ip_Get_PERI_HIGH_SPEED_REST_USDHC_CLK_Frequency,                              /* PERI_HIGH_SPEED_REST_USDHC_CLK                   */
     &Clock_Ip_Get_PERI_HIGH_SPEED_REST_XSPI_CLK_Frequency,                               /* PERI_HIGH_SPEED_REST_XSPI_CLK                    */
     &Clock_Ip_Get_PERI_HIGH_SPEED_TRACE_CLK_Frequency,                                   /* PERI_HIGH_SPEED_TRACE_CLK                        */
@@ -928,6 +984,8 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* PIT2_IPG_CLK_SYNC                                */
     &Clock_Ip_Get_SIRC_CLK_Frequency,                                                    /* PIT3_IPG_CLK_OSC                                 */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* PIT3_IPG_CLK_SYNC                                */
+    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* PLL_0_IPG_CLK                                    */
+    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* PLL_1_IPG_CLK                                    */
     &Clock_Ip_Get_LPE_DIV4_CLK_Frequency,                                                /* POST_IPG_CLK                                     */
     &Clock_Ip_Get_RR_RTC_CLK_Frequency,                                                  /* RR_RTC_CLK                                       */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* RXLUT_ERM_CLK                                    */
@@ -941,6 +999,18 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* SDHC_IPG_CLK                                     */
     &Clock_Ip_Get_PERI_HIGH_SPEED_REST_USDHC_CLK_Frequency,                              /* SDHC_PER_CLK                                     */
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* SEMA42_IPG_CLK                                   */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* SENT_0_IPG_CLK                                   */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* SENT_1_IPG_CLK                                   */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* SENT_2_IPG_CLK                                   */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* SENT_3_IPG_CLK                                   */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_0_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_1_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_2_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_3_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_4_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_5_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_6_IPG_CLK                                 */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SENTMU_7_IPG_CLK                                 */
     &Clock_Ip_Get_SERDES_REF_CLK_Frequency,                                              /* SERDES_ALT_REF_CLK                               */
     &Clock_Ip_Get_SERDES_AUX_CLK_Frequency,                                              /* SERDES_AUX_CLK                                   */
     &Clock_Ip_Get_SERDES_REF_CLK_Frequency,                                              /* SERDES_REF_CLK                                   */
@@ -949,6 +1019,11 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SRC_FIRC_CLK                                     */
     &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                                                /* SRC_FIRCDIV2_CLK                                 */
     &Clock_Ip_Get_FXOSC_CLK_Frequency,                                                   /* SRC_FXOSC_CLK                                    */
+    &Clock_Ip_Get_CPE_CLK_Frequency,                                                     /* SRC_CPE_CLK                                      */
+    &Clock_Ip_Get_CPE_DIV1_CLK_Frequency,                                                /* SRC_CPE_DIV1_CLK                                 */
+    &Clock_Ip_Get_CPE_DIV2_CLK_Frequency,                                                /* SRC_CPE_DIV2_CLK                                 */
+    &Clock_Ip_Get_CPE_DIV4_CLK_Frequency,                                                /* SRC_CPE_DIV4_CLK                                 */
+    &Clock_Ip_Get_CPE_DIV8_CLK_Frequency,                                                /* SRC_CPE_DIV8_CLK                                 */
     &Clock_Ip_Get_LPE_CLK_Frequency,                                                     /* SRC_LPE_CLK                                      */
     &Clock_Ip_Get_LPE_DIV1_CLK_Frequency,                                                /* SRC_LPE_DIV1_CLK                                 */
     &Clock_Ip_Get_LPE_DIV2_CLK_Frequency,                                                /* SRC_LPE_DIV2_CLK                                 */
@@ -959,11 +1034,9 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* SRC_PLTDIV1_CLK                                  */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* SRC_PLTDIV2_CLK                                  */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SRC_PLTDIV4_CLK                                  */
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                                                    /* SRC_SAFE_CLK                                     */
     &Clock_Ip_Get_SIRC_CLK_Frequency,                                                    /* SRC_SIRC_CLK                                     */
     &Clock_Ip_Get_SXOSC_CLK_Frequency,                                                   /* SRC_SXOSC_CLK                                    */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SRAM0_CONTROLLER_IPS_CLK                         */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SRAM1_CONTROLLER_IPS_CLK                         */
-    &Clock_Ip_Get_PLTDIV1_CLK_Frequency,                                                 /* SRAM2_CONTROLLER_IPS_CLK                         */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* STAM_CLK                                         */
     &Clock_Ip_Get_STM0_CLK_Frequency,                                                    /* STM0_CLK                                         */
     &Clock_Ip_Get_STM0_CLK_Frequency,                                                    /* STM0_IPG_CLK                                     */
@@ -974,26 +1047,264 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
     &Clock_Ip_Get_STM3_CLK_Frequency,                                                    /* STM3_CLK                                         */
     &Clock_Ip_Get_STM3_CLK_Frequency,                                                    /* STM3_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT_STARTUP_IPG_CLK                              */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT_STARTUP_IPG_COUNTER_CLK                      */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SWT_STARTUP_IPG_COUNTER_CLK                      */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT0_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT0_IPG_COUNTER_CLK                             */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SWT0_IPG_COUNTER_CLK                             */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT1_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT1_IPG_COUNTER_CLK                             */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SWT1_IPG_COUNTER_CLK                             */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT2_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT2_IPG_COUNTER_CLK                             */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SWT2_IPG_COUNTER_CLK                             */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT3_IPG_CLK                                     */
-    &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* SWT3_IPG_COUNTER_CLK                             */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                                                    /* SWT3_IPG_COUNTER_CLK                             */
     &Clock_Ip_Get_TRACE_CLK_Frequency,                                                   /* TRACE_CLK                                        */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* TRGMUX_IPG_CLK_S                                 */
     &Clock_Ip_Get_PLTDIV4_CLK_Frequency,                                                 /* TRGMUX_MSC_IPG_CLK_S                             */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* TS_0_IPG_CLK                                     */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* TS_2_IPG_CLK                                     */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* TS_3_IPG_CLK                                     */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* VWRAP0_IPG_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* VWRAP1_IPG_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* VWRAP2_IPG_CLK                                   */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* VWRAP3_IPG_CLK                                   */
+    &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* VWRAP_3_REG_PDAC_IPG_CLK                         */
     &Clock_Ip_Get_PLTDIV2_CLK_Frequency,                                                 /* XSPI_IPG_CLK                                     */
     &Clock_Ip_Get_PERI_HIGH_SPEED_REST_XSPI_CLK_Frequency,                               /* XSPI_UNGATED_2XSFIF_CLK                          */
 };
 
+
+/* Selector table for Clock_Ip_Get_CPE_Frequency.
+ * Same as CPE_STM partition but hw 0 8 are Zero to break the HIS_CYCLE call-graph cycle. */
+static const getFreqType Clock_Ip_apfFreqSrcTableForCPE[64U] =
+{
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
+    &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
+    &Clock_Ip_Get_CPEPLL_DIV0_CLK_Frequency,               /* clock name for 2  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_Frequency,                 /* clock name for 3  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 4  hardware value */
+    &Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 5  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 7  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 8  hardware value - removed to break HIS_CYCLE */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 9  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 11 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 13 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 14 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 15 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 16 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 17 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 18 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 20 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 21 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 22 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 23 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 24 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 25 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 26 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 27 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 28 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 29 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 30 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 31 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 32 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 33 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 34 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 35 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 39 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 40 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 41 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 42 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 43 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 44 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 45 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 46 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
+};
+
+/* Selector table for Clock_Ip_Get_LPE_Frequency.
+ * Same as ALL partition but hw 0 11 are Zero to break the HIS_CYCLE call-graph cycle. */
+static const getFreqType Clock_Ip_apfFreqSrcTableForLPE[64U] =
+{
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
+    &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
+    &Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 2  hardware value */
+    &Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
+    &Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 4  hardware value */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                      /* clock name for 5  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
+    &Clock_Ip_Get_PLL1_DIV0_CLK_Frequency,                 /* clock name for 7  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_DivBy4_Frequency,          /* clock name for 8  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_Frequency,                 /* clock name for 9  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 11 hardware value - removed to break HIS_CYCLE */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
+    &Clock_Ip_Get_PLL0_DFS0_CLK_Frequency,                 /* clock name for 13 hardware value */
+#if defined(CLOCK_IP_HAS_PLL0_DFS1_CLK)
+    &Clock_Ip_Get_PLL0_DFS1_CLK_Frequency,                 /* clock name for 14 hardware value */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_DFS2_CLK)
+    &Clock_Ip_Get_PLL0_DFS2_CLK_Frequency,                 /* clock name for 15 hardware value */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
+    &Clock_Ip_Get_PLL0_DFS3_CLK_Frequency,                 /* clock name for 16 hardware value */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+    &Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
+    &Clock_Ip_Get_ts_1588_clk_Frequency,                   /* clock name for 20 hardware value */
+    &Clock_Ip_Get_eth0_rmii_ref_ext_clk_Frequency,         /* clock name for 21 hardware value */
+    &Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency,           /* clock name for 22 hardware value */
+    &Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency,           /* clock name for 23 hardware value */
+    &Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency,         /* clock name for 24 hardware value */
+    &Clock_Ip_Get_eth0_rgmii_tx_ext_clk_Frequency,         /* clock name for 25 hardware value */
+    &Clock_Ip_Get_eth1_rmii_ref_ext_clk_Frequency,         /* clock name for 26 hardware value */
+    &Clock_Ip_Get_eth1_mii_rx_ext_clk_Frequency,           /* clock name for 27 hardware value */
+    &Clock_Ip_Get_eth1_mii_tx_ext_clk_Frequency,           /* clock name for 28 hardware value */
+    &Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 29 hardware value */
+    &Clock_Ip_Get_eth1_rgmii_tx_ext_clk_Frequency,         /* clock name for 30 hardware value */
+    &Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency,         /* clock name for 31 hardware value */
+    &Clock_Ip_Get_eth2_mii_rx_ext_clk_Frequency,           /* clock name for 32 hardware value */
+    &Clock_Ip_Get_eth2_mii_tx_ext_clk_Frequency,           /* clock name for 33 hardware value */
+    &Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency,         /* clock name for 34 hardware value */
+    &Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency,         /* clock name for 35 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
+    &Clock_Ip_Get_dig_phy3_mii_tx_clk_Frequency,           /* clock name for 39 hardware value */
+    &Clock_Ip_Get_dig_phy2_mii_tx_clk_Frequency,           /* clock name for 40 hardware value */
+    &Clock_Ip_Get_dig_phy1_mii_tx_clk_Frequency,           /* clock name for 41 hardware value */
+    &Clock_Ip_Get_dig_phy0_mii_tx_clk_Frequency,           /* clock name for 42 hardware value */
+    &Clock_Ip_Get_dig_phy3_mii_rx_clk_Frequency,           /* clock name for 43 hardware value */
+    &Clock_Ip_Get_dig_phy2_mii_rx_clk_Frequency,           /* clock name for 44 hardware value */
+    &Clock_Ip_Get_dig_phy1_mii_rx_clk_Frequency,           /* clock name for 45 hardware value */
+    &Clock_Ip_Get_dig_phy0_mii_rx_clk_Frequency,           /* clock name for 46 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
+};
+
+/* Selector table for Clock_Ip_Get_PLT_Frequency.
+ * Same as ALL partition but hw 0 17, 18 are Zero to break the HIS_CYCLE call-graph cycle. */
+static const getFreqType Clock_Ip_apfFreqSrcTableForPLT[64U] =
+{
+    &Clock_Ip_Get_SAFE_CLK_Frequency,                      /* clock name for 0  hardware value */
+    &Clock_Ip_Get_FIRCDIV2_CLK_Frequency,                  /* clock name for 1  hardware value */
+    &Clock_Ip_Get_SIRC_CLK_Frequency,                      /* clock name for 2  hardware value */
+    &Clock_Ip_Get_FXOSC_CLK_Frequency,                     /* clock name for 3  hardware value */
+    &Clock_Ip_Get_SXOSC_CLK_Frequency,                     /* clock name for 4  hardware value */
+    &Clock_Ip_Get_FIRC_CLK_Frequency,                      /* clock name for 5  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 6  hardware value */
+    &Clock_Ip_Get_PLL1_DIV0_CLK_Frequency,                 /* clock name for 7  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_DivBy4_Frequency,          /* clock name for 8  hardware value */
+    &Clock_Ip_Get_PLL0_DIV0_CLK_Frequency,                 /* clock name for 9  hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 10 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 12 hardware value */
+    &Clock_Ip_Get_PLL0_DFS0_CLK_Frequency,                 /* clock name for 13 hardware value */
+#if defined(CLOCK_IP_HAS_PLL0_DFS1_CLK)
+    &Clock_Ip_Get_PLL0_DFS1_CLK_Frequency,                 /* clock name for 14 hardware value */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_DFS2_CLK)
+    &Clock_Ip_Get_PLL0_DFS2_CLK_Frequency,                 /* clock name for 15 hardware value */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
+    &Clock_Ip_Get_PLL0_DFS3_CLK_Frequency,                 /* clock name for 16 hardware value */
+#else
+    &Clock_Ip_Get_Zero_Frequency,
+#endif
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 17 hardware value - removed to break HIS_CYCLE */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 18 hardware value - removed to break HIS_CYCLE */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 19 hardware value */
+    &Clock_Ip_Get_ts_1588_clk_Frequency,                   /* clock name for 20 hardware value */
+    &Clock_Ip_Get_eth0_rmii_ref_ext_clk_Frequency,         /* clock name for 21 hardware value */
+    &Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency,           /* clock name for 22 hardware value */
+    &Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency,           /* clock name for 23 hardware value */
+    &Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency,         /* clock name for 24 hardware value */
+    &Clock_Ip_Get_eth0_rgmii_tx_ext_clk_Frequency,         /* clock name for 25 hardware value */
+    &Clock_Ip_Get_eth1_rmii_ref_ext_clk_Frequency,         /* clock name for 26 hardware value */
+    &Clock_Ip_Get_eth1_mii_rx_ext_clk_Frequency,           /* clock name for 27 hardware value */
+    &Clock_Ip_Get_eth1_mii_tx_ext_clk_Frequency,           /* clock name for 28 hardware value */
+    &Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency,         /* clock name for 29 hardware value */
+    &Clock_Ip_Get_eth1_rgmii_tx_ext_clk_Frequency,         /* clock name for 30 hardware value */
+    &Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency,         /* clock name for 31 hardware value */
+    &Clock_Ip_Get_eth2_mii_rx_ext_clk_Frequency,           /* clock name for 32 hardware value */
+    &Clock_Ip_Get_eth2_mii_tx_ext_clk_Frequency,           /* clock name for 33 hardware value */
+    &Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency,         /* clock name for 34 hardware value */
+    &Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency,         /* clock name for 35 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 36 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 37 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 38 hardware value */
+    &Clock_Ip_Get_dig_phy3_mii_tx_clk_Frequency,           /* clock name for 39 hardware value */
+    &Clock_Ip_Get_dig_phy2_mii_tx_clk_Frequency,           /* clock name for 40 hardware value */
+    &Clock_Ip_Get_dig_phy1_mii_tx_clk_Frequency,           /* clock name for 41 hardware value */
+    &Clock_Ip_Get_dig_phy0_mii_tx_clk_Frequency,           /* clock name for 42 hardware value */
+    &Clock_Ip_Get_dig_phy3_mii_rx_clk_Frequency,           /* clock name for 43 hardware value */
+    &Clock_Ip_Get_dig_phy2_mii_rx_clk_Frequency,           /* clock name for 44 hardware value */
+    &Clock_Ip_Get_dig_phy1_mii_rx_clk_Frequency,           /* clock name for 45 hardware value */
+    &Clock_Ip_Get_dig_phy0_mii_rx_clk_Frequency,           /* clock name for 46 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 47 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 48 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 49 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 50 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 51 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 52 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 53 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 54 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 55 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 56 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 57 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 58 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 59 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 60 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 61 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 62 hardware value */
+    &Clock_Ip_Get_Zero_Frequency,                          /* clock name for 63 hardware value */
+};
 
 
 /* Clock stop constant section data */
@@ -1006,17 +1317,6 @@ static const getFreqType Clock_Ip_apfFreqTable[CLOCK_IP_NAMES_NO] =
                                        LOCAL VARIABLES
 ==================================================================================================*/
 
-/* Clock start initialized section data */
-#define MCU_START_SEC_VAR_INIT_32
-#include "Mcu_MemMap.h"
-
-/* External oscillators */
-static uint64 Clock_Ip_u32fxosc = CLOCK_IP_DEFAULT_FXOSC_FREQUENCY;
-
-/* Clock stop initialized section data */
-#define MCU_STOP_SEC_VAR_INIT_32
-#include "Mcu_MemMap.h"
-
 /*==================================================================================================
                                        GLOBAL CONSTANTS
 ==================================================================================================*/
@@ -1027,6 +1327,22 @@ static uint64 Clock_Ip_u32fxosc = CLOCK_IP_DEFAULT_FXOSC_FREQUENCY;
 
 #if (defined(CLOCK_IP_GET_FREQUENCY_API) && (CLOCK_IP_GET_FREQUENCY_API == STD_ON))
 
+/* Clock start initialized section data */
+#define MCU_START_SEC_VAR_INIT_UNSPECIFIED
+#include "Mcu_MemMap.h"
+
+/* External oscillators */
+static uint64 Clock_Ip_u32fxosc = CLOCK_IP_DEFAULT_FXOSC_FREQUENCY;
+
+#if defined(CLOCK_IP_HAS_SXOSC_CLK)
+static uint64 Clock_Ip_u32sxosc = CLOCK_IP_DEFAULT_SXOSC_FREQUENCY;
+#endif
+
+/* Clock stop initialized section data */
+#define MCU_STOP_SEC_VAR_INIT_UNSPECIFIED
+#include "Mcu_MemMap.h"
+
+
 
 /* Clock start initialized section data */
 #define MCU_START_SEC_VAR_INIT_UNSPECIFIED
@@ -1036,6 +1352,14 @@ static extSignalFreq Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_EXT_SIGNALS_NO] = 
 {gated_clk,0U},
 {fast_crystal_oscillator,0U},
 {slow_crystal_oscillator,0U},
+{dig_phy0_mii_rx_clk,0U},
+{dig_phy1_mii_rx_clk,0U},
+{dig_phy2_mii_rx_clk,0U},
+{dig_phy3_mii_rx_clk,0U},
+{dig_phy0_mii_tx_clk,0U},
+{dig_phy1_mii_tx_clk,0U},
+{dig_phy2_mii_tx_clk,0U},
+{dig_phy3_mii_tx_clk,0U},
 {eth0_mii_rx_ext_clk,0U},
 {eth0_mii_tx_ext_clk,0U},
 {eth0_rgmii_rx_ext_clk,0U},
@@ -1058,28 +1382,28 @@ static extSignalFreq Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_EXT_SIGNALS_NO] = 
 #define MCU_STOP_SEC_VAR_INIT_UNSPECIFIED
 #include "Mcu_MemMap.h"
 
-/* Clock start initialized section data */
-#define MCU_START_SEC_VAR_INIT_32
+/* Clock start zero-initialized section data */
+#define MCU_START_SEC_VAR_CLEARED_32
 #include "Mcu_MemMap.h"
 
-uint32 Clock_Ip_u32PLL0_CLKChecksum = 0U;
-uint32 Clock_Ip_u32PLL1_CLKChecksum = 0U;
-uint32 Clock_Ip_u32CPE_PLL_CLKChecksum = 0U;
-uint32 Clock_Ip_u32PLL0_DFS0_CLKChecksum = 0U;
-uint32 Clock_Ip_u32PLL0_DFS1_CLKChecksum = 0U;
-uint32 Clock_Ip_u32PLL0_DFS2_CLKChecksum = 0U;
-uint32 Clock_Ip_u32PLL0_DFS3_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32PLL0_VCO_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32PLL1_VCO_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32CPEPLL_VCO_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32PLL0_DFS0_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32PLL0_DFS1_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32PLL0_DFS2_CLKChecksum = 0U;
+static uint32 Clock_Ip_u32PLL0_DFS3_CLKChecksum = 0U;
 
-uint32 Clock_Ip_u32PLL0_DFS0_CLKFreq = 0U;
-uint32 Clock_Ip_u32PLL0_DFS1_CLKFreq = 0U;
-uint32 Clock_Ip_u32PLL0_DFS2_CLKFreq = 0U;
-uint32 Clock_Ip_u32PLL0_DFS3_CLKFreq = 0U;
-uint32 Clock_Ip_u32PLL0_CLKFreq = 0U;
-uint32 Clock_Ip_u32PLL1_CLKFreq = 0U;
-uint32 Clock_Ip_u32CPE_PLL_CLKFreq = 0U;
+static uint64 Clock_Ip_u32PLL0_DFS0_CLKFreq = 0U;
+static uint64 Clock_Ip_u32PLL0_DFS1_CLKFreq = 0U;
+static uint64 Clock_Ip_u32PLL0_DFS2_CLKFreq = 0U;
+static uint64 Clock_Ip_u32PLL0_DFS3_CLKFreq = 0U;
+static uint64 Clock_Ip_u32PLL0_VCO_CLKFreq = 0U;
+static uint64 Clock_Ip_u32PLL1_VCO_CLKFreq = 0U;
+static uint64 Clock_Ip_u32CPEPLL_VCO_CLKFreq = 0U;
 
-/* Clock stop initialized section data */
-#define MCU_STOP_SEC_VAR_INIT_32
+/* Clock stop zero-initialized section data */
+#define MCU_STOP_SEC_VAR_CLEARED_32
 #include "Mcu_MemMap.h"
 
 
@@ -1101,558 +1425,798 @@ static uint64 Clock_Ip_Get_Zero_Frequency(void)
 }
 
 /* Return FIRC_CLK frequency */
-static uint64 Clock_Ip_Get_FIRC_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_FIRC_CLK_Frequency(void)
+{
     return CLOCK_IP_FIRC_FREQUENCY;
 }
 /* Return FIRCDIV2_CLK frequency */
-static uint64 Clock_Ip_Get_FIRCDIV2_CLK_Frequency(void) {
-    return CLOCK_IP_FIRC_FREQUENCY / 2;
+static uint64 Clock_Ip_Get_FIRCDIV2_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_FIRC_CLK_Frequency()>>1U;
 }
-static uint64 Clock_Ip_Get_SAFE_CLK_Frequency(void) {
-    return CLOCK_IP_SAFE_FREQUENCY;
+/* Return SAFE_CLK frequency */
+static uint64 Clock_Ip_Get_SAFE_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_FIRC_CLK_Frequency()>>3U;
 }
 /* Return SIRC_CLK frequency */
-static uint64 Clock_Ip_Get_SIRC_CLK_Frequency(void) {
-    return CLOCK_IP_FIRC_FREQUENCY;
+static uint64 Clock_Ip_Get_SIRC_CLK_Frequency(void)
+{
+    return CLOCK_IP_SIRC_FREQUENCY;
 }
 /* Return FXOSC_CLK frequency */
-static uint64 Clock_Ip_Get_FXOSC_CLK_Frequency(void) {
-    return CLOCK_IP_DEFAULT_FXOSC_FREQUENCY;
+static uint64 Clock_Ip_Get_FXOSC_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_u32fxosc;
+
+    if (((IP_LPE_FXOSC->STAT & FXOSC_STAT_OSC_STAT_MASK) >> FXOSC_STAT_OSC_STAT_SHIFT) == 0U)
+    {
+        Frequency = 0U;
+    }
+    return Frequency;
 }
 /* Return SXOSC_CLK frequency */
-static uint64 Clock_Ip_Get_SXOSC_CLK_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_SXOSC_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_u32sxosc;
+
+    if (((IP_LPE_SXOSC->STAT & SXOSC_STAT_OSC_STAT_MASK) >> SXOSC_STAT_OSC_STAT_SHIFT) == 0U)
+    {
+        Frequency = 0U;
+    }
+    return Frequency;
 }
 /* Return gated_clk frequency */
-static uint64 Clock_Ip_Get_gated_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_gated_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_gated_clk_INDEX_ENTRY].Frequency;
 }
 /* Return fast_crystal_oscillator frequency */
-static uint64 Clock_Ip_Get_fast_crystal_oscillator_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_fast_crystal_oscillator_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_fast_crystal_oscillator_INDEX_ENTRY].Frequency;
 }
 /* Return slow_crystal_oscillator frequency */
-static uint64 Clock_Ip_Get_slow_crystal_oscillator_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_slow_crystal_oscillator_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_slow_crystal_oscillator_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy0_mii_rx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy0_mii_rx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy0_mii_rx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy1_mii_rx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy1_mii_rx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy1_mii_rx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy2_mii_rx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy2_mii_rx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy2_mii_rx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy3_mii_rx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy3_mii_rx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy3_mii_rx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy0_mii_tx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy0_mii_tx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy0_mii_tx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy1_mii_tx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy1_mii_tx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy1_mii_tx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy2_mii_tx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy2_mii_tx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy2_mii_tx_clk_INDEX_ENTRY].Frequency;
+}
+/* Return dig_phy3_mii_tx_clk frequency */
+static uint64 Clock_Ip_Get_dig_phy3_mii_tx_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_dig_phy3_mii_tx_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth0_mii_rx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth0_mii_rx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth0_mii_rx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth0_mii_tx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth0_mii_tx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth0_mii_tx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth0_rgmii_rx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth0_rgmii_rx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth0_rgmii_rx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth0_rgmii_tx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth0_rgmii_tx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth0_rgmii_tx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth0_rgmii_tx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth0_rmii_ref_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth0_rmii_ref_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth0_rmii_ref_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth0_rmii_ref_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth1_mii_rx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth1_mii_rx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth1_mii_rx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth1_mii_rx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth1_mii_tx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth1_mii_tx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth1_mii_tx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth1_mii_tx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth1_rgmii_rx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth1_rgmii_rx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth1_rgmii_rx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth1_rgmii_tx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth1_rgmii_tx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth1_rgmii_tx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth1_rgmii_tx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth1_rmii_ref_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth1_rmii_ref_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth1_rmii_ref_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth1_rmii_ref_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth2_mii_rx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth2_mii_rx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth2_mii_rx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth2_mii_rx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth2_mii_tx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth2_mii_tx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth2_mii_tx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth2_mii_tx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth2_rgmii_rx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth2_rgmii_rx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth2_rgmii_rx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth2_rgmii_tx_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth2_rgmii_tx_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth2_rgmii_tx_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return eth2_rmii_ref_ext_clk frequency */
-static uint64 Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_eth2_rmii_ref_ext_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_eth2_rmii_ref_ext_clk_INDEX_ENTRY].Frequency;
 }
 /* Return ts_1588_clk frequency */
-static uint64 Clock_Ip_Get_ts_1588_clk_Frequency(void) {
-    return 0U;
+static uint64 Clock_Ip_Get_ts_1588_clk_Frequency(void)
+{
+    return Clock_Ip_axExtSignalFreqEntries[CLOCK_IP_ts_1588_clk_INDEX_ENTRY].Frequency;
+}
+/* Return PLL0_VCO_CLK frequency */
+static uint64 Clock_Ip_Get_PLL0_VCO_CLK_Frequency(void)
+{
+    uint32 CtrlValue;
+    uint32 SpreadSpectrumValue;
+    uint32 DivValue;
+    uint32 DenominatorValue;
+    uint32 NumeratorValue;
+
+    CtrlValue           = (uint32)IP_PLL_0->CTRL.RW;
+    SpreadSpectrumValue = (uint32)IP_PLL_0->SPREAD_SPECTRUM.RW;
+    DivValue            = (uint32)IP_PLL_0->DIV.RW;
+    DenominatorValue    = (uint32)IP_PLL_0->DENOMINATOR.RW;
+    NumeratorValue      = (uint32)IP_PLL_0->NUMERATOR.RW;
+
+    if (Clock_Ip_u32PLL0_VCO_CLKChecksum != (CtrlValue ^ SpreadSpectrumValue ^ DivValue ^ DenominatorValue ^ NumeratorValue))
+    {
+        Clock_Ip_u32PLL0_VCO_CLKChecksum = (CtrlValue ^ SpreadSpectrumValue ^ DivValue ^ DenominatorValue ^ NumeratorValue);
+        Clock_Ip_u32PLL0_VCO_CLKFreq = Clock_Ip_PLL_VCO(IP_PLL_0);
+    }
+    return (((IP_PLL_0->PLL_STATUS & PLL_PLL_STATUS_PLL_LOCK_MASK) >> PLL_PLL_STATUS_PLL_LOCK_SHIFT) != 0U) ? Clock_Ip_u32PLL0_VCO_CLKFreq : 0U;
 }
 /* Return PLL0_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_CLK_Frequency(void) {
-    if (Clock_Ip_u32PLL0_CLKChecksum != (IP_PLL_0->CTRL.RW ^ IP_PLL_0->SPREAD_SPECTRUM.RW ^ IP_PLL_0->DIV.RW ^ IP_PLL_0->DENOMINATOR.RW ^IP_PLL_0->NUMERATOR.RW))
-    {
-        Clock_Ip_u32PLL0_CLKChecksum = (IP_PLL_0->CTRL.RW ^ IP_PLL_0->SPREAD_SPECTRUM.RW ^ IP_PLL_0->DIV.RW ^ IP_PLL_0->DENOMINATOR.RW ^ IP_PLL_0->NUMERATOR.RW);
-        Clock_Ip_u32PLL0_CLKFreq = Clock_Ip_PLL_VCO(IP_PLL_0);
-    }
-    return (((IP_PLL_0->PLL_STATUS & PLL_PLL_STATUS_PLL_LOCK_MASK) >> PLL_PLL_STATUS_PLL_LOCK_SHIFT) != 0U) ? Clock_Ip_u32PLL0_CLKFreq : 0U;
-}
-/* Return PLL0_DIV_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DIV_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLL0_CLK_Frequency();
-    Frequency >>= 2U;                                                                                                                                 /*  Apply divider value */
+static uint64 Clock_Ip_Get_PLL0_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_PLL0_VCO_CLK_Frequency();
+    uint32 DividerValue = (IP_PLL_0->PLL_CLK_ODIV.RW & PLL_PLL_CLK_ODIV_ODIV_MASK) >> PLL_PLL_CLK_ODIV_ODIV_SHIFT;
+    Frequency /= DividerValue;
     return Frequency;
 }
 /* Return PLL0_DIV0_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DIV0_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLL0_DIV_CLK_Frequency();
+static uint64 Clock_Ip_Get_PLL0_DIV0_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_PLL0_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_PLL_0->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_DE_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_DE_SHIFT)];/*  Divider enable/disable */
-    Frequency /= (((IP_PLL_0->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U);   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_PLL_0->PLL_OUTPUT_DIVIDER_0 & (uint64)PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> (uint64)PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U);   /*  Apply divider value */
     return Frequency;
 }
-/* Return PLL0_DIV4_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DIV4_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLL0_DIV_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_PLL_0->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_DE_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_DE_SHIFT)];/*  Divider enable/disable */
-    Frequency /= (((IP_PLL_0->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U);   /*  Apply divider value */
-    return Frequency;
+/* Return PLL0_DIV0_CLK_DivBy4 frequency */
+static uint64 Clock_Ip_Get_PLL0_DIV0_CLK_DivBy4_Frequency(void)
+{
+    return Clock_Ip_Get_PLL0_DIV0_CLK_Frequency() / 4U;
 }
 /* Return PLL0_DFS0_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DFS0_CLK_Frequency(void) {
-    if (Clock_Ip_u32PLL0_DFS0_CLKChecksum != (IP_PLL_0->DFS_CTRL_0.RW ^ IP_PLL_0->DFS_DIV_0.RW ^ IP_PLL_0->DFS_STATUS))
+static uint64 Clock_Ip_Get_PLL0_DFS0_CLK_Frequency(void)
+{
+    uint32 DfsCtrl0Value;
+    uint32 DfsDiv0Value;
+    uint32 DfsStatusValue;
+
+    DfsCtrl0Value = (uint32)IP_PLL_0->DFS_CTRL_0.RW;
+    DfsDiv0Value  = (uint32)IP_PLL_0->DFS_DIV_0.RW;
+    DfsStatusValue = (uint32)IP_PLL_0->DFS_STATUS;
+
+    if (Clock_Ip_u32PLL0_DFS0_CLKChecksum != (DfsCtrl0Value ^ DfsDiv0Value ^ DfsStatusValue))
     {
-        Clock_Ip_u32PLL0_DFS0_CLKChecksum = (IP_PLL_0->DFS_CTRL_0.RW ^ IP_PLL_0->DFS_DIV_0.RW ^ IP_PLL_0->DFS_STATUS);
-        Clock_Ip_u32PLL0_DFS0_CLKFreq = DFS_OUTPUT(IP_PLL_0,0U,Clock_Ip_Get_PLL0_CLK_Frequency());
+        Clock_Ip_u32PLL0_DFS0_CLKChecksum = (DfsCtrl0Value ^ DfsDiv0Value ^ DfsStatusValue);
+        Clock_Ip_u32PLL0_DFS0_CLKFreq = DFS_OUTPUT(IP_PLL_0,0U,Clock_Ip_Get_PLL0_VCO_CLK_Frequency());
     }
     return ((((IP_PLL_0->DFS_STATUS & PLL_DFS_STATUS_DFS_OK_MASK) >> PLL_DFS_STATUS_DFS_OK_SHIFT) & (1UL << 0U)) != 0U) ? Clock_Ip_u32PLL0_DFS0_CLKFreq : 0U;
 }
 #if defined(CLOCK_IP_HAS_PLL0_DFS1_CLK)
 /* Return PLL0_DFS1_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DFS1_CLK_Frequency(void) {
-    if (Clock_Ip_u32PLL0_DFS1_CLKChecksum != (IP_PLL_0->DFS_CTRL_1.RW ^ IP_PLL_0->DFS_DIV_1.RW ^ IP_PLL_0->DFS_STATUS))
+static uint64 Clock_Ip_Get_PLL0_DFS1_CLK_Frequency(void)
+{
+
+    uint32 DfsCtrl1Value;
+    uint32 DfsDiv1Value;
+    uint32 DfsStatusValue;
+
+    DfsCtrl1Value = (uint32)IP_PLL_0->DFS_CTRL_1.RW;
+    DfsDiv1Value  = (uint32)IP_PLL_0->DFS_DIV_1.RW;
+    DfsStatusValue = (uint32)IP_PLL_0->DFS_STATUS;
+    if (Clock_Ip_u32PLL0_DFS1_CLKChecksum != (DfsCtrl1Value ^ DfsDiv1Value ^ DfsStatusValue))
     {
-        Clock_Ip_u32PLL0_DFS1_CLKChecksum = (IP_PLL_0->DFS_CTRL_1.RW ^ IP_PLL_0->DFS_DIV_1.RW ^ IP_PLL_0->DFS_STATUS);
-        Clock_Ip_u32PLL0_DFS1_CLKFreq = DFS_OUTPUT(IP_PLL_0,1U,Clock_Ip_Get_PLL0_CLK_Frequency());
+        Clock_Ip_u32PLL0_DFS1_CLKChecksum = (DfsCtrl1Value ^ DfsDiv1Value ^ DfsStatusValue);
+        Clock_Ip_u32PLL0_DFS1_CLKFreq = DFS_OUTPUT(IP_PLL_0,1U,Clock_Ip_Get_PLL0_VCO_CLK_Frequency());
     }
     return ((((IP_PLL_0->DFS_STATUS & PLL_DFS_STATUS_DFS_OK_MASK) >> PLL_DFS_STATUS_DFS_OK_SHIFT) & (1UL << 1U)) != 0U) ? Clock_Ip_u32PLL0_DFS1_CLKFreq : 0U;
 }
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS2_CLK)
 /* Return PLL0_DFS2_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DFS2_CLK_Frequency(void) {
-    if (Clock_Ip_u32PLL0_DFS2_CLKChecksum != (IP_PLL_0->DFS_CTRL_2.RW ^ IP_PLL_0->DFS_DIV_2.RW ^ IP_PLL_0->DFS_STATUS))
+static uint64 Clock_Ip_Get_PLL0_DFS2_CLK_Frequency(void)
+{
+    uint32 DfsCtrl2Value;
+    uint32 DfsDiv2Value;
+    uint32 DfsStatusValue;
+
+    DfsCtrl2Value = (uint32)IP_PLL_0->DFS_CTRL_2.RW;
+    DfsDiv2Value  = (uint32)IP_PLL_0->DFS_DIV_2.RW;
+    DfsStatusValue = (uint32)IP_PLL_0->DFS_STATUS;
+
+    if (Clock_Ip_u32PLL0_DFS2_CLKChecksum != (DfsCtrl2Value ^ DfsDiv2Value ^ DfsStatusValue))
     {
-        Clock_Ip_u32PLL0_DFS2_CLKChecksum = (IP_PLL_0->DFS_CTRL_2.RW ^ IP_PLL_0->DFS_DIV_2.RW ^ IP_PLL_0->DFS_STATUS);
-        Clock_Ip_u32PLL0_DFS2_CLKFreq = DFS_OUTPUT(IP_PLL_0,2U,Clock_Ip_Get_PLL0_CLK_Frequency());
+        Clock_Ip_u32PLL0_DFS2_CLKChecksum = (DfsCtrl2Value ^ DfsDiv2Value ^ DfsStatusValue);
+        Clock_Ip_u32PLL0_DFS2_CLKFreq = DFS_OUTPUT(IP_PLL_0,2U,Clock_Ip_Get_PLL0_VCO_CLK_Frequency());
     }
     return ((((IP_PLL_0->DFS_STATUS & PLL_DFS_STATUS_DFS_OK_MASK) >> PLL_DFS_STATUS_DFS_OK_SHIFT) & (1UL << 2U)) != 0U) ? Clock_Ip_u32PLL0_DFS2_CLKFreq : 0U;
 }
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_DFS3_CLK)
 /* Return PLL0_DFS3_CLK frequency */
-static uint64 Clock_Ip_Get_PLL0_DFS3_CLK_Frequency(void) {
-    if (Clock_Ip_u32PLL0_DFS3_CLKChecksum != (IP_PLL_0->DFS_CTRL_3.RW ^ IP_PLL_0->DFS_DIV_3.RW ^ IP_PLL_0->DFS_STATUS))
+static uint64 Clock_Ip_Get_PLL0_DFS3_CLK_Frequency(void)
+{
+    uint32 DfsCtrl3Value;
+    uint32 DfsDiv3Value;
+    uint32 DfsStatusValue;
+
+    DfsCtrl3Value = (uint32)IP_PLL_0->DFS_CTRL_3.RW;
+    DfsDiv3Value  = (uint32)IP_PLL_0->DFS_DIV_3.RW;
+    DfsStatusValue = (uint32)IP_PLL_0->DFS_STATUS;
+
+    if (Clock_Ip_u32PLL0_DFS3_CLKChecksum != (DfsCtrl3Value ^ DfsDiv3Value ^ DfsStatusValue))
     {
-        Clock_Ip_u32PLL0_DFS3_CLKChecksum = (IP_PLL_0->DFS_CTRL_3.RW ^ IP_PLL_0->DFS_DIV_3.RW ^ IP_PLL_0->DFS_STATUS);
-        Clock_Ip_u32PLL0_DFS3_CLKFreq = DFS_OUTPUT(IP_PLL_0,3U,Clock_Ip_Get_PLL0_CLK_Frequency());
+        Clock_Ip_u32PLL0_DFS3_CLKChecksum = (DfsCtrl3Value ^ DfsDiv3Value ^ DfsStatusValue);
+        Clock_Ip_u32PLL0_DFS3_CLKFreq = DFS_OUTPUT(IP_PLL_0,3U,Clock_Ip_Get_PLL0_VCO_CLK_Frequency());
     }
     return ((((IP_PLL_0->DFS_STATUS & PLL_DFS_STATUS_DFS_OK_MASK) >> PLL_DFS_STATUS_DFS_OK_SHIFT) & (1UL << 3U)) != 0U) ? Clock_Ip_u32PLL0_DFS3_CLKFreq : 0U;
 }
 #endif
-/* Return PLL1_CLK frequency */
-static uint64 Clock_Ip_Get_PLL1_CLK_Frequency(void) {
-    if (Clock_Ip_u32PLL1_CLKChecksum != (IP_PLL_1->CTRL.RW ^ IP_PLL_1->SPREAD_SPECTRUM.RW ^ IP_PLL_1->DIV.RW ^ IP_PLL_1->DENOMINATOR.RW ^IP_PLL_1->NUMERATOR.RW))
+/* Return PLL1_VCO_CLK frequency */
+static uint64 Clock_Ip_Get_PLL1_VCO_CLK_Frequency(void)
+{
+
+    uint32 CtrlValue;
+    uint32 SpreadSpectrumValue;
+    uint32 DivValue;
+    uint32 DenominatorValue;
+    uint32 NumeratorValue;
+
+    CtrlValue           = (uint32)IP_PLL_1->CTRL.RW;
+    SpreadSpectrumValue = (uint32)IP_PLL_1->SPREAD_SPECTRUM.RW;
+    DivValue            = (uint32)IP_PLL_1->DIV.RW;
+    DenominatorValue    = (uint32)IP_PLL_1->DENOMINATOR.RW;
+    NumeratorValue      = (uint32)IP_PLL_1->NUMERATOR.RW;
+
+    if (Clock_Ip_u32PLL1_VCO_CLKChecksum != (CtrlValue ^ SpreadSpectrumValue ^ DivValue ^ DenominatorValue ^ NumeratorValue))
     {
-        Clock_Ip_u32PLL1_CLKChecksum = (IP_PLL_1->CTRL.RW ^ IP_PLL_1->SPREAD_SPECTRUM.RW ^ IP_PLL_1->DIV.RW ^ IP_PLL_1->DENOMINATOR.RW ^ IP_PLL_1->NUMERATOR.RW);
-        Clock_Ip_u32PLL1_CLKFreq = Clock_Ip_PLL_VCO(IP_PLL_1);
+        Clock_Ip_u32PLL1_VCO_CLKChecksum = (CtrlValue ^ SpreadSpectrumValue ^ DivValue ^ DenominatorValue ^ NumeratorValue);
+        Clock_Ip_u32PLL1_VCO_CLKFreq = Clock_Ip_PLL_VCO(IP_PLL_1);
     }
-    return (((IP_PLL_1->PLL_STATUS & PLL_PLL_STATUS_PLL_LOCK_MASK) >> PLL_PLL_STATUS_PLL_LOCK_SHIFT) != 0U) ? Clock_Ip_u32PLL1_CLKFreq : 0U;
+    return (((IP_PLL_1->PLL_STATUS & PLL_PLL_STATUS_PLL_LOCK_MASK) >> PLL_PLL_STATUS_PLL_LOCK_SHIFT) != 0U) ? Clock_Ip_u32PLL1_VCO_CLKFreq : 0U;
 }
-/* Return PLL1_DIV_CLK frequency */
-static uint64 Clock_Ip_Get_PLL1_DIV_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLL1_CLK_Frequency();
-    Frequency >>= 2U;                                                                                                                                 /*  Apply divider value */
+/* Return PLL1_CLK frequency */
+static uint64 Clock_Ip_Get_PLL1_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_PLL1_VCO_CLK_Frequency();
+    uint32 DividerValue = (IP_PLL_1->PLL_CLK_ODIV.RW & PLL_PLL_CLK_ODIV_ODIV_MASK) >> PLL_PLL_CLK_ODIV_ODIV_SHIFT;
+    Frequency /= DividerValue;
     return Frequency;
 }
 /* Return PLL1_DIV0_CLK frequency */
-static uint64 Clock_Ip_Get_PLL1_DIV0_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLL1_DIV_CLK_Frequency();
+static uint64 Clock_Ip_Get_PLL1_DIV0_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_PLL1_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_PLL_1->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_DE_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_DE_SHIFT)];/*  Divider enable/disable */
-    Frequency /= (((IP_PLL_1->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U);   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_PLL_1->PLL_OUTPUT_DIVIDER_0 & (uint64)PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> (uint64)PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U);   /*  Apply divider value */
     return Frequency;
 }
-/* Return CPE_PLL_CLK frequency */
-static uint64 Clock_Ip_Get_CPE_PLL_CLK_Frequency(void) {
-    if (Clock_Ip_u32CPE_PLL_CLKChecksum != (IP_CPE_PLL->CTRL.RW ^ IP_CPE_PLL->SPREAD_SPECTRUM.RW ^ IP_CPE_PLL->DIV.RW ^ IP_CPE_PLL->DENOMINATOR.RW ^IP_CPE_PLL->NUMERATOR.RW))
+/* Return CPEPLL_VCO_CLK frequency */
+static uint64 Clock_Ip_Get_CPEPLL_VCO_CLK_Frequency(void)
+{
+    uint32 CtrlValue;
+    uint32 SpreadSpectrumValue;
+    uint32 DivValue;
+    uint32 DenominatorValue;
+    uint32 NumeratorValue;
+
+    CtrlValue           = (uint32)IP_CPE_PLL->CTRL.RW;
+    SpreadSpectrumValue = (uint32)IP_CPE_PLL->SPREAD_SPECTRUM.RW;
+    DivValue            = (uint32)IP_CPE_PLL->DIV.RW;
+    DenominatorValue    = (uint32)IP_CPE_PLL->DENOMINATOR.RW;
+    NumeratorValue      = (uint32)IP_CPE_PLL->NUMERATOR.RW;
+
+    if (Clock_Ip_u32CPEPLL_VCO_CLKChecksum != (CtrlValue ^ SpreadSpectrumValue ^ DivValue ^ DenominatorValue ^ NumeratorValue))
     {
-        Clock_Ip_u32CPE_PLL_CLKChecksum = (IP_CPE_PLL->CTRL.RW ^ IP_CPE_PLL->SPREAD_SPECTRUM.RW ^ IP_CPE_PLL->DIV.RW ^ IP_CPE_PLL->DENOMINATOR.RW ^ IP_CPE_PLL->NUMERATOR.RW);
-        Clock_Ip_u32CPE_PLL_CLKFreq = Clock_Ip_PLL_VCO(IP_CPE_PLL);
+        Clock_Ip_u32CPEPLL_VCO_CLKChecksum = (CtrlValue ^ SpreadSpectrumValue ^ DivValue ^ DenominatorValue ^ NumeratorValue);
+        Clock_Ip_u32CPEPLL_VCO_CLKFreq = Clock_Ip_PLL_VCO(IP_CPE_PLL);
     }
-    return (((IP_CPE_PLL->PLL_STATUS & PLL_PLL_STATUS_PLL_LOCK_MASK) >> PLL_PLL_STATUS_PLL_LOCK_SHIFT) != 0U) ? Clock_Ip_u32CPE_PLL_CLKFreq : 0U;
+    return (((IP_CPE_PLL->PLL_STATUS & PLL_PLL_STATUS_PLL_LOCK_MASK) >> PLL_PLL_STATUS_PLL_LOCK_SHIFT) != 0U) ? Clock_Ip_u32CPEPLL_VCO_CLKFreq : 0U;
 }
-/* Return CPE_DIV_CLK frequency */
-static uint64 Clock_Ip_Get_CPE_DIV_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_CPE_PLL_CLK_Frequency();
-    Frequency >>= 2U;                                                                                                                                 /*  Apply divider value */
+/* Return CPEPLL_CLK frequency */
+static uint64 Clock_Ip_Get_CPEPLL_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_CPEPLL_VCO_CLK_Frequency();
+    uint32 DividerValue = (IP_CPE_PLL->PLL_CLK_ODIV.RW & PLL_PLL_CLK_ODIV_ODIV_MASK) >> PLL_PLL_CLK_ODIV_ODIV_SHIFT;
+    Frequency /= DividerValue;
     return Frequency;
 }
-/* Return CPE_DIV0_CLK frequency */
-static uint64 Clock_Ip_Get_CPE_DIV0_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_CPE_DIV_CLK_Frequency();
+/* Return CPEPLL_DIV0_CLK frequency */
+static uint64 Clock_Ip_Get_CPEPLL_DIV0_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_CPEPLL_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_CPE_PLL->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_DE_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_DE_SHIFT)];/*  Divider enable/disable */
-    Frequency /= (((IP_CPE_PLL->PLL_OUTPUT_DIVIDER_0 & PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U); /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_CPE_PLL->PLL_OUTPUT_DIVIDER_0 & (uint64)PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_MASK) >> (uint64)PLL_PLL_OUTPUT_DIVIDER_0_OUTPUT_DIV_SHIFT) + 1U); /*  Apply divider value */
     return Frequency;
 }
+/* Return CPE_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_CLK_Frequency(void)
+{
+    return Clock_Ip_apfFreqSrcTableForCPE[((IP_CPE_MC_CGM->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();/*  Selector value */
+}
+#if defined(CLOCK_IP_HAS_CPE_DIV1_CLK)
+/* Return CPE_DIV1_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_DIV1_CLK_Frequency(void)
+{
+    uint64 Frequency = Clock_Ip_Get_CPE_CLK_Frequency();
+    Frequency &= Clock_Ip_au32EnableDivider[((IP_CPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
+    Frequency /= (uint64)((((uint64)IP_CPE_MC_CGM->SLC_0_DC_0 & (uint64)MC_CGM_SLC_0_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    return Frequency;                                                                                                                                 /*  Return frequency value */
+}
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV2_CLK)
+/* Return CPE_DIV2_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_DIV2_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_CPE_DIV1_CLK_Frequency()>>1U;
+}
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV4_CLK)
+/* Return CPE_DIV4_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_DIV4_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_CPE_DIV1_CLK_Frequency()>>2U;
+}
+#endif
+#if defined(CLOCK_IP_HAS_CPE_DIV8_CLK)
+/* Return CPE_DIV8_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_DIV8_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_CPE_DIV1_CLK_Frequency()>>3U;
+}
+#endif
 /* Return LPE_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_CLK_Frequency(void) {
-    return Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+static uint64 Clock_Ip_Get_LPE_CLK_Frequency(void)
+{
+    return Clock_Ip_apfFreqSrcTableForLPE[((IP_LPE_MC_CGM->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();/*  Selector value */
 }
 #if defined(CLOCK_IP_HAS_LPE_DIV1_CLK)
 /* Return LPE_DIV1_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV1_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_DIV1_CLK_Frequency(void)
+{
     uint64 Frequency = Clock_Ip_Get_LPE_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_0_DC_0 & (uint64)MC_CGM_SLC_0_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV2_CLK)
 /* Return LPE_DIV2_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV2_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_LPE_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
-    return Frequency;                                                                                                                                 /*  Return frequency value */
+static uint64 Clock_Ip_Get_LPE_DIV2_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_LPE_DIV1_CLK_Frequency()>>1U;
 }
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV4_CLK)
 /* Return LPE_DIV4_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV4_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_LPE_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
-    return Frequency;                                                                                                                                 /*  Return frequency value */
+static uint64 Clock_Ip_Get_LPE_DIV4_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_LPE_DIV1_CLK_Frequency()>>2U;
 }
 #endif
 #if defined(CLOCK_IP_HAS_LPE_DIV8_CLK)
 /* Return LPE_DIV8_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV8_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_LPE_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
-    return Frequency;                                                                                                                                 /*  Return frequency value */
+static uint64 Clock_Ip_Get_LPE_DIV8_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_LPE_DIV1_CLK_Frequency()>>3U;
 }
 #endif
 /* Return PLT_CLK frequency */
-static uint64 Clock_Ip_Get_PLT_CLK_Frequency(void) {
-    return Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+static uint64 Clock_Ip_Get_PLT_CLK_Frequency(void)
+{
+    return Clock_Ip_apfFreqSrcTableForPLT[((IP_MC_CGM_3->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();/*  Selector value */
 }
 #if defined(CLOCK_IP_HAS_PLTCORE_CLK)
 /* Return PLTCORE_CLK frequency */
-static uint64 Clock_Ip_Get_PLTCORE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_PLTCORE_CLK_Frequency(void)
+{
     uint64 Frequency = Clock_Ip_Get_PLT_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_0_DC_0 & (uint64)MC_CGM_SLC_0_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV1_CLK)
 /* Return PLTDIV1_CLK frequency */
-static uint64 Clock_Ip_Get_PLTDIV1_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLT_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_0_DC_1 & MC_CGM_SLC_0_DC_1_DE_MASK) >> MC_CGM_SLC_0_DC_1_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_0_DC_1 & MC_CGM_SLC_0_DC_1_DIV_MASK) >> MC_CGM_SLC_0_DC_1_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
-    return Frequency;                                                                                                                                 /*  Return frequency value */
+static uint64 Clock_Ip_Get_PLTDIV1_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_PLT_CLK_Frequency()>>1U;
 }
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV2_CLK)
 /* Return PLTDIV2_CLK frequency */
-static uint64 Clock_Ip_Get_PLTDIV2_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLT_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_0_DC_2 & MC_CGM_SLC_0_DC_2_DE_MASK) >> MC_CGM_SLC_0_DC_2_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_0_DC_2 & MC_CGM_SLC_0_DC_2_DIV_MASK) >> MC_CGM_SLC_0_DC_2_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
-    return Frequency;                                                                                                                                 /*  Return frequency value */
+static uint64 Clock_Ip_Get_PLTDIV2_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_PLT_CLK_Frequency()>>2U;
 }
 #endif
 #if defined(CLOCK_IP_HAS_PLTDIV4_CLK)
 /* Return PLTDIV4_CLK frequency */
-static uint64 Clock_Ip_Get_PLTDIV4_CLK_Frequency(void) {
-    uint64 Frequency = Clock_Ip_Get_PLT_CLK_Frequency();
-    Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_0_DC_3 & MC_CGM_SLC_0_DC_3_DE_MASK) >> MC_CGM_SLC_0_DC_3_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_0_DC_3 & MC_CGM_SLC_0_DC_3_DIV_MASK) >> MC_CGM_SLC_0_DC_3_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
-    return Frequency;                                                                                                                                 /*  Return frequency value */
+static uint64 Clock_Ip_Get_PLTDIV4_CLK_Frequency(void)
+{
+   return Clock_Ip_Get_PLT_CLK_Frequency()>>3U;
 }
 #endif
 /* Return CAN_PE_CLK frequency */
-static uint64 Clock_Ip_Get_CAN_PE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_CAN_PE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_1->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_1->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_1->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DE_MASK) >> MC_CGM_SLC_3_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_1->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DIV_MASK) >> MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_1->SLC_3_DC_0 & (uint64)MC_CGM_SLC_3_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    return Frequency;                                                                                                                                 /*  Return frequency value */
+}
+/* Return CPE_STM0_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_STM0_CLK_Frequency(void)
+{
+    uint64 Frequency = 0U;
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_CPE_STM_INDEX][((IP_CPE_MC_CGM->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();/*  Selector value */
+    Frequency &= Clock_Ip_au32EnableDivider[((IP_CPE_MC_CGM->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DE_MASK) >> MC_CGM_SLC_1_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
+    Frequency /= (uint64)((((uint64)IP_CPE_MC_CGM->SLC_1_DC_0 & (uint64)MC_CGM_SLC_1_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    return Frequency;                                                                                                                                 /*  Return frequency value */
+}
+/* Return CPE_STM1_CLK frequency */
+static uint64 Clock_Ip_Get_CPE_STM1_CLK_Frequency(void)
+{
+    uint64 Frequency = 0U;
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_CPE_STM_INDEX][((IP_CPE_MC_CGM->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();/*  Selector value */
+    Frequency &= Clock_Ip_au32EnableDivider[((IP_CPE_MC_CGM->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DE_MASK) >> MC_CGM_SLC_2_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
+    Frequency /= (uint64)((((uint64)IP_CPE_MC_CGM->SLC_2_DC_0 & (uint64)MC_CGM_SLC_2_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return DFT_CLK frequency */
-static uint64 Clock_Ip_Get_DFT_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_DFT_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_10_CSS & MC_CGM_SLC_10_CSS_SELSTAT_MASK) >> MC_CGM_SLC_10_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_10_CSS & MC_CGM_SLC_10_CSS_SELSTAT_MASK) >> MC_CGM_SLC_10_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_10_DC_0 & MC_CGM_SLC_10_DC_0_DE_MASK) >> MC_CGM_SLC_10_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_10_DC_0 & MC_CGM_SLC_10_DC_0_DIV_MASK) >> MC_CGM_SLC_10_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_10_DC_0 & (uint64)MC_CGM_SLC_10_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_10_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return DSPI_CLK frequency */
-static uint64 Clock_Ip_Get_DSPI_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_DSPI_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_5_CSS & MC_CGM_SLC_5_CSS_SELSTAT_MASK) >> MC_CGM_SLC_5_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_5_CSS & MC_CGM_SLC_5_CSS_SELSTAT_MASK) >> MC_CGM_SLC_5_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_5_DC_0 & MC_CGM_SLC_5_DC_0_DE_MASK) >> MC_CGM_SLC_5_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_5_DC_0 & MC_CGM_SLC_5_DC_0_DIV_MASK) >> MC_CGM_SLC_5_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_5_DC_0 & (uint64)MC_CGM_SLC_5_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_5_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH_TS_CLK frequency */
-static uint64 Clock_Ip_Get_ETH_TS_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH_TS_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_13_CSS & MC_CGM_SLC_13_CSS_SELSTAT_MASK) >> MC_CGM_SLC_13_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_13_CSS & MC_CGM_SLC_13_CSS_SELSTAT_MASK) >> MC_CGM_SLC_13_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_13_DC_0 & MC_CGM_SLC_13_DC_0_DE_MASK) >> MC_CGM_SLC_13_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_13_DC_0 & MC_CGM_SLC_13_DC_0_DIV_MASK) >> MC_CGM_SLC_13_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_13_DC_0 & (uint64)MC_CGM_SLC_13_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_13_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH0_RX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH0_RX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH0_RX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DE_MASK) >> MC_CGM_SLC_3_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DIV_MASK) >> MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_3_DC_0 & (uint64)MC_CGM_SLC_3_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH0_TX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH0_TX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH0_TX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH1_RX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH1_RX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH1_RX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_5_CSS & MC_CGM_SLC_5_CSS_SELSTAT_MASK) >> MC_CGM_SLC_5_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_5_CSS & MC_CGM_SLC_5_CSS_SELSTAT_MASK) >> MC_CGM_SLC_5_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_5_DC_0 & MC_CGM_SLC_5_DC_0_DE_MASK) >> MC_CGM_SLC_5_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_5_DC_0 & MC_CGM_SLC_5_DC_0_DIV_MASK) >> MC_CGM_SLC_5_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_5_DC_0 & (uint64)MC_CGM_SLC_5_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_5_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH1_TX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH1_TX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH1_TX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_6_DC_0 & MC_CGM_SLC_6_DC_0_DE_MASK) >> MC_CGM_SLC_6_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_6_DC_0 & MC_CGM_SLC_6_DC_0_DIV_MASK) >> MC_CGM_SLC_6_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_6_DC_0 & (uint64)MC_CGM_SLC_6_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_6_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH2_RX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH2_RX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH2_RX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_7_CSS & MC_CGM_SLC_7_CSS_SELSTAT_MASK) >> MC_CGM_SLC_7_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_7_CSS & MC_CGM_SLC_7_CSS_SELSTAT_MASK) >> MC_CGM_SLC_7_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_7_DC_0 & MC_CGM_SLC_7_DC_0_DE_MASK) >> MC_CGM_SLC_7_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_7_DC_0 & MC_CGM_SLC_7_DC_0_DIV_MASK) >> MC_CGM_SLC_7_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_7_DC_0 & (uint64)MC_CGM_SLC_7_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_7_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH2_TX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH2_TX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH2_TX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_8_CSS & MC_CGM_SLC_8_CSS_SELSTAT_MASK) >> MC_CGM_SLC_8_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_8_CSS & MC_CGM_SLC_8_CSS_SELSTAT_MASK) >> MC_CGM_SLC_8_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_8_DC_0 & MC_CGM_SLC_8_DC_0_DE_MASK) >> MC_CGM_SLC_8_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_8_DC_0 & MC_CGM_SLC_8_DC_0_DIV_MASK) >> MC_CGM_SLC_8_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_8_DC_0 & (uint64)MC_CGM_SLC_8_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_8_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH3_RX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH3_RX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH3_RX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_11_CSS & MC_CGM_SLC_11_CSS_SELSTAT_MASK) >> MC_CGM_SLC_11_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_11_CSS & MC_CGM_SLC_11_CSS_SELSTAT_MASK) >> MC_CGM_SLC_11_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_11_DC_0 & MC_CGM_SLC_11_DC_0_DE_MASK) >> MC_CGM_SLC_11_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_11_DC_0 & MC_CGM_SLC_11_DC_0_DIV_MASK) >> MC_CGM_SLC_11_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_11_DC_0 & (uint64)MC_CGM_SLC_11_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_11_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH3_TX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH3_TX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH3_TX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_12_CSS & MC_CGM_SLC_12_CSS_SELSTAT_MASK) >> MC_CGM_SLC_12_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_12_CSS & MC_CGM_SLC_12_CSS_SELSTAT_MASK) >> MC_CGM_SLC_12_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_12_DC_0 & MC_CGM_SLC_12_DC_0_DE_MASK) >> MC_CGM_SLC_12_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_12_DC_0 & MC_CGM_SLC_12_DC_0_DIV_MASK) >> MC_CGM_SLC_12_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_12_DC_0 & (uint64)MC_CGM_SLC_12_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_12_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH4_RX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH4_RX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH4_RX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_13_CSS & MC_CGM_SLC_13_CSS_SELSTAT_MASK) >> MC_CGM_SLC_13_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_13_CSS & MC_CGM_SLC_13_CSS_SELSTAT_MASK) >> MC_CGM_SLC_13_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_13_DC_0 & MC_CGM_SLC_13_DC_0_DE_MASK) >> MC_CGM_SLC_13_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_13_DC_0 & MC_CGM_SLC_13_DC_0_DIV_MASK) >> MC_CGM_SLC_13_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_13_DC_0 & (uint64)MC_CGM_SLC_13_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_13_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return ETH4_TX_CLK frequency */
-static uint64 Clock_Ip_Get_ETH4_TX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_ETH4_TX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_14_CSS & MC_CGM_SLC_14_CSS_SELSTAT_MASK) >> MC_CGM_SLC_14_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_14_CSS & MC_CGM_SLC_14_CSS_SELSTAT_MASK) >> MC_CGM_SLC_14_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_14_DC_0 & MC_CGM_SLC_14_DC_0_DE_MASK) >> MC_CGM_SLC_14_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_14_DC_0 & MC_CGM_SLC_14_DC_0_DIV_MASK) >> MC_CGM_SLC_14_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_14_DC_0 & (uint64)MC_CGM_SLC_14_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_14_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return FLEXCAN_0to7_PE_CLK frequency */
-static uint64 Clock_Ip_Get_FLEXCAN_0to7_PE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_FLEXCAN_0to7_PE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DE_MASK) >> MC_CGM_SLC_2_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DIV_MASK) >> MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_2_DC_0 & (uint64)MC_CGM_SLC_2_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return FLEXCAN_8to10_PE_CLK frequency */
-static uint64 Clock_Ip_Get_FLEXCAN_8to10_PE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_FLEXCAN_8to10_PE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DE_MASK) >> MC_CGM_SLC_3_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DIV_MASK) >> MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_3_DC_0 & (uint64)MC_CGM_SLC_3_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return FLEXCAN_11to16_PE_CLK frequency */
-static uint64 Clock_Ip_Get_FLEXCAN_11to16_PE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_FLEXCAN_11to16_PE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return FLEXIO_CLK frequency */
-static uint64 Clock_Ip_Get_FLEXIO_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_FLEXIO_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DE_MASK) >> MC_CGM_SLC_1_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DIV_MASK) >> MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_1_DC_0 & (uint64)MC_CGM_SLC_1_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_CXPI_PE_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_CXPI_PE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_CXPI_PE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_6_DC_0 & MC_CGM_SLC_6_DC_0_DE_MASK) >> MC_CGM_SLC_6_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_6_DC_0 & MC_CGM_SLC_6_DC_0_DIV_MASK) >> MC_CGM_SLC_6_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_6_DC_0 & (uint64)MC_CGM_SLC_6_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_6_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_DIV1_UNGATED_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV1_UNGATED_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_DIV1_UNGATED_CLK_Frequency(void)
+{
     uint64 Frequency = Clock_Ip_Get_LPE_UNGATED_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_DIV2_UNGATED_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV2_UNGATED_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_DIV2_UNGATED_CLK_Frequency(void)
+{
     uint64 Frequency = Clock_Ip_Get_LPE_UNGATED_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_DIV3_UNGATED_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV3_UNGATED_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_DIV3_UNGATED_CLK_Frequency(void)
+{
     uint64 Frequency = Clock_Ip_Get_LPE_UNGATED_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_DIV4_UNGATED_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_DIV4_UNGATED_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_DIV4_UNGATED_CLK_Frequency(void)
+{
     uint64 Frequency = Clock_Ip_Get_LPE_UNGATED_CLK_Frequency();
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_FLEXCAN_PE_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_FLEXCAN_PE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_FLEXCAN_PE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_LPI2C_MOD_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_LPI2C_MOD_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_LPI2C_MOD_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_3_CSS & MC_CGM_SLC_3_CSS_SELSTAT_MASK) >> MC_CGM_SLC_3_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DE_MASK) >> MC_CGM_SLC_3_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_3_DC_0 & MC_CGM_SLC_3_DC_0_DIV_MASK) >> MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_3_DC_0 & (uint64)MC_CGM_SLC_3_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_3_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_LPSPI_MOD_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_LPSPI_MOD_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_LPSPI_MOD_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DE_MASK) >> MC_CGM_SLC_1_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DIV_MASK) >> MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_1_DC_0 & (uint64)MC_CGM_SLC_1_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_LPUART_MOD_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_LPUART_MOD_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_LPUART_MOD_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DE_MASK) >> MC_CGM_SLC_2_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DIV_MASK) >> MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_2_DC_0 & (uint64)MC_CGM_SLC_2_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_STM_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_STM_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_LPE_STM_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_5_CSS & MC_CGM_SLC_5_CSS_SELSTAT_MASK) >> MC_CGM_SLC_5_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_5_CSS & MC_CGM_SLC_5_CSS_SELSTAT_MASK) >> MC_CGM_SLC_5_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_LPE_MC_CGM->SLC_5_DC_0 & MC_CGM_SLC_5_DC_0_DE_MASK) >> MC_CGM_SLC_5_DC_0_DE_SHIFT)];                 /*  Divider enable/disable */
-    Frequency /= (((IP_LPE_MC_CGM->SLC_5_DC_0 & MC_CGM_SLC_5_DC_0_DIV_MASK) >> MC_CGM_SLC_5_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_LPE_MC_CGM->SLC_5_DC_0 & (uint64)MC_CGM_SLC_5_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_5_DC_0_DIV_SHIFT) + 1U);                                    /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return LPE_UNGATED_CLK frequency */
-static uint64 Clock_Ip_Get_LPE_UNGATED_CLK_Frequency(void) {
-    return Clock_Ip_apfFreqSrcTable[0U][((IP_LPE_MC_CGM->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();       /*  Selector value */
+static uint64 Clock_Ip_Get_LPE_UNGATED_CLK_Frequency(void)
+{
+    return Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_LPE_MC_CGM->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();/*  Selector value */
 }
 /* Return PERI_HIGH_SPEED_REST_USDHC_CLK frequency */
-static uint64 Clock_Ip_Get_PERI_HIGH_SPEED_REST_USDHC_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_PERI_HIGH_SPEED_REST_USDHC_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_1->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_1->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_1->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DE_MASK) >> MC_CGM_SLC_1_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_1->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DIV_MASK) >> MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_1->SLC_1_DC_0 & (uint64)MC_CGM_SLC_1_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return PERI_HIGH_SPEED_REST_XSPI_CLK frequency */
-static uint64 Clock_Ip_Get_PERI_HIGH_SPEED_REST_XSPI_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_PERI_HIGH_SPEED_REST_XSPI_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_1->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_1->SLC_2_CSS & MC_CGM_SLC_2_CSS_SELSTAT_MASK) >> MC_CGM_SLC_2_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_1->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DE_MASK) >> MC_CGM_SLC_2_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_1->SLC_2_DC_0 & MC_CGM_SLC_2_DC_0_DIV_MASK) >> MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_1->SLC_2_DC_0 & (uint64)MC_CGM_SLC_2_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_2_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return PERI_HIGH_SPEED_TRACE_CLK frequency */
-static uint64 Clock_Ip_Get_PERI_HIGH_SPEED_TRACE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_PERI_HIGH_SPEED_TRACE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_1->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_1->SLC_4_CSS & MC_CGM_SLC_4_CSS_SELSTAT_MASK) >> MC_CGM_SLC_4_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_1->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DE_MASK) >> MC_CGM_SLC_4_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_1->SLC_4_DC_0 & MC_CGM_SLC_4_DC_0_DIV_MASK) >> MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_1->SLC_4_DC_0 & (uint64)MC_CGM_SLC_4_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_4_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return PHY_ETH_CLK frequency */
-static uint64 Clock_Ip_Get_PHY_ETH_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_PHY_ETH_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_1_CSS & MC_CGM_SLC_1_CSS_SELSTAT_MASK) >> MC_CGM_SLC_1_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DE_MASK) >> MC_CGM_SLC_1_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_1_DC_0 & MC_CGM_SLC_1_DC_0_DIV_MASK) >> MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_1_DC_0 & (uint64)MC_CGM_SLC_1_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_1_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return RR_RTC_CLK frequency */
 static uint64 Clock_Ip_Get_RR_RTC_CLK_Frequency(void) {
-    uint64 Frequency;
+    uint64 Frequency = 0U;
 
 #ifdef CLOCK_IP_ENABLE_USER_MODE_SUPPORT
   #if (STD_ON == CLOCK_IP_ENABLE_USER_MODE_SUPPORT)
@@ -1666,82 +2230,87 @@ static uint64 Clock_Ip_Get_RR_RTC_CLK_Frequency(void) {
 /* Return RR_RTC_CLK frequency */
 uint64 Clock_Ip_Get_RR_RTC_CLK_Frequency_TrustedCall(void)
 {
-    uint64 Frequency;
-
-    Frequency = Clock_Ip_apfFreqSrcRtcTable[((IP_LPE_RTC->RTCC & RTC_RTCC_CLKSEL_MASK) >> RTC_RTCC_CLKSEL_SHIFT)]();                                  /*  Selector value */
-
-    return Frequency;
+    return  Clock_Ip_apfFreqSrcTable[CLOCK_IP_RR_RTC_INDEX][((IP_LPE_RTC->RTCC & RTC_RTCC_CLKSEL_MASK) >> RTC_RTCC_CLKSEL_SHIFT)]();             /*  Selector value */
 }
 /* Return SAI0_MCLK frequency */
-static uint64 Clock_Ip_Get_SAI0_MCLK_Frequency(void) {
+static uint64 Clock_Ip_Get_SAI0_MCLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_2->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_2->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_2->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_2->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_2->SLC_0_DC_0 & (uint64)MC_CGM_SLC_0_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return SAI1_MCLK frequency */
-static uint64 Clock_Ip_Get_SAI1_MCLK_Frequency(void) {
+static uint64 Clock_Ip_Get_SAI1_MCLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_5->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_5->SLC_0_CSS & MC_CGM_SLC_0_CSS_SELSTAT_MASK) >> MC_CGM_SLC_0_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_5->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DE_MASK) >> MC_CGM_SLC_0_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_5->SLC_0_DC_0 & MC_CGM_SLC_0_DC_0_DIV_MASK) >> MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_5->SLC_0_DC_0 & (uint64)MC_CGM_SLC_0_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_0_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return SERDES_AUX_CLK frequency */
-static uint64 Clock_Ip_Get_SERDES_AUX_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_SERDES_AUX_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_9_CSS & MC_CGM_SLC_9_CSS_SELSTAT_MASK) >> MC_CGM_SLC_9_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_9_CSS & MC_CGM_SLC_9_CSS_SELSTAT_MASK) >> MC_CGM_SLC_9_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_9_DC_0 & MC_CGM_SLC_9_DC_0_DE_MASK) >> MC_CGM_SLC_9_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_9_DC_0 & MC_CGM_SLC_9_DC_0_DIV_MASK) >> MC_CGM_SLC_9_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_9_DC_0 & (uint64)MC_CGM_SLC_9_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_9_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return SERDES_REF_CLK frequency */
-static uint64 Clock_Ip_Get_SERDES_REF_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_SERDES_REF_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_0->SLC_10_CSS & MC_CGM_SLC_10_CSS_SELSTAT_MASK) >> MC_CGM_SLC_10_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_0->SLC_10_CSS & MC_CGM_SLC_10_CSS_SELSTAT_MASK) >> MC_CGM_SLC_10_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_0->SLC_10_DC_0 & MC_CGM_SLC_10_DC_0_DE_MASK) >> MC_CGM_SLC_10_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_0->SLC_10_DC_0 & MC_CGM_SLC_10_DC_0_DIV_MASK) >> MC_CGM_SLC_10_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_0->SLC_10_DC_0 & (uint64)MC_CGM_SLC_10_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_10_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return STM0_CLK frequency */
-static uint64 Clock_Ip_Get_STM0_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_STM0_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_6_CSS & MC_CGM_SLC_6_CSS_SELSTAT_MASK) >> MC_CGM_SLC_6_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_6_DC_0 & MC_CGM_SLC_6_DC_0_DE_MASK) >> MC_CGM_SLC_6_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_6_DC_0 & MC_CGM_SLC_6_DC_0_DIV_MASK) >> MC_CGM_SLC_6_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_6_DC_0 & (uint64)MC_CGM_SLC_6_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_6_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return STM1_CLK frequency */
-static uint64 Clock_Ip_Get_STM1_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_STM1_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_7_CSS & MC_CGM_SLC_7_CSS_SELSTAT_MASK) >> MC_CGM_SLC_7_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_7_CSS & MC_CGM_SLC_7_CSS_SELSTAT_MASK) >> MC_CGM_SLC_7_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_7_DC_0 & MC_CGM_SLC_7_DC_0_DE_MASK) >> MC_CGM_SLC_7_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_7_DC_0 & MC_CGM_SLC_7_DC_0_DIV_MASK) >> MC_CGM_SLC_7_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_7_DC_0 & (uint64)MC_CGM_SLC_7_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_7_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return STM2_CLK frequency */
-static uint64 Clock_Ip_Get_STM2_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_STM2_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_8_CSS & MC_CGM_SLC_8_CSS_SELSTAT_MASK) >> MC_CGM_SLC_8_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_8_CSS & MC_CGM_SLC_8_CSS_SELSTAT_MASK) >> MC_CGM_SLC_8_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_8_DC_0 & MC_CGM_SLC_8_DC_0_DE_MASK) >> MC_CGM_SLC_8_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_8_DC_0 & MC_CGM_SLC_8_DC_0_DIV_MASK) >> MC_CGM_SLC_8_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_8_DC_0 & (uint64)MC_CGM_SLC_8_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_8_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return STM3_CLK frequency */
-static uint64 Clock_Ip_Get_STM3_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_STM3_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_9_CSS & MC_CGM_SLC_9_CSS_SELSTAT_MASK) >> MC_CGM_SLC_9_CSS_SELSTAT_SHIFT)]();         /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_9_CSS & MC_CGM_SLC_9_CSS_SELSTAT_MASK) >> MC_CGM_SLC_9_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_9_DC_0 & MC_CGM_SLC_9_DC_0_DE_MASK) >> MC_CGM_SLC_9_DC_0_DE_SHIFT)];                   /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_9_DC_0 & MC_CGM_SLC_9_DC_0_DIV_MASK) >> MC_CGM_SLC_9_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_9_DC_0 & (uint64)MC_CGM_SLC_9_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_9_DC_0_DIV_SHIFT) + 1U);                                      /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 /* Return TRACE_CLK frequency */
-static uint64 Clock_Ip_Get_TRACE_CLK_Frequency(void) {
+static uint64 Clock_Ip_Get_TRACE_CLK_Frequency(void)
+{
     uint64 Frequency = 0U;
-    Frequency = Clock_Ip_apfFreqSrcTable[0U][((IP_MC_CGM_3->SLC_11_CSS & MC_CGM_SLC_11_CSS_SELSTAT_MASK) >> MC_CGM_SLC_11_CSS_SELSTAT_SHIFT)]();      /*  Selector value */
+    Frequency = Clock_Ip_apfFreqSrcTable[CLOCK_IP_ALL_INDEX][((IP_MC_CGM_3->SLC_11_CSS & MC_CGM_SLC_11_CSS_SELSTAT_MASK) >> MC_CGM_SLC_11_CSS_SELSTAT_SHIFT)]();/*  Selector value */
     Frequency &= Clock_Ip_au32EnableDivider[((IP_MC_CGM_3->SLC_11_DC_0 & MC_CGM_SLC_11_DC_0_DE_MASK) >> MC_CGM_SLC_11_DC_0_DE_SHIFT)];                /*  Divider enable/disable */
-    Frequency /= (((IP_MC_CGM_3->SLC_11_DC_0 & MC_CGM_SLC_11_DC_0_DIV_MASK) >> MC_CGM_SLC_11_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
+    Frequency /= (uint64)((((uint64)IP_MC_CGM_3->SLC_11_DC_0 & (uint64)MC_CGM_SLC_11_DC_0_DIV_MASK) >> (uint64)MC_CGM_SLC_11_DC_0_DIV_SHIFT) + 1U);                                   /*  Apply divider value */
     return Frequency;                                                                                                                                 /*  Return frequency value */
 }
 
@@ -1751,60 +2320,95 @@ static uint64 Clock_Ip_PLL_VCO(const PLL_Type *Base)
     uint64 Fin;
     uint64 Rdiv;
     uint64 Mfi;
-    //uint64 Mfn;
-    // uint64 Multiplier;
-    Fin  = (((Base->CTRL.RW & PLL_CTRL_REF_CLK_SEL_MASK) >> PLL_CTRL_REF_CLK_SEL_SHIFT) == 0U) ? Clock_Ip_Get_FIRC_CLK_Frequency() : Clock_Ip_Get_FXOSC_CLK_Frequency();   /* input freq */
-    Rdiv = ((Base->DIV.RW & PLL_DIV_RDIV_MASK) >> PLL_DIV_RDIV_SHIFT);              /* Rdiv */
-    Mfi  = ((Base->DIV.RW & PLL_DIV_MFI_MASK) >> PLL_DIV_MFI_SHIFT);                /* Mfi */
-    // Mfn  = ((Base->NUMERATOR.RW & PLL_NUMERATOR_MFN_MASK) >> PLL_NUMERATOR_MFN_SHIFT);                /* Mfn */
+    uint64 Mfn;
+    uint64 Mfd;
+    float64 Multiplier;
+    uint64 Result;
 
-    // Multiplier = ((Mfi << CLOCK_IP_MUL_BY_16384) + (Mfi << CLOCK_IP_MUL_BY_2048) + Mfn);
+    Fin  =  Clock_Ip_Get_FXOSC_CLK_Frequency();   /* input freq */
+    Rdiv = (uint64)(((uint64)Base->DIV.RW & (uint64)PLL_DIV_RDIV_MASK) >> (uint64)PLL_DIV_RDIV_SHIFT);              /* Rdiv */
+    Mfi  = (uint64)(((uint64)Base->DIV.RW & (uint64)PLL_DIV_MFI_MASK) >> (uint64)PLL_DIV_MFI_SHIFT);                /* Mfi */
+    Mfn  = (uint64)(((uint64)Base->NUMERATOR.RW & (uint64)PLL_NUMERATOR_MFN_MASK) >> (uint64)PLL_NUMERATOR_MFN_SHIFT);                /* Mfn */
+    Mfd  = (uint64)(((uint64)Base->DENOMINATOR.RW & (uint64)PLL_DENOMINATOR_MFD_MASK) >> (uint64)PLL_DENOMINATOR_MFD_SHIFT);                /* Mfd */
 
-    return ((Fin / Rdiv) * Mfi);                 /* Fin divided by predivider and multiplied. */
+    /* Compute Multiplier as float64 to preserve fractional part (Mfi + Mfn/Mfd).*/
+    if (Mfd != 0U)
+    {
+        Multiplier = (float64)Mfi + ((float64)Mfn / (float64)Mfd);  /* Mfi plus fractional part */
+    }
+    else
+    {
+        Multiplier = (float64)Mfi;  /* Mfd==0 guard: skip division to avoid divide-by-zero */
+    }
+
+    /* Cast result back to uint64; guard Rdiv==0 . */
+    if (Rdiv != 0U)
+    {
+        Result = (uint64)((float64)(Fin / Rdiv) * Multiplier);  /* Fin divided by predivider and multiplied. */
+    }
+    else
+    {
+        Result = 0U;
+    }
+
+    return Result;
 }
 
 /* Return DFS_OUTPUT frequency */
 static uint64 DFS_OUTPUT(const PLL_Type *Base, uint32 Channel, uint64 Fin)
 {
-    uint32 Mfi = 0U;
-    uint32 Mfn = 0U;
-    uint32 Divider;
+    uint64 Mfi = 0U;
+    uint64 Mfn = 0U;
+    float64 Divider;
+    uint64 Result;
 
-    switch (Channel)
+    switch(Channel)
     {
         case 0U:
         {
-            Mfi = ((Base->DFS_DIV_0.RW & PLL_DFS_DIV_0_MFI_MASK) >> PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
-            Mfn = ((Base->DFS_DIV_0.RW & PLL_DFS_DIV_0_MFN_MASK) >> PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
+            Mfi = (uint64)(((uint64)Base->DFS_DIV_0.RW & (uint64)PLL_DFS_DIV_0_MFI_MASK) >> (uint64)PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
+            Mfn = (uint64)(((uint64)Base->DFS_DIV_0.RW & (uint64)PLL_DFS_DIV_0_MFN_MASK) >> (uint64)PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
         }
         break;
         case 1U:
         {
-            Mfi = ((Base->DFS_DIV_1.RW & PLL_DFS_DIV_0_MFI_MASK) >> PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
-            Mfn = ((Base->DFS_DIV_1.RW & PLL_DFS_DIV_0_MFN_MASK) >> PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
+            Mfi = (uint64)(((uint64)Base->DFS_DIV_1.RW & (uint64)PLL_DFS_DIV_0_MFI_MASK) >> (uint64)PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
+            Mfn = (uint64)(((uint64)Base->DFS_DIV_1.RW & (uint64)PLL_DFS_DIV_0_MFN_MASK) >> (uint64)PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
         }
         break;
         case 2U:
         {
-            Mfi = ((Base->DFS_DIV_2.RW & PLL_DFS_DIV_0_MFI_MASK) >> PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
-            Mfn = ((Base->DFS_DIV_2.RW & PLL_DFS_DIV_0_MFN_MASK) >> PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
+            Mfi = (uint64)(((uint64)Base->DFS_DIV_2.RW & (uint64)PLL_DFS_DIV_0_MFI_MASK) >> (uint64)PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
+            Mfn = (uint64)(((uint64)Base->DFS_DIV_2.RW & (uint64)PLL_DFS_DIV_0_MFN_MASK) >> (uint64)PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
         }
         break;
         case 3U:
         {
-            Mfi = ((Base->DFS_DIV_3.RW & PLL_DFS_DIV_0_MFI_MASK) >> PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
-            Mfn = ((Base->DFS_DIV_3.RW & PLL_DFS_DIV_0_MFN_MASK) >> PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
+            Mfi = (uint64)(((uint64)Base->DFS_DIV_3.RW & (uint64)PLL_DFS_DIV_0_MFI_MASK) >> (uint64)PLL_DFS_DIV_0_MFI_SHIFT);              /* Mfi */
+            Mfn = (uint64)(((uint64)Base->DFS_DIV_3.RW & (uint64)PLL_DFS_DIV_0_MFN_MASK) >> (uint64)PLL_DFS_DIV_0_MFN_SHIFT);              /* Mfn */
         }
         break;
         default:
         {
             /* Invalid index */
         }
+        break;
     }
 
-    Divider = (Mfi + Mfn / 5);
+    /* Compute Divider as float64: (5 * Mfi) + Mfn.*/
+    Divider = ((float64)5U * (float64)Mfi) + (float64)Mfn;
 
-    return (Divider != 0U) ? (Fin / Divider) : 0U;                 /* Fin divide by Divider */
+    /* Guard Divider==0 to avoid float division by zero */
+    if (Divider > (float64)0U)
+    {
+        Result = (uint64)(((float64)5U * (float64)Fin) / Divider);  /* Fin divide by Divider */
+    }
+    else
+    {
+        Result = 0U;
+    }
+
+    return Result;
 }
 
 
@@ -1817,7 +2421,6 @@ uint64 Clock_Ip_GetFreq(Clock_Ip_NameType ClockName)
 {
     return Clock_Ip_apfFreqTable[ClockName]();
 }
-
 
 #if CLOCK_IP_XOSC_CALLBACKS_COUNT > 1
 /* Get external frequency */
@@ -1838,7 +2441,6 @@ void Clock_Ip_SetExternalOscillatorFrequency(Clock_Ip_NameType ExtOscName, uint6
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 #include "Mcu_MemMap.h"
-
 
 #endif  /* #if (defined(CLOCK_IP_GET_FREQUENCY_API) && (CLOCK_IP_GET_FREQUENCY_API == STD_ON)) */
 

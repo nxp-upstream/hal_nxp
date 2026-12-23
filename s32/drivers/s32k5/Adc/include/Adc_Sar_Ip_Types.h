@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -34,8 +34,8 @@ extern "C"{
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION_TYPES       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION_TYPES       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION_TYPES    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION_TYPES               0
-#define ADC_SAR_IP_SW_MINOR_VERSION_TYPES               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION_TYPES               1
+#define ADC_SAR_IP_SW_MINOR_VERSION_TYPES               0
 #define ADC_SAR_IP_SW_PATCH_VERSION_TYPES               0
 
 /*==================================================================================================
@@ -94,9 +94,9 @@ typedef enum
     ADC_SAR_IP_STATUS_SUCCESS = 0x00U,  /*!< Function completed successfully */
     ADC_SAR_IP_STATUS_ERROR = 0x01U,    /*!< Function didn't complete successfully */
     ADC_SAR_IP_STATUS_TIMEOUT = 0x02U,   /*!< Function timed out */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     ADC_SAR_IP_STATUS_CAL_ONGOING = 0x03U    /*!< Calibration functionality is ongoing */
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
 } Adc_Sar_Ip_StatusType;
 
 /*!
@@ -123,6 +123,17 @@ typedef enum
     ADC_SAR_IP_DATA_CONV_DIFFERENTIAL_P_M  = 2U,    /**< @brief Differential data conversion mode */
     ADC_SAR_IP_DATA_CONV_DUAL_SINGLE_ENDED = 3U     /**< @brief Dual single-ended data conversion mode */
 } Adc_Sar_Ip_DataConvType;
+
+/**
+* @brief          Adc data conversion.
+* @details        Used for value received by Tressos interface configuration.
+*/
+typedef struct
+{
+    uint8 ChanIndex;                    /**< @brief Channel index */
+    Adc_Sar_Ip_DataConvType ChanCTYPE;  /**< @brief Channel CTYPE value */
+} Adc_Sar_Ip_ChannelCTYPEConfigType;
+
 /*!
  * @brief Converter input clock
  *
@@ -132,12 +143,37 @@ typedef enum
  */
 typedef enum
 {
-    ADC_SAR_IP_CLK_FULL_BUS = 0x00U,       /*!< Adc module clock   */
-    ADC_SAR_IP_CLK_HALF_BUS = 0x01U,       /*!< Adc module clock/2 */
+    ADC_SAR_IP_CLK_FULL_BUS         = 0x00U,    /*!< Adc module clock   */
+    ADC_SAR_IP_CLK_HALF_BUS         = 0x01U,    /*!< Adc module clock/2 */
 #if ADC_SAR_IP_HAS_CLKSEL_EXTENDED
-    ADC_SAR_IP_CLK_QUARTER_BUS = 0x02U,    /*!< Adc module clock/4 */
+    ADC_SAR_IP_CLK_QUARTER_BUS      = 0x02U,    /*!< Adc module clock/4 */
+    ADC_SAR_IP_CLK_EIGHTH_BUS       = 0x03U,    /*!< Adc module clock/8 */
+#if ADC_SAR_IP_HAS_ADCLKDIV
+    ADC_SAR_IP_CLK_SIXTEENTH_BUS    = 0x04U,    /*!< Adc module clock/16 */
+#endif /* ADC_SAR_IP_HAS_ADCLKDIV */
 #endif /* ADC_SAR_IP_HAS_CLKSEL_EXTENDED */
 } Adc_Sar_Ip_ClockSelType;
+
+typedef enum
+{
+    ADC_SAR_IP_AVERAGE_SINGLE_CONV = 0x00U,
+    ADC_SAR_IP_AVERAGE_OF_2_CONV = 0x01U,
+    ADC_SAR_IP_AVERAGE_OF_4_CONV = 0x02U,
+    ADC_SAR_IP_AVERAGE_OF_8_CONV = 0x03U,
+    ADC_SAR_IP_AVERAGE_OF_16_CONV = 0x04U,
+    ADC_SAR_IP_AVERAGE_OF_32_CONV = 0x05U,
+    ADC_SAR_IP_AVERAGE_OF_64_CONV = 0x06U,
+    ADC_SAR_IP_AVERAGE_OF_128_CONV = 0x07U,
+    ADC_SAR_IP_AVERAGE_OF_256_CONV = 0x08U,
+    ADC_SAR_IP_AVERAGE_OF_512_CONV = 0x09U,
+    ADC_SAR_IP_AVERAGE_OF_1024_CONV = 0x0AU,
+}Adc_Sar_Ip_CalibAvgSmpl;
+
+typedef enum
+{
+    ADC_SAR_IP_CLOCK_CYCLES_NORMAL = 0x00U,
+    ADC_SAR_IP_CLOCK_CYCLES_INCREASED = 0x01U,
+}Adc_Sar_Ip_CalibSmplTime;
 
 #if ADC_SAR_IP_HAS_CTU
 /*!
@@ -289,12 +325,63 @@ typedef enum {
 */
 typedef enum
 {
-    ADC_SAR_IP_RESOLUTION_14   = 0U, /**< @brief 14-bit per conversion data */
-    ADC_SAR_IP_RESOLUTION_12   = 1U, /**< @brief 12-bit per conversion data */
-    ADC_SAR_IP_RESOLUTION_10   = 2U, /**< @brief 10-bit per conversion data */
-    ADC_SAR_IP_RESOLUTION_8    = 3U, /**< @brief 8-bit per conversion data */
+    ADC_SAR_IP_RESOLUTION_10   = 0x20U, /**< @brief 10-bit per conversion data */
+    ADC_SAR_IP_RESOLUTION_11   = 0x10U, /**< @brief 11-bit per conversion data */
+    ADC_SAR_IP_RESOLUTION_12   = 0x00U, /**< @brief 12-bit per conversion data */
+    ADC_SAR_IP_RESOLUTION_13   = 0x21U, /**< @brief 13-bit per conversion data */
+    ADC_SAR_IP_RESOLUTION_14   = 0x11U, /**< @brief 14-bit per conversion data */
+    ADC_SAR_IP_RESOLUTION_15   = 0x01U, /**< @brief 15-bit per conversion data */
 } Adc_Sar_Ip_Resolution;
 #endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
+
+
+/**
+* @brief          Adc power configuration mode
+* @details        This enum is used to configure the module for power and performance.
+*
+*/
+typedef enum
+{
+    ADC_SAR_IP_LOW_POWER_CONFIG  = 0U,  /**< @brief Slow speed and low power mode */
+    ADC_SAR_IP_HIGH_POWER_CONFIG = 1U,  /**< @brief Fast speed and high power mode */
+} Adc_Sar_Ip_PowerConfigType;
+
+/**
+* @brief          Adc multiplexer configuration
+* @details        This enum is used to configure type 2 channels multiplexer configuration.
+*
+*/
+typedef enum
+{
+    ADC_SAR_IP_MUX_8X1_CONFIG  = 0U,
+    ADC_SAR_IP_MUX_16X1_CONFIG = 1U,
+} Adc_Sar_Ip_MuxConfigType;
+
+/**
+* @brief          Adc advanced averaging modes.
+* @details        This enum is used to configure Adc averaging: disabled, global enable, or advanced averaging per channel.
+*
+*/
+typedef enum
+{
+    ADC_SAR_IP_AVERAGING_DISABLED       = 0U,   /**< @brief Hardware averaging is disabled */
+    ADC_SAR_IP_AVERAGING_GLOBAL_ENABLE  = 1U,   /**< @brief Hardware averaging is enabled globally */
+    ADC_SAR_IP_AVERAGING_PER_CHANNEL    = 2U,   /**< @brief Hardware averaging is enabled per channel */
+} Adc_Sar_Ip_AveragingType;
+
+/*!
+ * @brief Defines the channel configuration for averaging
+ *
+ * This structure is used to enable/disable averaging per channel and to set the number of conversions to average.
+ *
+ * Implements : Adc_Sar_Ip_AvgChanConfigType_Class
+ */
+typedef struct
+{
+    uint8 ChanIndex;                            /**< @brief Channel index */
+    boolean AvgChanEnable;                      /**< @brief Enable/disable averaging for this channel */
+    Adc_Sar_Ip_AvgSelectType AvgChanSelect;     /**< @brief Number of conversions to average */
+} Adc_Sar_Ip_AvgChanConfigType;
 
 #if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
 /*!
@@ -357,14 +444,16 @@ typedef struct
 #if ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE
     uint8 SampleTimeArr[ADC_SAR_IP_NUM_GROUP_CHAN];  /*!< Sample time for each channel group */
 #endif /* ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE */
-    uint8 PowerDownDelay;                     /*!< Delay before entering Power Down */
+    uint8 PowerDownDelay; /*!< Delay before entering Power Down */
 #if ADC_SAR_IP_CLOCK_DIVIDER_AVAILABLE
     boolean ClkDivEnable;               /*!< Clock divider enable */
 #endif /* ADC_SAR_IP_CLOCK_DIVIDER_AVAILABLE */
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
-    boolean AvgEn;
+    Adc_Sar_Ip_AveragingType AvgEn;
     Adc_Sar_Ip_AvgSelectType AvgSel;
 #endif /* ADC_SAR_IP_AVERAGING_AVAILABLE */
+    boolean AnalogPreEnable;            /*!< Analog pre-enable */
+    Adc_Sar_Ip_PowerConfigType PowerConfigSelect;   /*!< Power configuration selection */
 } Adc_Sar_Ip_ClockConfigType;
 
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
@@ -439,7 +528,55 @@ typedef struct
     uint8 AdcSTAWVRHLCompVal;       /* Adc STAWVRHL low comparison value */
     uint8 AdcSTAWVRHLCorrVal;       /* Adc STAWVRHL high correction value */
 } Adc_Sar_Ip_SelfTestThresholdType;
+
 #endif /* (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED) */
+
+/*!
+ * @brief Structure used to store runtime info
+ *
+ * This structure is used to store ADC SAR runtime info
+ *
+ * Implements : Adc_Sar_Ip_StateStructType_Class
+ */
+typedef struct
+{
+    boolean InitStatus;                                   /*!< Check if the driver was initialized. */
+    Adc_Sar_Ip_DataAlignedType DataAlign;           /*!< Data alignment in conversion result register */
+    Adc_Sar_Ip_ClockSelType CalibrationClkSelect;   /*!< Clock input for calibration */
+    Adc_Sar_Ip_CalibAvgSmpl CalibrationAverageSamples;
+    Adc_Sar_Ip_CalibSmplTime CalibrationSampleTime;
+    boolean AdvancedAveragingStatus;                /*!< Check if averaging per channel has been enabled or not */
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+    boolean BypassResolution;                       /*!< Adc raw data result */
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
+#if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
+    uint32 ChanWdgThresholdIndex[ADC_SAR_IP_CDR_COUNT]; /*!< Channel index to threshold index mapping */
+#endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
+
+    /* General notifications */
+#if (STD_ON == ADC_SAR_IP_ECH_ENABLED)
+    void (*EndOfNormalChainNotification)(void);
+#endif /* (STD_ON == ADC_SAR_IP_ECH_ENABLED) */
+#if (STD_ON == ADC_SAR_IP_JECH_ENABLED)
+    void (*EndOfInjectedChainNotification)(void);
+#endif /* (STD_ON == ADC_SAR_IP_JECH_ENABLED) */
+#if ADC_SAR_IP_HAS_CTU
+#if (STD_ON == ADC_SAR_IP_EOCTU_ENABLED)
+    void (*EndOfCtuConversionNotification)(void);
+#endif /* (STD_ON == ADC_SAR_IP_EOCTU_ENABLED) */
+#endif /* ADC_SAR_IP_HAS_CTU */
+
+    /* Individual channel notifications */
+#if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
+    Adc_Sar_Ip_ChanNotificationType * EndOfConvNotification;
+#endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
+#if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
+    Adc_Sar_Ip_WdgNotificationType * WdgOutOfRangeNotification;
+#endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
+    boolean CalibrationOnGoing;
+#endif /* (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)*/
+} Adc_Sar_Ip_StateStructType;
 
 /*!
  * @brief Defines the module configuration
@@ -457,6 +594,8 @@ typedef struct
 #endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
     Adc_Sar_Ip_ClockSelType ClkSelect; /*!< Clock input */
     Adc_Sar_Ip_ClockSelType CalibrationClkSelect; /*!< Clock input for calibration */
+    Adc_Sar_Ip_CalibAvgSmpl CalibrationAverageSamples;
+    Adc_Sar_Ip_CalibSmplTime CalibrationSampleTime;
 #if ADC_SAR_IP_HIGH_SPEED_ENABLE_AVAILABLE
     boolean HighSpeedConvEn; /* Enables high speed conversion or calibration */
 #endif /* ADC_SAR_IP_HIGH_SPEED_ENABLE_AVAILABLE */
@@ -496,7 +635,9 @@ typedef struct
     const Adc_Sar_Ip_SelfTestThresholdType * SelfTestThresholdConfig; /*!< Self test threshold configuration */
 #endif /* (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED) */
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
-    boolean AvgEn;
+    uint32 NumOfAvgChans;
+    const Adc_Sar_Ip_AvgChanConfigType * AvgChannelConfigsPtr;
+    Adc_Sar_Ip_AveragingType AvgEn;
     Adc_Sar_Ip_AvgSelectType AvgSel;
 #endif /* ADC_SAR_IP_AVERAGING_AVAILABLE */
     uint8 UsrOffset;
@@ -535,51 +676,11 @@ typedef struct
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
     Adc_Sar_Ip_WdgNotificationType * WdgOutOfRangeNotification;
 #endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
+    boolean AnalogPreEnable;            /*!< Analog pre-enable */
+    Adc_Sar_Ip_PowerConfigType PowerConfigSelect;   /*!< Power configuration selection */
+    Adc_Sar_Ip_MuxConfigType MuxConfigSelect;     /*!< Multiplexer configuration select */
+    Adc_Sar_Ip_StateStructType * StateStructPtr; /*!< Pointer to partition-private state instance */
 } Adc_Sar_Ip_ConfigType;
-
-/*!
- * @brief Structure used to store runtime info
- *
- * This structure is used to store ADC SAR runtime info
- *
- * Implements : Adc_Sar_Ip_StateStructType_Class
- */
-typedef struct
-{
-    boolean InitStatus;                                   /*!< Check if the driver was initialized. */
-    Adc_Sar_Ip_DataAlignedType DataAlign;           /*!< Data alignment in conversion result register */
-    Adc_Sar_Ip_ClockSelType CalibrationClkSelect;   /*!< Clock input for calibration */
-#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
-    boolean BypassResolution;                       /*!< Adc raw data result */
-#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
-#if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
-    uint32 ChanWdgThresholdIndex[ADC_SAR_IP_CDR_COUNT]; /*!< Channel index to threshold index mapping */
-#endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
-
-    /* General notifications */
-#if (STD_ON == ADC_SAR_IP_ECH_ENABLED)
-    void (*EndOfNormalChainNotification)(void);
-#endif /* (STD_ON == ADC_SAR_IP_ECH_ENABLED) */
-#if (STD_ON == ADC_SAR_IP_JECH_ENABLED)
-    void (*EndOfInjectedChainNotification)(void);
-#endif /* (STD_ON == ADC_SAR_IP_JECH_ENABLED) */
-#if ADC_SAR_IP_HAS_CTU
-#if (STD_ON == ADC_SAR_IP_EOCTU_ENABLED)
-    void (*EndOfCtuConversionNotification)(void);
-#endif /* (STD_ON == ADC_SAR_IP_EOCTU_ENABLED) */
-#endif /* ADC_SAR_IP_HAS_CTU */
-
-    /* Individual channel notifications */
-#if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
-    Adc_Sar_Ip_ChanNotificationType * EndOfConvNotification;
-#endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
-#if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
-    Adc_Sar_Ip_WdgNotificationType * WdgOutOfRangeNotification;
-#endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
-    boolean CalibrationOnGoing;
-#endif /* (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)*/
-} Adc_Sar_Ip_StateStructType;
 
 #ifdef __cplusplus
 }

@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_WKPU.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_WKPU
  *
  * This file contains register definitions and macros for easy access to their
@@ -252,11 +252,6 @@ typedef struct WKPU_Struct {
 #define WKPU_NCR_NREE2_WIDTH                     (1U)
 #define WKPU_NCR_NREE2(x)                        (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_NREE2_SHIFT)) & WKPU_NCR_NREE2_MASK)
 
-#define WKPU_NCR_NWRE2_MASK                      (0x1000U)
-#define WKPU_NCR_NWRE2_SHIFT                     (12U)
-#define WKPU_NCR_NWRE2_WIDTH                     (1U)
-#define WKPU_NCR_NWRE2(x)                        (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_NWRE2_SHIFT)) & WKPU_NCR_NWRE2_MASK)
-
 #define WKPU_NCR_NDSS2_MASK                      (0x6000U)
 #define WKPU_NCR_NDSS2_SHIFT                     (13U)
 #define WKPU_NCR_NDSS2_WIDTH                     (2U)
@@ -282,11 +277,6 @@ typedef struct WKPU_Struct {
 #define WKPU_NCR_NREE1_WIDTH                     (1U)
 #define WKPU_NCR_NREE1(x)                        (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_NREE1_SHIFT)) & WKPU_NCR_NREE1_MASK)
 
-#define WKPU_NCR_NWRE1_MASK                      (0x100000U)
-#define WKPU_NCR_NWRE1_SHIFT                     (20U)
-#define WKPU_NCR_NWRE1_WIDTH                     (1U)
-#define WKPU_NCR_NWRE1(x)                        (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_NWRE1_SHIFT)) & WKPU_NCR_NWRE1_MASK)
-
 #define WKPU_NCR_NDSS1_MASK                      (0x600000U)
 #define WKPU_NCR_NDSS1_SHIFT                     (21U)
 #define WKPU_NCR_NDSS1_WIDTH                     (2U)
@@ -311,11 +301,6 @@ typedef struct WKPU_Struct {
 #define WKPU_NCR_NREE0_SHIFT                     (26U)
 #define WKPU_NCR_NREE0_WIDTH                     (1U)
 #define WKPU_NCR_NREE0(x)                        (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_NREE0_SHIFT)) & WKPU_NCR_NREE0_MASK)
-
-#define WKPU_NCR_NWRE0_MASK                      (0x10000000U)
-#define WKPU_NCR_NWRE0_SHIFT                     (28U)
-#define WKPU_NCR_NWRE0_WIDTH                     (1U)
-#define WKPU_NCR_NWRE0(x)                        (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_NWRE0_SHIFT)) & WKPU_NCR_NWRE0_MASK)
 
 #define WKPU_NCR_NDSS0_MASK                      (0x60000000U)
 #define WKPU_NCR_NDSS0_SHIFT                     (29U)
@@ -346,11 +331,6 @@ typedef struct WKPU_Struct {
 #define WKPU_NCR_8_NREE6_WIDTH                   (1U)
 #define WKPU_NCR_8_NREE6(x)                      (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_8_NREE6_SHIFT)) & WKPU_NCR_8_NREE6_MASK)
 
-#define WKPU_NCR_8_NWRE6_MASK                    (0x1000U)
-#define WKPU_NCR_8_NWRE6_SHIFT                   (12U)
-#define WKPU_NCR_8_NWRE6_WIDTH                   (1U)
-#define WKPU_NCR_8_NWRE6(x)                      (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_8_NWRE6_SHIFT)) & WKPU_NCR_8_NWRE6_MASK)
-
 #define WKPU_NCR_8_NDSS6_MASK                    (0x6000U)
 #define WKPU_NCR_8_NDSS6_SHIFT                   (13U)
 #define WKPU_NCR_8_NDSS6_WIDTH                   (2U)
@@ -376,11 +356,6 @@ typedef struct WKPU_Struct {
 #define WKPU_NCR_8_NREE5_WIDTH                   (1U)
 #define WKPU_NCR_8_NREE5(x)                      (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_8_NREE5_SHIFT)) & WKPU_NCR_8_NREE5_MASK)
 
-#define WKPU_NCR_8_NWRE5_MASK                    (0x100000U)
-#define WKPU_NCR_8_NWRE5_SHIFT                   (20U)
-#define WKPU_NCR_8_NWRE5_WIDTH                   (1U)
-#define WKPU_NCR_8_NWRE5(x)                      (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_8_NWRE5_SHIFT)) & WKPU_NCR_8_NWRE5_MASK)
-
 #define WKPU_NCR_8_NDSS5_MASK                    (0x600000U)
 #define WKPU_NCR_8_NDSS5_SHIFT                   (21U)
 #define WKPU_NCR_8_NDSS5_WIDTH                   (2U)
@@ -405,11 +380,6 @@ typedef struct WKPU_Struct {
 #define WKPU_NCR_8_NREE4_SHIFT                   (26U)
 #define WKPU_NCR_8_NREE4_WIDTH                   (1U)
 #define WKPU_NCR_8_NREE4(x)                      (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_8_NREE4_SHIFT)) & WKPU_NCR_8_NREE4_MASK)
-
-#define WKPU_NCR_8_NWRE4_MASK                    (0x10000000U)
-#define WKPU_NCR_8_NWRE4_SHIFT                   (28U)
-#define WKPU_NCR_8_NWRE4_WIDTH                   (1U)
-#define WKPU_NCR_8_NWRE4(x)                      (((uint32_t)(((uint32_t)(x)) << WKPU_NCR_8_NWRE4_SHIFT)) & WKPU_NCR_8_NWRE4_MASK)
 
 #define WKPU_NCR_8_NDSS4_MASK                    (0x60000000U)
 #define WKPU_NCR_8_NDSS4_SHIFT                   (29U)

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -34,8 +34,8 @@ extern "C"{
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION               0
-#define ADC_SAR_IP_SW_MINOR_VERSION               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION               1
+#define ADC_SAR_IP_SW_MINOR_VERSION               0
 #define ADC_SAR_IP_SW_PATCH_VERSION               0
 
 /*==================================================================================================
@@ -137,7 +137,7 @@ extern "C"{
  * These macros help decode and compose bit mask for watchdog functionality
  *
  */
-#define ADC_SAR_IP_WDG_HIGH_FLAG                  ((uint32)1UL << 1U)
+#define ADC_SAR_IP_WDG_HIGH_FLAG                  ((uint32)1UL << 4U)
 #define ADC_SAR_IP_WDG_LOW_FLAG                   ((uint32)1UL << 0U)
 
 #if (ADC_SAR_IP_IS_USED == STD_ON)
@@ -230,6 +230,19 @@ void Adc_Sar_Ip_EnableChannel(const uint32 u32Instance,
 void Adc_Sar_Ip_DisableChannel(const uint32 u32Instance,
                                const Adc_Sar_Ip_ConvChainType pChainType,
                                const uint32 u32ChnIdx);
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+/*!
+ * @brief Set conversion resolution
+ *
+ * This function sets the conversion resolution (number of bits per conversion data)
+ *
+ * @param[in] u32Instance - ADC instance number
+ * @param[in] eResolution - conversion resolution
+ * @return void
+ */
+void Adc_Sar_Ip_SetResolution(const uint32 u32Instance,
+                              const Adc_Sar_Ip_Resolution eResolution);
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
 /*!
  * @brief Start conversion
  *
@@ -321,10 +334,12 @@ uint32 Adc_Sar_Ip_GetConvResultsToArray(const uint32 u32Instance,
  *
  * @param [in] u32Instance - ADC instance number
  * @param [in] u32ChnIdx - channel index(channel number in the RM)
+ * @param [out] bValid - indicates whether the conversion data return by this function is valid
  * @return conversion data
  */
 uint16 Adc_Sar_Ip_GetConvData(const uint32 u32Instance,
-                              const uint32 u32ChnIdx);
+                              const uint32 u32ChnIdx,
+                              boolean * bValid);
 
 /*!
  * @brief Return the result and the status of the conversion
@@ -334,13 +349,11 @@ uint16 Adc_Sar_Ip_GetConvData(const uint32 u32Instance,
  *
  * @param [in] u32Instance - ADC instance number
  * @param [in] u32ChnIdx - channel index(channel number in the RM)
- * @param [in] pChainType - conversion chain (Normal, Injected or CTU)
  * @param [out] pResult - pointer to the buffer where the result will be written
  * @return void
  */
 void Adc_Sar_Ip_GetConvResult(const uint32 u32Instance,
                               const uint32  u32ChnIdx,
-                              const Adc_Sar_Ip_ConvChainType pChainType,
                               Adc_Sar_Ip_ChanResultType * const pResult);
 
 
@@ -484,6 +497,23 @@ void Adc_Sar_Ip_SetSampleTimes(const uint32 u32Instance,
                                const uint8 * const aSampleTimes);
 #endif /* ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE */
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
+
+/*!
+ * @brief Configure averaging per channel
+ *
+ * This function configures averaging individually for each channel and selects the
+ * number of conversions to average. This function should be called when hardware averaging
+ * is enabled per channel.
+ *
+ * @param[in] u32Instance - ADC instance number
+ * @param[in] pAvgChanConfig - pointer to array of channel configurations
+ * @param[in] u32NumChannels - number of channels in the pAvgChanConfig array
+ * @return void
+ */
+void Adc_Sar_Ip_SetAveragingPerChannel(const uint32 u32Instance,
+                                       const Adc_Sar_Ip_AvgChanConfigType * const pAvgChanConfig,
+                                       const uint32 u32NumChannels);
+
 /*!
  * @brief Configure averaging
  *
@@ -530,67 +560,6 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_AbortChain(const uint32 u32Instance,
                                             const boolean bBlocking,
                                             const boolean bAllowRestart);
 
-#if ADC_SAR_IP_PRESAMPLING_AVAILABLE
-/*!
- * @brief Set the Presampling Source for the channel group
- *
- * This function configures the Presampling Source for a channel group.
- *
- * @param[in] u32Instance - ADC instance number
- * @param[in] pChanGroup - the channel group
- * @param[in] pPresampleSource - the presampling source
- * @return void
- */
-void Adc_Sar_Ip_SetPresamplingSource(const uint32 u32Instance,
-                                     const Adc_Sar_Ip_ChanGroupType pChanGroup,
-                                     const Adc_Sar_Ip_PresamplingSourceType pPresampleSource);
-
-/*!
- * @brief Enable Presampling on one channel
- *
- * This function enables the Presampling on one channel of the ADC.
- *
- * @param[in] u32Instance - ADC instance number
- * @param[in] u32ChnIdx - channel index(channel number in the RM)
- * @return void
- */
-void Adc_Sar_Ip_EnableChannelPresampling(const uint32 u32Instance,
-                                         const uint32 u32ChnIdx);
-
-/*!
- * @brief Disable Presampling on one channel
- *
- * This function disables the Presampling on one channel of the ADC.
- *
- * @param[in] u32Instance - ADC instance number
- * @param[in] u32ChnIdx - channel index(channel number in the RM)
- * @return void
- */
-void Adc_Sar_Ip_DisableChannelPresampling(const uint32 u32Instance,
-                                          const uint32 u32ChnIdx);
-
-/*!
- * @brief Enable Conversion Presampled Data
- *
- * This function enables bypass of the Sampling Phase, resulting in a conversion
- * of the presampled data. This is available only for channels that have presampling
- * enabled.
- *
- * @param[in] u32Instance - ADC instance number
- * @return void
- */
-void Adc_Sar_Ip_EnablePresampleConversion(const uint32 u32Instance);
-
-/*!
- * @brief Disable Conversion of Presampled Data
- *
- * This function disables Sampling Phase bypass.
- *
- * @param[in] u32Instance - ADC instance number
- * @return void
- */
-void Adc_Sar_Ip_DisablePresampleConversion(const uint32 u32Instance);
-#endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
 /*!
  * @brief Enable DMA Requests
  *
@@ -703,6 +672,21 @@ void Adc_Sar_Ip_SetConversionMode(const uint32 u32Instance,
  */
 Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetDataConvMode(const uint32 u32Instance,
                                                  const Adc_Sar_Ip_DataConvType eCType);
+
+/*!
+ * @brief Configure individual channel data conversion mode
+ *
+ * This function configures all channels data conversion mode.
+ *
+ * @param [in] u32Instance - ADC instance number
+ * @param [in] pChanCTYPEConfig - array with channels CTYPE
+ * @param [in] u8NumChannels - number of channels in array
+ * @return void
+ */
+void Adc_Sar_Ip_SetConversionModePerChannel(const uint32 u32Instance,
+                                            const Adc_Sar_Ip_ChannelCTYPEConfigType * const pChanCTYPEConfig,
+                                            const uint8 u8NumChannels);
+
 #if ADC_SAR_IP_HAS_CTU
 /*!
  * @brief Configure CTU mode
@@ -737,21 +721,6 @@ void Adc_Sar_Ip_SetExternalTrigger(const uint32 u32Instance,
 #endif /* (ADC_SAR_IP_INJ_EXT_TRIGGER_AVAILABLE || ADC_SAR_IP_EXT_TRIGGER_AVAILABLE) */
 #endif /* (ADC_SAR_IP_EXTERNAL_TRIGGER_ENABLE) */
 
-#if ADC_SAR_IP_USER_OFFSET_GAIN_REG_AVAILABLE
-/*!
- * @brief Configure user gain and offset
- *
- * This function applies user gain and offset.
- *
- * @param [in] Instance - ADC instance number
- * @param [in] Gain - Gain value
- * @param [in] Offset - Offset value
- * @return void
- */
-void Adc_Sar_Ip_SetUserGainAndOffset(const uint32 Instance,
-                                     const uint16 Gain,
-                                     const uint8 Offset);
-#endif /* ADC_SAR_IP_USER_OFFSET_GAIN_REG_AVAILABLE */
 
 
 #define ADC_STOP_SEC_CODE

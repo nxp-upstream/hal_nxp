@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL_RXFIFO_CONTROL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL_RXFIFO_CONTROL
  *
  * This file contains register definitions and macros for easy access to their
@@ -82,17 +82,21 @@ typedef struct CANXL_RXFIFO_CONTROL_Struct {
 } CANXL_RXFIFO_CONTROL_Type, *CANXL_RXFIFO_CONTROL_MemMapPtr;
 
 /** Number of instances of the CANXL_RXFIFO_CONTROL module. */
-#define CANXL_RXFIFO_CONTROL_INSTANCE_COUNT      (1u)
+#define CANXL_RXFIFO_CONTROL_INSTANCE_COUNT      (2u)
 
 /* CANXL_RXFIFO_CONTROL - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__RXFIFO_CONTROL base address */
-#define IP_CANEXCEL__RXFIFO_CONTROL_BASE         (0x6A025000u)
-/** Peripheral CANEXCEL__RXFIFO_CONTROL base pointer */
-#define IP_CANEXCEL__RXFIFO_CONTROL              ((CANXL_RXFIFO_CONTROL_Type *)IP_CANEXCEL__RXFIFO_CONTROL_BASE)
+/** Peripheral CANEXCEL0__RXFIFO_CONTROL base address */
+#define IP_CANEXCEL0__RXFIFO_CONTROL_BASE        (0x6A025000u)
+/** Peripheral CANEXCEL0__RXFIFO_CONTROL base pointer */
+#define IP_CANEXCEL0__RXFIFO_CONTROL             ((CANXL_RXFIFO_CONTROL_Type *)IP_CANEXCEL0__RXFIFO_CONTROL_BASE)
+/** Peripheral CANEXCEL1__RXFIFO_CONTROL base address */
+#define IP_CANEXCEL1__RXFIFO_CONTROL_BASE        (0x6A425000u)
+/** Peripheral CANEXCEL1__RXFIFO_CONTROL base pointer */
+#define IP_CANEXCEL1__RXFIFO_CONTROL             ((CANXL_RXFIFO_CONTROL_Type *)IP_CANEXCEL1__RXFIFO_CONTROL_BASE)
 /** Array initializer of CANXL_RXFIFO_CONTROL peripheral base addresses */
-#define IP_CANXL_RXFIFO_CONTROL_BASE_ADDRS       { IP_CANEXCEL__RXFIFO_CONTROL_BASE }
+#define IP_CANXL_RXFIFO_CONTROL_BASE_ADDRS       { IP_CANEXCEL0__RXFIFO_CONTROL_BASE, IP_CANEXCEL1__RXFIFO_CONTROL_BASE }
 /** Array initializer of CANXL_RXFIFO_CONTROL peripheral base pointers */
-#define IP_CANXL_RXFIFO_CONTROL_BASE_PTRS        { IP_CANEXCEL__RXFIFO_CONTROL }
+#define IP_CANXL_RXFIFO_CONTROL_BASE_PTRS        { IP_CANEXCEL0__RXFIFO_CONTROL, IP_CANEXCEL1__RXFIFO_CONTROL }
 
 /* ----------------------------------------------------------------------------
    -- CANXL_RXFIFO_CONTROL Register Masks

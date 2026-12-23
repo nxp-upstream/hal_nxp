@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CPE_PMC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CPE_PMC
  *
  * This file contains register definitions and macros for easy access to their
@@ -145,18 +145,18 @@ typedef struct CPE_PMC_Struct {
   __IO uint32_t CLAIMCLR;                          /**< Claim Tag Clear Register, offset: 0xFA4 */
   __I  uint32_t DEVAFF0;                           /**< Device Affinity 0 Register, offset: 0xFA8 */
   __I  uint32_t DEVAFF1;                           /**< Device Affinity 1 Register, offset: 0xFAC */
-       uint32_t LAR;                               /**< Lock Access Register, offset: 0xFB0 */
-       uint32_t LSR;                               /**< Lock Status Register, offset: 0xFB4 */
-       uint32_t AUTHSTATUS;                        /**< Authentication Status Register, offset: 0xFB8 */
+  __I  uint32_t LAR;                               /**< Lock Access Register, offset: 0xFB0 */
+  __I  uint32_t LSR;                               /**< Lock Status Register, offset: 0xFB4 */
+  __I  uint32_t AUTHSTATUS;                        /**< Authentication Status Register, offset: 0xFB8 */
   __I  uint32_t DEVARCH;                           /**< Device Architecture Register, offset: 0xFBC */
-       uint32_t DEVID2;                            /**< Device ID Register 2, offset: 0xFC0 */
-       uint32_t DEVID1;                            /**< Device ID Register 1, offset: 0xFC4 */
-       uint32_t DEVID;                             /**< Device ID Register, offset: 0xFC8 */
+  __I  uint32_t DEVID2;                            /**< Device ID Register 2, offset: 0xFC0 */
+  __I  uint32_t DEVID1;                            /**< Device ID Register 1, offset: 0xFC4 */
+  __I  uint32_t DEVID;                             /**< Device ID Register, offset: 0xFC8 */
   __I  uint32_t DEVTYPE;                           /**< Device Type Identifier Register, offset: 0xFCC */
   __I  uint32_t PIDR4;                             /**< Peripheral Identification Register 4, offset: 0xFD0 */
-       uint32_t PIDR5;                             /**< Peripheral Identification Register 5, offset: 0xFD4 */
-       uint32_t PIDR6;                             /**< Peripheral Identification Register 6, offset: 0xFD8 */
-       uint32_t PIDR7;                             /**< Peripheral Identification Register 7, offset: 0xFDC */
+  __I  uint32_t PIDR5;                             /**< Peripheral Identification Register 5, offset: 0xFD4 */
+  __I  uint32_t PIDR6;                             /**< Peripheral Identification Register 6, offset: 0xFD8 */
+  __I  uint32_t PIDR7;                             /**< Peripheral Identification Register 7, offset: 0xFDC */
   __I  uint32_t PIDR0;                             /**< Peripheral Identification Register 0, offset: 0xFE0 */
   __I  uint32_t PIDR1;                             /**< Peripheral Identification Register 1, offset: 0xFE4 */
   __I  uint32_t PIDR2;                             /**< Peripheral Identification Register 2, offset: 0xFE8 */

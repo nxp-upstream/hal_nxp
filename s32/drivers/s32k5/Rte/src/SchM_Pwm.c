@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file    SchM_Pwm.c
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR Rte - module implementation
 *   @details This module implements stubs for the AUTOSAR Rte
@@ -40,8 +40,8 @@ extern "C"{
 #define SCHM_PWM_AR_RELEASE_MAJOR_VERSION_C     4
 #define SCHM_PWM_AR_RELEASE_MINOR_VERSION_C     9
 #define SCHM_PWM_AR_RELEASE_REVISION_VERSION_C  0
-#define SCHM_PWM_SW_MAJOR_VERSION_C             0
-#define SCHM_PWM_SW_MINOR_VERSION_C             8
+#define SCHM_PWM_SW_MAJOR_VERSION_C             1
+#define SCHM_PWM_SW_MINOR_VERSION_C             0
 #define SCHM_PWM_SW_PATCH_VERSION_C             0
 
 /*==================================================================================================
@@ -53,7 +53,7 @@ extern "C"{
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         #define ISR_STATE_MASK     ((uint32)0x00000080UL)   /**< @brief CPSR bit I */
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
             #define ISR_STATE_MASK     ((uint32)0x000000FFUL)   /**< @brief BASEPRI[7:0] mask */
         #else
             #define ISR_STATE_MASK     ((uint32)0x00000001UL)   /**< @brief PRIMASK bit 0 */
@@ -61,6 +61,8 @@ extern "C"{
     #endif
 #elif defined(MCAL_PLATFORM_ZENV)
     #define ISR_STATE_MASK     ((uint32)0x00000002UL)   /**< @brief SIE bit 1 (Supervisor Interrupt Enable) */
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define ISR_STATE_MASK     ((uint32)0x0000000FUL)   /**< @brief PS.INTLEVEL mask */
 #else
     #ifdef MCAL_PLATFORM_S12
         #define ISR_STATE_MASK     ((uint32)0x00000010UL)   /**< @brief I bit of CCR */
@@ -81,6 +83,8 @@ extern "C"{
     #endif
 #elif defined(MCAL_PLATFORM_ZENV)
     #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) != (uint32)0)
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) == (uint32)0)
 #else
     #ifdef MCAL_PLATFORM_S12
         #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) == (uint32)0)
@@ -103,124 +107,124 @@ extern "C"{
 ==================================================================================================*/
 #define RTE_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Rte_MemMap.h"
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_00) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_00) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_01) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_01) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_03) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_03) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_04) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_04[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_04) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_04[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_05) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_05[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_05) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_05[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_07) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_07[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_07) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_07[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_08) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_08[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_08) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_08[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_09) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_09[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_09) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_09[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_10) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_10) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_11) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_11[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_11) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_11[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_12) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_12[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_12) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_12[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_13) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_13[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_13) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_13[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_14) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_14[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_14) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_14[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_15) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_15) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_16) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_16) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_17) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_17) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_18) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_18) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_19) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_19) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_20) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_20) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_21) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_21) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_22) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_22) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_23) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_23) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_24) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_24) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_25) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_25) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_26) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_26) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_27) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_27) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_28) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_28) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_31) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_31[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_31) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_31[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_32) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_32[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_32) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_32[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_33) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_33) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_34) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_34) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_35) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_35[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_35) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_35[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_36) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_36[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_36) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_36[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_37) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_37[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_37) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_37[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_38) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_38[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_38) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_38[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_39) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_39[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_39) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_39[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_40) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_40[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_40) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_40[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_41) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_41[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_41) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_41[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_42) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_42[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_42) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_42[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_43) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_43[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_43) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_43[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_44) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_44[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_44) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_44[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_45) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_45[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_45) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_45[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_50) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_50) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_51) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_51) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_52) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_52) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_53) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_53) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_54) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_54[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_54) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_54[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_55) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_55[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_55) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_55[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_56) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_56[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_56) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_56[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_57) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_57) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_58) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_58) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_59) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_59[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_59) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_59[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_60) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_60) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_61) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_61) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_62) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_62) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_63) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_63) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_64) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_64) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_65) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_65) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_PWM_EXCLUSIVE_AREA_66) static volatile uint32 msr_PWM_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_PWM_EXCLUSIVE_AREA_66) static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_04[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_04[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_05[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_05[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_07[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_07[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_08[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_08[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_09[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_09[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_11[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_11[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_12[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_12[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_13[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_13[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_14[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_14[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_31[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_31[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_32[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_32[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_35[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_35[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_36[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_36[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_37[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_37[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_38[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_38[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_39[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_39[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_40[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_40[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_41[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_41[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_42[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_42[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_43[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_43[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_44[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_44[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_45[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_45[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_54[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_54[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_55[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_55[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_56[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_56[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_59[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_59[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
+static volatile uint32 msr_PWM_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_PWM_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
 
 #define RTE_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Rte_MemMap.h"
@@ -282,7 +286,7 @@ ASM_KEYWORD uint32 Pwm_schm_read_msr(void)
 #else
 ASM_KEYWORD uint32 Pwm_schm_read_msr(void)
 {
-#if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+#if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
     mrs r0, BASEPRI
 #else
     mrs r0, PRIMASK
@@ -325,7 +329,7 @@ uint32 Pwm_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -407,7 +411,7 @@ uint32 Pwm_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -438,7 +442,7 @@ uint32 Pwm_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -469,7 +473,7 @@ uint32 Pwm_schm_read_msr(void)
 #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
     __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
 #else
-    #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+    #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
     __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
     #else
     __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -500,7 +504,7 @@ uint32 Pwm_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -531,6 +535,28 @@ uint32 Pwm_schm_read_msr(void)
     return (uint32)reg_tmp;
 }
 #endif   /* _ZEN_V_S32K5XX_ */
+
+#ifdef _XTENSA_S32K5XX_
+/**
+* @brief   This function returns the MSR register value (32 bits).
+* @details This function returns the MSR register value (32 bits).
+*
+* @param[in]     void        No input parameters
+* @return        uint32 msr  This function returns the MSR register value (32 bits).
+*
+* @pre  None
+* @post None
+*
+*/
+uint32 Pwm_schm_read_msr(void)
+{
+    register uint32 reg_tmp;
+
+    __asm volatile( " rsr %0, ps " : "=r" (reg_tmp) );
+
+    return (uint32)reg_tmp;
+}
+#endif   /* _XTENSA_S32K5XX_ */
 
 #define RTE_STOP_SEC_CODE
 #include "Rte_MemMap.h"
@@ -563,6 +589,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_00(void)
         msr_PWM_EXCLUSIVE_AREA_00[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_00[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_00::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_00:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_00(void)
@@ -577,6 +614,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_00(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_00::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_00:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_01(void)
@@ -601,6 +649,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_01(void)
         msr_PWM_EXCLUSIVE_AREA_01[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_01[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_01::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_01:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_01(void)
@@ -615,6 +674,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_01(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_01::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_01:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_03(void)
@@ -639,6 +709,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_03(void)
         msr_PWM_EXCLUSIVE_AREA_03[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_03[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_03::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_03:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_03(void)
@@ -653,6 +734,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_03(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_03::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_03:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_04(void)
@@ -677,6 +769,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_04(void)
         msr_PWM_EXCLUSIVE_AREA_04[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_04[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_04::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_04:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_04(void)
@@ -691,6 +794,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_04(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_04::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_04:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_05(void)
@@ -715,6 +829,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_05(void)
         msr_PWM_EXCLUSIVE_AREA_05[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_05[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_05::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_05:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_05(void)
@@ -729,6 +854,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_05(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_05::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_05:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_07(void)
@@ -753,6 +889,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_07(void)
         msr_PWM_EXCLUSIVE_AREA_07[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_07[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_07::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_07:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_07(void)
@@ -767,6 +914,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_07(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_07::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_07:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_08(void)
@@ -791,6 +949,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_08(void)
         msr_PWM_EXCLUSIVE_AREA_08[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_08[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_08::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_08:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_08(void)
@@ -805,6 +974,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_08(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_08::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_08:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_09(void)
@@ -829,6 +1009,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_09(void)
         msr_PWM_EXCLUSIVE_AREA_09[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_09[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_09::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_09:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_09(void)
@@ -843,6 +1034,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_09(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_09::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_09:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_10(void)
@@ -867,6 +1069,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_10(void)
         msr_PWM_EXCLUSIVE_AREA_10[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_10[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_10::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_10:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_10(void)
@@ -881,6 +1094,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_10(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_10::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_10:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_11(void)
@@ -905,6 +1129,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_11(void)
         msr_PWM_EXCLUSIVE_AREA_11[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_11[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_11::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_11:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_11(void)
@@ -919,6 +1154,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_11(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_11::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_11:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_12(void)
@@ -943,6 +1189,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_12(void)
         msr_PWM_EXCLUSIVE_AREA_12[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_12[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_12::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_12:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_12(void)
@@ -957,6 +1214,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_12(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_12::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_12:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_13(void)
@@ -981,6 +1249,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_13(void)
         msr_PWM_EXCLUSIVE_AREA_13[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_13[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_13::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_13:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_13(void)
@@ -995,6 +1274,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_13(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_13::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_13:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_14(void)
@@ -1019,6 +1309,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_14(void)
         msr_PWM_EXCLUSIVE_AREA_14[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_14[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_14::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_14:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_14(void)
@@ -1033,6 +1334,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_14(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_14::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_14:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_15(void)
@@ -1057,6 +1369,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_15(void)
         msr_PWM_EXCLUSIVE_AREA_15[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_15[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_15::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_15:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_15(void)
@@ -1071,6 +1394,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_15(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_15::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_15:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_16(void)
@@ -1095,6 +1429,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_16(void)
         msr_PWM_EXCLUSIVE_AREA_16[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_16[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_16::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_16:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_16(void)
@@ -1109,6 +1454,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_16(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_16::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_16:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_17(void)
@@ -1133,6 +1489,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_17(void)
         msr_PWM_EXCLUSIVE_AREA_17[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_17[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_17::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_17:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_17(void)
@@ -1147,6 +1514,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_17(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_17::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_17:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_18(void)
@@ -1171,6 +1549,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_18(void)
         msr_PWM_EXCLUSIVE_AREA_18[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_18[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_18::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_18:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_18(void)
@@ -1185,6 +1574,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_18(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_18::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_18:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_19(void)
@@ -1209,6 +1609,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_19(void)
         msr_PWM_EXCLUSIVE_AREA_19[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_19[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_19::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_19:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_19(void)
@@ -1223,6 +1634,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_19(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_19::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_19:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_20(void)
@@ -1247,6 +1669,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_20(void)
         msr_PWM_EXCLUSIVE_AREA_20[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_20[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_20::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_20:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_20(void)
@@ -1261,6 +1694,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_20(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_20::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_20:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_21(void)
@@ -1285,6 +1729,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_21(void)
         msr_PWM_EXCLUSIVE_AREA_21[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_21[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_21::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_21:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_21(void)
@@ -1299,6 +1754,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_21(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_21::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_21:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_22(void)
@@ -1323,6 +1789,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_22(void)
         msr_PWM_EXCLUSIVE_AREA_22[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_22[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_22::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_22:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_22(void)
@@ -1337,6 +1814,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_22(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_22::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_22:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_23(void)
@@ -1361,6 +1849,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_23(void)
         msr_PWM_EXCLUSIVE_AREA_23[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_23[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_23::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_23:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_23(void)
@@ -1375,6 +1874,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_23(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_23::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_23:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_24(void)
@@ -1399,6 +1909,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_24(void)
         msr_PWM_EXCLUSIVE_AREA_24[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_24[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_24::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_24:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_24(void)
@@ -1413,6 +1934,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_24(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_24::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_24:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_25(void)
@@ -1437,6 +1969,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_25(void)
         msr_PWM_EXCLUSIVE_AREA_25[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_25[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_25::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_25:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_25(void)
@@ -1451,6 +1994,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_25(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_25::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_25:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_26(void)
@@ -1475,6 +2029,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_26(void)
         msr_PWM_EXCLUSIVE_AREA_26[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_26[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_26::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_26:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_26(void)
@@ -1489,6 +2054,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_26(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_26::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_26:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_27(void)
@@ -1513,6 +2089,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_27(void)
         msr_PWM_EXCLUSIVE_AREA_27[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_27[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_27::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_27:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_27(void)
@@ -1527,6 +2114,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_27(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_27::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_27:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_28(void)
@@ -1551,6 +2149,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_28(void)
         msr_PWM_EXCLUSIVE_AREA_28[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_28[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_28::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_28:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_28(void)
@@ -1565,6 +2174,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_28(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_28::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_28:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_31(void)
@@ -1589,6 +2209,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_31(void)
         msr_PWM_EXCLUSIVE_AREA_31[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_31[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_31::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_31:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_31(void)
@@ -1603,6 +2234,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_31(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_31::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_31:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_32(void)
@@ -1627,6 +2269,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_32(void)
         msr_PWM_EXCLUSIVE_AREA_32[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_32[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_32::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_32:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_32(void)
@@ -1641,6 +2294,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_32(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_32::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_32:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_33(void)
@@ -1665,6 +2329,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_33(void)
         msr_PWM_EXCLUSIVE_AREA_33[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_33[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_33::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_33:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_33(void)
@@ -1679,6 +2354,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_33(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_33::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_33:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_34(void)
@@ -1703,6 +2389,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_34(void)
         msr_PWM_EXCLUSIVE_AREA_34[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_34[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_34::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_34:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_34(void)
@@ -1717,6 +2414,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_34(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_34::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_34:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_35(void)
@@ -1741,6 +2449,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_35(void)
         msr_PWM_EXCLUSIVE_AREA_35[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_35[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_35::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_35:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_35(void)
@@ -1755,6 +2474,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_35(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_35::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_35:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_36(void)
@@ -1779,6 +2509,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_36(void)
         msr_PWM_EXCLUSIVE_AREA_36[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_36[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_36::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_36:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_36(void)
@@ -1793,6 +2534,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_36(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_36::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_36:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_37(void)
@@ -1817,6 +2569,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_37(void)
         msr_PWM_EXCLUSIVE_AREA_37[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_37[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_37::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_37:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_37(void)
@@ -1831,6 +2594,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_37(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_37::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_37:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_38(void)
@@ -1855,6 +2629,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_38(void)
         msr_PWM_EXCLUSIVE_AREA_38[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_38[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_38::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_38:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_38(void)
@@ -1869,6 +2654,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_38(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_38::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_38:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_39(void)
@@ -1893,6 +2689,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_39(void)
         msr_PWM_EXCLUSIVE_AREA_39[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_39[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_39::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_39:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_39(void)
@@ -1907,6 +2714,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_39(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_39::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_39:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_40(void)
@@ -1931,6 +2749,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_40(void)
         msr_PWM_EXCLUSIVE_AREA_40[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_40[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_40::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_40:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_40(void)
@@ -1945,6 +2774,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_40(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_40::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_40:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_41(void)
@@ -1969,6 +2809,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_41(void)
         msr_PWM_EXCLUSIVE_AREA_41[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_41[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_41::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_41:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_41(void)
@@ -1983,6 +2834,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_41(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_41::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_41:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_42(void)
@@ -2007,6 +2869,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_42(void)
         msr_PWM_EXCLUSIVE_AREA_42[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_42[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_42::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_42:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_42(void)
@@ -2021,6 +2894,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_42(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_42::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_42:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_43(void)
@@ -2045,6 +2929,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_43(void)
         msr_PWM_EXCLUSIVE_AREA_43[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_43[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_43::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_43:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_43(void)
@@ -2059,6 +2954,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_43(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_43::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_43:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_44(void)
@@ -2083,6 +2989,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_44(void)
         msr_PWM_EXCLUSIVE_AREA_44[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_44[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_44::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_44:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_44(void)
@@ -2097,6 +3014,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_44(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_44::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_44:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_45(void)
@@ -2121,6 +3049,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_45(void)
         msr_PWM_EXCLUSIVE_AREA_45[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_45[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_45::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_45:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_45(void)
@@ -2135,6 +3074,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_45(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_45::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_45:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_50(void)
@@ -2159,6 +3109,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_50(void)
         msr_PWM_EXCLUSIVE_AREA_50[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_50[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_50::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_50:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_50(void)
@@ -2173,6 +3134,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_50(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_50::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_50:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_51(void)
@@ -2197,6 +3169,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_51(void)
         msr_PWM_EXCLUSIVE_AREA_51[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_51[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_51::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_51:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_51(void)
@@ -2211,6 +3194,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_51(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_51::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_51:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_52(void)
@@ -2235,6 +3229,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_52(void)
         msr_PWM_EXCLUSIVE_AREA_52[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_52[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_52::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_52:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_52(void)
@@ -2249,6 +3254,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_52(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_52::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_52:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_53(void)
@@ -2273,6 +3289,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_53(void)
         msr_PWM_EXCLUSIVE_AREA_53[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_53[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_53::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_53:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_53(void)
@@ -2287,6 +3314,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_53(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_53::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_53:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_54(void)
@@ -2311,6 +3349,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_54(void)
         msr_PWM_EXCLUSIVE_AREA_54[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_54[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_54::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_54:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_54(void)
@@ -2325,6 +3374,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_54(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_54::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_54:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_55(void)
@@ -2349,6 +3409,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_55(void)
         msr_PWM_EXCLUSIVE_AREA_55[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_55[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_55::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_55:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_55(void)
@@ -2363,6 +3434,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_55(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_55::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_55:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_56(void)
@@ -2387,6 +3469,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_56(void)
         msr_PWM_EXCLUSIVE_AREA_56[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_56[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_56::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_56:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_56(void)
@@ -2401,6 +3494,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_56(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_56::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_56:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_57(void)
@@ -2425,6 +3529,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_57(void)
         msr_PWM_EXCLUSIVE_AREA_57[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_57[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_57::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_57:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_57(void)
@@ -2439,6 +3554,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_57(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_57::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_57:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_58(void)
@@ -2463,6 +3589,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_58(void)
         msr_PWM_EXCLUSIVE_AREA_58[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_58[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_58::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_58:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_58(void)
@@ -2477,6 +3614,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_58(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_58::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_58:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_59(void)
@@ -2501,6 +3649,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_59(void)
         msr_PWM_EXCLUSIVE_AREA_59[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_59[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_59::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_59:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_59(void)
@@ -2515,6 +3674,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_59(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_59::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_59:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_60(void)
@@ -2539,6 +3709,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_60(void)
         msr_PWM_EXCLUSIVE_AREA_60[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_60[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_60::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_60:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_60(void)
@@ -2553,6 +3734,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_60(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_60::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_60:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_61(void)
@@ -2577,6 +3769,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_61(void)
         msr_PWM_EXCLUSIVE_AREA_61[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_61[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_61::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_61:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_61(void)
@@ -2591,6 +3794,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_61(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_61::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_61:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_62(void)
@@ -2615,6 +3829,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_62(void)
         msr_PWM_EXCLUSIVE_AREA_62[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_62[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_62::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_62:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_62(void)
@@ -2629,6 +3854,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_62(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_62::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_62:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_63(void)
@@ -2653,6 +3889,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_63(void)
         msr_PWM_EXCLUSIVE_AREA_63[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_63[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_63::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_63:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_63(void)
@@ -2667,6 +3914,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_63(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_63::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_63:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_64(void)
@@ -2691,6 +3949,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_64(void)
         msr_PWM_EXCLUSIVE_AREA_64[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_64[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_64::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_64:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_64(void)
@@ -2705,6 +3974,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_64(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_64::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_64:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_65(void)
@@ -2729,6 +4009,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_65(void)
         msr_PWM_EXCLUSIVE_AREA_65[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_65[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_65::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_65:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_65(void)
@@ -2743,6 +4034,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_65(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_65::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_65:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_66(void)
@@ -2767,6 +4069,17 @@ void SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_66(void)
         msr_PWM_EXCLUSIVE_AREA_66[u32CoreId] = msr;
     }
     reentry_guard_PWM_EXCLUSIVE_AREA_66[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_66::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_66:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_66(void)
@@ -2781,6 +4094,17 @@ void SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_66(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_66::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_66:");
+#endif
+#endif
+#endif
 }
 
 

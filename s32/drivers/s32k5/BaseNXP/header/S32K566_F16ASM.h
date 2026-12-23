@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_F16ASM.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_F16ASM
  *
  * This file contains register definitions and macros for easy access to their
@@ -422,6 +422,11 @@ typedef struct F16ASM_Struct {
 #define F16ASM_UT0_FW_SHIFT                      (28U)
 #define F16ASM_UT0_FW_WIDTH                      (1U)
 #define F16ASM_UT0_FW(x)                         (((uint32_t)(((uint32_t)(x)) << F16ASM_UT0_FW_SHIFT)) & F16ASM_UT0_FW_MASK)
+
+#define F16ASM_UT0_RRER_MASK                     (0x20000000U)
+#define F16ASM_UT0_RRER_SHIFT                    (29U)
+#define F16ASM_UT0_RRER_WIDTH                    (1U)
+#define F16ASM_UT0_RRER(x)                       (((uint32_t)(((uint32_t)(x)) << F16ASM_UT0_RRER_SHIFT)) & F16ASM_UT0_RRER_MASK)
 
 #define F16ASM_UT0_RRE_MASK                      (0x40000000U)
 #define F16ASM_UT0_RRE_SHIFT                     (30U)

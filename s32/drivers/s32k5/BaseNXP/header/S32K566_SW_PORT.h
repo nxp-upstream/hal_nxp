@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_SW_PORT.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_SW_PORT
  *
  * This file contains register definitions and macros for easy access to their
@@ -101,11 +101,11 @@ typedef struct SW_PORT_Struct {
   __I  uint32_t PTGAGLLR;                          /**< Port time gate scheduling admin gate list length register, offset: 0x118 */
   __I  uint32_t PTGOGLLR;                          /**< Port time gating operational gate list length register, offset: 0x11C */
   uint8_t RESERVED_7[4];
-  __I  uint32_t PTGSHAR;                           /**< Port time gate scheduling hold advance register, offset: 0x124, not available in all instances (available on 3 out of 6) */
-  __I  uint32_t PTGSRAR;                           /**< Port time gate scheduling release advance register, offset: 0x128, not available in all instances (available on 3 out of 6) */
-  __IO uint32_t PTGSHCR;                           /**< Port time gate scheduling hold configuration register, offset: 0x12C, not available in all instances (available on 3 out of 6) */
+  __I  uint32_t PTGSHAR;                           /**< Port time gate scheduling hold advance register, offset: 0x124, not available in all instances (available on 2 out of 7) */
+  __I  uint32_t PTGSRAR;                           /**< Port time gate scheduling release advance register, offset: 0x128, not available in all instances (available on 2 out of 7) */
+  __IO uint32_t PTGSHCR;                           /**< Port time gate scheduling hold configuration register, offset: 0x12C, not available in all instances (available on 2 out of 7) */
   uint8_t RESERVED_8[4];
-  __IO uint32_t PFPCR;                             /**< Port frame preemption configuration register, offset: 0x134, not available in all instances (available on 3 out of 6) */
+  __IO uint32_t PFPCR;                             /**< Port frame preemption configuration register, offset: 0x134, not available in all instances (available on 2 out of 7) */
   __IO uint32_t PDGSR;                             /**< Port default gate state register, offset: 0x138 */
   uint8_t RESERVED_9[132];
   __I  uint32_t PRXDCR;                            /**< Port Rx discard count register, offset: 0x1C0 */
@@ -140,7 +140,7 @@ typedef struct SW_PORT_Struct {
   __IO uint32_t PMCR1;                             /**< Port mirror configuration register 1, offset: 0x444 */
   __IO uint32_t PMCR2;                             /**< Port mirror configuration register 2, offset: 0x448 */
   uint8_t RESERVED_18[4];
-  __IO uint32_t PCTFCR;                            /**< Port cut through forwarding configuration register, offset: 0x450, not available in all instances (available on 5 out of 6) */
+  __IO uint32_t PCTFCR;                            /**< Port cut through forwarding configuration register, offset: 0x450, not available in all instances (available on 5 out of 7) */
   uint8_t RESERVED_19[12];
   __IO uint32_t PISIDCR;                           /**< Port ingress stream identification configuration register, offset: 0x460 */
   __IO uint32_t PFMCR;                             /**< Port frame modification configuration register, offset: 0x464 */
@@ -170,7 +170,7 @@ typedef struct SW_PORT_Struct {
 } SW_PORT_Type, *SW_PORT_MemMapPtr;
 
 /** Number of instances of the SW_PORT module. */
-#define SW_PORT_INSTANCE_COUNT                   (6u)
+#define SW_PORT_INSTANCE_COUNT                   (7u)
 
 /* SW_PORT - Peripheral instance base addresses */
 /** Peripheral NETC__SW0_PORT0 base address */
@@ -197,10 +197,14 @@ typedef struct SW_PORT_Struct {
 #define IP_NETC__SW0_PORT5_BASE                  (0x6D018000u)
 /** Peripheral NETC__SW0_PORT5 base pointer */
 #define IP_NETC__SW0_PORT5                       ((SW_PORT_Type *)IP_NETC__SW0_PORT5_BASE)
+/** Peripheral NETC__SW0_PORT6 base address */
+#define IP_NETC__SW0_PORT6_BASE                  (0x6D01C000u)
+/** Peripheral NETC__SW0_PORT6 base pointer */
+#define IP_NETC__SW0_PORT6                       ((SW_PORT_Type *)IP_NETC__SW0_PORT6_BASE)
 /** Array initializer of SW_PORT peripheral base addresses */
-#define IP_SW_PORT_BASE_ADDRS                    { IP_NETC__SW0_PORT0_BASE, IP_NETC__SW0_PORT1_BASE, IP_NETC__SW0_PORT2_BASE, IP_NETC__SW0_PORT3_BASE, IP_NETC__SW0_PORT4_BASE, IP_NETC__SW0_PORT5_BASE }
+#define IP_SW_PORT_BASE_ADDRS                    { IP_NETC__SW0_PORT0_BASE, IP_NETC__SW0_PORT1_BASE, IP_NETC__SW0_PORT2_BASE, IP_NETC__SW0_PORT3_BASE, IP_NETC__SW0_PORT4_BASE, IP_NETC__SW0_PORT5_BASE, IP_NETC__SW0_PORT6_BASE }
 /** Array initializer of SW_PORT peripheral base pointers */
-#define IP_SW_PORT_BASE_PTRS                     { IP_NETC__SW0_PORT0, IP_NETC__SW0_PORT1, IP_NETC__SW0_PORT2, IP_NETC__SW0_PORT3, IP_NETC__SW0_PORT4, IP_NETC__SW0_PORT5 }
+#define IP_SW_PORT_BASE_PTRS                     { IP_NETC__SW0_PORT0, IP_NETC__SW0_PORT1, IP_NETC__SW0_PORT2, IP_NETC__SW0_PORT3, IP_NETC__SW0_PORT4, IP_NETC__SW0_PORT5, IP_NETC__SW0_PORT6 }
 
 /* ----------------------------------------------------------------------------
    -- SW_PORT Register Masks
@@ -321,11 +325,6 @@ typedef struct SW_PORT_Struct {
 #define SW_PORT_PIOCAPR_IO_VAR_SHIFT             (24U)
 #define SW_PORT_PIOCAPR_IO_VAR_WIDTH             (4U)
 #define SW_PORT_PIOCAPR_IO_VAR(x)                (((uint32_t)(((uint32_t)(x)) << SW_PORT_PIOCAPR_IO_VAR_SHIFT)) & SW_PORT_PIOCAPR_IO_VAR_MASK)
-
-#define SW_PORT_PIOCAPR_EMDIO_MASK               (0x10000000U)
-#define SW_PORT_PIOCAPR_EMDIO_SHIFT              (28U)
-#define SW_PORT_PIOCAPR_EMDIO_WIDTH              (1U)
-#define SW_PORT_PIOCAPR_EMDIO(x)                 (((uint32_t)(((uint32_t)(x)) << SW_PORT_PIOCAPR_EMDIO_SHIFT)) & SW_PORT_PIOCAPR_EMDIO_MASK)
 
 #define SW_PORT_PIOCAPR_REVMII_RATE_MASK         (0x40000000U)
 #define SW_PORT_PIOCAPR_REVMII_RATE_SHIFT        (30U)
@@ -644,9 +643,9 @@ typedef struct SW_PORT_Struct {
 /*! @name PTGSHAR - Port time gate scheduling hold advance register */
 /*! @{ */
 
-#define SW_PORT_PTGSHAR_HOLDADVANCE_MASK         (0xFFFFU)
+#define SW_PORT_PTGSHAR_HOLDADVANCE_MASK         (0x7FFFFU)
 #define SW_PORT_PTGSHAR_HOLDADVANCE_SHIFT        (0U)
-#define SW_PORT_PTGSHAR_HOLDADVANCE_WIDTH        (16U)
+#define SW_PORT_PTGSHAR_HOLDADVANCE_WIDTH        (19U)
 #define SW_PORT_PTGSHAR_HOLDADVANCE(x)           (((uint32_t)(((uint32_t)(x)) << SW_PORT_PTGSHAR_HOLDADVANCE_SHIFT)) & SW_PORT_PTGSHAR_HOLDADVANCE_MASK)
 /*! @} */
 
@@ -992,9 +991,9 @@ typedef struct SW_PORT_Struct {
 /*! @name PTGSTCOCR - Port time gate scheduling traffic class 0 overrun counter register..Port time gate scheduling traffic class 7 overrun counter register */
 /*! @{ */
 
-#define SW_PORT_PTGSTCOCR_TX_OVERRUN_MASK        (0xFU)
+#define SW_PORT_PTGSTCOCR_TX_OVERRUN_MASK        (0xFFFFFFFFU)
 #define SW_PORT_PTGSTCOCR_TX_OVERRUN_SHIFT       (0U)
-#define SW_PORT_PTGSTCOCR_TX_OVERRUN_WIDTH       (4U)
+#define SW_PORT_PTGSTCOCR_TX_OVERRUN_WIDTH       (32U)
 #define SW_PORT_PTGSTCOCR_TX_OVERRUN(x)          (((uint32_t)(((uint32_t)(x)) << SW_PORT_PTGSTCOCR_TX_OVERRUN_SHIFT)) & SW_PORT_PTGSTCOCR_TX_OVERRUN_MASK)
 /*! @} */
 

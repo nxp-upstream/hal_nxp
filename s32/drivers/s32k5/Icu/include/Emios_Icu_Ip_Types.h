@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,8 +8,8 @@
 #define EMIOS_ICU_IP_TYPES_H
 
 /**
- *   @file       Emios_Icu_Ip_[!IF "var:defined('postBuildVariant')"!][!"$postBuildVariant"!]_[!ENDIF!]PBcfg.c
- *   @version    0.8.0
+ *   @file       Emios_Icu_Ip_Types.h
+ *   @version    1.0.0
  *
  *   @brief      AUTOSAR Icu - contains the data exported by the Icu module
  *   @details    Contains the information that will be exported by the module, as requested by AUTOSAR.
@@ -37,8 +37,8 @@ extern "C"{
 #define EMIOS_ICU_IP_TYPES_AR_RELEASE_MAJOR_VERSION      4
 #define EMIOS_ICU_IP_TYPES_AR_RELEASE_MINOR_VERSION      9
 #define EMIOS_ICU_IP_TYPES_AR_RELEASE_REVISION_VERSION   0
-#define EMIOS_ICU_IP_TYPES_SW_MAJOR_VERSION              0
-#define EMIOS_ICU_IP_TYPES_SW_MINOR_VERSION              8
+#define EMIOS_ICU_IP_TYPES_SW_MAJOR_VERSION              1
+#define EMIOS_ICU_IP_TYPES_SW_MINOR_VERSION              0
 #define EMIOS_ICU_IP_TYPES_SW_PATCH_VERSION              0
 
 /*==================================================================================================
@@ -74,7 +74,6 @@ extern "C"{
 * @brief EMIOS Channels defines
 */
 #define EMIOS_ICU_IP_CB_NONE       ((uint8)0xFF)
-#define EMIOS_ICU_IP_CB_DIVERSE    ((uint8)0x07)
 #define EMIOS_ICU_IP_CHANNEL_0     ((uint8)0x00)
 #define EMIOS_ICU_IP_CHANNEL_7     ((uint8)0x07)
 #define EMIOS_ICU_IP_CHANNEL_8     ((uint8)0x08)
@@ -148,7 +147,7 @@ typedef enum
     EMIOS_ICU_MODE_EDGE_COUNTER                     = 0x8U
 } eMios_Icu_Ip_ModeType;
 
-/** @brief Enable/disable DMA support for timestamp. */
+/** @brief @brief Enable/disable DMA support for timestamp and signal measurement mode. */
 typedef enum
 {
     /* Disable DMA support. */
@@ -338,6 +337,7 @@ typedef struct
     eMios_Icu_Ip_FilterType             Filter;                     /*!< Channel Digital Input Filter */
     boolean                             filterClock;                /*!< Selects the clock source for the programmable input filter */
     eMios_Icu_Ip_CallbackType           callback;                   /*!< The HLD callback function for channels events */
+    eMios_Icu_Ip_CallbackType           callbackOverflow;           /*!< The HLD callback function for overflow channels events */
     eMios_Icu_Ip_LogicChStateCbType     logicChStateCallback;       /*!< The HLD callback function for changing logic channels status */
     uint8                               callbackParams;             /*!< The HLD logical channel serviced */
     boolean                             bWithoutInterrupt;          /*!< Measurement of ICU signal property without using interrupt */
@@ -380,6 +380,8 @@ typedef struct
     eMios_Icu_Ip_EdgeType                           edgeTrigger;
     /** @brief Calback for other types of measurement.*/
     eMios_Icu_Ip_CallbackType                       callback;
+    /** @brief Calback for HLD callback function for overflow channels events.*/
+    eMios_Icu_Ip_CallbackType                       callbackOverflow;
     /** @brief Calback for HLD logic channel status changes */
     eMios_Icu_Ip_LogicChStateCbType                 logicChStateCallback;
     /** @brief Logic channel for which callback is executed. */
@@ -432,6 +434,62 @@ typedef struct
     /* State of initialized EMIOS modules. */
     boolean                                         channelsInitState;
 } eMios_Icu_Ip_ChStateType;
+
+/**
+ * @struct eMios_Icu_Ip_ChannelIndexType
+ * @brief Defines the channel index for Emios internal logic.
+ * @details This structure contains the runtime channel information for Emios.
+ */
+typedef struct
+{
+    /**< @brief Stores the channel index for each Emios channel. */
+    uint8 eMios_Icu_Ip_u8IndexInChState[EMIOS_ICU_IP_INSTANCE_COUNT][EMIOS_ICU_IP_NUM_OF_CHANNELS];
+} eMios_Icu_Ip_ChannelIndexType;
+
+
+/**
+ * @struct eMios_Icu_Ip_GlobalStateType
+ * @brief Defines the global variables state structure for eMIOS internal logic.
+ * @details This structure contains the runtime state information for eMIOS.
+ */
+typedef struct
+{
+
+    boolean eMios_Icu_Ip_bInstanceState[EMIOS_ICU_IP_INSTANCE_COUNT];
+
+    eMios_Icu_Ip_ChStateType eMios_Icu_Ip_axChState[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+
+#if ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON))
+    #if (EMIOS_ICU_IP_OVERFLOW_NOTIFICATION_API == STD_ON)
+    /** @brief The number of active channels has the overflow notification function using masterbus. */
+    uint8 eMios_Icu_Ip_u8NumOvflByCounterBus[EMIOS_ICU_IP_INSTANCE_COUNT][EMIOS_ICU_IP_NUM_OF_CHANNELS];
+    #endif /* EMIOS_ICU_IP_OVERFLOW_NOTIFICATION_API == STD_ON */
+#endif /* ((EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)||(EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)||(EMIOS_ICU_IP_EDGE_DETECT_API == STD_ON)) */
+
+#if (EMIOS_ICU_IP_EDGE_COUNT_API == STD_ON)
+    uint32 eMios_Icu_Ip_u32aEdgeCurrent_Value[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+#endif /* EMIOS_ICU_IP_EDGE_COUNT_API == STD_ON */
+
+#if (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)
+    eMios_Icu_Ip_MeasStatusType eMios_Icu_Ip_aeInt_Counter[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+    eMios_Icu_ValueType eMios_Icu_Ip_auCapturedActivePulseWidth[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+    eMios_Icu_ValueType eMios_Icu_Ip_auTimeStart[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+#endif /* EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON */
+
+#if (EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)
+    eMios_Icu_ValueType eMios_Icu_Ip_auBufferPtr[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+#endif /* EMIOS_ICU_IP_TIMESTAMP_API == STD_ON */
+
+
+#if (STD_ON == EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA_IPL)
+     /** @brief Array for saving value of DMA **/
+    uint32 Emios_Icu_Ip_aDmaBuffer[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED][EMIOS_ICU_IP_DMA_MAJORLOOP_COUNT];
+    /** @brief Array for saving the period */
+    uint32 Emios_Icu_Ip_aIsSecondInterrupt[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+    /** @brief Array for saving the period */
+    uint32 Emios_Icu_Ip_aFirstEdgeTimeStamp[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
+#endif /* EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA_IPL */
+} eMios_Icu_Ip_GlobalStateType;
 
 #endif  /* EMIOS_ICU_IP_USED */
 

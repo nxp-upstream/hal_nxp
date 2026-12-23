@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_LPUART.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_LPUART
  *
  * This file contains register definitions and macros for easy access to their
@@ -123,10 +123,18 @@ typedef struct LPUART_Struct {
 #define IP_LPUART_0_BASE                         (0x400E0000u)
 /** Peripheral LPUART_0 base pointer */
 #define IP_LPUART_0                              ((LPUART_Type *)IP_LPUART_0_BASE)
+/** Peripheral LPUART_0 base address */
+#define IP_LPUART_0_Alias2_BASE                  (0x500E0000u)
+/** Peripheral LPUART_0 base pointer */
+#define IP_LPUART_0_Alias2                       ((LPUART_Type *)IP_LPUART_0_Alias2_BASE)
 /** Peripheral LPUART_1 base address */
 #define IP_LPUART_1_BASE                         (0x400E4000u)
 /** Peripheral LPUART_1 base pointer */
 #define IP_LPUART_1                              ((LPUART_Type *)IP_LPUART_1_BASE)
+/** Peripheral LPUART_1 base address */
+#define IP_LPUART_1_Alias2_BASE                  (0x500E4000u)
+/** Peripheral LPUART_1 base pointer */
+#define IP_LPUART_1_Alias2                       ((LPUART_Type *)IP_LPUART_1_Alias2_BASE)
 /** Peripheral LPUART_2 base address */
 #define IP_LPUART_2_BASE                         (0x402C8000u)
 /** Peripheral LPUART_2 base pointer */
@@ -208,9 +216,9 @@ typedef struct LPUART_Struct {
 /** Peripheral LPUART_21 base pointer */
 #define IP_LPUART_21                             ((LPUART_Type *)IP_LPUART_21_BASE)
 /** Array initializer of LPUART peripheral base addresses */
-#define IP_LPUART_BASE_ADDRS                     { IP_LPE_LPUART_0_BASE, IP_LPE_LPUART_1_BASE, IP_LPE_LPUART_2_BASE, IP_LPUART_0_BASE, IP_LPUART_1_BASE, IP_LPUART_2_BASE, IP_LPUART_3_BASE, IP_LPUART_4_BASE, IP_LPUART_5_BASE, IP_LPUART_6_BASE, IP_LPUART_7_BASE, IP_LPUART_8_BASE, IP_LPUART_9_BASE, IP_LPUART_10_BASE, IP_LPUART_11_BASE, IP_LPUART_12_BASE, IP_LPUART_13_BASE, IP_LPUART_14_BASE, IP_LPUART_15_BASE, IP_LPUART_16_BASE, IP_LPUART_17_BASE, IP_LPUART_18_BASE, IP_LPUART_19_BASE, IP_LPUART_20_BASE, IP_LPUART_21_BASE }
+#define IP_LPUART_BASE_ADDRS                     { IP_LPE_LPUART_0_BASE, IP_LPE_LPUART_1_BASE, IP_LPE_LPUART_2_BASE, IP_LPUART_0_BASE, IP_LPUART_0_Alias2_BASE, IP_LPUART_1_BASE, IP_LPUART_1_Alias2_BASE, IP_LPUART_2_BASE, IP_LPUART_3_BASE, IP_LPUART_4_BASE, IP_LPUART_5_BASE, IP_LPUART_6_BASE, IP_LPUART_7_BASE, IP_LPUART_8_BASE, IP_LPUART_9_BASE, IP_LPUART_10_BASE, IP_LPUART_11_BASE, IP_LPUART_12_BASE, IP_LPUART_13_BASE, IP_LPUART_14_BASE, IP_LPUART_15_BASE, IP_LPUART_16_BASE, IP_LPUART_17_BASE, IP_LPUART_18_BASE, IP_LPUART_19_BASE, IP_LPUART_20_BASE, IP_LPUART_21_BASE }
 /** Array initializer of LPUART peripheral base pointers */
-#define IP_LPUART_BASE_PTRS                      { IP_LPE_LPUART_0, IP_LPE_LPUART_1, IP_LPE_LPUART_2, IP_LPUART_0, IP_LPUART_1, IP_LPUART_2, IP_LPUART_3, IP_LPUART_4, IP_LPUART_5, IP_LPUART_6, IP_LPUART_7, IP_LPUART_8, IP_LPUART_9, IP_LPUART_10, IP_LPUART_11, IP_LPUART_12, IP_LPUART_13, IP_LPUART_14, IP_LPUART_15, IP_LPUART_16, IP_LPUART_17, IP_LPUART_18, IP_LPUART_19, IP_LPUART_20, IP_LPUART_21 }
+#define IP_LPUART_BASE_PTRS                      { IP_LPE_LPUART_0, IP_LPE_LPUART_1, IP_LPE_LPUART_2, IP_LPUART_0, IP_LPUART_0_Alias2, IP_LPUART_1, IP_LPUART_1_Alias2, IP_LPUART_2, IP_LPUART_3, IP_LPUART_4, IP_LPUART_5, IP_LPUART_6, IP_LPUART_7, IP_LPUART_8, IP_LPUART_9, IP_LPUART_10, IP_LPUART_11, IP_LPUART_12, IP_LPUART_13, IP_LPUART_14, IP_LPUART_15, IP_LPUART_16, IP_LPUART_17, IP_LPUART_18, IP_LPUART_19, IP_LPUART_20, IP_LPUART_21 }
 
 /* ----------------------------------------------------------------------------
    -- LPUART Register Masks

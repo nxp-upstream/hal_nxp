@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file       Clock_Ip_ExtOsc.c
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK driver implementations.
 *   @details CLOCK driver implementations.
@@ -36,8 +36,8 @@ extern "C"{
 #define CLOCK_IP_EXTOSC_AR_RELEASE_MAJOR_VERSION_C       4
 #define CLOCK_IP_EXTOSC_AR_RELEASE_MINOR_VERSION_C       9
 #define CLOCK_IP_EXTOSC_AR_RELEASE_REVISION_VERSION_C    0
-#define CLOCK_IP_EXTOSC_SW_MAJOR_VERSION_C               0
-#define CLOCK_IP_EXTOSC_SW_MINOR_VERSION_C               8
+#define CLOCK_IP_EXTOSC_SW_MAJOR_VERSION_C               1
+#define CLOCK_IP_EXTOSC_SW_MINOR_VERSION_C               0
 #define CLOCK_IP_EXTOSC_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -90,6 +90,13 @@ static Clock_Ip_NameType Clock_Ip_XoscName = RESERVED_CLK;
 #define MCU_STOP_SEC_VAR_INIT_UNSPECIFIED
 #include "Mcu_MemMap.h"
 
+#define MCU_START_SEC_VAR_CLEARED_8
+#include "Mcu_MemMap.h"
+
+static volatile uint8 Clock_Ip_ExtOscEmptyCallbackState;
+
+#define MCU_STOP_SEC_VAR_CLEARED_8
+#include "Mcu_MemMap.h"
 /*==================================================================================================
 *                                        GLOBAL CONSTANTS
 ==================================================================================================*/
@@ -101,21 +108,22 @@ static Clock_Ip_NameType Clock_Ip_XoscName = RESERVED_CLK;
 /*==================================================================================================
 *                                    GLOBAL FUNCTION PROTOTYPES
 ==================================================================================================*/
-/* Clock start section code */
-#define MCU_START_SEC_CODE
-
-#include "Mcu_MemMap.h"
 
 
 /*==================================================================================================
 *                                    LOCAL FUNCTION PROTOTYPES
 ==================================================================================================*/
+/* Clock start section code */
+#define MCU_START_SEC_CODE
+
+#include "Mcu_MemMap.h"
 
 static void Clock_Ip_ExternalOscillatorEmptyName(Clock_Ip_NameType Name);
 static void Clock_Ip_ExternalOscillatorEmpty1(void);
 static void Clock_Ip_ExternalOscillatorEmpty2(ClockLLD_XoscParameterIdentifierType ParamId, uint32 Value);
 static void Clock_Ip_ExternalOscillatorEmpty3(uint32 ExternalOscillatorFrequency, ClockLLD_XoscModeType Mode, uint32 StartupStabilizationTime, uint32 Transconductance);
 static ClockLLD_StatusReturnType Clock_Ip_ExternalOscillatorEmpty4(void);
+static boolean Clock_Ip_ExternalOscillatorEmpty5(void);
 
 #ifdef CLOCK_IP_FXOSC_CTRL_OSCON_ALC_D_GM_SEL_EOCV_COMP_EN_OSC_BYP_OSC_STAT
 static void Clock_Ip_SetNameFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(Clock_Ip_NameType Name);
@@ -126,6 +134,7 @@ static void Clock_Ip_EnableFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(void);
 static void Clock_Ip_WaitFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(void);
 static void Clock_Ip_LockFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(uint32 ExternalOscillatorFrequency,ClockLLD_XoscModeType Mode,uint32 StartupStabilizationTime,uint32 Transconductance);
 static ClockLLD_StatusReturnType Clock_Ip_GetStatusFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(void);
+static boolean Clock_Ip_GetStateFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(void);
 #endif
 #ifdef CLOCK_IP_SXOSC_CTRL_OSCON_GM_SEL_EOCV_CURR_PRG_STAT
 static void Clock_Ip_SetNameSxoscCtrlOsconGmSelEocvCurrPrgStat(Clock_Ip_NameType Name);
@@ -136,7 +145,9 @@ static void Clock_Ip_EnableSxoscCtrlOsconGmSelEocvCurrPrgStat(void);
 static void Clock_Ip_WaitSxoscCtrlOsconGmSelEocvCurrPrgStat(void);
 static void Clock_Ip_LockSxoscCtrlOsconGmSelEocvCurrPrgStat(uint32 ExternalOscillatorFrequency,ClockLLD_XoscModeType Mode,uint32 StartupStabilizationTime,uint32 Transconductance);
 static ClockLLD_StatusReturnType Clock_Ip_GetStatusSxoscCtrlOsconGmSelEocvCurrPrgStat(void);
+static boolean Clock_Ip_GetStateSxoscCtrlOsconGmSelEocvCurrPrgStat(void);
 #endif
+
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 
@@ -144,7 +155,6 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusSxoscCtrlOsconGmSelEocvCurrPr
 /*==================================================================================================
 *                                         LOCAL FUNCTIONS
 ==================================================================================================*/
-
 /* Clock start section code */
 #define MCU_START_SEC_CODE
 
@@ -152,11 +162,14 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusSxoscCtrlOsconGmSelEocvCurrPr
 
 static void Clock_Ip_ExternalOscillatorEmptyName(Clock_Ip_NameType Name)
 {
+    /* Store oscillator name for reference */
     Clock_Ip_XoscName = Name;
 }
 static void Clock_Ip_ExternalOscillatorEmpty1(void)
 {
     /* No implementation */
+    Clock_Ip_ExtOscEmptyCallbackState = 0U;
+    (void)Clock_Ip_XoscName;
 }
 static void Clock_Ip_ExternalOscillatorEmpty2(ClockLLD_XoscParameterIdentifierType ParamId, uint32 Value)
 {
@@ -174,11 +187,19 @@ static void Clock_Ip_ExternalOscillatorEmpty3(uint32 ExternalOscillatorFrequency
 }
 static ClockLLD_StatusReturnType Clock_Ip_ExternalOscillatorEmpty4(void)
 {
+     /* Return success */
     return CLOCK_LLD_STATUS_SUCCESS;
 }
+static boolean Clock_Ip_ExternalOscillatorEmpty5(void)
+{
+    /* No implementation */
+    return FALSE;
+}
+
 #ifdef CLOCK_IP_FXOSC_CTRL_OSCON_ALC_D_GM_SEL_EOCV_COMP_EN_OSC_BYP_OSC_STAT
 static void Clock_Ip_SetNameFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(Clock_Ip_NameType Name)
 {
+    /* set Xosc name */
     Clock_Ip_XoscName = Name;
 }
 
@@ -228,6 +249,7 @@ static void Clock_Ip_SetOptionalParameterFxoscCtrlOsconAlcdGmSelEocvCompEnOscByp
         {
             /* Invalid parameter type */
         }
+        break;
     }
 }
 
@@ -241,6 +263,8 @@ static void Clock_Ip_SetFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(
     uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
     uint32 RegValue = Clock_Ip_apxXosc[Instance]->CTRL;
 
+    RegValue &= ~FXOSC_CTRL_COMP_EN_MASK;
+    RegValue &= ~FXOSC_CTRL_OSC_BYP_MASK;
     switch (Mode)
     {
         case CLOCK_LLD_XOSC_SINGLE_ENDED_MODE:
@@ -261,18 +285,21 @@ static void Clock_Ip_SetFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(
         }
         break;
     }
+    RegValue &= ~FXOSC_CTRL_GM_SEL_MASK;
     RegValue |= FXOSC_CTRL_GM_SEL(Transconductance);
-	RegValue |= FXOSC_CTRL_EOCV(StartupStabilizationTime);
-	Clock_Ip_apxXosc[Instance]->CTRL = RegValue;
+    RegValue &= ~FXOSC_CTRL_EOCV_MASK;
+    RegValue |= FXOSC_CTRL_EOCV(StartupStabilizationTime);
+    Clock_Ip_apxXosc[Instance]->CTRL = RegValue;
 
     #ifdef CLOCK_IP_GET_FREQUENCY_API
     #if (CLOCK_IP_GET_FREQUENCY_API == STD_ON)
         Clock_Ip_SetExternalOscillatorFrequency(Clock_Ip_XoscName,ExternalOscillatorFrequency);
     #endif
     #endif
+    (void)ExternalOscillatorFrequency;
 }
 
-static void Clock_Ip_EnableFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat()
+static void Clock_Ip_EnableFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(void)
 {
     uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
 
@@ -331,13 +358,18 @@ static void Clock_Ip_LockFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(
     uint32 StartupStabilizationTime,
     uint32 Transconductance)
 {
+    /* Set */
     Clock_Ip_SetFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(
         ExternalOscillatorFrequency,
         Mode,
         StartupStabilizationTime,
         Transconductance
     );
+
+    /* Enable */
     Clock_Ip_EnableFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat();
+
+    /* Wait to be set */
     Clock_Ip_WaitFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat();
 }
 
@@ -347,12 +379,14 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusFxoscCtrlOsconAlcdGmSelEocvCo
     uint32 FxoscLockStatus;
     uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
 
+    /* first check if enabled */
     if (0U == (Clock_Ip_apxXosc[Instance]->CTRL & FXOSC_CTRL_OSCON_MASK))
     {
          FxoscLockStatus = ((Clock_Ip_apxXosc[Instance]->STAT & FXOSC_STAT_OSC_STAT_MASK) >> FXOSC_STAT_OSC_STAT_SHIFT);
 
         if (0U == FxoscLockStatus)
         {
+            /* XOSC is unlocked */
             FxoscStatus = CLOCK_LLD_XOSC_UNLOCKED_STATUS;
         }
     }
@@ -363,21 +397,36 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusFxoscCtrlOsconAlcdGmSelEocvCo
 
     return FxoscStatus;
 }
+static boolean Clock_Ip_GetStateFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat(void)
+{
+    boolean ReturnStatus;
+    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
+
+    if ((Clock_Ip_apxXosc[Instance]->CTRL & FXOSC_CTRL_OSCON_MASK) == 0U)
+	{
+		/* Return FALSE */
+		ReturnStatus = FALSE;
+	}
+	else
+	{
+		/* Return TRUE */
+		ReturnStatus = TRUE;
+	}
+
+	return ReturnStatus;
+}
 
 #endif
 #ifdef CLOCK_IP_SXOSC_CTRL_OSCON_GM_SEL_EOCV_CURR_PRG_STAT
 static void Clock_Ip_SetNameSxoscCtrlOsconGmSelEocvCurrPrgStat(Clock_Ip_NameType Name)
 {
+    /* update name */
     Clock_Ip_XoscName = Name;
 }
 
 static void Clock_Ip_ResetSxoscCtrlOsconGmSelEocvCurrPrgStat(void)
 {
-    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
-
-    /* Todo remove this workaround */
-    Instance = 1U;
-
+    uint32 Instance = 1U;
 
     /* Disable XOSC */
     Clock_Ip_apxXosc[Instance]->CTRL &= ~(  SXOSC_CTRL_OSCON_MASK |
@@ -388,16 +437,15 @@ static void Clock_Ip_ResetSxoscCtrlOsconGmSelEocvCurrPrgStat(void)
 
 static void Clock_Ip_SetOptionalParameterSxoscCtrlOsconGmSelEocvCurrPrgStat(ClockLLD_XoscParameterIdentifierType ParamId, uint32 Value)
 {
-    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
+    uint32 Instance = 1U;
     uint32 RegValue;
 
-    /* Todo remove this workaround */
-    Instance = 1U;
 
     switch (ParamId)
     {
         case CLOCK_LLD_XOSC_PROGRAMMABILITY_COMPARATOR_CURRENT_ID:
         {
+            /* RWM CTRL with Value */
             RegValue = Clock_Ip_apxXosc[Instance]->CTRL;
             RegValue &= ~SXOSC_CTRL_CURR_PRG_MASK;
             RegValue |= SXOSC_CTRL_CURR_PRG(Value);
@@ -408,6 +456,7 @@ static void Clock_Ip_SetOptionalParameterSxoscCtrlOsconGmSelEocvCurrPrgStat(Cloc
         {
             /* Invalid parameter type */
         }
+        break;
     }
 }
 
@@ -418,25 +467,20 @@ static void Clock_Ip_SetSxoscCtrlOsconGmSelEocvCurrPrgStat(
     uint32 StartupStabilizationTime,
     uint32 Transconductance)
 {
-    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
+    uint32 Instance = 1U;
     uint32 RegValue;
 
+    /* suppress unused parameters */
     (void)Mode;
+    (void)ExternalOscillatorFrequency;
 
-    /* Todo remove this workaround */
-    Instance = 1U;
-
+    /* RMW register with provided StartupStabilizationTime and Transconductance */
     RegValue = Clock_Ip_apxXosc[Instance]->CTRL;
-    RegValue = Clock_Ip_apxXosc[Instance]->CTRL;
-    RegValue &= ~(  SXOSC_CTRL_GM_SEL_MASK |
-                    SXOSC_CTRL_EOCV_MASK);
-    RegValue|= (SXOSC_CTRL_EOCV(StartupStabilizationTime)     |
-                SXOSC_CTRL_GM_SEL(Transconductance)
-                );
-
-    RegValue |= FXOSC_CTRL_GM_SEL(Transconductance);
-	RegValue |= FXOSC_CTRL_EOCV(StartupStabilizationTime);
-	Clock_Ip_apxXosc[Instance]->CTRL = RegValue;
+    RegValue &= ~SXOSC_CTRL_GM_SEL_MASK;
+    RegValue |= SXOSC_CTRL_GM_SEL(Transconductance);
+    RegValue &= ~SXOSC_CTRL_EOCV_MASK;
+    RegValue |= SXOSC_CTRL_EOCV(StartupStabilizationTime);
+    Clock_Ip_apxXosc[Instance]->CTRL = RegValue;
 
     #ifdef CLOCK_IP_GET_FREQUENCY_API
     #if (CLOCK_IP_GET_FREQUENCY_API == STD_ON)
@@ -445,7 +489,7 @@ static void Clock_Ip_SetSxoscCtrlOsconGmSelEocvCurrPrgStat(
     #endif
 }
 
-static void Clock_Ip_EnableSxoscCtrlOsconGmSelEocvCurrPrgStat()
+static void Clock_Ip_EnableSxoscCtrlOsconGmSelEocvCurrPrgStat(void)
 {
     uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
 
@@ -460,10 +504,7 @@ static void Clock_Ip_WaitSxoscCtrlOsconGmSelEocvCurrPrgStat(void)
     uint32 ElapsedTime;
     uint32 TimeoutTicks;
     uint32 XoscStatus;
-    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
-
-    /* Todo remove this workaround */
-    Instance = 1U;
+    uint32 Instance = 1U;
 
     if ((Clock_Ip_apxXosc[Instance]->CTRL & SXOSC_CTRL_OSCON_MASK) != 0U)
     {
@@ -490,13 +531,17 @@ static void Clock_Ip_LockSxoscCtrlOsconGmSelEocvCurrPrgStat(
     uint32 StartupStabilizationTime,
     uint32 Transconductance)
 {
+    /* set params */
     Clock_Ip_SetSxoscCtrlOsconGmSelEocvCurrPrgStat(
         ExternalOscillatorFrequency,
         Mode,
         StartupStabilizationTime,
         Transconductance
     );
+    /* enable XOSC*/
     Clock_Ip_EnableSxoscCtrlOsconGmSelEocvCurrPrgStat();
+
+    /* wait for lock to be active */
     Clock_Ip_WaitSxoscCtrlOsconGmSelEocvCurrPrgStat();
 }
 
@@ -504,17 +549,15 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusSxoscCtrlOsconGmSelEocvCurrPr
 {
     ClockLLD_StatusReturnType XoscStatus = CLOCK_LLD_XOSC_LOCKED_STATUS;
     uint32 XoscLockStatus;
-    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
+    uint32 Instance = 1U;
 
-    /* Todo remove this workaround */
-    Instance = 1U;
-
-    if (0U == (Clock_Ip_apxXosc[Instance]->CTRL & FXOSC_CTRL_OSCON_MASK))
+    if (0U == (Clock_Ip_apxXosc[Instance]->CTRL & SXOSC_CTRL_OSCON_MASK))
     {
-         XoscLockStatus = ((Clock_Ip_apxXosc[Instance]->STAT & SXOSC_STAT_OSC_STAT_MASK) >> SXOSC_STAT_OSC_STAT_SHIFT);
+        XoscLockStatus = ((Clock_Ip_apxXosc[Instance]->STAT & SXOSC_STAT_OSC_STAT_MASK) >> SXOSC_STAT_OSC_STAT_SHIFT);
 
         if (0U == XoscLockStatus)
         {
+            /* XOSC is unlocked */
             XoscStatus = CLOCK_LLD_XOSC_UNLOCKED_STATUS;
         }
     }
@@ -523,7 +566,26 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusSxoscCtrlOsconGmSelEocvCurrPr
         XoscStatus = CLOCK_LLD_XOSC_NOT_ENABLED_STATUS;
     }
 
+    /* return XOSC locking status */
     return XoscStatus;
+}
+static boolean Clock_Ip_GetStateSxoscCtrlOsconGmSelEocvCurrPrgStat(void)
+{
+    boolean ReturnStatus;
+    uint32 Instance = Clock_Ip_au16ClockFeatures[Clock_Ip_XoscName][CLOCK_LLD_MODULE_INSTANCE];
+
+    if ((Clock_Ip_apxXosc[Instance]->CTRL & SXOSC_CTRL_OSCON_MASK) == 0U)
+	{
+		/* Return FALSE */
+		ReturnStatus = FALSE;
+	}
+	else
+	{
+		/* Return TRUE */
+		ReturnStatus = TRUE;
+	}
+
+	return ReturnStatus;
 }
 
 #endif
@@ -559,6 +621,7 @@ const Clock_Ip_ExtOscCallbackType Clock_Ip_axExtOscCallbacks[CLOCK_IP_XOSC_CALLB
         &Clock_Ip_ExternalOscillatorEmpty1,                               /* Wait */
         &Clock_Ip_ExternalOscillatorEmpty3,                               /* Lock */
         &Clock_Ip_ExternalOscillatorEmpty4,                               /* GetStatus */
+        &Clock_Ip_ExternalOscillatorEmpty5,                               /* GetState */
     },
 #ifdef CLOCK_IP_FXOSC_CTRL_OSCON_ALC_D_GM_SEL_EOCV_COMP_EN_OSC_BYP_OSC_STAT
     {
@@ -572,6 +635,7 @@ const Clock_Ip_ExtOscCallbackType Clock_Ip_axExtOscCallbacks[CLOCK_IP_XOSC_CALLB
         &Clock_Ip_WaitFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat,                 /* Wait */
         &Clock_Ip_LockFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat,                 /* Lock */
         &Clock_Ip_GetStatusFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat,            /* GetStatus */
+        &Clock_Ip_GetStateFxoscCtrlOsconAlcdGmSelEocvCompEnOscBypOscStat,             /* GetState */
     },
 #endif
 #ifdef CLOCK_IP_SXOSC_CTRL_OSCON_GM_SEL_EOCV_CURR_PRG_STAT
@@ -586,6 +650,7 @@ const Clock_Ip_ExtOscCallbackType Clock_Ip_axExtOscCallbacks[CLOCK_IP_XOSC_CALLB
         &Clock_Ip_WaitSxoscCtrlOsconGmSelEocvCurrPrgStat,                 /* Wait */
         &Clock_Ip_LockSxoscCtrlOsconGmSelEocvCurrPrgStat,                 /* Lock */
         &Clock_Ip_GetStatusSxoscCtrlOsconGmSelEocvCurrPrgStat,            /* GetStatus */
+        &Clock_Ip_GetStateSxoscCtrlOsconGmSelEocvCurrPrgStat,             /* GetState */
     },
 #endif
 };

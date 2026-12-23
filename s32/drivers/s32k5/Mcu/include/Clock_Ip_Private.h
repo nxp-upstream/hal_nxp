@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,7 +9,7 @@
 
 /**
 *   @file    Clock_Ip_Private.h
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK IP driver private header file.
 *   @details CLOCK IP driver private header file.
@@ -54,8 +54,8 @@ extern "C"{
 #define CLOCK_IP_PRIVATE_AR_RELEASE_MAJOR_VERSION     4
 #define CLOCK_IP_PRIVATE_AR_RELEASE_MINOR_VERSION     9
 #define CLOCK_IP_PRIVATE_AR_RELEASE_REVISION_VERSION  0
-#define CLOCK_IP_PRIVATE_SW_MAJOR_VERSION             0
-#define CLOCK_IP_PRIVATE_SW_MINOR_VERSION             8
+#define CLOCK_IP_PRIVATE_SW_MAJOR_VERSION             1
+#define CLOCK_IP_PRIVATE_SW_MINOR_VERSION             0
 #define CLOCK_IP_PRIVATE_SW_PATCH_VERSION             0
 
 
@@ -169,12 +169,19 @@ extern "C"{
 
 /* Define clock features */
 #define CLOCK_LLD_IMPLEMENTATION_INDEX       0U              /* Instance of the module where clock element is implemented. */
-#define CLOCK_LLD_TYPE_INDEX              1U              /* Actions to be done for different implementations of a clock element. */
-#define CLOCK_LLD_SOURCE_CHANNEL_INDEX             2U
+#define CLOCK_LLD_TYPE_INDEX                 1U              /* Actions to be done for different implementations of a clock element. */
 #define CLOCK_LLD_SELECTOR_ENTRY             2U              /* Specific clock feature extension */
-#define CLOCK_LLD_DIVIDER_ENTRY            2U              /* Index of power mode for multiplexed clock option */
-#define CLOCK_LLD_GATE_INDEX                  3U              /* Gate index */
-#define CLOCK_LLD_CMU_INDEX                   3U              /* Cmu index */
+#define CLOCK_LLD_DIVIDER_ENTRY              2U              /* Index of power mode for multiplexed clock option */
+
+#define CLOCK_LLD_GATE_INDEX                  4U             /* Gate index */
+#define CLOCK_LLD_CMU_INDEX                   5U             /* Cmu index */
+
+
+
+#define CLOCK_IP_INSTANCE_INDEX              0U
+#define CLOCK_IP_PARTITION_INDEX             1U
+#define CLOCK_IP_COFB_INDEX                  2U
+#define CLOCK_IP_REQUEST_INDEX               3U
 
 #define CLOCK_LLD_MODULE_INSTANCE            2U
 #define CLOCK_LLD_SELECTOR_INDEX                  3U
@@ -185,9 +192,8 @@ extern "C"{
 #define CLOCK_LLD_DIVIDER_MASK                   8U
 #define CLOCK_LLD_HW_ADDRESS                   9U
 
-
 /* Maximum number of clock features for each clock name */
-#define CLOCK_IP_FEATURES_NO           9U
+#define CLOCK_IP_FEATURES_NO                 6U
 
 /* Size of the hardware plls array */
 #if CLOCK_IP_NUMBER_OF_HARDWARE_PLL > 0U
@@ -249,78 +255,11 @@ typedef enum
     UKNOWN_TYPE                                    = 0x00U,    /*!< Clock path from source to this clock name has at least one selector. */
     IRCOSC_TYPE                                    = 0x01U,    /*!< Source is an internal oscillator. */
     XOSC_TYPE                                      = 0x02U,    /*!< Source is an external oscillator. */
-    PLL_TYPE                                       = 0x03U,    /*!< Source is a pll. */
-    EXT_CLK_TYPE                                   = 0x04U,    /*!< Source is an external clock. */
+    EXT_SIG_TYPE                                   = 0x03U,    /*!< Source is an external clock. */
     SERDES_TYPE                                    = 0x04U,    /*!< Source is a SERDES. */
+    PLL_TYPE                                       = 0x05U,    /*!< Source is a pll. */
 
 } Clock_Ip_ClockNameSourceType;
-
-typedef enum
-{
-    CLOCK_LLD_NO_TYPE                                                  = 0x01U,    /*!< NO_TYPE */
-    CLOCK_LLD_XOSC_TYPE                                                = 0x02U,    /*!< XOSC_TYPE */
-    CLOCK_LLD_PLL_TYPE                                                 = 0x04U,    /*!< PLL_TYPE */
-    CLOCK_LLD_SEL_TYPE                                                 = 0x08U,    /*!< SEL_TYPE */
-    CLOCK_LLD_DIV_TYPE                                                 = 0x10U,    /*!< DIV_TYPE */
-    CLOCK_LLD_FDIV_TYPE                                                = 0x20U,    /*!< DIV_TYPE */
-    CLOCK_LLD_GATE_TYPE                                                = 0x40U,    /*!< GATE_TYPE */
-    CLOCK_LLD_CMU_TYPE                                                 = 0x80U,    /*!< CMU_TYPE */
-
-} ClockLLD_ClockType;
-
-/*! @brief Clock xosc status return codes.
- */
-typedef enum
-{
-    CLOCK_LLD_STATUS_XOSC_NOT_ENABLED                         = 0x00U,    /*!< Not enabled */
-    CLOCK_LLD_STATUS_XOSC_UNLOCKED                            = 0x01U,    /*!< Unlocked */
-    CLOCK_LLD_STATUS_XOSC_LOCKED                              = 0x02U,    /*!< Locked */
-
-} ClockLLD_XoscStatusReturnType;
-
-
-
-/*! @brief Clock pll status return codes.
- */
-typedef enum
-{
-    CLOCK_LLD_STATUS_PLL_NOT_ENABLED                         = 0x00U,    /*!< Not enabled */
-    CLOCK_LLD_STATUS_PLL_UNLOCKED                            = 0x01U,    /*!< Unlocked */
-    CLOCK_LLD_STATUS_PLL_LOCKED                              = 0x02U,    /*!< Locked */
-
-} ClockLLD_PllStatusReturnType;
-
-/*! @brief Clock dfs status return codes.
- */
-typedef enum
-{
-    CLOCK_LLD_STATUS_DFS_NOT_ENABLED                         = 0x00U,    /*!< Not enabled */
-    CLOCK_LLD_STATUS_DFS_UNLOCKED                            = 0x01U,    /*!< Unlocked */
-    CLOCK_LLD_STATUS_DFS_LOCKED                              = 0x02U,    /*!< Locked */
-
-} ClockLLD_DfsStatusType;
-
-/*! @brief Clock dfs status return codes.
- */
-typedef enum
-{
-    CLOCK_LLD_STATUS_DIV_NOT_ENABLED                         = 0x00U,    /*!< Not enabled */
-    CLOCK_LLD_STATUS_DIV_ENABLED                             = 0x01U,    /*!< Enabled */
-
-} ClockLLD_DivStatusType;
-
-
-
-/*! @brief Clock dfs status return codes.
- */
-typedef enum
-{
-    CLOCK_LLD_STATUS_SELECTOR_SWITCH_SUCCESS                 = 0x00U,    /*!< Not enabled */
-    CLOCK_LLD_STATUS_SELECTOR_SAFE_CLOCK_REQUEST             = 0x01U,    /*!< Unlocked */
-    CLOCK_LLD_STATUS_SELECTOR_INACTIVE_TARGET_CLOCK          = 0x02U,    /*!< Locked */
-
-} ClockLLD_SelectorStatusType;
-
 
 /*! @brief Clock parameter identifier types.
  */
@@ -333,17 +272,6 @@ typedef enum
     CLOCK_LLD_XOSC_PROGRAMMABILITY_COMPARATOR_CURRENT_ID             = 0x04U,    /*!< Programability comparator current */
 
 } ClockLLD_XoscParameterIdentifierType;
-
-/*! @brief Clock parameter identifier types.
- */
-typedef enum
-{
-    CLOCK_LLD_XOSC_SINGLE_ENDED_MODE                                   = 0x00U,    /*!< Xosc single ended mode */
-    CLOCK_LLD_XOSC_BYPASS_MODE                                         = 0x01U,    /*!< Xosc bypass mode */
-    CLOCK_LLD_XOSC_DIFFERENTIAL_MODE                                   = 0x02U,    /*!< Xosc diffirential mode */
-    CLOCK_LLD_XOSC_CRYSTAL_MODE                                        = 0x03U,    /*!< Xosc crystal mode */
-
-} ClockLLD_XoscModeType;
 
 
 /*! @brief Clock parameter identifier types.
@@ -412,84 +340,6 @@ typedef enum
 } ClockLLD_CmuEventReactionType;
 
 
-
-/** @brief Clock monitor maximum allowed frequency deviation. */
-typedef enum
-{
-    CLOCK_LLD_MAXIMUM_5_PERCENTAGE_DEVIATION            = 500U,       /**< @brief Maximum 5% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_9_PERCENTAGE_DEVIATION    = 490U,       /**< @brief Maximum 4.9% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_8_PERCENTAGE_DEVIATION    = 480U,       /**< @brief Maximum 4.8% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_7_PERCENTAGE_DEVIATION    = 470U,       /**< @brief Maximum 4.7% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_6_PERCENTAGE_DEVIATION    = 460U,       /**< @brief Maximum 4.6% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_5_PERCENTAGE_DEVIATION    = 450U,       /**< @brief Maximum 4.5% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_4_PERCENTAGE_DEVIATION    = 440U,       /**< @brief Maximum 4.4% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_3_PERCENTAGE_DEVIATION    = 430U,       /**< @brief Maximum 4.3% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_2_PERCENTAGE_DEVIATION    = 420U,       /**< @brief Maximum 4.2% variation. */
-    CLOCK_LLD_MAXIMUM_4_POINT_1_PERCENTAGE_DEVIATION    = 410U,       /**< @brief Maximum 4.1% variation. */
-    CLOCK_LLD_MAXIMUM_4_PERCENTAGE_DEVIATION            = 400U,       /**< @brief Maximum 4.0% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_9_PERCENTAGE_DEVIATION    = 390U,       /**< @brief Maximum 3.9% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_8_PERCENTAGE_DEVIATION    = 380U,       /**< @brief Maximum 3.8% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_7_PERCENTAGE_DEVIATION    = 370U,       /**< @brief Maximum 3.7% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_6_PERCENTAGE_DEVIATION    = 360U,       /**< @brief Maximum 3.6% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_5_PERCENTAGE_DEVIATION    = 350U,       /**< @brief Maximum 3.5% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_4_PERCENTAGE_DEVIATION    = 340U,       /**< @brief Maximum 3.4% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_3_PERCENTAGE_DEVIATION    = 330U,       /**< @brief Maximum 3.3% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_2_PERCENTAGE_DEVIATION    = 320U,       /**< @brief Maximum 3.2% variation. */
-    CLOCK_LLD_MAXIMUM_3_POINT_1_PERCENTAGE_DEVIATION    = 310U,       /**< @brief Maximum 3.1% variation. */
-    CLOCK_LLD_MAXIMUM_3_PERCENTAGE_DEVIATION            = 300U,       /**< @brief Maximum 3.0% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_9_PERCENTAGE_DEVIATION    = 290U,       /**< @brief Maximum 2.9% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_8_PERCENTAGE_DEVIATION    = 280U,       /**< @brief Maximum 2.8% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_7_PERCENTAGE_DEVIATION    = 270U,       /**< @brief Maximum 2.7% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_6_PERCENTAGE_DEVIATION    = 260U,       /**< @brief Maximum 2.6% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_5_PERCENTAGE_DEVIATION    = 250U,       /**< @brief Maximum 2.5% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_4_PERCENTAGE_DEVIATION    = 240U,       /**< @brief Maximum 2.4% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_3_PERCENTAGE_DEVIATION    = 230U,       /**< @brief Maximum 2.3% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_2_PERCENTAGE_DEVIATION    = 220U,       /**< @brief Maximum 2.2% variation. */
-    CLOCK_LLD_MAXIMUM_2_POINT_1_PERCENTAGE_DEVIATION    = 210U,       /**< @brief Maximum 2.1% variation. */
-    CLOCK_LLD_MAXIMUM_2_PERCENTAGE_DEVIATION            = 200U,       /**< @brief Maximum 2.0% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_9_PERCENTAGE_DEVIATION    = 190U,       /**< @brief Maximum 1.9% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_8_PERCENTAGE_DEVIATION    = 180U,       /**< @brief Maximum 1.8% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_7_PERCENTAGE_DEVIATION    = 170U,       /**< @brief Maximum 1.7% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_6_PERCENTAGE_DEVIATION    = 160U,       /**< @brief Maximum 1.6% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_5_PERCENTAGE_DEVIATION    = 150U,       /**< @brief Maximum 1.5% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_4_PERCENTAGE_DEVIATION    = 140U,       /**< @brief Maximum 1.4% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_3_PERCENTAGE_DEVIATION    = 130U,       /**< @brief Maximum 1.3% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_2_PERCENTAGE_DEVIATION    = 120U,       /**< @brief Maximum 1.2% variation. */
-    CLOCK_LLD_MAXIMUM_1_POINT_1_PERCENTAGE_DEVIATION    = 110U,       /**< @brief Maximum 1.1% variation. */
-    CLOCK_LLD_MAXIMUM_1_PERCENTAGE_DEVIATION            = 100U,       /**< @brief Maximum 1.0% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_9_PERCENTAGE_DEVIATION    = 90U,        /**< @brief Maximum 0.9% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_8_PERCENTAGE_DEVIATION    = 80U,        /**< @brief Maximum 0.8% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_7_PERCENTAGE_DEVIATION    = 70U,        /**< @brief Maximum 0.7% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_6_PERCENTAGE_DEVIATION    = 60U,        /**< @brief Maximum 0.6% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_5_PERCENTAGE_DEVIATION    = 50U,        /**< @brief Maximum 0.5% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_4_PERCENTAGE_DEVIATION    = 40U,        /**< @brief Maximum 0.4% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_3_PERCENTAGE_DEVIATION    = 30U,        /**< @brief Maximum 0.3% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_2_PERCENTAGE_DEVIATION    = 20U,        /**< @brief Maximum 0.2% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_1_PERCENTAGE_DEVIATION    = 10U,        /**< @brief Maximum 0.1% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_09_PERCENTAGE_DEVIATION   = 9U,         /**< @brief Maximum 0.09% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_08_PERCENTAGE_DEVIATION   = 8U,         /**< @brief Maximum 0.08% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_07_PERCENTAGE_DEVIATION   = 7U,         /**< @brief Maximum 0.07% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_06_PERCENTAGE_DEVIATION   = 6U,         /**< @brief Maximum 0.06% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_05_PERCENTAGE_DEVIATION   = 5U,         /**< @brief Maximum 0.05% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_04_PERCENTAGE_DEVIATION   = 4U,         /**< @brief Maximum 0.04% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_03_PERCENTAGE_DEVIATION   = 3U,         /**< @brief Maximum 0.03% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_02_PERCENTAGE_DEVIATION   = 2U,         /**< @brief Maximum 0.02% variation. */
-    CLOCK_LLD_MAXIMUM_0_POINT_01_PERCENTAGE_DEVIATION   = 1U,         /**< @brief Maximum 0.01% variation. */
-
-} ClockLLD_CmuDeviationType;
-
-/** @brief Clock ip latency of clock monitor reaction. */
-typedef enum
-{
-    CLOCK_LLD_LOWEST_LATENCY                 = 0U,         /**< @brief Clock monitor is configured to react as fast as possible. A clock failure is detected by clock monitor unit in less than one microsecond. */
-    CLOCK_LLD_LOW_LATENCY_1US                = 1U,         /**< @brief Clock monitor reaction is taking 1us. A clock failure is detected by clock monitor unit in one microsecond. */
-    CLOCK_LLD_MEDIUM_LATENCY_10US            = 10U,        /**< @brief Clock monitor reaction is taking 10us. A clock failure is detected by clock monitor unit in 10 microseconds. */
-    CLOCK_LLD_HIGH_LATENCY_100US             = 100U,       /**< @brief Clock monitor reaction is taking 100us. A clock failure is detected by clock monitor unit in 100 microseconds. */
-    CLOCK_LLD_VERY_HIGH_LATENCY_1MS          = 1000U,       /**< @brief Clock monitor reaction is taking 1ms. A clock failure is detected by clock monitor unit in 1 milisecond. */
-
-} ClockLLD_CmuLatencyType;
-
-
 /*! @brief Clock ip specific commands
  */
 typedef enum
@@ -499,6 +349,7 @@ typedef enum
     CLOCK_IP_INITIALIZE_CLOCK_OBJECTS_COMMAND              = 0x02U,    /*!< Initialize clock objects */
     CLOCK_IP_SET_USER_ACCESS_ALLOWED_COMMAND               = 0x03U,    /*!< User access allowed */
     CLOCK_IP_DISABLE_SAFE_CLOCK_COMMAND                    = 0x04U,    /*!< Disable safe clock */
+    CLOCK_IP_CONFIGURE_CLOCKOUTS_COMMAND                   = 0x05U,    /*!< Configure clockouts */
 
 } Clock_Ip_CommandType;
 
@@ -509,7 +360,7 @@ typedef struct{
 
     __IO uint32 SetSelectorValue;                    /**< Set selector value. */
     __I  uint32 GetSelectorValue;                    /**< Get selector value. */
-    __IO uint32 Dividers[CLOCK_IP_MUX_DIVS_NO];      /**< Dividers */
+    __IO uint32 Dividers[CLOCK_IP_MUX_DIVS_NO];      /**< Dividers + space for reserved zone */
     __IO uint32 TriggerControl;                      /**< Trigger control */
     __O  uint32 Trigger;                             /**< Trigger */
     __I  uint32 DividerStatus;                       /**< Status of the group dividers. */
@@ -533,8 +384,9 @@ typedef struct{
     Clock_Ip_NameType Name;       /* Name of the clock that can be monitored/supports cmu (clock monitor) */
     Clock_Ip_NameType Reference;  /* Name of the reference clock */
     Clock_Ip_NameType Bus;        /* Name of the bus clock */
+    ClockLLD_CmuDeviationType Deviation;  /* Deviation. */
 
-    void* CmuInstance;
+    Clock_Ip_ClockMonitorType* CmuInstance;
 
 }Clock_Ip_CmuInfoType;
 
@@ -545,6 +397,7 @@ typedef struct
     uint8 SelectorParentIndex;
     uint16 DividersChildrenIndexes;
     uint8 Instance;
+    uint8 Partition;
     uint8 SelIndex;
     uint8 DivIndex;
     uint8 SelShift;
@@ -555,18 +408,6 @@ typedef struct
     Clock_Ip_HwPcfsType (*PcfsAddress)[];
 
 }Clock_Ip_SelectorDividerType;
-
-/*! @brief Clock ip gate information
- */
-typedef struct
-{
-    uint8 Instance;
-    uint8 Group;
-    uint8 GateIndex;
-    uint8 Reserved;
-
-}Clock_Ip_GateInfoType;
-
 
 /*==================================================================================================
 *                                  STRUCTURES AND OTHER TYPEDEFS
@@ -582,6 +423,7 @@ typedef void (*enableExtOscImplementation)(void);
 typedef void (*waitExtOscImplementation)(void);
 typedef void (*lockExtOscImplementation)(uint32 ExternalOscillatorFrequency, ClockLLD_XoscModeType Mode,uint32 StartupStabilizationTime,uint32 Transconductance);
 typedef ClockLLD_StatusReturnType (*getStatusExtOscImplementation)(void);
+typedef boolean (*getStateExtOscImplementation)(void);
 
 
 typedef struct
@@ -596,15 +438,19 @@ typedef struct
     waitExtOscImplementation Wait;
     lockExtOscImplementation Lock;
     getStatusExtOscImplementation GetStatus;
+    getStateExtOscImplementation GetState;
 }Clock_Ip_ExtOscCallbackType;
 
 
 typedef void (*setNameDividerImplementation)(Clock_Ip_NameType DividerName);
 typedef void (*resetDividerImplementation)(void);
+typedef void (*disableDividerImplementation)(void);
+typedef void (*enableDividerImplementation)(void);
 typedef void (*setOptionalParameterDividerImplementation)(ClockLLD_DividerParameterIdentifierType ParamId, uint32 Value);
 typedef void (*setDividerImplementation)(uint32 DividerValue);
 typedef ClockLLD_StatusReturnType (*getStatusDividerImplementation)(void);
 typedef uint32 (*getDividerValueDividerImplementation)(void);
+typedef boolean (*getStateDividerImplementation)(void);
 typedef uint32 (*getMinimumDividerValueDividerImplementation)(void);
 
 
@@ -612,10 +458,13 @@ typedef struct
 {
     setNameDividerImplementation SetName;
     resetDividerImplementation Reset;
+    disableDividerImplementation Disable;
+    enableDividerImplementation Enable;
     setOptionalParameterDividerImplementation SetOptionalParameter;
     setDividerImplementation Set;
     getStatusDividerImplementation GetStatus;
     getDividerValueDividerImplementation GetDividerValue;
+    getStateDividerImplementation GetState;
     getMinimumDividerValueDividerImplementation GetMinimumDividerValue;
 
 }Clock_Ip_DividerCallbackType;
@@ -624,11 +473,13 @@ typedef struct
 typedef void (*setNameFracDivImplementation)(Clock_Ip_NameType Name);
 typedef void (*resetFracDivImplementation)(void);
 typedef void (*setOptionalParameterFracDivImplementation)(ClockLLD_FracDivParameterIdentifierType ParamId, uint32 Value);
-typedef void (*setFracDivImplementation)(float DivisionValue);
+typedef void (*setFracDivImplementation)(float32 DivisionValue);
 typedef void (*enableFracDivImplementation)(void);
 typedef void (*waitFracDivImplementation)(void);
-typedef void (*lockFracDivImplementation)(float DivisionValue);
+typedef void (*lockFracDivImplementation)(float32 DivisionValue);
 typedef ClockLLD_StatusReturnType (*getStatusFracDivImplementation)(void);
+typedef float32 (*getDividerValueFracDivImplementation)(void);
+typedef boolean (*getStateFracDivImplementation)(void);
 typedef struct
 {
     setNameFracDivImplementation                       SetName;
@@ -641,6 +492,8 @@ typedef struct
     waitFracDivImplementation                          Wait;
     lockFracDivImplementation                          Lock;
     getStatusFracDivImplementation                     GetStatus;
+    getDividerValueFracDivImplementation               GetDividerValue;
+    getStateFracDivImplementation                      GetState;
 
 }Clock_Ip_FracDivCallbackType;
 
@@ -648,11 +501,13 @@ typedef struct
 typedef void (*setNamePllImplementation)(Clock_Ip_NameType Name);
 typedef void (*resetPllImplementation)(void);
 typedef void (*setOptionalParameterPllImplementation)(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value);
-typedef void (*setPllImplementation)(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float MultiplierValue,uint32 PostdividerValue);
+typedef void (*setPllImplementation)(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float32 MultiplierValue,uint32 PostdividerValue);
 typedef void (*enablePllImplementation)(void);
 typedef void (*waitPllImplementation)(void);
-typedef void (*lockPllImplementation)(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float MultiplierValue,uint32 PostdividerValue);
+typedef void (*lockPllImplementation)(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float32 MultiplierValue,uint32 PostdividerValue);
 typedef ClockLLD_StatusReturnType (*getStatusPllImplementation)(void);
+typedef boolean (*getStatePllImplementation)(void);
+typedef uint32 (*getValuesPllImplementation)(Clock_Ip_NameType *InputReferenceName, uint32 *PredividerValue, float32 *MultiplierValue, uint32 *PostdividerValue, uint32 (*OptionalParameters)[]);
 typedef uint32 (*getInputReferencesPllImplementation)(Clock_Ip_NameType (*InputReferences)[]);
 typedef uint32 (*getDividerChildrenPllImplementation)(Clock_Ip_NameType (*DividerChildren)[]);
 typedef uint32 (*getMaximumPredividerValuePllImplementation)(void);
@@ -669,6 +524,8 @@ typedef struct
     waitPllImplementation                            Wait;
     lockPllImplementation                            Lock;
     getStatusPllImplementation                       GetStatus;
+    getStatePllImplementation                        GetState;
+    getValuesPllImplementation                       GetValues;
     getInputReferencesPllImplementation              GetInputReferences;
     getDividerChildrenPllImplementation              GetDividerChildren;
     getMaximumPredividerValuePllImplementation       GetMaximumPredividerValue;
@@ -741,6 +598,7 @@ typedef void (*resetMonitorImplementation)(void);
 typedef void (*setMonitorImplementation)(ClockLLD_CmuEventReactionType EventReaction, ClockLLD_CmuDeviationType Deviation, ClockLLD_CmuLatencyType Latency, uint64 MonitoredClockFrequency);
 typedef void (*enableMonitorImplementation)(void);
 typedef ClockLLD_StatusReturnType (*getStatusMonitorImplementation)(void);
+typedef boolean (*getStateMonitorImplementation)(void);
 typedef void (*set_Optimized_MonitorImplementation)(ClockLLD_CmuEventReactionType EventReaction, ClockLLD_CmuDeviationType Deviation, ClockLLD_CmuLatencyType Latency, uint64 MonitoredClockFrequency);
 typedef void (*enable_Optimized_MonitorImplementation)(void);
 typedef struct
@@ -752,6 +610,7 @@ typedef struct
     enableMonitorImplementation                      Enable;
     enableMonitorImplementation                      Start;
     getStatusMonitorImplementation                   GetStatus;
+    getStateMonitorImplementation                    GetState;
     set_Optimized_MonitorImplementation              Set_Optimized;
     enable_Optimized_MonitorImplementation           Enable_Optimized;
 
@@ -786,8 +645,7 @@ extern const uint16 Clock_Ip_au16ClockFeatures[CLOCK_IP_NAMES_NO][CLOCK_IP_FEATU
 /*!
  * @brief Converts a clock name to a selector entry hardware value
  */
-extern const uint16 Clock_Ip_au16SelectorEntryHardwareValue[CLOCK_IP_PRODUCERS_NO];
-extern const uint16 Clock_Ip_au16SelectorEntryRtcHardwareValue[7U];
+extern const uint16 Clock_Ip_au16SelectorEntryHardwareValue[CLOCK_IP_CLOCK_PARTITIONS_NO][CLOCK_IP_PRODUCERS_NO];
 
 /* Clock stop constant section data */
 #define MCU_STOP_SEC_CONST_16
@@ -803,6 +661,7 @@ extern const uint32 Clock_Ip_au8ClockNameTypes[CLOCK_IP_NAMES_NO];
     #endif
 #endif
 
+extern const uint32 Clock_Ip_au32GateFeatures[CLOCK_IP_GATES_NO][CLOCK_IP_GATE_FEATURES_NO];
 extern volatile uint32* const Clock_Ip_SwitchDuration[8U];
 
 /* Clock stop constant section data */
@@ -838,6 +697,17 @@ extern const Clock_Ip_ClockNameSourceType Clock_Ip_aeSourceTypeClockName[CLOCK_I
 
 extern const Clock_Ip_SelectorDividerType Clock_Ip_axSelectorsDividersTable[CLOCK_IP_SELECTOR_DIVIDER_TABLE_SIZE];
 
+extern const Clock_Ip_CmuInfoType Clock_Ip_axCmuInfo[CLOCK_IP_CMU_INFO_SIZE];
+
+extern const Clock_Ip_NameType Clock_Ip_aeSelectorEntryNameTable[CLOCK_IP_CLOCK_PARTITIONS_NO][64U];
+
+extern const Clock_Ip_NameType Clock_Ip_aeReconfiguredCmuNames[CLOCK_IP_RECONFIGURED_MONITORS_NO];
+extern const Clock_Ip_NameType Clock_Ip_aeReconfiguredSelectorNames[CLOCK_IP_RECONFIGURED_SELECTORS_NO];
+extern const Clock_Ip_NameType Clock_Ip_aeReconfiguredFracDivNames[CLOCK_IP_RECONFIGURED_FRAC_DIVS_NO];
+extern const Clock_Ip_NameType Clock_Ip_aeReconfiguredPllNames[CLOCK_IP_RECONFIGURED_PLLS_NO];
+extern const Clock_Ip_NameType Clock_Ip_aeReconfiguredDividerNames[CLOCK_IP_RECONFIGURED_DIVIDERS_NO];
+
+
 /* Clock stop constant section data */
 #define MCU_STOP_SEC_CONST_UNSPECIFIED
 #include "Mcu_MemMap.h"
@@ -853,14 +723,67 @@ extern const Clock_Ip_ClockConfigType *Clock_Ip_pxConfig;
 #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 0U
 
 /* Clock start initialized section data */
-#define MCU_START_SEC_VAR_CLEARED_8
+#define MCU_START_SEC_VAR_CLEARED_32
 #include "Mcu_MemMap.h"
 
-extern uint8 Clock_Ip_FreqIds[CLOCK_IP_FEATURE_NAMES_NO];
+extern uint32 Clock_Ip_FreqIds[CLOCK_IP_FEATURE_NAMES_NO];
 
 /* Clock stop initialized section data */
-#define MCU_STOP_SEC_VAR_CLEARED_8
+#define MCU_STOP_SEC_VAR_CLEARED_32
 #include "Mcu_MemMap.h"
+
+
+#ifdef MCAL_PLATFORM_ARM_M4
+/* Clock start no-init persistent section data */
+#define MCU_START_SEC_VAR_NO_INIT_PERSISTENT_UNSPECIFIED
+#include "Mcu_MemMap.h"
+#else
+/* Clock start initialized section data */
+#define MCU_START_SEC_VAR_CLEARED_UNSPECIFIED
+#include "Mcu_MemMap.h"
+#endif
+
+extern boolean Clock_Ip_PllStateTable[3U];
+extern Clock_Ip_NameType Clock_Ip_PllInputReferenceNameTable[3U];
+extern uint32 Clock_Ip_PllPredividerValueTable[3U];
+extern float32 Clock_Ip_PllMultiplierValueTable[3U];
+extern uint32 Clock_Ip_PllPostdividerValueTable[3U];
+extern boolean Clock_Ip_FracDivsStateTable[4U];
+extern float32 Clock_Ip_FracDivsValueTable[4U];
+extern boolean Clock_Ip_PllOutputDividersStateTable[3U];
+extern uint8 Clock_Ip_PllOutputDividersValueTable[3U];
+extern Clock_Ip_NameType Clock_Ip_SelectorsSourceTable[CLOCK_IP_SELECTOR_DIVIDER_TABLE_SIZE];
+extern boolean Clock_Ip_DividersStateTable[CLOCK_IP_SELECTOR_DIVIDER_TABLE_SIZE];
+extern uint8 Clock_Ip_DividersValueTable[CLOCK_IP_SELECTOR_DIVIDER_TABLE_SIZE];
+extern boolean Clock_Ip_MonitorsStateTable[CLOCK_IP_CMU_INFO_SIZE];
+extern uint8 Clock_Ip_DividersGroupBitsTable[CLOCK_IP_SELECTOR_TABLE_SIZE];
+
+#ifdef MCAL_PLATFORM_ARM_M4
+/* Clock stop no-init persistent section data */
+#define MCU_STOP_SEC_VAR_NO_INIT_PERSISTENT_UNSPECIFIED
+#include "Mcu_MemMap.h"
+#else
+/* Clock stop initialized section data */
+#define MCU_STOP_SEC_VAR_CLEARED_UNSPECIFIED
+#include "Mcu_MemMap.h"
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #endif /* CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 0U */
 /*==================================================================================================
@@ -886,8 +809,12 @@ uint64 Clock_Ip_GetFreq(Clock_Ip_NameType ClockName);
 void Clock_Ip_SetExternalOscillatorFrequency(Clock_Ip_NameType ExtOscName,
                                              uint64 Frequency);
 #endif
-#if CLOCK_IP_CMU_INFO_SIZE > 0U
+#ifdef CLOCK_IP_CMU_FC_FCE_REF_CNT_LFREF_HFREF_RS
+#ifdef CLOCK_IP_CMU_INSTANCES_ARRAY_SIZE
+#if CLOCK_IP_CMU_INSTANCES_ARRAY_SIZE > 0U
 void Clock_Ip_CMU_ClockFailInt(void);
+#endif
+#endif
 #endif
 #if defined(CLOCK_IP_CGU_INTERRUPT)
 void Clock_Ip_CGU_ClockDetectInt(void);
@@ -929,50 +856,64 @@ boolean Clock_Ip_TimeoutExpired(uint32 *StartTimeInOut,
 
 static inline const Clock_Ip_ExtOscCallbackType* ClockLLD_Xoscs(Clock_Ip_NameType xoscName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_ExtOscCallbackType *returnValue = &Clock_Ip_axExtOscCallbacks[Clock_Ip_au8XoscCallbackIndex[Clock_Ip_au16ClockFeatures[xoscName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(xoscName);
+    /* Return pointer to corresponding ExtOsc callback */
     return returnValue;
 }
 
 static inline const Clock_Ip_DividerCallbackType* ClockLLD_Dividers(Clock_Ip_NameType dividerName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_DividerCallbackType *returnValue = &Clock_Ip_axDividerCallbacks[Clock_Ip_au8DividerCallbackIndex[Clock_Ip_au16ClockFeatures[dividerName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(dividerName);
+    /* Return pointer to corresponding Divider callback */
     return returnValue;
 }
 
 static inline const Clock_Ip_FracDivCallbackType* ClockLLD_FracDividers(Clock_Ip_NameType fracDividerName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_FracDivCallbackType *returnValue = &Clock_Ip_axFracDivCallbacks[Clock_Ip_au8FractionalDividerCallbackIndex[Clock_Ip_au16ClockFeatures[fracDividerName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(fracDividerName);
+    /* Return pointer to corresponding FracDiv callback */
     return returnValue;
 }
 
 static inline const Clock_Ip_PllCallbackType* ClockLLD_Plls(Clock_Ip_NameType pllName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_PllCallbackType *returnValue = &Clock_Ip_axPllCallbacks[Clock_Ip_au8PllCallbackIndex[Clock_Ip_au16ClockFeatures[pllName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(pllName);
+    /* Return pointer to corresponding Pll callback */
     return returnValue;
 }
 
 static inline const Clock_Ip_SelectorCallbackType* ClockLLD_Selectors(Clock_Ip_NameType selectorName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_SelectorCallbackType *returnValue = &Clock_Ip_axSelectorCallbacks[Clock_Ip_au8SelectorCallbackIndex[Clock_Ip_au16ClockFeatures[selectorName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(selectorName);
+    /* Return pointer to corresponding Selector callback */
     return returnValue;
 }
 
 static inline const Clock_Ip_GateCallbackType* ClockLLD_Gates(Clock_Ip_NameType gateName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_GateCallbackType *returnValue = &Clock_Ip_axGateCallbacks[Clock_Ip_au8GateCallbackIndex[Clock_Ip_au16ClockFeatures[gateName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(gateName);
+    /* Return pointer to corresponding Gate callback */
     return returnValue;
 }
 
 static inline const Clock_Ip_ClockMonitorCallbackType* ClockLLD_Monitors(Clock_Ip_NameType monitoredClockName)
 {
+    /* Get callback index from clock features table */
     const Clock_Ip_ClockMonitorCallbackType *returnValue = &Clock_Ip_axCmuCallbacks[Clock_Ip_au8CmuCallbackIndex[Clock_Ip_au16ClockFeatures[monitoredClockName][CLOCK_LLD_IMPLEMENTATION_INDEX]]];
     returnValue->SetName(monitoredClockName);
+    /* Return pointer to corresponding CMU callback */
     return returnValue;
 }
 

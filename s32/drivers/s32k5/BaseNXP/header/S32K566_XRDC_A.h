@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_XRDC_A.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_XRDC_A
  *
  * This file contains register definitions and macros for easy access to their
@@ -69,13 +69,13 @@
  */
 
 /** XRDC_A - Size of Registers Arrays */
-#define XRDC_A_MDAC_COUNT                         4u
-#define XRDC_A_MRC_COUNT                          3u
+#define XRDC_A_MDAC_COUNT                         6u
+#define XRDC_A_MRC_COUNT                          4u
 #define XRDC_A_DERRLOC_COUNT                      16u
 #define XRDC_A_DERRW0_COUNT                       18u
 #define XRDC_A_PDAC_SLOT_PDACN_COUNT              86u
 #define XRDC_A_PDAC_SLOT_COUNT                    2u
-#define XRDC_A_MRCN_COUNT                         3u
+#define XRDC_A_MRCN_COUNT                         4u
 #define XRDC_A_MRCN_MRGDN_COUNT                   16u
 
 /** XRDC_A - Register Layout Typedef */
@@ -87,16 +87,16 @@ typedef struct XRDC_A_Struct {
   __I  uint32_t HWCFG2;                            /**< Hardware Configuration 2, offset: 0xF8 */
   uint8_t RESERVED_1[4];
   __I  uint8_t MDACFG[XRDC_A_MDAC_COUNT];          /**< Master Domain Assignment Configuration, array offset: 0x100, array step: 0x1 */
-  uint8_t RESERVED_2[60];
+  uint8_t RESERVED_2[58];
   __I  uint8_t MRCFG[XRDC_A_MRC_COUNT];            /**< Memory Region Configuration, array offset: 0x140, array step: 0x1 */
-  uint8_t RESERVED_3[189];
+  uint8_t RESERVED_3[188];
   __I  uint32_t DERRLOC[XRDC_A_DERRLOC_COUNT];     /**< Domain Error Location, array offset: 0x200, array step: 0x4 */
   uint8_t RESERVED_4[448];
   struct XRDC_A_DERRW0 {                           /* offset: 0x400, array step: 0x10 */
-    __I  uint32_t DERR_W0;                           /**< Domain Error Word 0, array offset: 0x400, array step: 0x10, valid indices: [0-2, 16-17] */
-    __I  uint32_t DERR_W1;                           /**< Domain Error Word 1, array offset: 0x404, array step: 0x10, valid indices: [0-2, 16-17] */
+    __I  uint32_t DERR_W0;                           /**< Domain Error Word 0, array offset: 0x400, array step: 0x10, valid indices: [0-3, 16-17] */
+    __I  uint32_t DERR_W1;                           /**< Domain Error Word 1, array offset: 0x404, array step: 0x10, valid indices: [0-3, 16-17] */
     uint8_t RESERVED_0[4];
-    __IO uint32_t DERR_W3;                           /**< Domain Error Word 3, array offset: 0x40C, array step: 0x10, valid indices: [0-2, 16-17] */
+    __IO uint32_t DERR_W3;                           /**< Domain Error Word 3, array offset: 0x40C, array step: 0x10, valid indices: [0-3, 16-17] */
   } DERRW0[XRDC_A_DERRW0_COUNT];
   uint8_t RESERVED_5[736];
   __IO uint32_t MDA_W0_0_DFMT1;                    /**< Master Domain Assignment, offset: 0x800 */
@@ -106,20 +106,24 @@ typedef struct XRDC_A_Struct {
   __IO uint32_t MDA_W0_2_DFMT1;                    /**< Master Domain Assignment, offset: 0x840 */
   uint8_t RESERVED_8[28];
   __IO uint32_t MDA_W0_3_DFMT1;                    /**< Master Domain Assignment, offset: 0x860 */
-  uint8_t RESERVED_9[1948];
+  uint8_t RESERVED_9[28];
+  __IO uint32_t MDA_W0_4_DFMT1;                    /**< Master Domain Assignment, offset: 0x880 */
+  uint8_t RESERVED_10[28];
+  __IO uint32_t MDA_W0_5_DFMT1;                    /**< Master Domain Assignment, offset: 0x8A0 */
+  uint8_t RESERVED_11[1884];
   struct XRDC_A_PDAC_SLOT {                        /* offset: 0x1000, array step: 0x400 */
     struct XRDC_A_PDAC_SLOT_PDACN {                  /* offset: 0x1000, array step: index*0x400, index2*0x8 */
-      __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x1000, array step: index*0x400, index2*0x8, valid indices: [0][1-2, 4-36, 46-49, 54-57, 60-66, 71-79, 81, 85], [1][0, 37-38, 45, 53, 69, 83-84] */
-      __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x1004, array step: index*0x400, index2*0x8, valid indices: [0][1-2, 4-36, 46-49, 54-57, 60-66, 71-79, 81, 85], [1][0, 37-38, 45, 53, 69, 83-84] */
+      __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x1000, array step: index*0x400, index2*0x8, valid indices: [0][1-2, 4-36, 52, 54-57, 60-67, 70-79, 81, 85], [1][0, 37-38, 45, 53, 69, 83-84] */
+      __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x1004, array step: index*0x400, index2*0x8, valid indices: [0][1-2, 4-36, 52, 54-57, 60-67, 70-79, 81, 85], [1][0, 37-38, 45, 53, 69, 83-84] */
     } PDACN[XRDC_A_PDAC_SLOT_PDACN_COUNT];
     uint8_t RESERVED_0[336];
   } PDAC_SLOT[XRDC_A_PDAC_SLOT_COUNT];
-  uint8_t RESERVED_10[2048];
+  uint8_t RESERVED_12[2048];
   struct XRDC_A_MRGDN {                            /* offset: 0x2000, array step: index*0x200, index2*0x20 */
-    __IO uint32_t XRDC_MRGD_W0;                      /**< Memory Region Descriptor Word 0, array offset: 0x2000, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7] */
-    __IO uint32_t XRDC_MRGD_W1;                      /**< Memory Region Descriptor Word 1, array offset: 0x2004, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7] */
-    __IO uint32_t XRDC_MRGD_W2;                      /**< Memory Region Descriptor Word 2, array offset: 0x2008, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7] */
-    __IO uint32_t XRDC_MRGD_W3;                      /**< Memory Region Descriptor Word 3, array offset: 0x200C, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7] */
+    __IO uint32_t XRDC_MRGD_W0;                      /**< Memory Region Descriptor Word 0, array offset: 0x2000, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7], [3][0-3] */
+    __IO uint32_t XRDC_MRGD_W1;                      /**< Memory Region Descriptor Word 1, array offset: 0x2004, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7], [3][0-3] */
+    __IO uint32_t XRDC_MRGD_W2;                      /**< Memory Region Descriptor Word 2, array offset: 0x2008, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7], [3][0-3] */
+    __IO uint32_t XRDC_MRGD_W3;                      /**< Memory Region Descriptor Word 3, array offset: 0x200C, array step: index*0x200, index2*0x20, valid indices: [0][0-15], [1][0-3], [2][0-7], [3][0-3] */
     uint8_t RESERVED_0[16];
   } MRGDN[XRDC_A_MRCN_COUNT][XRDC_A_MRCN_MRGDN_COUNT];
 } XRDC_A_Type, *XRDC_A_MemMapPtr;
@@ -132,10 +136,14 @@ typedef struct XRDC_A_Struct {
 #define IP_XRDC_A_BASE                           (0x4014C000u)
 /** Peripheral XRDC_A base pointer */
 #define IP_XRDC_A                                ((XRDC_A_Type *)IP_XRDC_A_BASE)
+/** Peripheral XRDC_A base address */
+#define IP_XRDC_A_Alias2_BASE                    (0x5014C000u)
+/** Peripheral XRDC_A base pointer */
+#define IP_XRDC_A_Alias2                         ((XRDC_A_Type *)IP_XRDC_A_Alias2_BASE)
 /** Array initializer of XRDC_A peripheral base addresses */
-#define IP_XRDC_A_BASE_ADDRS                     { IP_XRDC_A_BASE }
+#define IP_XRDC_A_BASE_ADDRS                     { IP_XRDC_A_BASE, IP_XRDC_A_Alias2_BASE }
 /** Array initializer of XRDC_A peripheral base pointers */
-#define IP_XRDC_A_BASE_PTRS                      { IP_XRDC_A }
+#define IP_XRDC_A_BASE_PTRS                      { IP_XRDC_A, IP_XRDC_A_Alias2 }
 
 /* ----------------------------------------------------------------------------
    -- XRDC_A Register Masks
@@ -615,6 +623,84 @@ typedef struct XRDC_A_Struct {
 #define XRDC_A_MDA_W0_3_DFMT1_VLD_SHIFT          (31U)
 #define XRDC_A_MDA_W0_3_DFMT1_VLD_WIDTH          (1U)
 #define XRDC_A_MDA_W0_3_DFMT1_VLD(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_3_DFMT1_VLD_SHIFT)) & XRDC_A_MDA_W0_3_DFMT1_VLD_MASK)
+/*! @} */
+
+/*! @name MDA_W0_4_DFMT1 - Master Domain Assignment */
+/*! @{ */
+
+#define XRDC_A_MDA_W0_4_DFMT1_DID_MASK           (0xFU)
+#define XRDC_A_MDA_W0_4_DFMT1_DID_SHIFT          (0U)
+#define XRDC_A_MDA_W0_4_DFMT1_DID_WIDTH          (4U)
+#define XRDC_A_MDA_W0_4_DFMT1_DID(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_DID_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_DID_MASK)
+
+#define XRDC_A_MDA_W0_4_DFMT1_PA_MASK            (0x30U)
+#define XRDC_A_MDA_W0_4_DFMT1_PA_SHIFT           (4U)
+#define XRDC_A_MDA_W0_4_DFMT1_PA_WIDTH           (2U)
+#define XRDC_A_MDA_W0_4_DFMT1_PA(x)              (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_PA_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_PA_MASK)
+
+#define XRDC_A_MDA_W0_4_DFMT1_SA_MASK            (0xC0U)
+#define XRDC_A_MDA_W0_4_DFMT1_SA_SHIFT           (6U)
+#define XRDC_A_MDA_W0_4_DFMT1_SA_WIDTH           (2U)
+#define XRDC_A_MDA_W0_4_DFMT1_SA(x)              (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_SA_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_SA_MASK)
+
+#define XRDC_A_MDA_W0_4_DFMT1_DIDB_MASK          (0x100U)
+#define XRDC_A_MDA_W0_4_DFMT1_DIDB_SHIFT         (8U)
+#define XRDC_A_MDA_W0_4_DFMT1_DIDB_WIDTH         (1U)
+#define XRDC_A_MDA_W0_4_DFMT1_DIDB(x)            (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_DIDB_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_DIDB_MASK)
+
+#define XRDC_A_MDA_W0_4_DFMT1_DFMT_MASK          (0x20000000U)
+#define XRDC_A_MDA_W0_4_DFMT1_DFMT_SHIFT         (29U)
+#define XRDC_A_MDA_W0_4_DFMT1_DFMT_WIDTH         (1U)
+#define XRDC_A_MDA_W0_4_DFMT1_DFMT(x)            (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_DFMT_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_DFMT_MASK)
+
+#define XRDC_A_MDA_W0_4_DFMT1_LK1_MASK           (0x40000000U)
+#define XRDC_A_MDA_W0_4_DFMT1_LK1_SHIFT          (30U)
+#define XRDC_A_MDA_W0_4_DFMT1_LK1_WIDTH          (1U)
+#define XRDC_A_MDA_W0_4_DFMT1_LK1(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_LK1_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_LK1_MASK)
+
+#define XRDC_A_MDA_W0_4_DFMT1_VLD_MASK           (0x80000000U)
+#define XRDC_A_MDA_W0_4_DFMT1_VLD_SHIFT          (31U)
+#define XRDC_A_MDA_W0_4_DFMT1_VLD_WIDTH          (1U)
+#define XRDC_A_MDA_W0_4_DFMT1_VLD(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_4_DFMT1_VLD_SHIFT)) & XRDC_A_MDA_W0_4_DFMT1_VLD_MASK)
+/*! @} */
+
+/*! @name MDA_W0_5_DFMT1 - Master Domain Assignment */
+/*! @{ */
+
+#define XRDC_A_MDA_W0_5_DFMT1_DID_MASK           (0xFU)
+#define XRDC_A_MDA_W0_5_DFMT1_DID_SHIFT          (0U)
+#define XRDC_A_MDA_W0_5_DFMT1_DID_WIDTH          (4U)
+#define XRDC_A_MDA_W0_5_DFMT1_DID(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_DID_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_DID_MASK)
+
+#define XRDC_A_MDA_W0_5_DFMT1_PA_MASK            (0x30U)
+#define XRDC_A_MDA_W0_5_DFMT1_PA_SHIFT           (4U)
+#define XRDC_A_MDA_W0_5_DFMT1_PA_WIDTH           (2U)
+#define XRDC_A_MDA_W0_5_DFMT1_PA(x)              (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_PA_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_PA_MASK)
+
+#define XRDC_A_MDA_W0_5_DFMT1_SA_MASK            (0xC0U)
+#define XRDC_A_MDA_W0_5_DFMT1_SA_SHIFT           (6U)
+#define XRDC_A_MDA_W0_5_DFMT1_SA_WIDTH           (2U)
+#define XRDC_A_MDA_W0_5_DFMT1_SA(x)              (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_SA_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_SA_MASK)
+
+#define XRDC_A_MDA_W0_5_DFMT1_DIDB_MASK          (0x100U)
+#define XRDC_A_MDA_W0_5_DFMT1_DIDB_SHIFT         (8U)
+#define XRDC_A_MDA_W0_5_DFMT1_DIDB_WIDTH         (1U)
+#define XRDC_A_MDA_W0_5_DFMT1_DIDB(x)            (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_DIDB_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_DIDB_MASK)
+
+#define XRDC_A_MDA_W0_5_DFMT1_DFMT_MASK          (0x20000000U)
+#define XRDC_A_MDA_W0_5_DFMT1_DFMT_SHIFT         (29U)
+#define XRDC_A_MDA_W0_5_DFMT1_DFMT_WIDTH         (1U)
+#define XRDC_A_MDA_W0_5_DFMT1_DFMT(x)            (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_DFMT_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_DFMT_MASK)
+
+#define XRDC_A_MDA_W0_5_DFMT1_LK1_MASK           (0x40000000U)
+#define XRDC_A_MDA_W0_5_DFMT1_LK1_SHIFT          (30U)
+#define XRDC_A_MDA_W0_5_DFMT1_LK1_WIDTH          (1U)
+#define XRDC_A_MDA_W0_5_DFMT1_LK1(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_LK1_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_LK1_MASK)
+
+#define XRDC_A_MDA_W0_5_DFMT1_VLD_MASK           (0x80000000U)
+#define XRDC_A_MDA_W0_5_DFMT1_VLD_SHIFT          (31U)
+#define XRDC_A_MDA_W0_5_DFMT1_VLD_WIDTH          (1U)
+#define XRDC_A_MDA_W0_5_DFMT1_VLD(x)             (((uint32_t)(((uint32_t)(x)) << XRDC_A_MDA_W0_5_DFMT1_VLD_SHIFT)) & XRDC_A_MDA_W0_5_DFMT1_VLD_MASK)
 /*! @} */
 
 /*! @name PDAC_W0 - Peripheral Domain Access Control Word 0 */

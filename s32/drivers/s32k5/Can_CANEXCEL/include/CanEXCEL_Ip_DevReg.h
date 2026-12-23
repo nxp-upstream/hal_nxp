@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -29,8 +29,8 @@
 #define CANEXCEL_IP_DEVREG_AR_RELEASE_MINOR_VERSION_H       9
 #define CANEXCEL_IP_DEVREG_AR_RELEASE_MAJOR_VERSION_H   4
 #define CANEXCEL_IP_DEVREG_AR_RELEASE_REVISION_VERSION_H    0
-#define CANEXCEL_IP_DEVREG_SW_MAJOR_VERSION_H               0
-#define CANEXCEL_IP_DEVREG_SW_MINOR_VERSION_H               8
+#define CANEXCEL_IP_DEVREG_SW_MAJOR_VERSION_H               1
+#define CANEXCEL_IP_DEVREG_SW_MINOR_VERSION_H               0
 #define CANEXCEL_IP_DEVREG_SW_PATCH_VERSION_H               0
 /*==================================================================================================
 *                                     FILE VERSION CHECKS
@@ -54,13 +54,10 @@
     #error "Software Version Numbers of CanEXCEL_Ip_DevReg.h and CanEXCEL_Ip_CfgDefines.h are different"
 #endif
 
-#define CANXL_IP_FILTER_BANK_SIZE (0x798U)
-
-#define CANXL_IP_MRU_MAILBOX_NO (4U)
 
 #define CANXL_IP_HAS_ABORT (STD_ON)
 
-#define IP_CANXL_TBS_BASE_PTRS { IP_GPR_0 }
+#define IP_CANXL_TBS_BASE_PTRS { IP_GPR_0, IP_GPR_0 }
 
 #define CANXL_IP_TBS_SELECTOR GPR_RWF_6
 
@@ -88,10 +85,7 @@
 * @brief Clear Mask for Default value for the SYSS register
 */
 #define CANEXCEL_IP_SYSS_CLEAR_DEFAULT_VALUE_U32           ((uint32)0xFFFF0F02U)
-/**
-* @brief Clear Mask for Default value for the CH1_MBSTAT register for CANEXCEL MRU
-*/
-#define CANEXCEL_IP_CH1_MBSTAT_CLEAR_DEFAULT_VALUE_U32       ((uint32)0x0000F000U)
+
 /** @} */
 
 #endif /* CANEXCEL_IP_DEVREG_H_ */

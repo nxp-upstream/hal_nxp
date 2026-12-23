@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -34,8 +34,8 @@ extern "C"{
 #define EMIOS_PWM_IP_TYPES_AR_RELEASE_MAJOR_VERSION     4
 #define EMIOS_PWM_IP_TYPES_AR_RELEASE_MINOR_VERSION     9
 #define EMIOS_PWM_IP_TYPES_AR_RELEASE_REVISION_VERSION  0
-#define EMIOS_PWM_IP_TYPES_SW_MAJOR_VERSION             0
-#define EMIOS_PWM_IP_TYPES_SW_MINOR_VERSION             8
+#define EMIOS_PWM_IP_TYPES_SW_MAJOR_VERSION             1
+#define EMIOS_PWM_IP_TYPES_SW_MINOR_VERSION             0
 #define EMIOS_PWM_IP_TYPES_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -280,28 +280,6 @@ typedef enum
     EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH              = 0x62U,
     /** @brief Output Pulse Width Modulation (immediate update).
      *  FLAGs are generated only on trailing matches */
-    EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG   = 0x20U,
-    /** @brief Output Pulse Width Modulation (immediate update).
-     *  FLAGs are generated on both leading and trailing matches */
-    EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH  = 0x22U,
-    /** @brief Output Pulse Width Modulation (next period update).
-     *  FLAGs are generated only on trailing matches */
-    EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG  = 0x21U,
-    /** @brief Output Pulse Width Modulation (next period update).
-     *  FLAGs are generated on both leading and trailing matches */
-    EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH  = 0x23U,
-    /** @brief Output Pulse Width and Frequency Modulation (immediate update).
-     *  FLAGs are generated only on BS1 matches. */
-    EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG = 0x18U,
-    /** @brief Output Pulse Width and Frequency Modulation (immediate update).
-     *  FLAGs are generated on both AS1 & BS1 matches. */
-    EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH = 0x1AU,
-    /** @brief Output Pulse Width and Frequency Modulation (next period update).
-     *  FLAGs are generated only on BS1 matches. */
-    EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG = 0x19U,
-    /** @brief Output Pulse Width and Frequency Modulation (next period update).
-     *  FLAGs are generated on both AS1 & BS1 matches. */
-    EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH = 0x1BU,
     /* @brief Undefination mode*/
     EMIOS_PWM_IP_MODE_NODEFINE                     = 0xFFU
 } Emios_Pwm_Ip_PwmModeType;

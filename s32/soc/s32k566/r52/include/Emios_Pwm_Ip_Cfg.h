@@ -1,8 +1,25 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.9
+*   Platform             : CORTEXM
+*   Peripheral           : Emios Ftm Flexio
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.9.0
+*   Autosar Revision     : ASR_REL_4_9_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+*   Copyright 2024 - 2026 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 
 #ifndef EMIOS_PWM_IP_CFG_H
 #define EMIOS_PWM_IP_CFG_H
@@ -24,8 +41,6 @@ extern "C"{
 * 2) needed interfaces from external units
 * 3) internal and external interfaces from this unit
 ==================================================================================================*/
-#include <zephyr/devicetree.h>
-
 /* Standard Types */
 #include "Std_Types.h"
 
@@ -45,8 +60,8 @@ extern "C"{
 #define EMIOS_PWM_IP_CFG_AR_RELEASE_MAJOR_VERSION     4
 #define EMIOS_PWM_IP_CFG_AR_RELEASE_MINOR_VERSION     9
 #define EMIOS_PWM_IP_CFG_AR_RELEASE_REVISION_VERSION  0
-#define EMIOS_PWM_IP_CFG_SW_MAJOR_VERSION             0
-#define EMIOS_PWM_IP_CFG_SW_MINOR_VERSION             8
+#define EMIOS_PWM_IP_CFG_SW_MAJOR_VERSION             1
+#define EMIOS_PWM_IP_CFG_SW_MINOR_VERSION             0
 #define EMIOS_PWM_IP_CFG_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -92,14 +107,8 @@ extern "C"{
 /*==================================================================================================
 *                                       DEFINES AND MACROS
 ==================================================================================================*/
-#define DT_DRV_COMPAT                       nxp_s32_emios_pwm
-
-#define NUM_CHANNEL_USED(node_id)           COND_CODE_1(DT_ENUM_HAS_VALUE(node_id, pwm_mode, saic), (+ 0), (+ 1))
-#define EMIOS_NUM_CHANNELS_USED(n)          DT_INST_FOREACH_CHILD_STATUS_OKAY(n, NUM_CHANNEL_USED)
-
-#define SET_INITIAL_MODE(node_id)           IF_ENABLED(UTIL_NOT(DT_ENUM_HAS_VALUE(node_id, pwm_mode, saic)),    \
-                                                       (EMIOS_PWM_IP_MODE_NODEFINE,))
-#define EMIOS_PWM_IP_SET_INITIAL_MODE(n)    DT_INST_FOREACH_CHILD_STATUS_OKAY(n, SET_INITIAL_MODE)
+/** @brief      Enable/Disable multipartition feature for PWM driver */
+#define EMIOS_PWM_IP_MULTIPARTITION_ENABLED        (STD_OFF)
 
 /** @brief      Enable the Emios Ip */
 #define EMIOS_PWM_IP_USED                          (STD_ON)
@@ -120,21 +129,22 @@ extern "C"{
                                                     {0x00C10101UL, 0x00000000UL, 0x00FFFFFFUL, 0x00FFFFFFUL, 0x0000FEFEUL},\
                                                     {0x00C10101UL, 0x00000000UL, 0x00FFFFFFUL, 0x00FFFFFFUL, 0x0000FEFEUL},\
                                                 }
-/** @brief Min counter value for PWM modes */
+/** @brief      Min counter value for PWM modes */
 #define EMIOS_PWM_IP_MIN_CNT_VAL                   (0x0001UL)
-/** @brief Max counter value for PWM modes */
+/** @brief      Max counter value for PWM modes */
 #define EMIOS_PWM_IP_MAX_CNT_VAL                   (0xFFFFFFUL)
-
+/** @brief      Max channel mask value for some APIs */
+#define EMIOS_PWM_IP_MAX_MASK_VAL                  (0xFFFFFFUL)
+/** @brief      Max duty cycle value for 100% percentage */
+#define EMIOS_PWM_IP_MAX_DUTY_PERCENTAGE_VAL       (0x8000U)
 /** @brief      Counter bus channel number */
 #define EMIOS_PWM_IP_COUNTER_BUS_A                 (23U)
+
 #define EMIOS_PWM_IP_COUNTER_BUS_BCDE              (248U)
+
 #define EMIOS_PWM_IP_COUNTER_BUS_F                 (22U)
 
-/* @brief Define if global variables need to be placed in non-cache area or not */
-#define EMIOS_PWM_IP_NO_CACHE_NEEDED               (STD_OFF)
-
-
-/** @brief Arrays to store the channel logic Index State */
+/** @brief      Arrays to store the channel logic Index State */
 #define EMIOS_PWM_IP_USED_CHANNELS \
 { \
     {0U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U}, \
@@ -142,12 +152,12 @@ extern "C"{
     {255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U, 255U} \
 }
 
-/** @brief    Calculate the supported eMios channels */
-#define EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8       0 DT_INST_FOREACH_STATUS_OKAY(EMIOS_NUM_CHANNELS_USED)
+/** @brief      Calculate the supported Emios channels */
+#define EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8       ((uint8)1U)
 
 #define EMIOS_PWM_IP_INITIAL_MODES \
 {\
-        DT_INST_FOREACH_STATUS_OKAY(EMIOS_PWM_IP_SET_INITIAL_MODE)\
+        EMIOS_PWM_IP_MODE_NODEFINE\
 }
 
 
@@ -159,22 +169,37 @@ extern "C"{
 /*==================================================================================================
 *                                  STRUCTURES AND OTHER TYPEDEFS
 ==================================================================================================*/
-/* Redefine eMIOS_Type from header file to comply with coding guidelines */
+
+/**
+* @brief      Forward declaration of State structure type for the Emios Pwm driver
+*/
+typedef struct Emios_Pwm_Ip_DriverStateType Emios_Pwm_Ip_DriverStateType;
+
+/**
+* @brief      Redefine eMIOS_Type from header file to comply with coding guidelines
+*/
 typedef eMIOS_Type Emios_Pwm_Ip_HwAddrType;
 
 /**
-* @brief        PWM Period type (the value of the period is platform dependent and thus configurable)
+* @brief      PWM Period type (the value of the period is platform dependent and thus configurable)
 */
 typedef uint32 Emios_Pwm_Ip_PeriodType;
 
 /**
-* @brief        PWM Duty type (the value of the period is platform dependent and thus configurable)
+* @brief      PWM Duty type (the value of the period is platform dependent and thus configurable)
 */
 typedef uint32 Emios_Pwm_Ip_DutyType;
-
 /*==================================================================================================
 *                                  GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
+#define PWM_START_SEC_CONST_UNSPECIFIED
+#include "Pwm_MemMap.h"
+
+/** @brief      Runtime state array wrapper for all configured instances and partitions */
+extern Emios_Pwm_Ip_DriverStateType * const * const Emios_Pwm_Ip_DriverState[];
+
+#define PWM_STOP_SEC_CONST_UNSPECIFIED
+#include "Pwm_MemMap.h"
 
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES

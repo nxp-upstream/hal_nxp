@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_NETC_IERB.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_NETC_IERB
  *
  * This file contains register definitions and macros for easy access to their
@@ -77,9 +77,9 @@
 #define NETC_IERB_CFG_SW_INST_SW_PF_BOOT_LOAD_COUNT 2u
 #define NETC_IERB_CFG_SW_INST_COUNT               1u
 #define NETC_IERB_CFG_ENETC_INST_ENETC_PF_BOOT_LOAD_COUNT 2u
-#define NETC_IERB_CFG_ENETC_INST_COUNT            1u
+#define NETC_IERB_CFG_ENETC_INST_COUNT            2u
 #define NETC_IERB_CFG_VSI_INST_VSI_PF_BOOT_LOAD_COUNT 2u
-#define NETC_IERB_CFG_VSI_INST_COUNT              5u
+#define NETC_IERB_CFG_VSI_INST_COUNT              6u
 
 /** NETC_IERB - Register Layout Typedef */
 typedef struct NETC_IERB_Struct {
@@ -166,7 +166,7 @@ typedef struct NETC_IERB_Struct {
   __I  uint32_t L0MCAPR;                           /**< Link 0 MAC capability register, offset: 0x1004 */
   __I  uint32_t L0IOCAPR;                          /**< Link 0 I/O capability register, offset: 0x1008 */
   uint8_t RESERVED_22[4];
-  __IO uint32_t L0BCR;                             /**< Link 0 binding configuration register, offset: 0x1010 */
+  __I  uint32_t L0BCR;                             /**< Link 0 binding configuration register, offset: 0x1010 */
   __IO uint32_t L0TXBCCTR;                         /**< Link 0 transmit byte credit comfort threshold register, offset: 0x1014 */
   uint8_t RESERVED_23[8];
   __IO uint32_t L0E0MAR0;                          /**< Link 0 end 0 MAC address register 0, offset: 0x1020 */
@@ -176,7 +176,7 @@ typedef struct NETC_IERB_Struct {
   __I  uint32_t L1MCAPR;                           /**< Link 1 MAC capability register, offset: 0x1044 */
   __I  uint32_t L1IOCAPR;                          /**< Link 1 I/O capability register, offset: 0x1048 */
   uint8_t RESERVED_25[4];
-  __IO uint32_t L1BCR;                             /**< Link 1 binding configuration register, offset: 0x1050 */
+  __I  uint32_t L1BCR;                             /**< Link 1 binding configuration register, offset: 0x1050 */
   __IO uint32_t L1TXBCCTR;                         /**< Link 1 transmit byte credit comfort threshold register, offset: 0x1054 */
   uint8_t RESERVED_26[8];
   __IO uint32_t L1E0MAR0;                          /**< Link 1 end 0 MAC address register 0, offset: 0x1060 */
@@ -186,7 +186,7 @@ typedef struct NETC_IERB_Struct {
   __I  uint32_t L2MCAPR;                           /**< Link 2 MAC capability register, offset: 0x1084 */
   __I  uint32_t L2IOCAPR;                          /**< Link 2 I/O capability register, offset: 0x1088 */
   uint8_t RESERVED_28[4];
-  __IO uint32_t L2BCR;                             /**< Link 2 binding configuration register, offset: 0x1090 */
+  __I  uint32_t L2BCR;                             /**< Link 2 binding configuration register, offset: 0x1090 */
   __IO uint32_t L2TXBCCTR;                         /**< Link 2 transmit byte credit comfort threshold register, offset: 0x1094 */
   uint8_t RESERVED_29[8];
   __IO uint32_t L2E0MAR0;                          /**< Link 2 end 0 MAC address register 0, offset: 0x10A0 */
@@ -196,7 +196,7 @@ typedef struct NETC_IERB_Struct {
   __I  uint32_t L3MCAPR;                           /**< Link 3 MAC capability register, offset: 0x10C4 */
   __I  uint32_t L3IOCAPR;                          /**< Link 3 I/O capability register, offset: 0x10C8 */
   uint8_t RESERVED_31[4];
-  __IO uint32_t L3BCR;                             /**< Link 3 binding configuration register, offset: 0x10D0 */
+  __I  uint32_t L3BCR;                             /**< Link 3 binding configuration register, offset: 0x10D0 */
   __IO uint32_t L3TXBCCTR;                         /**< Link 3 transmit byte credit comfort threshold register, offset: 0x10D4 */
   uint8_t RESERVED_32[8];
   __IO uint32_t L3E0MAR0;                          /**< Link 3 end 0 MAC address register 0, offset: 0x10E0 */
@@ -206,7 +206,7 @@ typedef struct NETC_IERB_Struct {
   __I  uint32_t L4MCAPR;                           /**< Link 4 MAC capability register, offset: 0x1104 */
   __I  uint32_t L4IOCAPR;                          /**< Link 4 I/O capability register, offset: 0x1108 */
   uint8_t RESERVED_34[4];
-  __IO uint32_t L4BCR;                             /**< Link 4 binding configuration register, offset: 0x1110 */
+  __I  uint32_t L4BCR;                             /**< Link 4 binding configuration register, offset: 0x1110 */
   __IO uint32_t L4TXBCCTR;                         /**< Link 4 transmit byte credit comfort threshold register, offset: 0x1114 */
   uint8_t RESERVED_35[8];
   __IO uint32_t L4E0MAR0;                          /**< Link 4 end 0 MAC address register 0, offset: 0x1120 */
@@ -222,7 +222,18 @@ typedef struct NETC_IERB_Struct {
   __IO uint32_t L5E0MAR1;                          /**< Link 5 end 0 MAC address register 1, offset: 0x1164 */
   __IO uint32_t L5E1MAR0;                          /**< Link 5 end 1 MAC address register 0, offset: 0x1168 */
   __IO uint32_t L5E1MAR1;                          /**< Link 5 end 1 MAC address register 1, offset: 0x116C */
-  uint8_t RESERVED_39[3728];
+  uint8_t RESERVED_39[16];
+  __I  uint32_t L6CAPR;                            /**< Link 6 capability register, offset: 0x1180 */
+  __I  uint32_t L6MCAPR;                           /**< Link 6 MAC capability register, offset: 0x1184 */
+  uint8_t RESERVED_40[8];
+  __I  uint32_t L6BCR;                             /**< Link 6 binding configuration register, offset: 0x1190 */
+  __IO uint32_t L6TXBCCTR;                         /**< Link 6 transmit byte credit comfort threshold register, offset: 0x1194 */
+  uint8_t RESERVED_41[8];
+  __IO uint32_t L6E0MAR0;                          /**< Link 6 end 0 MAC address register 0, offset: 0x11A0 */
+  __IO uint32_t L6E0MAR1;                          /**< Link 6 end 0 MAC address register 1, offset: 0x11A4 */
+  __IO uint32_t L6E1MAR0;                          /**< Link 6 end 1 MAC address register 0, offset: 0x11A8 */
+  __IO uint32_t L6E1MAR1;                          /**< Link 6 end 1 MAC address register 1, offset: 0x11AC */
+  uint8_t RESERVED_42[3664];
   struct NETC_IERB_CFG_SW_INST {                   /* offset: 0x2000, array step: 0x21C */
     uint8_t RESERVED_0[20];
     __IO uint32_t SMCR;                              /**< Switch 0 MSI-X configuration register, array offset: 0x2014, array step: 0x21C */
@@ -258,65 +269,70 @@ typedef struct NETC_IERB_Struct {
     uint8_t RESERVED_9[36];
     __IO uint32_t STGSTAR;                           /**< Switch 0 time gate scheduling table allocation register, array offset: 0x20F0, array step: 0x21C */
     __IO uint32_t STGSLR;                            /**< Switch 0 time gate scheduling lookahead register, array offset: 0x20F4, array step: 0x21C */
-    uint8_t RESERVED_10[268];
-    __I  uint32_t SMPCR;                             /**< Switch 0 management port configuration register, array offset: 0x2204, array step: 0x21C */
+    uint8_t RESERVED_10[264];
+    __IO uint32_t SSWCR;                             /**< Switch 0 Switch configuration register, array offset: 0x2200, array step: 0x21C */
+    __IO uint32_t SMPCR;                             /**< Switch 0 management port configuration register, array offset: 0x2204, array step: 0x21C */
     uint8_t RESERVED_11[8];
     __IO uint32_t SVFHTDECR0;                        /**< Switch 0 VLAN Filter (hash) table default entry configuration registers 0, array offset: 0x2210, array step: 0x21C */
     __IO uint32_t SVFHTDECR1;                        /**< Switch 0 VLAN filter hash table default entry configuration registers 1, array offset: 0x2214, array step: 0x21C */
     __IO uint32_t SVFHTDECR2;                        /**< Switch 0 VLAN filter hash table default entry configuration registers 2, array offset: 0x2218, array step: 0x21C */
   } CFG_SW_INST[NETC_IERB_CFG_SW_INST_COUNT];
-  uint8_t RESERVED_40[3556];
-  struct NETC_IERB_CFG_ENETC_INST {                /* offset: 0x3000, array step: 0xF8 */
+  uint8_t RESERVED_43[3556];
+  struct NETC_IERB_CFG_ENETC_INST {                /* offset: 0x3000, array step: 0x100 */
     uint8_t RESERVED_0[4];
-    __I  uint32_t EBCR1;                             /**< ENETC 0 binding configuration register 1, array offset: 0x3004, array step: 0xF8 */
-    __I  uint32_t EBCR2;                             /**< ENETC 0 binding configuration register 2, array offset: 0x3008, array step: 0xF8 */
+    __IO uint32_t EBCR1;                             /**< ENETC 0 binding configuration register 1..ENETC 1 binding configuration register 1, array offset: 0x3004, array step: 0x100 */
+    __I  uint32_t EBCR2;                             /**< ENETC 0 binding configuration register 2..ENETC 1 binding configuration register 2, array offset: 0x3008, array step: 0x100 */
     uint8_t RESERVED_1[4];
-    __IO uint32_t EVFRIDAR;                          /**< ENETC 0 VF RID assignment register, array offset: 0x3010, array step: 0xF8 */
-    __IO uint32_t EMCR;                              /**< ENETC 0 MSI-X configuration register, array offset: 0x3014, array step: 0xF8 */
-    __I  uint32_t EEVMCR;                            /**< ENETC 0 event monitor configuration register, array offset: 0x3018, array step: 0xF8 */
+    __IO uint32_t EVFRIDAR;                          /**< ENETC 0 VF RID assignment register..ENETC 1 VF RID assignment register, array offset: 0x3010, array step: 0x100 */
+    __IO uint32_t EMCR;                              /**< ENETC 0 MSI-X configuration register..ENETC 1 MSI-X configuration register, array offset: 0x3014, array step: 0x100 */
+    __I  uint32_t EEVMCR;                            /**< ENETC 0 event monitor configuration register..ENETC 1 event monitor configuration register, array offset: 0x3018, array step: 0x100 */
     uint8_t RESERVED_2[4];
-    __IO uint32_t E_CFH_DIDVID;                      /**< ENETC 0 config header device ID and vendor ID register, array offset: 0x3020, array step: 0xF8 */
-    __IO uint32_t E_CFH_SIDSVID;                     /**< ENETC 0 config header subsystem ID and subsystem vendor ID register, array offset: 0x3024, array step: 0xF8 */
-    __IO uint32_t E_CFC_VFDID;                       /**< ENETC 0 config capability VF device ID register, array offset: 0x3028, array step: 0xF8 */
+    __IO uint32_t E_CFH_DIDVID;                      /**< ENETC 0 config header device ID and vendor ID register..ENETC 1 config header device ID and vendor ID register, array offset: 0x3020, array step: 0x100 */
+    __IO uint32_t E_CFH_SIDSVID;                     /**< ENETC 0 config header subsystem ID and subsystem vendor ID register..ENETC 1 config header subsystem ID and subsystem vendor ID register, array offset: 0x3024, array step: 0x100 */
+    __IO uint32_t E_CFC_VFDID;                       /**< ENETC 0 config capability VF device ID register..ENETC 1 config capability VF device ID register, array offset: 0x3028, array step: 0x100 */
     uint8_t RESERVED_3[4];
-    __IO uint32_t EBCAR;                             /**< ENETC 0 buffer cache attribute register 0, array offset: 0x3030, array step: 0xF8 */
-    __IO uint32_t EMCAR;                             /**< ENETC 0 message cache attribute register, array offset: 0x3034, array step: 0xF8 */
-    __IO uint32_t ECAR;                              /**< ENETC 0 command cache attribute register, array offset: 0x3038, array step: 0xF8 */
+    __IO uint32_t EBCAR;                             /**< ENETC 0 buffer cache attribute register 0..ENETC 1 buffer cache attribute register 0, array offset: 0x3030, array step: 0x100 */
+    __IO uint32_t EMCAR;                             /**< ENETC 0 message cache attribute register..ENETC 1 message cache attribute register, array offset: 0x3034, array step: 0x100 */
+    __IO uint32_t ECAR;                              /**< ENETC 0 command cache attribute register..ENETC 1 command cache attribute register, array offset: 0x3038, array step: 0x100 */
     uint8_t RESERVED_4[4];
-    __IO uint32_t EAMQR;                             /**< ENETC 0 access management qualifier register, array offset: 0x3040, array step: 0xF8 */
-    __IO uint32_t EFAUXR;                            /**< ENETC 0 function auxiliary register, array offset: 0x3044, array step: 0xF8 */
-    __IO uint32_t EBLPR[NETC_IERB_CFG_ENETC_INST_ENETC_PF_BOOT_LOAD_COUNT];   /**< ENETC 0 boot loader parameter register 0..ENETC 0 boot loader parameter register 1, array offset: 0x3048, array step: index*0xF8, index2*0x4 */
-    __IO uint32_t ERXMBER;                           /**< ENETC 0 receive memory buffer entitlement register, array offset: 0x3050, array step: 0xF8 */
-    __IO uint32_t ERXMBLR;                           /**< ENETC 0 receive memory buffer limit register, array offset: 0x3054, array step: 0xF8 */
+    __IO uint32_t EAMQR;                             /**< ENETC 0 access management qualifier register..ENETC 1 access management qualifier register, array offset: 0x3040, array step: 0x100 */
+    __IO uint32_t EFAUXR;                            /**< ENETC 0 function auxiliary register..ENETC 1 function auxiliary register, array offset: 0x3044, array step: 0x100 */
+    __IO uint32_t EBLPR[NETC_IERB_CFG_ENETC_INST_ENETC_PF_BOOT_LOAD_COUNT];   /**< ENETC 0 boot loader parameter register 0..ENETC 1 boot loader parameter register 1, array offset: 0x3048, array step: index*0x100, index2*0x4 */
+    __IO uint32_t ERXMBER;                           /**< ENETC 0 receive memory buffer entitlement register..ENETC 1 receive memory buffer entitlement register, array offset: 0x3050, array step: 0x100 */
+    __IO uint32_t ERXMBLR;                           /**< ENETC 0 receive memory buffer limit register..ENETC 1 receive memory buffer limit register, array offset: 0x3054, array step: 0x100 */
     uint8_t RESERVED_5[8];
-    __IO uint32_t ERIDAR;                            /**< ENETC 0 RID assignment register, array offset: 0x3060, array step: 0xF8 */
+    __IO uint32_t ERIDAR;                            /**< ENETC 0 RID assignment register..ENETC 1 RID assignment register, array offset: 0x3060, array step: 0x100 */
     uint8_t RESERVED_6[12];
-    __IO uint32_t ETXHPTBCR;                         /**< ENETC 0 transmit high priority tier byte credit register, array offset: 0x3070, array step: 0xF8 */
-    __IO uint32_t ETXLPTBCR;                         /**< ENETC 0 transmit low priority tier byte credit register, array offset: 0x3074, array step: 0xF8 */
+    __IO uint32_t ETXHPTBCR;                         /**< ENETC 0 transmit high priority tier byte credit register..ENETC 1 transmit high priority tier byte credit register, array offset: 0x3070, array step: 0x100 */
+    __IO uint32_t ETXLPTBCR;                         /**< ENETC 0 transmit low priority tier byte credit register..ENETC 1 transmit low priority tier byte credit register, array offset: 0x3074, array step: 0x100 */
     uint8_t RESERVED_7[8];
-    __IO uint32_t EHTMAR;                            /**< ENETC 0 hash table memory allotment register, array offset: 0x3080, array step: 0xF8 */
-    __IO uint32_t EITMAR;                            /**< ENETC 0 index table memory allocation register, array offset: 0x3084, array step: 0xF8 */
-    __IO uint32_t EIPFTMAR;                          /**< ENETC 0 ingress port filter table memory allocation register, array offset: 0x3088, array step: 0xF8 */
+    __IO uint32_t EHTMAR;                            /**< ENETC 0 hash table memory allotment register..ENETC 1 hash table memory allotment register, array offset: 0x3080, array step: 0x100 */
+    __IO uint32_t EITMAR;                            /**< ENETC 0 index table memory allocation register..ENETC 1 index table memory allocation register, array offset: 0x3084, array step: 0x100 */
+    __IO uint32_t EIPFTMAR;                          /**< ENETC 0 ingress port filter table memory allocation register..ENETC 1 ingress port filter table memory allocation register, array offset: 0x3088, array step: 0x100 */
     uint8_t RESERVED_8[4];
-    __I  uint32_t ERTMAR;                            /**< ENETC 0 RFS ternary memory allocation register, array offset: 0x3090, array step: 0xF8 */
+    __I  uint32_t ERTMAR;                            /**< ENETC 0 RFS ternary memory allocation register..ENETC 1 RFS ternary memory allocation register, array offset: 0x3090, array step: 0x100 */
     uint8_t RESERVED_9[12];
-    __IO uint32_t ERPITMAR;                          /**< ENETC 0 rate policer index table memory allocation register, array offset: 0x30A0, array step: 0xF8 */
-    __IO uint32_t EISCITMAR;                         /**< ENETC 0 ingress stream counter index table memory allocation register, array offset: 0x30A4, array step: 0xF8 */
-    __IO uint32_t EISITMAR;                          /**< ENETC 0 ingress stream index table memory allocation register, array offset: 0x30A8, array step: 0xF8 */
+    __IO uint32_t ERPITMAR;                          /**< ENETC 0 rate policer index table memory allocation register..ENETC 1 rate policer index table memory allocation register, array offset: 0x30A0, array step: 0x100 */
+    __IO uint32_t EISCITMAR;                         /**< ENETC 0 ingress stream counter index table memory allocation register..ENETC 1 ingress stream counter index table memory allocation register, array offset: 0x30A4, array step: 0x100 */
+    __IO uint32_t EISITMAR;                          /**< ENETC 0 ingress stream index table memory allocation register..ENETC 1 ingress stream index table memory allocation register, array offset: 0x30A8, array step: 0x100 */
     uint8_t RESERVED_10[8];
-    __IO uint32_t ESGIITMAR;                         /**< ENETC 0 stream gate instance index table memory allocation register, array offset: 0x30B4, array step: 0xF8 */
-    __IO uint32_t ESGCLITMAR;                        /**< ENETC 0 stream gate control list index table memory allocation register, array offset: 0x30B8, array step: 0xF8 */
-    uint8_t RESERVED_11[52];
-    __IO uint32_t ETGSTAR;                           /**< ENETC 0 time gate scheduling table allocation register, array offset: 0x30F0, array step: 0xF8 */
-    __IO uint32_t ETGSLR;                            /**< ENETC 0 time gate scheduling lookahead register, array offset: 0x30F4, array step: 0xF8 */
+    __IO uint32_t ESGIITMAR;                         /**< ENETC 0 stream gate instance index table memory allocation register..ENETC 1 stream gate instance index table memory allocation register, array offset: 0x30B4, array step: 0x100 */
+    __IO uint32_t ESGCLITMAR;                        /**< ENETC 0 stream gate control list index table memory allocation register..ENETC 1 stream gate control list index table memory allocation register, array offset: 0x30B8, array step: 0x100 */
+    uint8_t RESERVED_11[36];
+    __IO uint32_t ESWCR;                             /**< ENETC 0 Switch configuration register..ENETC 1 Switch configuration register, array offset: 0x30E0, array step: 0x100 */
+    __IO uint32_t EMPCR;                             /**< ENETC 0 management port configuration register..ENETC 1 management port configuration register, array offset: 0x30E4, array step: 0x100 */
+    uint8_t RESERVED_12[8];
+    __IO uint32_t ETGSTAR;                           /**< ENETC 0 time gate scheduling table allocation register..ENETC 1 time gate scheduling table allocation register, array offset: 0x30F0, array step: 0x100 */
+    __IO uint32_t ETGSLR;                            /**< ENETC 0 time gate scheduling lookahead register..ENETC 1 time gate scheduling lookahead register, array offset: 0x30F4, array step: 0x100 */
+    uint8_t RESERVED_13[8];
   } CFG_ENETC_INST[NETC_IERB_CFG_ENETC_INST_COUNT];
-  uint8_t RESERVED_41[3848];
+  uint8_t RESERVED_44[3584];
   struct NETC_IERB_CFG_VSI_INST {                  /* offset: 0x4000, array step: 0x40 */
-    __IO uint32_t VAMQR;                             /**< VSI 0 access management qualifier register..VSI 4 access management qualifier register, array offset: 0x4000, array step: 0x40 */
-    __IO uint32_t VFAUXR;                            /**< VSI 0 function auxiliary register..VSI 4 function auxiliary register, array offset: 0x4004, array step: 0x40 */
-    __IO uint32_t VBLPR[NETC_IERB_CFG_VSI_INST_VSI_PF_BOOT_LOAD_COUNT];   /**< VSI 0 boot loader parameter register 0..VSI 4 boot loader parameter register 1, array offset: 0x4008, array step: index*0x40, index2*0x4 */
-    __IO uint32_t VPMAR0;                            /**< VSI 0 primary MAC address register 0..VSI 4 primary MAC address register 0, array offset: 0x4010, array step: 0x40 */
-    __IO uint32_t VPMAR1;                            /**< VSI 0 primary MAC address register 1..VSI 4 primary MAC address register 1, array offset: 0x4014, array step: 0x40 */
+    __IO uint32_t VAMQR;                             /**< VSI 0 access management qualifier register..VSI 5 access management qualifier register, array offset: 0x4000, array step: 0x40 */
+    __IO uint32_t VFAUXR;                            /**< VSI 0 function auxiliary register..VSI 5 function auxiliary register, array offset: 0x4004, array step: 0x40 */
+    __IO uint32_t VBLPR[NETC_IERB_CFG_VSI_INST_VSI_PF_BOOT_LOAD_COUNT];   /**< VSI 0 boot loader parameter register 0..VSI 5 boot loader parameter register 1, array offset: 0x4008, array step: index*0x40, index2*0x4 */
+    __IO uint32_t VPMAR0;                            /**< VSI 0 primary MAC address register 0..VSI 5 primary MAC address register 0, array offset: 0x4010, array step: 0x40 */
+    __IO uint32_t VPMAR1;                            /**< VSI 0 primary MAC address register 1..VSI 5 primary MAC address register 1, array offset: 0x4014, array step: 0x40 */
     uint8_t RESERVED_0[40];
   } CFG_VSI_INST[NETC_IERB_CFG_VSI_INST_COUNT];
 } NETC_IERB_Type, *NETC_IERB_MemMapPtr;
@@ -326,7 +342,7 @@ typedef struct NETC_IERB_Struct {
 
 /* NETC_IERB - Peripheral instance base addresses */
 /** Peripheral NETC__NETC_IERB base address */
-#define IP_NETC__NETC_IERB_BASE                  (0x6D200000u)
+#define IP_NETC__NETC_IERB_BASE                  (0x6D260000u)
 /** Peripheral NETC__NETC_IERB base pointer */
 #define IP_NETC__NETC_IERB                       ((NETC_IERB_Type *)IP_NETC__NETC_IERB_BASE)
 /** Array initializer of NETC_IERB peripheral base addresses */
@@ -360,6 +376,11 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_CAPR0_NUM_LINKS_SHIFT          (8U)
 #define NETC_IERB_CAPR0_NUM_LINKS_WIDTH          (5U)
 #define NETC_IERB_CAPR0_NUM_LINKS(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_CAPR0_NUM_LINKS_SHIFT)) & NETC_IERB_CAPR0_NUM_LINKS_MASK)
+
+#define NETC_IERB_CAPR0_NUM_DMA_MAC_MASK         (0xE000U)
+#define NETC_IERB_CAPR0_NUM_DMA_MAC_SHIFT        (13U)
+#define NETC_IERB_CAPR0_NUM_DMA_MAC_WIDTH        (3U)
+#define NETC_IERB_CAPR0_NUM_DMA_MAC(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_CAPR0_NUM_DMA_MAC_SHIFT)) & NETC_IERB_CAPR0_NUM_DMA_MAC_MASK)
 
 #define NETC_IERB_CAPR0_NUM_SW_MASK              (0x30000U)
 #define NETC_IERB_CAPR0_NUM_SW_SHIFT             (16U)
@@ -501,11 +522,6 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_HBTMAR_NUM_WORDS_WIDTH         (14U)
 #define NETC_IERB_HBTMAR_NUM_WORDS(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_HBTMAR_NUM_WORDS_SHIFT)) & NETC_IERB_HBTMAR_NUM_WORDS_MASK)
 
-#define NETC_IERB_HBTMAR_MIN_WORDS_MASK          (0xFF0000U)
-#define NETC_IERB_HBTMAR_MIN_WORDS_SHIFT         (16U)
-#define NETC_IERB_HBTMAR_MIN_WORDS_WIDTH         (8U)
-#define NETC_IERB_HBTMAR_MIN_WORDS(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_HBTMAR_MIN_WORDS_SHIFT)) & NETC_IERB_HBTMAR_MIN_WORDS_MASK)
-
 #define NETC_IERB_HBTMAR_NEPW_MASK               (0x7000000U)
 #define NETC_IERB_HBTMAR_NEPW_SHIFT              (24U)
 #define NETC_IERB_HBTMAR_NEPW_WIDTH              (3U)
@@ -603,6 +619,11 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_SBCR_RBS_SHIFT                 (2U)
 #define NETC_IERB_SBCR_RBS_WIDTH                 (2U)
 #define NETC_IERB_SBCR_RBS(x)                    (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SBCR_RBS_SHIFT)) & NETC_IERB_SBCR_RBS_MASK)
+
+#define NETC_IERB_SBCR_AXI_BUS_SIZE_MASK         (0x40000000U)
+#define NETC_IERB_SBCR_AXI_BUS_SIZE_SHIFT        (30U)
+#define NETC_IERB_SBCR_AXI_BUS_SIZE_WIDTH        (1U)
+#define NETC_IERB_SBCR_AXI_BUS_SIZE(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SBCR_AXI_BUS_SIZE_SHIFT)) & NETC_IERB_SBCR_AXI_BUS_SIZE_MASK)
 /*! @} */
 
 /*! @name SBOTCR - System bus outstanding transaction control register */
@@ -1082,11 +1103,6 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_L0BCR_NETC_FUNC_WIDTH          (1U)
 #define NETC_IERB_L0BCR_NETC_FUNC(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L0BCR_NETC_FUNC_SHIFT)) & NETC_IERB_L0BCR_NETC_FUNC_MASK)
 
-#define NETC_IERB_L0BCR_MDIO_PHYAD_PRTAD_MASK    (0x1F00U)
-#define NETC_IERB_L0BCR_MDIO_PHYAD_PRTAD_SHIFT   (8U)
-#define NETC_IERB_L0BCR_MDIO_PHYAD_PRTAD_WIDTH   (5U)
-#define NETC_IERB_L0BCR_MDIO_PHYAD_PRTAD(x)      (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L0BCR_MDIO_PHYAD_PRTAD_SHIFT)) & NETC_IERB_L0BCR_MDIO_PHYAD_PRTAD_MASK)
-
 #define NETC_IERB_L0BCR_SPL_SW_PORT_MASK         (0x1F0000U)
 #define NETC_IERB_L0BCR_SPL_SW_PORT_SHIFT        (16U)
 #define NETC_IERB_L0BCR_SPL_SW_PORT_WIDTH        (5U)
@@ -1249,11 +1265,6 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_L1BCR_NETC_FUNC_SHIFT          (6U)
 #define NETC_IERB_L1BCR_NETC_FUNC_WIDTH          (1U)
 #define NETC_IERB_L1BCR_NETC_FUNC(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L1BCR_NETC_FUNC_SHIFT)) & NETC_IERB_L1BCR_NETC_FUNC_MASK)
-
-#define NETC_IERB_L1BCR_MDIO_PHYAD_PRTAD_MASK    (0x1F00U)
-#define NETC_IERB_L1BCR_MDIO_PHYAD_PRTAD_SHIFT   (8U)
-#define NETC_IERB_L1BCR_MDIO_PHYAD_PRTAD_WIDTH   (5U)
-#define NETC_IERB_L1BCR_MDIO_PHYAD_PRTAD(x)      (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L1BCR_MDIO_PHYAD_PRTAD_SHIFT)) & NETC_IERB_L1BCR_MDIO_PHYAD_PRTAD_MASK)
 
 #define NETC_IERB_L1BCR_SPL_SW_PORT_MASK         (0x1F0000U)
 #define NETC_IERB_L1BCR_SPL_SW_PORT_SHIFT        (16U)
@@ -1418,11 +1429,6 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_L2BCR_NETC_FUNC_WIDTH          (1U)
 #define NETC_IERB_L2BCR_NETC_FUNC(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L2BCR_NETC_FUNC_SHIFT)) & NETC_IERB_L2BCR_NETC_FUNC_MASK)
 
-#define NETC_IERB_L2BCR_MDIO_PHYAD_PRTAD_MASK    (0x1F00U)
-#define NETC_IERB_L2BCR_MDIO_PHYAD_PRTAD_SHIFT   (8U)
-#define NETC_IERB_L2BCR_MDIO_PHYAD_PRTAD_WIDTH   (5U)
-#define NETC_IERB_L2BCR_MDIO_PHYAD_PRTAD(x)      (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L2BCR_MDIO_PHYAD_PRTAD_SHIFT)) & NETC_IERB_L2BCR_MDIO_PHYAD_PRTAD_MASK)
-
 #define NETC_IERB_L2BCR_SPL_SW_PORT_MASK         (0x1F0000U)
 #define NETC_IERB_L2BCR_SPL_SW_PORT_SHIFT        (16U)
 #define NETC_IERB_L2BCR_SPL_SW_PORT_WIDTH        (5U)
@@ -1586,11 +1592,6 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_L3BCR_NETC_FUNC_WIDTH          (1U)
 #define NETC_IERB_L3BCR_NETC_FUNC(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L3BCR_NETC_FUNC_SHIFT)) & NETC_IERB_L3BCR_NETC_FUNC_MASK)
 
-#define NETC_IERB_L3BCR_MDIO_PHYAD_PRTAD_MASK    (0x1F00U)
-#define NETC_IERB_L3BCR_MDIO_PHYAD_PRTAD_SHIFT   (8U)
-#define NETC_IERB_L3BCR_MDIO_PHYAD_PRTAD_WIDTH   (5U)
-#define NETC_IERB_L3BCR_MDIO_PHYAD_PRTAD(x)      (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L3BCR_MDIO_PHYAD_PRTAD_SHIFT)) & NETC_IERB_L3BCR_MDIO_PHYAD_PRTAD_MASK)
-
 #define NETC_IERB_L3BCR_SPL_SW_PORT_MASK         (0x1F0000U)
 #define NETC_IERB_L3BCR_SPL_SW_PORT_SHIFT        (16U)
 #define NETC_IERB_L3BCR_SPL_SW_PORT_WIDTH        (5U)
@@ -1753,11 +1754,6 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_L4BCR_NETC_FUNC_SHIFT          (6U)
 #define NETC_IERB_L4BCR_NETC_FUNC_WIDTH          (1U)
 #define NETC_IERB_L4BCR_NETC_FUNC(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L4BCR_NETC_FUNC_SHIFT)) & NETC_IERB_L4BCR_NETC_FUNC_MASK)
-
-#define NETC_IERB_L4BCR_MDIO_PHYAD_PRTAD_MASK    (0x1F00U)
-#define NETC_IERB_L4BCR_MDIO_PHYAD_PRTAD_SHIFT   (8U)
-#define NETC_IERB_L4BCR_MDIO_PHYAD_PRTAD_WIDTH   (5U)
-#define NETC_IERB_L4BCR_MDIO_PHYAD_PRTAD(x)      (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L4BCR_MDIO_PHYAD_PRTAD_SHIFT)) & NETC_IERB_L4BCR_MDIO_PHYAD_PRTAD_MASK)
 
 #define NETC_IERB_L4BCR_SPL_SW_PORT_MASK         (0x1F0000U)
 #define NETC_IERB_L4BCR_SPL_SW_PORT_SHIFT        (16U)
@@ -1947,6 +1943,163 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_L5E1MAR1_MAC_ADDR_SHIFT        (0U)
 #define NETC_IERB_L5E1MAR1_MAC_ADDR_WIDTH        (16U)
 #define NETC_IERB_L5E1MAR1_MAC_ADDR(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L5E1MAR1_MAC_ADDR_SHIFT)) & NETC_IERB_L5E1MAR1_MAC_ADDR_MASK)
+/*! @} */
+
+/*! @name L6CAPR - Link 6 capability register */
+/*! @{ */
+
+#define NETC_IERB_L6CAPR_LINK_TYPE_MASK          (0x10U)
+#define NETC_IERB_L6CAPR_LINK_TYPE_SHIFT         (4U)
+#define NETC_IERB_L6CAPR_LINK_TYPE_WIDTH         (1U)
+#define NETC_IERB_L6CAPR_LINK_TYPE(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_LINK_TYPE_SHIFT)) & NETC_IERB_L6CAPR_LINK_TYPE_MASK)
+
+#define NETC_IERB_L6CAPR_NUM_TC_MASK             (0xF000U)
+#define NETC_IERB_L6CAPR_NUM_TC_SHIFT            (12U)
+#define NETC_IERB_L6CAPR_NUM_TC_WIDTH            (4U)
+#define NETC_IERB_L6CAPR_NUM_TC(x)               (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_NUM_TC_SHIFT)) & NETC_IERB_L6CAPR_NUM_TC_MASK)
+
+#define NETC_IERB_L6CAPR_NUM_Q_MASK              (0xF0000U)
+#define NETC_IERB_L6CAPR_NUM_Q_SHIFT             (16U)
+#define NETC_IERB_L6CAPR_NUM_Q_WIDTH             (4U)
+#define NETC_IERB_L6CAPR_NUM_Q(x)                (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_NUM_Q_SHIFT)) & NETC_IERB_L6CAPR_NUM_Q_MASK)
+
+#define NETC_IERB_L6CAPR_NUM_CG_MASK             (0xF000000U)
+#define NETC_IERB_L6CAPR_NUM_CG_SHIFT            (24U)
+#define NETC_IERB_L6CAPR_NUM_CG_WIDTH            (4U)
+#define NETC_IERB_L6CAPR_NUM_CG(x)               (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_NUM_CG_SHIFT)) & NETC_IERB_L6CAPR_NUM_CG_MASK)
+
+#define NETC_IERB_L6CAPR_TGS_MASK                (0x10000000U)
+#define NETC_IERB_L6CAPR_TGS_SHIFT               (28U)
+#define NETC_IERB_L6CAPR_TGS_WIDTH               (1U)
+#define NETC_IERB_L6CAPR_TGS(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_TGS_SHIFT)) & NETC_IERB_L6CAPR_TGS_MASK)
+
+#define NETC_IERB_L6CAPR_CBS_MASK                (0x20000000U)
+#define NETC_IERB_L6CAPR_CBS_SHIFT               (29U)
+#define NETC_IERB_L6CAPR_CBS_WIDTH               (1U)
+#define NETC_IERB_L6CAPR_CBS(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_CBS_SHIFT)) & NETC_IERB_L6CAPR_CBS_MASK)
+
+#define NETC_IERB_L6CAPR_ECBS_MASK               (0x40000000U)
+#define NETC_IERB_L6CAPR_ECBS_SHIFT              (30U)
+#define NETC_IERB_L6CAPR_ECBS_WIDTH              (1U)
+#define NETC_IERB_L6CAPR_ECBS(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_ECBS_SHIFT)) & NETC_IERB_L6CAPR_ECBS_MASK)
+
+#define NETC_IERB_L6CAPR_ATS_MASK                (0x80000000U)
+#define NETC_IERB_L6CAPR_ATS_SHIFT               (31U)
+#define NETC_IERB_L6CAPR_ATS_WIDTH               (1U)
+#define NETC_IERB_L6CAPR_ATS(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6CAPR_ATS_SHIFT)) & NETC_IERB_L6CAPR_ATS_MASK)
+/*! @} */
+
+/*! @name L6MCAPR - Link 6 MAC capability register */
+/*! @{ */
+
+#define NETC_IERB_L6MCAPR_MAC_VAR_MASK           (0x7U)
+#define NETC_IERB_L6MCAPR_MAC_VAR_SHIFT          (0U)
+#define NETC_IERB_L6MCAPR_MAC_VAR_WIDTH          (3U)
+#define NETC_IERB_L6MCAPR_MAC_VAR(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_MAC_VAR_SHIFT)) & NETC_IERB_L6MCAPR_MAC_VAR_MASK)
+
+#define NETC_IERB_L6MCAPR_EFPAD_MASK             (0x30U)
+#define NETC_IERB_L6MCAPR_EFPAD_SHIFT            (4U)
+#define NETC_IERB_L6MCAPR_EFPAD_WIDTH            (2U)
+#define NETC_IERB_L6MCAPR_EFPAD(x)               (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_EFPAD_SHIFT)) & NETC_IERB_L6MCAPR_EFPAD_MASK)
+
+#define NETC_IERB_L6MCAPR_PIPG_MASK              (0x40U)
+#define NETC_IERB_L6MCAPR_PIPG_SHIFT             (6U)
+#define NETC_IERB_L6MCAPR_PIPG_WIDTH             (1U)
+#define NETC_IERB_L6MCAPR_PIPG(x)                (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_PIPG_SHIFT)) & NETC_IERB_L6MCAPR_PIPG_MASK)
+
+#define NETC_IERB_L6MCAPR_HD_MASK                (0x100U)
+#define NETC_IERB_L6MCAPR_HD_SHIFT               (8U)
+#define NETC_IERB_L6MCAPR_HD_WIDTH               (1U)
+#define NETC_IERB_L6MCAPR_HD(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_HD_SHIFT)) & NETC_IERB_L6MCAPR_HD_MASK)
+
+#define NETC_IERB_L6MCAPR_FP_MASK                (0x600U)
+#define NETC_IERB_L6MCAPR_FP_SHIFT               (9U)
+#define NETC_IERB_L6MCAPR_FP_WIDTH               (2U)
+#define NETC_IERB_L6MCAPR_FP(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_FP_SHIFT)) & NETC_IERB_L6MCAPR_FP_MASK)
+
+#define NETC_IERB_L6MCAPR_MIN_MPDU_MASK          (0x1000U)
+#define NETC_IERB_L6MCAPR_MIN_MPDU_SHIFT         (12U)
+#define NETC_IERB_L6MCAPR_MIN_MPDU_WIDTH         (1U)
+#define NETC_IERB_L6MCAPR_MIN_MPDU(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_MIN_MPDU_SHIFT)) & NETC_IERB_L6MCAPR_MIN_MPDU_MASK)
+
+#define NETC_IERB_L6MCAPR_MSEC_MASK              (0x2000U)
+#define NETC_IERB_L6MCAPR_MSEC_SHIFT             (13U)
+#define NETC_IERB_L6MCAPR_MSEC_WIDTH             (1U)
+#define NETC_IERB_L6MCAPR_MSEC(x)                (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_MSEC_SHIFT)) & NETC_IERB_L6MCAPR_MSEC_MASK)
+
+#define NETC_IERB_L6MCAPR_RGMII_DLY_MODE_CAP_MASK (0x300000U)
+#define NETC_IERB_L6MCAPR_RGMII_DLY_MODE_CAP_SHIFT (20U)
+#define NETC_IERB_L6MCAPR_RGMII_DLY_MODE_CAP_WIDTH (2U)
+#define NETC_IERB_L6MCAPR_RGMII_DLY_MODE_CAP(x)  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_RGMII_DLY_MODE_CAP_SHIFT)) & NETC_IERB_L6MCAPR_RGMII_DLY_MODE_CAP_MASK)
+
+#define NETC_IERB_L6MCAPR_MII_PROT_MASK          (0xF000000U)
+#define NETC_IERB_L6MCAPR_MII_PROT_SHIFT         (24U)
+#define NETC_IERB_L6MCAPR_MII_PROT_WIDTH         (4U)
+#define NETC_IERB_L6MCAPR_MII_PROT(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6MCAPR_MII_PROT_SHIFT)) & NETC_IERB_L6MCAPR_MII_PROT_MASK)
+/*! @} */
+
+/*! @name L6BCR - Link 6 binding configuration register */
+/*! @{ */
+
+#define NETC_IERB_L6BCR_SW_PORT_ENETC_INST_MASK  (0x1FU)
+#define NETC_IERB_L6BCR_SW_PORT_ENETC_INST_SHIFT (0U)
+#define NETC_IERB_L6BCR_SW_PORT_ENETC_INST_WIDTH (5U)
+#define NETC_IERB_L6BCR_SW_PORT_ENETC_INST(x)    (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6BCR_SW_PORT_ENETC_INST_SHIFT)) & NETC_IERB_L6BCR_SW_PORT_ENETC_INST_MASK)
+
+#define NETC_IERB_L6BCR_NETC_FUNC_MASK           (0x40U)
+#define NETC_IERB_L6BCR_NETC_FUNC_SHIFT          (6U)
+#define NETC_IERB_L6BCR_NETC_FUNC_WIDTH          (1U)
+#define NETC_IERB_L6BCR_NETC_FUNC(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6BCR_NETC_FUNC_SHIFT)) & NETC_IERB_L6BCR_NETC_FUNC_MASK)
+
+#define NETC_IERB_L6BCR_SPL_SW_PORT_MASK         (0x1F0000U)
+#define NETC_IERB_L6BCR_SPL_SW_PORT_SHIFT        (16U)
+#define NETC_IERB_L6BCR_SPL_SW_PORT_WIDTH        (5U)
+#define NETC_IERB_L6BCR_SPL_SW_PORT(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6BCR_SPL_SW_PORT_SHIFT)) & NETC_IERB_L6BCR_SPL_SW_PORT_MASK)
+/*! @} */
+
+/*! @name L6TXBCCTR - Link 6 transmit byte credit comfort threshold register */
+/*! @{ */
+
+#define NETC_IERB_L6TXBCCTR_THRESH_MASK          (0xFFFFU)
+#define NETC_IERB_L6TXBCCTR_THRESH_SHIFT         (0U)
+#define NETC_IERB_L6TXBCCTR_THRESH_WIDTH         (16U)
+#define NETC_IERB_L6TXBCCTR_THRESH(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6TXBCCTR_THRESH_SHIFT)) & NETC_IERB_L6TXBCCTR_THRESH_MASK)
+/*! @} */
+
+/*! @name L6E0MAR0 - Link 6 end 0 MAC address register 0 */
+/*! @{ */
+
+#define NETC_IERB_L6E0MAR0_MAC_ADDR_MASK         (0xFFFFFFFFU)
+#define NETC_IERB_L6E0MAR0_MAC_ADDR_SHIFT        (0U)
+#define NETC_IERB_L6E0MAR0_MAC_ADDR_WIDTH        (32U)
+#define NETC_IERB_L6E0MAR0_MAC_ADDR(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6E0MAR0_MAC_ADDR_SHIFT)) & NETC_IERB_L6E0MAR0_MAC_ADDR_MASK)
+/*! @} */
+
+/*! @name L6E0MAR1 - Link 6 end 0 MAC address register 1 */
+/*! @{ */
+
+#define NETC_IERB_L6E0MAR1_MAC_ADDR_MASK         (0xFFFFU)
+#define NETC_IERB_L6E0MAR1_MAC_ADDR_SHIFT        (0U)
+#define NETC_IERB_L6E0MAR1_MAC_ADDR_WIDTH        (16U)
+#define NETC_IERB_L6E0MAR1_MAC_ADDR(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6E0MAR1_MAC_ADDR_SHIFT)) & NETC_IERB_L6E0MAR1_MAC_ADDR_MASK)
+/*! @} */
+
+/*! @name L6E1MAR0 - Link 6 end 1 MAC address register 0 */
+/*! @{ */
+
+#define NETC_IERB_L6E1MAR0_MAC_ADDR_MASK         (0xFFFFFFFFU)
+#define NETC_IERB_L6E1MAR0_MAC_ADDR_SHIFT        (0U)
+#define NETC_IERB_L6E1MAR0_MAC_ADDR_WIDTH        (32U)
+#define NETC_IERB_L6E1MAR0_MAC_ADDR(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6E1MAR0_MAC_ADDR_SHIFT)) & NETC_IERB_L6E1MAR0_MAC_ADDR_MASK)
+/*! @} */
+
+/*! @name L6E1MAR1 - Link 6 end 1 MAC address register 1 */
+/*! @{ */
+
+#define NETC_IERB_L6E1MAR1_MAC_ADDR_MASK         (0xFFFFU)
+#define NETC_IERB_L6E1MAR1_MAC_ADDR_SHIFT        (0U)
+#define NETC_IERB_L6E1MAR1_MAC_ADDR_WIDTH        (16U)
+#define NETC_IERB_L6E1MAR1_MAC_ADDR(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_L6E1MAR1_MAC_ADDR_SHIFT)) & NETC_IERB_L6E1MAR1_MAC_ADDR_MASK)
 /*! @} */
 
 /*! @name SMCR - Switch 0 MSI-X configuration register */
@@ -2255,6 +2408,15 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_STGSLR_MIN_LOOKAHEAD(x)        (((uint32_t)(((uint32_t)(x)) << NETC_IERB_STGSLR_MIN_LOOKAHEAD_SHIFT)) & NETC_IERB_STGSLR_MIN_LOOKAHEAD_MASK)
 /*! @} */
 
+/*! @name SSWCR - Switch 0 Switch configuration register */
+/*! @{ */
+
+#define NETC_IERB_SSWCR_SWID_MASK                (0xFU)
+#define NETC_IERB_SSWCR_SWID_SHIFT               (0U)
+#define NETC_IERB_SSWCR_SWID_WIDTH               (4U)
+#define NETC_IERB_SSWCR_SWID(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SSWCR_SWID_SHIFT)) & NETC_IERB_SSWCR_SWID_MASK)
+/*! @} */
+
 /*! @name SMPCR - Switch 0 management port configuration register */
 /*! @{ */
 
@@ -2263,9 +2425,9 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_SMPCR_PORT_WIDTH               (5U)
 #define NETC_IERB_SMPCR_PORT(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SMPCR_PORT_SHIFT)) & NETC_IERB_SMPCR_PORT_MASK)
 
-#define NETC_IERB_SMPCR_SWID_MASK                (0xE0U)
+#define NETC_IERB_SMPCR_SWID_MASK                (0x1E0U)
 #define NETC_IERB_SMPCR_SWID_SHIFT               (5U)
-#define NETC_IERB_SMPCR_SWID_WIDTH               (3U)
+#define NETC_IERB_SMPCR_SWID_WIDTH               (4U)
 #define NETC_IERB_SMPCR_SWID(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SMPCR_SWID_SHIFT)) & NETC_IERB_SMPCR_SWID_MASK)
 /*! @} */
 
@@ -2301,6 +2463,11 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_SVFHTDECR0_PORT5_SHIFT         (5U)
 #define NETC_IERB_SVFHTDECR0_PORT5_WIDTH         (1U)
 #define NETC_IERB_SVFHTDECR0_PORT5(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SVFHTDECR0_PORT5_SHIFT)) & NETC_IERB_SVFHTDECR0_PORT5_MASK)
+
+#define NETC_IERB_SVFHTDECR0_PORT6_MASK          (0x40U)
+#define NETC_IERB_SVFHTDECR0_PORT6_SHIFT         (6U)
+#define NETC_IERB_SVFHTDECR0_PORT6_WIDTH         (1U)
+#define NETC_IERB_SVFHTDECR0_PORT6(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SVFHTDECR0_PORT6_SHIFT)) & NETC_IERB_SVFHTDECR0_PORT6_MASK)
 
 #define NETC_IERB_SVFHTDECR0_STG_ID_MASK         (0xF000000U)
 #define NETC_IERB_SVFHTDECR0_STG_ID_SHIFT        (24U)
@@ -2375,6 +2542,11 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_SVFHTDECR2_ETA_PORT5_WIDTH     (1U)
 #define NETC_IERB_SVFHTDECR2_ETA_PORT5(x)        (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SVFHTDECR2_ETA_PORT5_SHIFT)) & NETC_IERB_SVFHTDECR2_ETA_PORT5_MASK)
 
+#define NETC_IERB_SVFHTDECR2_ETA_PORT6_MASK      (0x40U)
+#define NETC_IERB_SVFHTDECR2_ETA_PORT6_SHIFT     (6U)
+#define NETC_IERB_SVFHTDECR2_ETA_PORT6_WIDTH     (1U)
+#define NETC_IERB_SVFHTDECR2_ETA_PORT6(x)        (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SVFHTDECR2_ETA_PORT6_SHIFT)) & NETC_IERB_SVFHTDECR2_ETA_PORT6_MASK)
+
 #define NETC_IERB_SVFHTDECR2_MLO_MASK            (0x7000000U)
 #define NETC_IERB_SVFHTDECR2_MLO_SHIFT           (24U)
 #define NETC_IERB_SVFHTDECR2_MLO_WIDTH           (3U)
@@ -2391,7 +2563,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_SVFHTDECR2_FDBAFSS(x)          (((uint32_t)(((uint32_t)(x)) << NETC_IERB_SVFHTDECR2_FDBAFSS_SHIFT)) & NETC_IERB_SVFHTDECR2_FDBAFSS_MASK)
 /*! @} */
 
-/*! @name EBCR1 - ENETC 0 binding configuration register 1 */
+/*! @name EBCR1 - ENETC 0 binding configuration register 1..ENETC 1 binding configuration register 1 */
 /*! @{ */
 
 #define NETC_IERB_EBCR1_NUM_RX_BDR_MASK          (0x3FFU)
@@ -2405,7 +2577,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EBCR1_NUM_TX_BDR(x)            (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EBCR1_NUM_TX_BDR_SHIFT)) & NETC_IERB_EBCR1_NUM_TX_BDR_MASK)
 /*! @} */
 
-/*! @name EBCR2 - ENETC 0 binding configuration register 2 */
+/*! @name EBCR2 - ENETC 0 binding configuration register 2..ENETC 1 binding configuration register 2 */
 /*! @{ */
 
 #define NETC_IERB_EBCR2_NUM_MAC_AFTE_MASK        (0xFFFU)
@@ -2419,7 +2591,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EBCR2_NUM_VLAN_FTE(x)          (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EBCR2_NUM_VLAN_FTE_SHIFT)) & NETC_IERB_EBCR2_NUM_VLAN_FTE_MASK)
 /*! @} */
 
-/*! @name EVFRIDAR - ENETC 0 VF RID assignment register */
+/*! @name EVFRIDAR - ENETC 0 VF RID assignment register..ENETC 1 VF RID assignment register */
 /*! @{ */
 
 #define NETC_IERB_EVFRIDAR_NUM_VF_MASK           (0xFU)
@@ -2438,7 +2610,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EVFRIDAR_OFFSET(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EVFRIDAR_OFFSET_SHIFT)) & NETC_IERB_EVFRIDAR_OFFSET_MASK)
 /*! @} */
 
-/*! @name EMCR - ENETC 0 MSI-X configuration register */
+/*! @name EMCR - ENETC 0 MSI-X configuration register..ENETC 1 MSI-X configuration register */
 /*! @{ */
 
 #define NETC_IERB_EMCR_NUM_MSIX_MASK             (0x7FFU)
@@ -2447,7 +2619,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EMCR_NUM_MSIX(x)               (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EMCR_NUM_MSIX_SHIFT)) & NETC_IERB_EMCR_NUM_MSIX_MASK)
 /*! @} */
 
-/*! @name EEVMCR - ENETC 0 event monitor configuration register */
+/*! @name EEVMCR - ENETC 0 event monitor configuration register..ENETC 1 event monitor configuration register */
 /*! @{ */
 
 #define NETC_IERB_EEVMCR_NUM_EVM_MASK            (0x3FU)
@@ -2456,7 +2628,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EEVMCR_NUM_EVM(x)              (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EEVMCR_NUM_EVM_SHIFT)) & NETC_IERB_EEVMCR_NUM_EVM_MASK)
 /*! @} */
 
-/*! @name E_CFH_DIDVID - ENETC 0 config header device ID and vendor ID register */
+/*! @name E_CFH_DIDVID - ENETC 0 config header device ID and vendor ID register..ENETC 1 config header device ID and vendor ID register */
 /*! @{ */
 
 #define NETC_IERB_E_CFH_DIDVID_VENDOR_ID_MASK    (0xFFFFU)
@@ -2470,7 +2642,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_E_CFH_DIDVID_DEVICE_ID(x)      (((uint32_t)(((uint32_t)(x)) << NETC_IERB_E_CFH_DIDVID_DEVICE_ID_SHIFT)) & NETC_IERB_E_CFH_DIDVID_DEVICE_ID_MASK)
 /*! @} */
 
-/*! @name E_CFH_SIDSVID - ENETC 0 config header subsystem ID and subsystem vendor ID register */
+/*! @name E_CFH_SIDSVID - ENETC 0 config header subsystem ID and subsystem vendor ID register..ENETC 1 config header subsystem ID and subsystem vendor ID register */
 /*! @{ */
 
 #define NETC_IERB_E_CFH_SIDSVID_SUBSYSTEM_VENDOR_ID_MASK (0xFFFFU)
@@ -2484,7 +2656,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_E_CFH_SIDSVID_SUBSYSTEM_DEVICE_ID(x) (((uint32_t)(((uint32_t)(x)) << NETC_IERB_E_CFH_SIDSVID_SUBSYSTEM_DEVICE_ID_SHIFT)) & NETC_IERB_E_CFH_SIDSVID_SUBSYSTEM_DEVICE_ID_MASK)
 /*! @} */
 
-/*! @name E_CFC_VFDID - ENETC 0 config capability VF device ID register */
+/*! @name E_CFC_VFDID - ENETC 0 config capability VF device ID register..ENETC 1 config capability VF device ID register */
 /*! @{ */
 
 #define NETC_IERB_E_CFC_VFDID_VF_DEVICE_ID_MASK  (0xFFFF0000U)
@@ -2493,7 +2665,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_E_CFC_VFDID_VF_DEVICE_ID(x)    (((uint32_t)(((uint32_t)(x)) << NETC_IERB_E_CFC_VFDID_VF_DEVICE_ID_SHIFT)) & NETC_IERB_E_CFC_VFDID_VF_DEVICE_ID_MASK)
 /*! @} */
 
-/*! @name EBCAR - ENETC 0 buffer cache attribute register 0 */
+/*! @name EBCAR - ENETC 0 buffer cache attribute register 0..ENETC 1 buffer cache attribute register 0 */
 /*! @{ */
 
 #define NETC_IERB_EBCAR_BD_WRCACHE_MASK          (0xFU)
@@ -2557,7 +2729,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EBCAR_RDSNP(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EBCAR_RDSNP_SHIFT)) & NETC_IERB_EBCAR_RDSNP_MASK)
 /*! @} */
 
-/*! @name EMCAR - ENETC 0 message cache attribute register */
+/*! @name EMCAR - ENETC 0 message cache attribute register..ENETC 1 message cache attribute register */
 /*! @{ */
 
 #define NETC_IERB_EMCAR_MSG_WRCACHE_MASK         (0xFU)
@@ -2591,7 +2763,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EMCAR_MSG_RDSNP(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EMCAR_MSG_RDSNP_SHIFT)) & NETC_IERB_EMCAR_MSG_RDSNP_MASK)
 /*! @} */
 
-/*! @name ECAR - ENETC 0 command cache attribute register */
+/*! @name ECAR - ENETC 0 command cache attribute register..ENETC 1 command cache attribute register */
 /*! @{ */
 
 #define NETC_IERB_ECAR_CBD_WRCACHE_MASK          (0xFU)
@@ -2655,7 +2827,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ECAR_CRDSNP(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ECAR_CRDSNP_SHIFT)) & NETC_IERB_ECAR_CRDSNP_MASK)
 /*! @} */
 
-/*! @name EAMQR - ENETC 0 access management qualifier register */
+/*! @name EAMQR - ENETC 0 access management qualifier register..ENETC 1 access management qualifier register */
 /*! @{ */
 
 #define NETC_IERB_EAMQR_ARQOS_MASK               (0xF0000U)
@@ -2667,9 +2839,14 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EAMQR_AWQOS_SHIFT              (20U)
 #define NETC_IERB_EAMQR_AWQOS_WIDTH              (4U)
 #define NETC_IERB_EAMQR_AWQOS(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EAMQR_AWQOS_SHIFT)) & NETC_IERB_EAMQR_AWQOS_MASK)
+
+#define NETC_IERB_EAMQR_RXPAD_DIS_MASK           (0x40000000U)
+#define NETC_IERB_EAMQR_RXPAD_DIS_SHIFT          (30U)
+#define NETC_IERB_EAMQR_RXPAD_DIS_WIDTH          (1U)
+#define NETC_IERB_EAMQR_RXPAD_DIS(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EAMQR_RXPAD_DIS_SHIFT)) & NETC_IERB_EAMQR_RXPAD_DIS_MASK)
 /*! @} */
 
-/*! @name EFAUXR - ENETC 0 function auxiliary register */
+/*! @name EFAUXR - ENETC 0 function auxiliary register..ENETC 1 function auxiliary register */
 /*! @{ */
 
 #define NETC_IERB_EFAUXR_FAUX_MASK               (0xFU)
@@ -2678,7 +2855,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EFAUXR_FAUX(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EFAUXR_FAUX_SHIFT)) & NETC_IERB_EFAUXR_FAUX_MASK)
 /*! @} */
 
-/*! @name EBLPR - ENETC 0 boot loader parameter register 0..ENETC 0 boot loader parameter register 1 */
+/*! @name EBLPR - ENETC 0 boot loader parameter register 0..ENETC 1 boot loader parameter register 1 */
 /*! @{ */
 
 #define NETC_IERB_EBLPR_PARAM_VAL_MASK           (0xFFFFFFFFU)
@@ -2687,7 +2864,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EBLPR_PARAM_VAL(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EBLPR_PARAM_VAL_SHIFT)) & NETC_IERB_EBLPR_PARAM_VAL_MASK)
 /*! @} */
 
-/*! @name ERXMBER - ENETC 0 receive memory buffer entitlement register */
+/*! @name ERXMBER - ENETC 0 receive memory buffer entitlement register..ENETC 1 receive memory buffer entitlement register */
 /*! @{ */
 
 #define NETC_IERB_ERXMBER_AMOUNT_MASK            (0xFFFFFFU)
@@ -2696,7 +2873,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ERXMBER_AMOUNT(x)              (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ERXMBER_AMOUNT_SHIFT)) & NETC_IERB_ERXMBER_AMOUNT_MASK)
 /*! @} */
 
-/*! @name ERXMBLR - ENETC 0 receive memory buffer limit register */
+/*! @name ERXMBLR - ENETC 0 receive memory buffer limit register..ENETC 1 receive memory buffer limit register */
 /*! @{ */
 
 #define NETC_IERB_ERXMBLR_LIMIT_MASK             (0xFFFFFFU)
@@ -2705,7 +2882,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ERXMBLR_LIMIT(x)               (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ERXMBLR_LIMIT_SHIFT)) & NETC_IERB_ERXMBLR_LIMIT_MASK)
 /*! @} */
 
-/*! @name ERIDAR - ENETC 0 RID assignment register */
+/*! @name ERIDAR - ENETC 0 RID assignment register..ENETC 1 RID assignment register */
 /*! @{ */
 
 #define NETC_IERB_ERIDAR_RID_MASK                (0xFFFFU)
@@ -2719,7 +2896,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ERIDAR_PBUS(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ERIDAR_PBUS_SHIFT)) & NETC_IERB_ERIDAR_PBUS_MASK)
 /*! @} */
 
-/*! @name ETXHPTBCR - ENETC 0 transmit high priority tier byte credit register */
+/*! @name ETXHPTBCR - ENETC 0 transmit high priority tier byte credit register..ENETC 1 transmit high priority tier byte credit register */
 /*! @{ */
 
 #define NETC_IERB_ETXHPTBCR_BYTE_CREDIT_MASK     (0xFFFFU)
@@ -2728,7 +2905,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ETXHPTBCR_BYTE_CREDIT(x)       (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ETXHPTBCR_BYTE_CREDIT_SHIFT)) & NETC_IERB_ETXHPTBCR_BYTE_CREDIT_MASK)
 /*! @} */
 
-/*! @name ETXLPTBCR - ENETC 0 transmit low priority tier byte credit register */
+/*! @name ETXLPTBCR - ENETC 0 transmit low priority tier byte credit register..ENETC 1 transmit low priority tier byte credit register */
 /*! @{ */
 
 #define NETC_IERB_ETXLPTBCR_BYTE_CREDIT_MASK     (0xFFFFU)
@@ -2737,7 +2914,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ETXLPTBCR_BYTE_CREDIT(x)       (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ETXLPTBCR_BYTE_CREDIT_SHIFT)) & NETC_IERB_ETXLPTBCR_BYTE_CREDIT_MASK)
 /*! @} */
 
-/*! @name EHTMAR - ENETC 0 hash table memory allotment register */
+/*! @name EHTMAR - ENETC 0 hash table memory allotment register..ENETC 1 hash table memory allotment register */
 /*! @{ */
 
 #define NETC_IERB_EHTMAR_NUM_WORDS_MASK          (0xFFFFU)
@@ -2751,7 +2928,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EHTMAR_MLOC(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EHTMAR_MLOC_SHIFT)) & NETC_IERB_EHTMAR_MLOC_MASK)
 /*! @} */
 
-/*! @name EITMAR - ENETC 0 index table memory allocation register */
+/*! @name EITMAR - ENETC 0 index table memory allocation register..ENETC 1 index table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_EITMAR_NUM_WORDS_MASK          (0xFFFFU)
@@ -2765,7 +2942,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EITMAR_MLOC(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EITMAR_MLOC_SHIFT)) & NETC_IERB_EITMAR_MLOC_MASK)
 /*! @} */
 
-/*! @name EIPFTMAR - ENETC 0 ingress port filter table memory allocation register */
+/*! @name EIPFTMAR - ENETC 0 ingress port filter table memory allocation register..ENETC 1 ingress port filter table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_EIPFTMAR_ALLOC_MASK            (0xFFFFU)
@@ -2774,7 +2951,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EIPFTMAR_ALLOC(x)              (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EIPFTMAR_ALLOC_SHIFT)) & NETC_IERB_EIPFTMAR_ALLOC_MASK)
 /*! @} */
 
-/*! @name ERTMAR - ENETC 0 RFS ternary memory allocation register */
+/*! @name ERTMAR - ENETC 0 RFS ternary memory allocation register..ENETC 1 RFS ternary memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_ERTMAR_ALLOC_MASK              (0xFFFFU)
@@ -2783,7 +2960,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ERTMAR_ALLOC(x)                (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ERTMAR_ALLOC_SHIFT)) & NETC_IERB_ERTMAR_ALLOC_MASK)
 /*! @} */
 
-/*! @name ERPITMAR - ENETC 0 rate policer index table memory allocation register */
+/*! @name ERPITMAR - ENETC 0 rate policer index table memory allocation register..ENETC 1 rate policer index table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_ERPITMAR_NUM_WORDS_MASK        (0xFFFFU)
@@ -2792,7 +2969,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ERPITMAR_NUM_WORDS(x)          (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ERPITMAR_NUM_WORDS_SHIFT)) & NETC_IERB_ERPITMAR_NUM_WORDS_MASK)
 /*! @} */
 
-/*! @name EISCITMAR - ENETC 0 ingress stream counter index table memory allocation register */
+/*! @name EISCITMAR - ENETC 0 ingress stream counter index table memory allocation register..ENETC 1 ingress stream counter index table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_EISCITMAR_NUM_WORDS_MASK       (0xFFFFU)
@@ -2801,7 +2978,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EISCITMAR_NUM_WORDS(x)         (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EISCITMAR_NUM_WORDS_SHIFT)) & NETC_IERB_EISCITMAR_NUM_WORDS_MASK)
 /*! @} */
 
-/*! @name EISITMAR - ENETC 0 ingress stream index table memory allocation register */
+/*! @name EISITMAR - ENETC 0 ingress stream index table memory allocation register..ENETC 1 ingress stream index table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_EISITMAR_NUM_WORDS_MASK        (0xFFFFU)
@@ -2810,7 +2987,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_EISITMAR_NUM_WORDS(x)          (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EISITMAR_NUM_WORDS_SHIFT)) & NETC_IERB_EISITMAR_NUM_WORDS_MASK)
 /*! @} */
 
-/*! @name ESGIITMAR - ENETC 0 stream gate instance index table memory allocation register */
+/*! @name ESGIITMAR - ENETC 0 stream gate instance index table memory allocation register..ENETC 1 stream gate instance index table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_ESGIITMAR_NUM_WORDS_MASK       (0xFFFFU)
@@ -2819,7 +2996,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ESGIITMAR_NUM_WORDS(x)         (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ESGIITMAR_NUM_WORDS_SHIFT)) & NETC_IERB_ESGIITMAR_NUM_WORDS_MASK)
 /*! @} */
 
-/*! @name ESGCLITMAR - ENETC 0 stream gate control list index table memory allocation register */
+/*! @name ESGCLITMAR - ENETC 0 stream gate control list index table memory allocation register..ENETC 1 stream gate control list index table memory allocation register */
 /*! @{ */
 
 #define NETC_IERB_ESGCLITMAR_NUM_WORDS_MASK      (0xFFFFU)
@@ -2828,7 +3005,30 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ESGCLITMAR_NUM_WORDS(x)        (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ESGCLITMAR_NUM_WORDS_SHIFT)) & NETC_IERB_ESGCLITMAR_NUM_WORDS_MASK)
 /*! @} */
 
-/*! @name ETGSTAR - ENETC 0 time gate scheduling table allocation register */
+/*! @name ESWCR - ENETC 0 Switch configuration register..ENETC 1 Switch configuration register */
+/*! @{ */
+
+#define NETC_IERB_ESWCR_SWID_MASK                (0xFU)
+#define NETC_IERB_ESWCR_SWID_SHIFT               (0U)
+#define NETC_IERB_ESWCR_SWID_WIDTH               (4U)
+#define NETC_IERB_ESWCR_SWID(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ESWCR_SWID_SHIFT)) & NETC_IERB_ESWCR_SWID_MASK)
+/*! @} */
+
+/*! @name EMPCR - ENETC 0 management port configuration register..ENETC 1 management port configuration register */
+/*! @{ */
+
+#define NETC_IERB_EMPCR_PORT_MASK                (0x1FU)
+#define NETC_IERB_EMPCR_PORT_SHIFT               (0U)
+#define NETC_IERB_EMPCR_PORT_WIDTH               (5U)
+#define NETC_IERB_EMPCR_PORT(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EMPCR_PORT_SHIFT)) & NETC_IERB_EMPCR_PORT_MASK)
+
+#define NETC_IERB_EMPCR_SWID_MASK                (0x1E0U)
+#define NETC_IERB_EMPCR_SWID_SHIFT               (5U)
+#define NETC_IERB_EMPCR_SWID_WIDTH               (4U)
+#define NETC_IERB_EMPCR_SWID(x)                  (((uint32_t)(((uint32_t)(x)) << NETC_IERB_EMPCR_SWID_SHIFT)) & NETC_IERB_EMPCR_SWID_MASK)
+/*! @} */
+
+/*! @name ETGSTAR - ENETC 0 time gate scheduling table allocation register..ENETC 1 time gate scheduling table allocation register */
 /*! @{ */
 
 #define NETC_IERB_ETGSTAR_NUM_WORDS_MASK         (0xFFFU)
@@ -2837,7 +3037,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ETGSTAR_NUM_WORDS(x)           (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ETGSTAR_NUM_WORDS_SHIFT)) & NETC_IERB_ETGSTAR_NUM_WORDS_MASK)
 /*! @} */
 
-/*! @name ETGSLR - ENETC 0 time gate scheduling lookahead register */
+/*! @name ETGSLR - ENETC 0 time gate scheduling lookahead register..ENETC 1 time gate scheduling lookahead register */
 /*! @{ */
 
 #define NETC_IERB_ETGSLR_MIN_LOOKAHEAD_MASK      (0xFFFFFU)
@@ -2851,7 +3051,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_ETGSLR_ZERO_LOOKAHEAD(x)       (((uint32_t)(((uint32_t)(x)) << NETC_IERB_ETGSLR_ZERO_LOOKAHEAD_SHIFT)) & NETC_IERB_ETGSLR_ZERO_LOOKAHEAD_MASK)
 /*! @} */
 
-/*! @name VAMQR - VSI 0 access management qualifier register..VSI 4 access management qualifier register */
+/*! @name VAMQR - VSI 0 access management qualifier register..VSI 5 access management qualifier register */
 /*! @{ */
 
 #define NETC_IERB_VAMQR_ARQOS_MASK               (0xF0000U)
@@ -2863,9 +3063,14 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_VAMQR_AWQOS_SHIFT              (20U)
 #define NETC_IERB_VAMQR_AWQOS_WIDTH              (4U)
 #define NETC_IERB_VAMQR_AWQOS(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_VAMQR_AWQOS_SHIFT)) & NETC_IERB_VAMQR_AWQOS_MASK)
+
+#define NETC_IERB_VAMQR_RXPAD_DIS_MASK           (0x40000000U)
+#define NETC_IERB_VAMQR_RXPAD_DIS_SHIFT          (30U)
+#define NETC_IERB_VAMQR_RXPAD_DIS_WIDTH          (1U)
+#define NETC_IERB_VAMQR_RXPAD_DIS(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_VAMQR_RXPAD_DIS_SHIFT)) & NETC_IERB_VAMQR_RXPAD_DIS_MASK)
 /*! @} */
 
-/*! @name VFAUXR - VSI 0 function auxiliary register..VSI 4 function auxiliary register */
+/*! @name VFAUXR - VSI 0 function auxiliary register..VSI 5 function auxiliary register */
 /*! @{ */
 
 #define NETC_IERB_VFAUXR_FAUX_MASK               (0xFU)
@@ -2874,7 +3079,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_VFAUXR_FAUX(x)                 (((uint32_t)(((uint32_t)(x)) << NETC_IERB_VFAUXR_FAUX_SHIFT)) & NETC_IERB_VFAUXR_FAUX_MASK)
 /*! @} */
 
-/*! @name VBLPR - VSI 0 boot loader parameter register 0..VSI 4 boot loader parameter register 1 */
+/*! @name VBLPR - VSI 0 boot loader parameter register 0..VSI 5 boot loader parameter register 1 */
 /*! @{ */
 
 #define NETC_IERB_VBLPR_PARAM_VAL_MASK           (0xFFFFFFFFU)
@@ -2883,7 +3088,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_VBLPR_PARAM_VAL(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_VBLPR_PARAM_VAL_SHIFT)) & NETC_IERB_VBLPR_PARAM_VAL_MASK)
 /*! @} */
 
-/*! @name VPMAR0 - VSI 0 primary MAC address register 0..VSI 4 primary MAC address register 0 */
+/*! @name VPMAR0 - VSI 0 primary MAC address register 0..VSI 5 primary MAC address register 0 */
 /*! @{ */
 
 #define NETC_IERB_VPMAR0_MAC_ADDR_MASK           (0xFFFFFFFFU)
@@ -2892,7 +3097,7 @@ typedef struct NETC_IERB_Struct {
 #define NETC_IERB_VPMAR0_MAC_ADDR(x)             (((uint32_t)(((uint32_t)(x)) << NETC_IERB_VPMAR0_MAC_ADDR_SHIFT)) & NETC_IERB_VPMAR0_MAC_ADDR_MASK)
 /*! @} */
 
-/*! @name VPMAR1 - VSI 0 primary MAC address register 1..VSI 4 primary MAC address register 1 */
+/*! @name VPMAR1 - VSI 0 primary MAC address register 1..VSI 5 primary MAC address register 1 */
 /*! @{ */
 
 #define NETC_IERB_VPMAR1_MAC_ADDR_MASK           (0xFFFFU)

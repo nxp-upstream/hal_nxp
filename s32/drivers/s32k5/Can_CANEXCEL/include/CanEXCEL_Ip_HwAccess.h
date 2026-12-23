@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -36,8 +36,8 @@ extern "C"{
 #define CANEXCEL_IP_HWACCESS_AR_RELEASE_MAJOR_VERSION_H       4
 #define CANEXCEL_IP_HWACCESS_AR_RELEASE_MINOR_VERSION_H       9
 #define CANEXCEL_IP_HWACCESS_AR_RELEASE_REVISION_VERSION_H    0
-#define CANEXCEL_IP_HWACCESS_SW_MAJOR_VERSION_H               0
-#define CANEXCEL_IP_HWACCESS_SW_MINOR_VERSION_H               8
+#define CANEXCEL_IP_HWACCESS_SW_MAJOR_VERSION_H               1
+#define CANEXCEL_IP_HWACCESS_SW_MINOR_VERSION_H               0
 #define CANEXCEL_IP_HWACCESS_SW_PATCH_VERSION_H               0
 /*==================================================================================================
 *                                     FILE VERSION CHECKS
@@ -126,9 +126,9 @@ extern "C"{
 #define CANXL_RX_HEADER_VCID_SHIFT                             (0U)
 
 
-#define CANXL_MRU_MBOX3                                           0x3u
-
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 #define CANXL_MRU_CMD_BUSOFF                                      0x0u
+#endif
 #define CANXL_MRU_CMD_READ_EC                                     0x4u
 #define CANXL_MRU_CMD_READ_ST                                     0x5u
 #define CANXL_MRU_CMD_LAST_ST                                     0x8u
@@ -280,12 +280,14 @@ Canexcel_Ip_StatusType CanXL_ExitFreezeMode(CANXL_SIC_Type * base);
  *          CANEXCEL_STATUS_ERROR configuration is not allowed.
  */
 Canexcel_Ip_StatusType CanXL_ConfigCtrlOptions(CANXL_SIC_Type * base, uint32 u32Options);
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
  /*!
  * @brief Disable config Interrupts on HW
  *
  * @param   base        The CanXL SIC base address
  */
 void CanXL_DisableInterrupts(CANXL_SIC_Type * base);
+#endif
  /*!
  * @brief Enable config Interrupts on HW
  *
@@ -374,7 +376,9 @@ static inline uint8 CanXL_GetMsgBuffIntStatusFlag(const CANXL_GRP_CONTROL_Type *
  */
 static inline boolean CanXL_IsFreezeMode(const CANXL_SIC_Type * base)
 {
-    return ((((base->SYSMC &  CANXL_SIC_SYSMC_FRZREQ_MASK) & (base->SYSS & CANXL_SIC_SYSS_FRZACKF_MASK)) != 0U)? TRUE : FALSE);
+    uint32 frzreq = base->SYSMC & CANXL_SIC_SYSMC_FRZREQ_MASK;
+    uint32 frzack = base->SYSS & CANXL_SIC_SYSS_FRZACKF_MASK;
+    return ((frzreq & frzack) != 0U) ? TRUE : FALSE;
 }
 
 /*!
@@ -588,7 +592,7 @@ static inline boolean CanXL_IsListenOnlyModeEnabled(const CANXL_SIC_Type * base)
 static inline void CanXL_SetFDBaudRate(CANXL_SIC_Type * base, const Canexcel_Ip_TimeSegmentType * timeSeg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-DevAssert((boolean volatile)(timeSeg != NULL_PTR));
+DevAssert((boolean)(timeSeg != NULL_PTR));
 #endif
 (base->BFDCBT) = 0U;
 
@@ -607,7 +611,7 @@ DevAssert((boolean volatile)(timeSeg != NULL_PTR));
 static inline void CanXL_SetXLBaudRate(CANXL_SIC_Type * base, const Canexcel_Ip_TimeSegmentType * timeSeg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-DevAssert((boolean volatile)(timeSeg != NULL_PTR));
+DevAssert((boolean)(timeSeg != NULL_PTR));
 #endif
 (base->BXDCBT) = 0U;
 
@@ -626,7 +630,7 @@ DevAssert((boolean volatile)(timeSeg != NULL_PTR));
 static inline void CanXL_SetBaudRate(CANXL_SIC_Type * base, const Canexcel_Ip_TimeSegmentType * timeSeg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-DevAssert((boolean volatile)(timeSeg != NULL_PTR));
+DevAssert((boolean)(timeSeg != NULL_PTR));
 #endif
 (base->BNCBT) = 0U;
 (base->BBPRS) = 0U;
@@ -691,7 +695,7 @@ static inline void CanXL_SetPWMPhases(CANXL_SIC_Type * Base, uint8 PWMS, uint8 P
 static inline void CanXL_GetFDBaudRate(const CANXL_SIC_Type * base, Canexcel_Ip_TimeSegmentType * timeSeg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(timeSeg != NULL_PTR));
+    DevAssert((boolean)(timeSeg != NULL_PTR));
 #endif
 
     timeSeg->propSeg = 0U;
@@ -710,7 +714,7 @@ static inline void CanXL_GetFDBaudRate(const CANXL_SIC_Type * base, Canexcel_Ip_
 static inline void CanXL_GetXLBaudRate(const CANXL_SIC_Type * base, Canexcel_Ip_TimeSegmentType * timeSeg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(timeSeg != NULL_PTR));
+    DevAssert((boolean)(timeSeg != NULL_PTR));
 #endif
 
     timeSeg->propSeg = 0U;
@@ -728,7 +732,7 @@ static inline void CanXL_GetXLBaudRate(const CANXL_SIC_Type * base, Canexcel_Ip_
 static inline void CanXL_GetBaudRate(const CANXL_SIC_Type * base, Canexcel_Ip_TimeSegmentType * timeSeg)
 {
 #if (CANEXCEL_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean volatile)(timeSeg != NULL_PTR));
+    DevAssert((boolean)(timeSeg != NULL_PTR));
 #endif
 
     timeSeg->propSeg = 0U;
@@ -807,6 +811,7 @@ void CanXL_ConfigAccAddrFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
  * @param   filtIdx  Filter Position in the Bank
  */
 void CanXL_ConfigSDUFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx);
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
  /*!
  * @brief Config the Acceptance VCAN Filter for FilterBanks Part of MessageDescriptors Filter Process
  *
@@ -816,7 +821,9 @@ void CanXL_ConfigSDUFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
  * @param   filtIdx  Filter Position in the Bank
  */
 void CanXL_ConfigVCANFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx);
- /*!
+#endif
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
+/*!
  * @brief Config the Rejection Address Filter for FilterBanks Part of MessageDescriptors Filter Process
  *
  * @param   base The CanEXCEL Filter Bank base address
@@ -825,7 +832,8 @@ void CanXL_ConfigVCANFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const 
  * @param   filtIdx  Filter Position in the Bank
  */
 void CanXL_ConfigAccAddrRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterID_ADDR * filter, uint8 filtIdx);
- /*!
+
+/*!
  * @brief Config the Rejection VCAN Filter for FilterBanks Part of MessageDescriptors Filter Process
  *
  * @param   base The CanEXCEL Filter Bank base address
@@ -834,7 +842,8 @@ void CanXL_ConfigAccAddrRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
  * @param   filtIdx  Filter Position in the Bank
  */
 void CanXL_ConfigSDURejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx);
- /*!
+
+/*!
  * @brief Config the Rejection VCAN Filter for FilterBanks Part of MessageDescriptors Filter Process
  *
  * @param   base The CanEXCEL Filter Bank base address
@@ -843,6 +852,7 @@ void CanXL_ConfigSDURejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
  * @param   filtIdx  Filter Position in the Bank
  */
 void CanXL_ConfigVCANRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx);
+#endif
 
  /*!
  * @brief IrqHandler for Rx\Tx and RxFIFO

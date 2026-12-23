@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,7 +7,7 @@
 /**
 *   @file    Emios_Mcl_Ip.c
 *
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR Mcl - Emios Common driver source file.
 *   @details
@@ -36,8 +36,8 @@ extern "C"{
 #define EMIOS_MCL_IP_AR_RELEASE_MAJOR_VERSION_C        4
 #define EMIOS_MCL_IP_AR_RELEASE_MINOR_VERSION_C        9
 #define EMIOS_MCL_IP_AR_RELEASE_REVISION_VERSION_C     0
-#define EMIOS_MCL_IP_SW_MAJOR_VERSION_C                0
-#define EMIOS_MCL_IP_SW_MINOR_VERSION_C                8
+#define EMIOS_MCL_IP_SW_MAJOR_VERSION_C                1
+#define EMIOS_MCL_IP_SW_MINOR_VERSION_C                0
 #define EMIOS_MCL_IP_SW_PATCH_VERSION_C                0
 /*==================================================================================================
 *                                      FILE VERSION CHECKS
@@ -59,6 +59,8 @@ extern "C"{
      (EMIOS_MCL_IP_SW_PATCH_VERSION_C != EMIOS_MCL_IP_SW_PATCH_VERSION))
     #error "Software Version Numbers of Emios_Mcl_Ip.c and Emios_Mcl_Ip.h are different"
 #endif
+
+#if (STD_ON == EMIOS_IP_IS_AVAILABLE)
 /*==================================================================================================
 *                           LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
 ==================================================================================================*/
@@ -77,64 +79,11 @@ extern "C"{
 #define MCL_START_SEC_CONFIG_DATA_UNSPECIFIED_NO_CACHEABLE
 #include "Mcl_MemMap.h"
 
-eMIOS_Type *const Emios_Ip_paxBase[eMIOS_INSTANCE_COUNT] = IP_eMIOS_BASE_PTRS;
+eMIOS_Type* const Emios_Ip_paxBase[eMIOS_INSTANCE_COUNT] = IP_eMIOS_BASE_PTRS;
 
 #define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED_NO_CACHEABLE
 #include "Mcl_MemMap.h"
 
-#if (EMIOS_IP_MULTIPARTITION_IS_AVAILABLE == STD_ON)
-
-    #define MCL_START_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
-    #include "Mcl_MemMap.h"
-
-    static Emios_Ip_InstStateType Emios_Ip_axIpIsInitialized[eMIOS_INSTANCE_COUNT] =
-    {
-        {(boolean)FALSE, (uint8)255}
-    };
-
-    #define MCL_STOP_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
-    #include "Mcl_MemMap.h"
-
-#else
-
-    #define MCL_START_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-    #include "Mcl_MemMap.h"
-
-    VAR_SEC_NOCACHE(Emios_Ip_axIpIsInitialized) static Emios_Ip_InstStateType Emios_Ip_axIpIsInitialized[eMIOS_INSTANCE_COUNT];
-
-    #define MCL_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-    #include "Mcl_MemMap.h"
-
-#endif
-
-
-#define MCL_START_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#include "Mcl_MemMap.h"
-
-VAR_SEC_NOCACHE(Emios_Ip_axChState) static Emios_Ip_ChStateType Emios_Ip_axChState[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_COUNT];
-
-#define MCL_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#include "Mcl_MemMap.h"
-
-#if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
-#define MCL_START_SEC_VAR_CLEARED_32
-#include "Mcl_MemMap.h"
-
-/* Array to store the period master bus */
-static uint32 Emios_Ip_ChPeriodMasterBus[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_COUNT];
-
-#define MCL_STOP_SEC_VAR_CLEARED_32
-#include "Mcl_MemMap.h"
-#else
-#define MCL_START_SEC_VAR_CLEARED_16
-#include "Mcl_MemMap.h"
-
-/* Array to store the period master bus */
-static uint16 Emios_Ip_ChPeriodMasterBus[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_COUNT];
-
-#define MCL_STOP_SEC_VAR_CLEARED_16
-#include "Mcl_MemMap.h"
-#endif
 
 /*==================================================================================================
 *                                        GLOBAL CONSTANTS
@@ -143,7 +92,18 @@ static uint16 Emios_Ip_ChPeriodMasterBus[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_CO
 /*==================================================================================================
 *                                        GLOBAL VARIABLES
 ==================================================================================================*/
+#define MCL_START_SEC_CONFIG_DATA_UNSPECIFIED
+#include "Mcl_MemMap.h"
 
+extern Emios_Ip_ChStateType (* const Emios_Ip_apxChStateArray[EMIOS_MCL_IP_MAX_PARTITION])[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_COUNT];
+extern Emios_Ip_InstStateType * const Emios_Ip_apxIpIsInitializedArray[EMIOS_MCL_IP_MAX_PARTITION];
+#if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
+extern uint32 (* const Emios_Ip_apu32ChPeriodMasterBusArray[EMIOS_MCL_IP_MAX_PARTITION])[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_COUNT];
+#else
+extern uint16 (* const Emios_Ip_apu16ChPeriodMasterBusArray[EMIOS_MCL_IP_MAX_PARTITION])[eMIOS_INSTANCE_COUNT][eMIOS_CH_UC_UC_COUNT];
+#endif
+#define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED
+#include "Mcl_MemMap.h"
 /*==================================================================================================
 *                                    LOCAL FUNCTION PROTOTYPES
 ==================================================================================================*/
@@ -169,14 +129,13 @@ Emios_Ip_CommonStatusType Emios_Mcl_Ip_Init(uint8 Instance, const Emios_Mcl_Ip_C
     uint8                     CurrentChannel;
     eMIOS_Type*               Base   = Emios_Ip_paxBase[Instance];
     Emios_Ip_CommonStatusType Status = EMIOS_IP_COMMON_STATUS_SUCCESS;
+    uint8 UserId = MclEmios_Ip_GetUserId;
 
 #if (STD_ON == EMIOS_IP_MULTIPARTITION_IS_AVAILABLE)
-    Emios_Ip_axIpIsInitialized[Instance].runCore           = ConfigPtr->instanceCoreNumber;
-    uint8 UserId = (uint8)OsIf_GetUserId();
-    if (Emios_Ip_axIpIsInitialized[Instance].runCore == UserId)
+    if (UserId == ConfigPtr->instanceCoreNumber)
     {
 #endif /* STD_ON == EMIOS_IP_MULTIPARTITION_IS_AVAILABLE */
-        if (Emios_Ip_axIpIsInitialized[Instance].instanceInitState == TRUE)
+        if ((Emios_Ip_apxIpIsInitializedArray[UserId])[Instance].instanceInitState == TRUE)
         {
             Status = EMIOS_IP_COMMON_STATUS_FAIL;
         }
@@ -231,18 +190,18 @@ Emios_Ip_CommonStatusType Emios_Mcl_Ip_Init(uint8 Instance, const Emios_Mcl_Ip_C
                 Base->CH.UC[(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel].C |= eMIOS_C_UCPREN(1U);
 
                 /* Save current state of channel. */
-                Emios_Ip_axChState[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel].counterMode      = (*ConfigPtr->masterBusConfig)[CurrentChannel].masterMode;
-                Emios_Ip_axChState[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel].channelInitState = TRUE;
+                (*Emios_Ip_apxChStateArray[UserId])[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel].counterMode      = (*ConfigPtr->masterBusConfig)[CurrentChannel].masterMode;
+                (*Emios_Ip_apxChStateArray[UserId])[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel].channelInitState = TRUE;
                 /* Save the period of master bus channel. */
                 #if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
-                Emios_Ip_ChPeriodMasterBus[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel] = (uint32)(*ConfigPtr->masterBusConfig)[CurrentChannel].defaultPeriod;
+                (*Emios_Ip_apu32ChPeriodMasterBusArray[UserId])[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel] = (uint32)(*ConfigPtr->masterBusConfig)[CurrentChannel].defaultPeriod;
                 #else
-                Emios_Ip_ChPeriodMasterBus[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel] = (uint16)(*ConfigPtr->masterBusConfig)[CurrentChannel].defaultPeriod;
+                (*Emios_Ip_apu16ChPeriodMasterBusArray[UserId])[Instance][(*ConfigPtr->masterBusConfig)[CurrentChannel].hwChannel] = (uint16)(*ConfigPtr->masterBusConfig)[CurrentChannel].defaultPeriod;
                 #endif
             }
 
             /* Save current state of the instance. */
-            Emios_Ip_axIpIsInitialized[Instance].instanceInitState = TRUE;
+            (Emios_Ip_apxIpIsInitializedArray[UserId])[Instance].instanceInitState = TRUE;
         }
 
         Base->MCR |= eMIOS_MCR_GPREN_MASK;
@@ -318,45 +277,38 @@ Emios_Ip_CommonStatusType Emios_Mcl_Ip_Deinit(uint8 Instance)
     uint8                     CurrentChannel;
     Emios_Ip_CommonStatusType Status = EMIOS_IP_COMMON_STATUS_SUCCESS;
     eMIOS_Type*               Base   = Emios_Ip_paxBase[Instance];
+    uint8 UserId = MclEmios_Ip_GetUserId;
 
-#if (STD_ON == EMIOS_IP_MULTIPARTITION_IS_AVAILABLE)
-    uint8 UserId = (uint8)OsIf_GetUserId();
-    if (Emios_Ip_axIpIsInitialized[Instance].runCore == UserId)
+    if ((Emios_Ip_apxIpIsInitializedArray[UserId])[Instance].instanceInitState == FALSE)
     {
-#endif /* STD_ON == EMIOS_IP_MULTIPARTITION_IS_AVAILABLE */
-        if (Emios_Ip_axIpIsInitialized[Instance].instanceInitState == FALSE)
-        {
-            Status = EMIOS_IP_COMMON_STATUS_FAIL;
-        }
-        else
-        {
-            Base->MCR &= ~eMIOS_MCR_GPREN_MASK;
-            Base->MCR = eMIOS_MCR_GPRE(0U) | eMIOS_MCR_FRZ(0U) | eMIOS_MCR_GTBE(0U);
-
-            for (CurrentChannel = 0; CurrentChannel < eMIOS_CH_UC_UC_COUNT; CurrentChannel++)
-            {
-                if(Emios_Ip_axChState[Instance][CurrentChannel].channelInitState == TRUE)
-                {
-                    /* Disable channel pre-scaler (reset default) */
-                    Emios_Ip_paxBase[Instance]->CH.UC[CurrentChannel].C = 0U;
-                    /* Reset An and Bn registers */
-                    Emios_Ip_paxBase[Instance]->CH.UC[CurrentChannel].A = 0UL;
-                    Emios_Ip_paxBase[Instance]->CH.UC[CurrentChannel].B = 0UL;
-                                        Emios_Ip_paxBase[Instance]->UCDIS |= (uint32)((uint32)0 << ((uint32)CurrentChannel));
-                                        /* Clear the period of master bus channel. */
-                    #if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
-                    Emios_Ip_ChPeriodMasterBus[Instance][CurrentChannel] = (uint32)0U;
-                    #else
-                    Emios_Ip_ChPeriodMasterBus[Instance][CurrentChannel] = (uint16)0U;
-                    #endif
-                    Emios_Ip_axChState[Instance][CurrentChannel].channelInitState = FALSE;
-                }
-            }
-            Emios_Ip_axIpIsInitialized[Instance].instanceInitState = FALSE;
-        }
-#if (STD_ON == EMIOS_IP_MULTIPARTITION_IS_AVAILABLE)
+        Status = EMIOS_IP_COMMON_STATUS_FAIL;
     }
-#endif /* STD_ON == EMIOS_IP_MULTIPARTITION_IS_AVAILABLE */
+    else
+    {
+        Base->MCR &= ~eMIOS_MCR_GPREN_MASK;
+        Base->MCR = eMIOS_MCR_GPRE(0U) | eMIOS_MCR_FRZ(0U) | eMIOS_MCR_GTBE(0U);
+
+        for (CurrentChannel = 0; CurrentChannel < eMIOS_CH_UC_UC_COUNT; CurrentChannel++)
+        {
+            if((*Emios_Ip_apxChStateArray[UserId])[Instance][CurrentChannel].channelInitState == TRUE)
+            {
+                /* Disable channel pre-scaler (reset default) */
+                Emios_Ip_paxBase[Instance]->CH.UC[CurrentChannel].C = 0U;
+                /* Reset An and Bn registers */
+                Emios_Ip_paxBase[Instance]->CH.UC[CurrentChannel].A = 0UL;
+                Emios_Ip_paxBase[Instance]->CH.UC[CurrentChannel].B = 0UL;
+                                Emios_Ip_paxBase[Instance]->UCDIS |= (uint32)((uint32)0 << ((uint32)CurrentChannel));
+                                /* Clear the period of master bus channel. */
+                #if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
+                (*Emios_Ip_apu32ChPeriodMasterBusArray[UserId])[Instance][CurrentChannel] = (uint32)0U;
+                #else
+                (*Emios_Ip_apu16ChPeriodMasterBusArray[UserId])[Instance][CurrentChannel] = (uint16)0U;
+                #endif
+                (*Emios_Ip_apxChStateArray[UserId])[Instance][CurrentChannel].channelInitState = FALSE;
+            }
+        }
+        (Emios_Ip_apxIpIsInitializedArray[UserId])[Instance].instanceInitState = FALSE;
+    }
 
     return Status;
 }
@@ -383,8 +335,9 @@ boolean Emios_Mcl_Ip_ValidateChannel(uint8 HwInstance, uint8 HwChannel)
     DevAssert(HwChannel < eMIOS_CH_UC_UC_COUNT);
 #endif
     boolean Valid = FALSE;
+    uint8 UserId = MclEmios_Ip_GetUserId;
 
-    if (TRUE == Emios_Ip_axChState[HwInstance][HwChannel].channelInitState)
+    if (TRUE == (*Emios_Ip_apxChStateArray[UserId])[HwInstance][HwChannel].channelInitState)
     {
         Valid = TRUE;
     }
@@ -404,9 +357,10 @@ Emios_Ip_CommonStatusType Emios_Mcl_Ip_SetCounterBusPeriod(uint8 HwInstance, uin
     DevAssert(HwChannel < eMIOS_CH_UC_UC_COUNT);
 #endif
     Emios_Ip_CommonStatusType Status = EMIOS_IP_COMMON_STATUS_FAIL;
+    uint8 UserId = MclEmios_Ip_GetUserId;
 
-    if (((Emios_Ip_axChState[HwInstance][HwChannel].counterMode == EMIOS_IP_MCB_UP_COUNTER) || \
-          (Emios_Ip_axChState[HwInstance][HwChannel].counterMode == EMIOS_IP_MCB_UP_DOWN_COUNTER)) && \
+    if ((((*Emios_Ip_apxChStateArray[UserId])[HwInstance][HwChannel].counterMode == EMIOS_IP_MCB_UP_COUNTER) || \
+          ((*Emios_Ip_apxChStateArray[UserId])[HwInstance][HwChannel].counterMode == EMIOS_IP_MCB_UP_DOWN_COUNTER)) && \
           (Period < 1U))
     {
         Status = EMIOS_IP_COMMON_STATUS_FAIL;
@@ -416,9 +370,9 @@ Emios_Ip_CommonStatusType Emios_Mcl_Ip_SetCounterBusPeriod(uint8 HwInstance, uin
         Emios_Ip_paxBase[HwInstance]->CH.UC[HwChannel].A = Period;
         /* Store the new period */
         #if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
-        Emios_Ip_ChPeriodMasterBus[HwInstance][HwChannel] = Period;
+        (*Emios_Ip_apu32ChPeriodMasterBusArray[UserId])[HwInstance][HwChannel] = Period;
         #else
-        Emios_Ip_ChPeriodMasterBus[HwInstance][HwChannel] = (uint16)Period;
+        (*Emios_Ip_apu16ChPeriodMasterBusArray[UserId])[HwInstance][HwChannel] = (uint16)Period;
         #endif
         Status = EMIOS_IP_COMMON_STATUS_SUCCESS;
     }
@@ -433,15 +387,16 @@ uint32 Emios_Mcl_Ip_GetCounterBusPeriod(uint8 Instance, uint8 Channel)
 uint16 Emios_Mcl_Ip_GetCounterBusPeriod(uint8 Instance, uint8 Channel)
 #endif
 {
+    uint8 UserId = MclEmios_Ip_GetUserId;
 #if (EMIOS_MCL_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(Instance < eMIOS_INSTANCE_COUNT);
     DevAssert(Channel < eMIOS_CH_UC_UC_COUNT);
 #endif
     /* Get period of counter bus channels. */
 #if (STD_ON == EMIOS_MCL_IP_24BITS_TIMER_WIDTH)
-    uint32 PeriodCounterBus = Emios_Ip_ChPeriodMasterBus[Instance][Channel];
+    uint32 PeriodCounterBus = (*Emios_Ip_apu32ChPeriodMasterBusArray[UserId])[Instance][Channel];
 #else
-    uint16 PeriodCounterBus = Emios_Ip_ChPeriodMasterBus[Instance][Channel];
+    uint16 PeriodCounterBus = (*Emios_Ip_apu16ChPeriodMasterBusArray[UserId])[Instance][Channel];
 #endif
 
     return PeriodCounterBus;
@@ -452,9 +407,9 @@ uint16 Emios_Mcl_Ip_GetCounterBusPeriod(uint8 Instance, uint8 Channel)
 boolean Emios_Mcl_Ip_ValidateMultiPartitionInit(uint8 HwInstance)
 {
     boolean Valid = FALSE;
-    uint8 UserId  = (uint8)OsIf_GetUserId();
+    uint8 UserId = MclEmios_Ip_GetUserId;
 
-    if (Emios_Ip_axIpIsInitialized[HwInstance].runCore == UserId)
+    if (TRUE == (Emios_Ip_apxIpIsInitializedArray[UserId])[HwInstance].instanceInitState)
     {
         Valid = TRUE;
     }
@@ -496,13 +451,13 @@ void Emios_Mcl_Ip_SelectGlobalTimebaseEn(uint8 Instance, Emios_Ip_SelectGlobalTi
     switch (Instance)
     {
         case EMIOS_MCL_IP_EMIOS_HW_INST_0:
-            GPR1_Base->GPR_RWF_1 = ((reg & (~(K566_GPR1_GPR_RWF_1_TIME_BASE_EN0_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN1_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN2_MASK))) | (K566_GPR1_GPR_RWF_1_TIME_BASE_EN0(Selection) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN1(Selection >> 1U) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN2(Selection >> 2U)));
+            GPR1_Base->GPR_RWF_1 = ((reg & (~(K566_GPR1_GPR_RWF_1_TIME_BASE_EN0_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN1_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN2_MASK))) | (K566_GPR1_GPR_RWF_1_TIME_BASE_EN0(Selection) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN1((uint32)Selection >> 1U) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN2((uint32)Selection >> 2U)));
         break;
         case EMIOS_MCL_IP_EMIOS_HW_INST_1:
-            GPR1_Base->GPR_RWF_1 = ((reg & (~(K566_GPR1_GPR_RWF_1_TIME_BASE_EN3_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN4_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN5_MASK))) | (K566_GPR1_GPR_RWF_1_TIME_BASE_EN3(Selection) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN4(Selection >> 1U) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN5(Selection >> 2U)));
+            GPR1_Base->GPR_RWF_1 = ((reg & (~(K566_GPR1_GPR_RWF_1_TIME_BASE_EN3_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN4_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN5_MASK))) | (K566_GPR1_GPR_RWF_1_TIME_BASE_EN3(Selection) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN4((uint32)Selection >> 1U) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN5((uint32)Selection >> 2U)));
         break;
         case EMIOS_MCL_IP_EMIOS_HW_INST_2:
-            GPR1_Base->GPR_RWF_1 = ((reg & (~(K566_GPR1_GPR_RWF_1_TIME_BASE_EN6_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN7_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN8_MASK))) | (K566_GPR1_GPR_RWF_1_TIME_BASE_EN6(Selection) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN7(Selection >> 1U) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN8(Selection >> 2U)));
+            GPR1_Base->GPR_RWF_1 = ((reg & (~(K566_GPR1_GPR_RWF_1_TIME_BASE_EN6_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN7_MASK | K566_GPR1_GPR_RWF_1_TIME_BASE_EN8_MASK))) | (K566_GPR1_GPR_RWF_1_TIME_BASE_EN6(Selection) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN7((uint32)Selection >> 1U) | K566_GPR1_GPR_RWF_1_TIME_BASE_EN8((uint32)Selection >> 2U)));
         break;
         default:
             /* Do nothing */
@@ -542,6 +497,7 @@ void Emios_Mcl_Ip_SetClockMode(uint8 Instance, const Emios_Mcl_Ip_ConfigType* co
 #define MCL_STOP_SEC_CODE
 #include "Mcl_MemMap.h"
 
+#endif /*#if (STD_ON == EMIOS_IP_IS_AVAILABLE)*/
 #ifdef __cplusplus
 }
 #endif

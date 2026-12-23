@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ieprc_ierb.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ieprc_ierb
  *
  * This file contains register definitions and macros for easy access to their
@@ -93,10 +93,14 @@ typedef struct ieprc_ierb_Struct {
 #define IP_IEPRC_1__IEPRC_IERB_BASE              (0x40120000u)
 /** Peripheral IEPRC_1__IEPRC_IERB base pointer */
 #define IP_IEPRC_1__IEPRC_IERB                   ((ieprc_ierb_Type *)IP_IEPRC_1__IEPRC_IERB_BASE)
+/** Peripheral IEPRC_1__IEPRC_IERB base address */
+#define IP_IEPRC_1__IEPRC_IERB_Alias2_BASE       (0x50120000u)
+/** Peripheral IEPRC_1__IEPRC_IERB base pointer */
+#define IP_IEPRC_1__IEPRC_IERB_Alias2            ((ieprc_ierb_Type *)IP_IEPRC_1__IEPRC_IERB_Alias2_BASE)
 /** Array initializer of ieprc_ierb peripheral base addresses */
-#define IP_ieprc_ierb_BASE_ADDRS                 { IP_IEPRC_1__IEPRC_IERB_BASE }
+#define IP_ieprc_ierb_BASE_ADDRS                 { IP_IEPRC_1__IEPRC_IERB_BASE, IP_IEPRC_1__IEPRC_IERB_Alias2_BASE }
 /** Array initializer of ieprc_ierb peripheral base pointers */
-#define IP_ieprc_ierb_BASE_PTRS                  { IP_IEPRC_1__IEPRC_IERB }
+#define IP_ieprc_ierb_BASE_PTRS                  { IP_IEPRC_1__IEPRC_IERB, IP_IEPRC_1__IEPRC_IERB_Alias2 }
 
 /* ----------------------------------------------------------------------------
    -- ieprc_ierb Register Masks

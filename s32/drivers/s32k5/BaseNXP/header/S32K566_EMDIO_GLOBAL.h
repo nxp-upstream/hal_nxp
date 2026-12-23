@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_EMDIO_GLOBAL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_EMDIO_GLOBAL
  *
  * This file contains register definitions and macros for easy access to their
@@ -141,7 +141,7 @@ typedef struct EMDIO_GLOBAL_Struct {
 
 /* EMDIO_GLOBAL - Peripheral instance base addresses */
 /** Peripheral NETC__EMDIO_GLOBAL base address */
-#define IP_NETC__EMDIO_GLOBAL_BASE               (0x6D110000u)
+#define IP_NETC__EMDIO_GLOBAL_BASE               (0x6D150000u)
 /** Peripheral NETC__EMDIO_GLOBAL base pointer */
 #define IP_NETC__EMDIO_GLOBAL                    ((EMDIO_GLOBAL_Type *)IP_NETC__EMDIO_GLOBAL_BASE)
 /** Array initializer of EMDIO_GLOBAL peripheral base addresses */

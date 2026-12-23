@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file       Clock_Ip_Selector.c
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK driver implementations.
 *   @details CLOCK driver implementations.
@@ -36,8 +36,8 @@ extern "C"{
 #define CLOCK_IP_SELECTOR_AR_RELEASE_MAJOR_VERSION_C       4
 #define CLOCK_IP_SELECTOR_AR_RELEASE_MINOR_VERSION_C       9
 #define CLOCK_IP_SELECTOR_AR_RELEASE_REVISION_VERSION_C    0
-#define CLOCK_IP_SELECTOR_SW_MAJOR_VERSION_C               0
-#define CLOCK_IP_SELECTOR_SW_MINOR_VERSION_C               8
+#define CLOCK_IP_SELECTOR_SW_MAJOR_VERSION_C               1
+#define CLOCK_IP_SELECTOR_SW_MINOR_VERSION_C               0
 #define CLOCK_IP_SELECTOR_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -93,6 +93,14 @@ static Clock_Ip_NameType Clock_Ip_SelectorName = RESERVED_CLK;
 /* Clock stop initialized section data */
 #define MCU_STOP_SEC_VAR_INIT_UNSPECIFIED
 #include "Mcu_MemMap.h"
+
+#define MCU_START_SEC_VAR_CLEARED_8
+#include "Mcu_MemMap.h"
+
+static volatile uint8 Clock_Ip_SelectorEmptyCallbackState;
+
+#define MCU_STOP_SEC_VAR_CLEARED_8
+#include "Mcu_MemMap.h"
 /*==================================================================================================
 *                                        GLOBAL CONSTANTS
 ==================================================================================================*/
@@ -104,20 +112,21 @@ static Clock_Ip_NameType Clock_Ip_SelectorName = RESERVED_CLK;
 /*==================================================================================================
 *                                    GLOBAL FUNCTION PROTOTYPES
 ==================================================================================================*/
-/* Clock start section code */
-#define MCU_START_SEC_CODE
-
-#include "Mcu_MemMap.h"
-#ifdef CLOCK_IP_RTC_RTCC_CLKSELECT
-void Clock_Ip_SetRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source);
+#ifdef CLOCK_IP_LPE_RTC_RTCC_CLKSEL
+void Clock_Ip_SetLpeRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source);
+Clock_Ip_NameType Clock_Ip_GetLpeRtcRtccClksel_TrustedCall(void);
 #endif
 
 
 /*==================================================================================================
 *                                    LOCAL FUNCTION PROTOTYPES
 ==================================================================================================*/
+/* Clock start section code */
+#define MCU_START_SEC_CODE
 
-static void Clock_Ip_CallbackSelectorEmptyName(Clock_Ip_NameType PllName);
+#include "Mcu_MemMap.h"
+
+static void Clock_Ip_CallbackSelectorEmptyName(Clock_Ip_NameType SelectorName);
 static void Clock_Ip_CallbackSelectorEmpty1(void);
 static Clock_Ip_NameType Clock_Ip_CallbackSelectorEmpty2(void);
 static ClockLLD_StatusReturnType Clock_Ip_CallbackSelectorEmpty3(void);
@@ -126,6 +135,17 @@ static void Clock_Ip_CallbackSelectorEmpty5(Clock_Ip_NameType Source);
 static uint32 Clock_Ip_CallbackSelectorEmpty6(Clock_Ip_NameType (*SelectorEntries)[]);
 static uint32 Clock_Ip_CallbackSelectorEmpty7(Clock_Ip_NameType (*DividerChildren)[]);
 
+#ifdef CLOCK_IP_LPE_RTC_RTCC_CLKSEL
+static void Clock_Ip_SetNameLpeRtcRtccClksel(Clock_Ip_NameType SelectorName);
+static void Clock_Ip_SetOptionalParameterLpeRtcRtccClksel(ClockLLD_SelectorParameterIdentifierType ParamId, uint32 Value);
+static void Clock_Ip_SetLpeRtcRtccClksel(Clock_Ip_NameType Source);
+static void Clock_Ip_SwitchLpeRtcRtccClksel(Clock_Ip_NameType Source);
+static uint32 Clock_Ip_GetSelectorEntriesLpeRtcRtccClksel(Clock_Ip_NameType (*SelectorEntries)[]);
+static uint32 Clock_Ip_GetDividerChildrenLpeRtcRtccClksel(Clock_Ip_NameType (*DividerChildren)[]);
+static Clock_Ip_NameType Clock_Ip_GetSourceLpeRtcRtccClksel(void);
+static ClockLLD_StatusReturnType Clock_Ip_GetStatusLpeRtcRtccClksel(void);
+static void Clock_Ip_Set_Optimized_LpeRtcRtccClksel(Clock_Ip_NameType Source);
+#endif
 #ifdef CLOCK_IP_CGM_X_CSC_CSS_CLK_SW_SWTRIG_SWIP
 static void Clock_Ip_SetNameCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType SelectorName);
 static void Clock_Ip_ResetCgmXCscCssClkSwSwtrigSwip(void);
@@ -154,9 +174,7 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusCgmXCscCssClkSwSwtrigSwipRmpS
 static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType Source);
 static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void);
 #endif
-#ifdef CLOCK_IP_RTC_RTCC_CLKSELECT
-static void Clock_Ip_SetRtcRtccClksel(Clock_Ip_NameType Source);
-#endif
+
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 
@@ -177,6 +195,8 @@ static void Clock_Ip_CallbackSelectorEmptyName(Clock_Ip_NameType SelectorName)
 static void Clock_Ip_CallbackSelectorEmpty1(void)
 {
     /* No implementation */
+    Clock_Ip_SelectorEmptyCallbackState = 0U;
+    (void)Clock_Ip_SelectorName;
 }
 static Clock_Ip_NameType Clock_Ip_CallbackSelectorEmpty2(void)
 {
@@ -202,14 +222,88 @@ static void Clock_Ip_CallbackSelectorEmpty5(Clock_Ip_NameType Source)
 static uint32 Clock_Ip_CallbackSelectorEmpty6(Clock_Ip_NameType (*SelectorEntries)[])
 {
     (void)SelectorEntries;
+    /* No implementation */
     return 0U;
 }
 static uint32 Clock_Ip_CallbackSelectorEmpty7(Clock_Ip_NameType (*DividerChildren)[])
 {
     (void)DividerChildren;
+    /* No implementation */
     return 0U;
 }
 
+#ifdef CLOCK_IP_LPE_RTC_RTCC_CLKSEL
+static void Clock_Ip_SetNameLpeRtcRtccClksel(Clock_Ip_NameType SelectorName)
+{
+    /* assign SelectorName */
+    Clock_Ip_SelectorName = SelectorName;
+}
+static void Clock_Ip_SetOptionalParameterLpeRtcRtccClksel(ClockLLD_SelectorParameterIdentifierType ParamId, uint32 Value)
+{
+    (void)ParamId;
+    (void)Value;
+    /* No implementation */
+}
+static void Clock_Ip_SetLpeRtcRtccClksel(Clock_Ip_NameType Source)
+{
+#ifdef CLOCK_IP_ENABLE_USER_MODE_SUPPORT
+  #if (STD_ON == CLOCK_IP_ENABLE_USER_MODE_SUPPORT)
+    OsIf_Trusted_Call1param(Clock_Ip_SetLpeRtcRtccClksel_TrustedCall,(Source));
+  #else
+    Clock_Ip_SetLpeRtcRtccClksel_TrustedCall(Source);
+  #endif
+#endif /* CLOCK_IP_ENABLE_USER_MODE_SUPPORT */
+}
+
+static void Clock_Ip_SwitchLpeRtcRtccClksel(Clock_Ip_NameType Source)
+{
+    /* set value */
+    Clock_Ip_SetLpeRtcRtccClksel(Source);
+
+    /* wait for value to be set */
+    Clock_Ip_CallbackSelectorEmpty1();
+}
+static uint32 Clock_Ip_GetSelectorEntriesLpeRtcRtccClksel(Clock_Ip_NameType (*SelectorEntries)[])
+{
+    uint32 SelectorEntriesNo = 0U;
+    (void)SelectorEntries;
+
+    /* No implementation */
+
+    return SelectorEntriesNo;
+}
+static uint32 Clock_Ip_GetDividerChildrenLpeRtcRtccClksel(Clock_Ip_NameType (*DividerChildren)[])
+{
+    uint32 DividerChildrenNo = 0U;
+    (void)DividerChildren;
+
+    /* No implementation */
+
+    return DividerChildrenNo;
+}
+static Clock_Ip_NameType Clock_Ip_GetSourceLpeRtcRtccClksel(void)
+{
+    Clock_Ip_NameType Source;
+#ifdef CLOCK_IP_ENABLE_USER_MODE_SUPPORT
+  #if (STD_ON == CLOCK_IP_ENABLE_USER_MODE_SUPPORT)
+    Source = (Clock_Ip_NameType)OsIf_Trusted_Call_Return(Clock_Ip_GetLpeRtcRtccClksel_TrustedCall);
+  #else
+    Source = Clock_Ip_GetLpeRtcRtccClksel_TrustedCall();
+  #endif
+#endif /* CLOCK_IP_ENABLE_USER_MODE_SUPPORT */
+    return Source;
+}
+static ClockLLD_StatusReturnType Clock_Ip_GetStatusLpeRtcRtccClksel(void)
+{
+    /* No implementation */
+    return CLOCK_LLD_STATUS_SUCCESS;
+}
+static void Clock_Ip_Set_Optimized_LpeRtcRtccClksel(Clock_Ip_NameType Source)
+{
+    (void)Source;
+    /* No implementation */
+}
+#endif
 #ifdef CLOCK_IP_CGM_X_CSC_CSS_CLK_SW_SWTRIG_SWIP
 #ifndef CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_STEP_DURATION_VALUE
     #define CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_STEP_DURATION_VALUE 0U
@@ -252,6 +346,7 @@ static uint32 Clock_Ip_CallbackSelectorEmpty7(Clock_Ip_NameType (*DividerChildre
 #endif
 static void Clock_Ip_SetNameCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType SelectorName)
 {
+    /* Store selector name for subsequent operations */
     Clock_Ip_SelectorName = SelectorName;
 }
 static void Clock_Ip_ResetCgmXCscCssClkSwSwtrigSwip(void)
@@ -262,12 +357,16 @@ static void Clock_Ip_ResetCgmXCscCssClkSwSwtrigSwip(void)
 
     Clock_Ip_HwSelectorType *HwAddr;
 
+    /* Get selector hardware configuration from features table */
     SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
     SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
     HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
 
+    /* Read current selector value */
     RegValue = HwAddr->SetSelectorValue;
+    /* Clear selector field */
     RegValue &= ~SelectorMask;
+    /* Request safe clock switch */
     RegValue |= CLOCK_IP_MC_CGM_MUX_CSC_SAFE_SW_MASK;
     HwAddr->SetSelectorValue = RegValue;
 }
@@ -282,6 +381,7 @@ static void Clock_Ip_SetCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType Source)
     uint32 SelectorEntry;
     uint32 SelectorMask;
     uint32 SelectorShift;
+    uint32 ClocksPartition;
     uint32 SelectorValue;    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
 
     uint32 RegValue;
@@ -292,13 +392,14 @@ static void Clock_Ip_SetCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType Source)
 
     Clock_Ip_HwSelectorType *HwAddr;
 
-
-    SelectorValue = Clock_Ip_au16SelectorEntryHardwareValue[Source];    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
-
     SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
     SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
     SelectorShift      =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelShift;
     HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    ClocksPartition    =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
+
+    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    SelectorValue = Clock_Ip_au16SelectorEntryHardwareValue[ClocksPartition][Source];
 
     if (SelectorValue != ((HwAddr->GetSelectorValue & SelectorMask) >> SelectorShift))
     {
@@ -334,9 +435,10 @@ static void Clock_Ip_WaitCgmXCscCssClkSwSwtrigSwip(void)
     uint32 StartTime;
     uint32 ElapsedTime;
     uint32 TimeoutTicks;
+    uint32 SwitchStatus;
 
     uint32 SelectorEntry            =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
-    Clock_Ip_HwSelectorType *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    Clock_Ip_HwSelectorType const *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
 
 
     Clock_Ip_StartTimeout(&StartTime, &ElapsedTime, &TimeoutTicks, CLOCK_IP_TIMEOUT_VALUE_US);
@@ -350,7 +452,9 @@ static void Clock_Ip_WaitCgmXCscCssClkSwSwtrigSwip(void)
     if (FALSE == TimeoutOccurred)
     {
         /* Check the switch status. */
-        if (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED != ((HwAddr->GetSelectorValue & CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_MASK) >> CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SHIFT))
+        SwitchStatus = (HwAddr->GetSelectorValue & CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_MASK) >> CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SHIFT;
+        if ((SwitchStatus == CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_FAILED_INACTIVE_TARGET_CLOCK) ||
+            (SwitchStatus == CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_FAILED_INACTIVE_CURRENT_CLOCK))
         {
             Clock_Ip_ReportClockErrors(CLOCK_IP_REPORT_CLOCK_MUX_SWITCH_ERROR, Clock_Ip_SelectorName);
         }
@@ -363,13 +467,15 @@ static void Clock_Ip_WaitCgmXCscCssClkSwSwtrigSwip(void)
 }
 static void Clock_Ip_SwitchCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType Source)
 {
+    /*Set CGM */
     Clock_Ip_SetCgmXCscCssClkSwSwtrigSwip(Source);
-
+    /*wait clock switch*/
     Clock_Ip_WaitCgmXCscCssClkSwSwtrigSwip();
 }
 static uint32 Clock_Ip_GetSelectorEntriesCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType (*SelectorEntries)[])
 {
     uint32 SelectorEntriesNo = 0U;
+    (void)SelectorEntries;
 
     switch (Clock_Ip_SelectorName)
     {
@@ -580,10 +686,25 @@ static uint32 Clock_Ip_GetSelectorEntriesCgmXCscCssClkSwSwtrigSwip(Clock_Ip_Name
         }
         break;
 #endif
+#if defined(CLOCK_IP_HAS_P0_SYS_CLK)
+        case P0_SYS_CLK:
+        {
+            SelectorEntriesNo = 1U;
+        }
+        break;
+#endif
+#if defined(CLOCK_IP_HAS_P1_SYS_CLK)
+        case P1_SYS_CLK:
+        {
+            SelectorEntriesNo = 1U;
+        }
+        break;
+#endif
         default:
         {
             /* Invalid pll name */
         }
+        break;
     }
 
     return SelectorEntriesNo;
@@ -591,6 +712,7 @@ static uint32 Clock_Ip_GetSelectorEntriesCgmXCscCssClkSwSwtrigSwip(Clock_Ip_Name
 static uint32 Clock_Ip_GetDividerChildrenCgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType (*DividerChildren)[])
 {
     uint32 DividerChildrenNo = 0U;
+    (void)DividerChildren;
 
     switch (Clock_Ip_SelectorName)
     {
@@ -738,19 +860,50 @@ static uint32 Clock_Ip_GetDividerChildrenCgmXCscCssClkSwSwtrigSwip(Clock_Ip_Name
         }
         break;
 #endif
+#if defined(CLOCK_IP_HAS_P0_SYS_CLK)
+        case P0_SYS_CLK:
+        {
+            DividerChildrenNo = 1U;
+        }
+        break;
+#endif
+#if defined(CLOCK_IP_HAS_P1_SYS_CLK)
+        case P1_SYS_CLK:
+        {
+            DividerChildrenNo = 1U;
+        }
+        break;
+#endif
         default:
         {
             /* Invalid pll name */
         }
+        break;
     }
 
     return DividerChildrenNo;
-
 }
 static Clock_Ip_NameType Clock_Ip_GetSourceCgmXCscCssClkSwSwtrigSwip(void)
 {
-    /* No implementation */
-    return gated_clk;
+
+    uint32 SelectorEntry;
+    uint32 SelectorMask;
+    uint32 SelectorShift;
+    uint32 ClocksPartition;
+    uint32 HwSelectorValue;    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+
+    const Clock_Ip_HwSelectorType *HwAddr;
+
+    SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
+    SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
+    SelectorShift      =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelShift;
+    HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    ClocksPartition    =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
+
+    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    HwSelectorValue = ((HwAddr->GetSelectorValue & SelectorMask) >> SelectorShift);
+
+    return Clock_Ip_aeSelectorEntryNameTable[ClocksPartition][HwSelectorValue];
 }
 static ClockLLD_StatusReturnType Clock_Ip_GetStatusCgmXCscCssClkSwSwtrigSwip(void)
 {
@@ -763,16 +916,20 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
     uint32 SelectorMask;
     uint32 SelectorShift;
     uint32 SelectorValue;    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    uint32 ClocksPartition;
 
-    Clock_Ip_HwSelectorType *HwAddr;
+    Clock_Ip_HwSelectorType const *HwAddr;
 
-
-    SelectorValue = Clock_Ip_au16SelectorEntryHardwareValue[Source];    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
 
     SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
     SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
     SelectorShift      =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelShift;
     HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    ClocksPartition    =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
+
+    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    SelectorValue = Clock_Ip_au16SelectorEntryHardwareValue[ClocksPartition][Source];
+
 
 
     /*
@@ -833,7 +990,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
 
     /* CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE */
     /* Do not configure mux if it is already set to the selector value from configuration. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                       /* Register access: check a bitfield from register */
         CLOCK_IP_SET_SELECTOR_001_RETURN - CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE,                            /* The first branch offset */
@@ -842,7 +999,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         SelectorMask,                                                                /* Register mask. */
-        SelectorValue << SelectorShift,                                              /* Register value. */
+        SelectorValue << SelectorShift                                               /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -909,7 +1069,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
 
     /* CLOCK_IP_SET_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS */
     /* Check CLK_SW is cleared */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                       /* Register access: check a bitfield from register */
         CLOCK_IP_SET_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS - CLOCK_IP_SET_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS, /* The first branch offset */
@@ -918,7 +1078,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -986,7 +1149,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
 
     /* CLOCK_IP_SET_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS */
     /* Wait for CLK_SW to auto-clear */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                         /* Register access: check a bitfield from register */
         CLOCK_IP_SET_SELECTOR_001_RETURN - CLOCK_IP_SET_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,              /* The first branch offset */
@@ -995,7 +1158,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -1066,7 +1232,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
 
     /* CLOCK_IP_SET_SELECTOR_001_SET_SELECTOR_VALUE */
     /* Set selector value. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__READ_MODIFY_WRITE,                                          /* Register access: read modify write */
         CLOCK_IP_SET_SELECTOR_001_RETURN - CLOCK_IP_SET_SELECTOR_001_SET_SELECTOR_VALUE, /* The first branch offset */
@@ -1075,7 +1241,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
         &HwAddr->SetSelectorValue,                                                   /* Register address. */
         NULL_PTR,                                                                    /* Register address read-only. */
         (SelectorMask),                                                              /* Register mask. */
-        ((SelectorValue << SelectorShift) | CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),    /* Register value. */
+        ((SelectorValue << SelectorShift) | CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK )    /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -1089,7 +1258,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip(Clock_Ip_NameType S
 static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
 {
     uint32 SelectorEntry            =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
-    Clock_Ip_HwSelectorType *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    Clock_Ip_HwSelectorType const *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
 
 
     /*
@@ -1118,18 +1287,18 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
                     Check hardware state:                                                      ||         \    /     ||
                     CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS             || No       \  /      ||
                     Offset in diagram state machine:                                           ||           \/       ||
-                    CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          //  No    ||
-                                                                                               ||         //         ||
-                                                                                               ||        //          ||
-                                                                                               ||       //           ||
-                                                                                               ||      //            ||
-                                                                                               ||     //             ||
-                                                                                               ||    //              ||
-                                                                                               ||   //               ||
-                                                                                               ||  //                ||
-                                                                                               || //                 ||
-                                                                                               ||//                  ||
-                                                                                               |//                   ||
+                    CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          /  No     ||
+                                                                                               ||         /          ||
+                                                                                               ||        /           ||
+                                                                                               ||       /            ||
+                                                                                               ||      /             ||
+                                                                                               ||     /              ||
+                                                                                               ||    /               ||
+                                                                                               ||   /                ||
+                                                                                               ||  /                 ||
+                                                                                               || /                  ||
+                                                                                               ||/                   ||
+                                                                                               |/                    ||
                                                                                                ||  No                ||
                     CHECK: Clock switch status.                                                \/                    ||
                      - Yes, switch after request succeeded.                                    /\                    ||
@@ -1141,10 +1310,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
                     CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS              \  /            ||     ||
                                                                                                \/             ||     ||
                                                                                                || No          /|     /|
-                                                                                               ||            //     //
-                                                                                          _____\/_____      //     //
-                                                                                         /            \    //     //
-                                                                                        |      END     |/_//_____//
+                                                                                               ||            /     /
+                                                                                          _____\/_____      /     /
+                                                                                         /            \    /     /
+                                                                                        |      END     |/_/_____/
                                                                                          \____________/ \
     */
 
@@ -1152,7 +1321,7 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
 
     /* CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS */
     /* Wait for acknowledge to be cleared. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                       /* Register access: check a bitfield from register */
         CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS - CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS, /* The first branch offset */
@@ -1161,7 +1330,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_WAIT_TYPE,                                                          /* Operation type, service routine type. */
@@ -1197,18 +1369,18 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
 -------------->     Check hardware state:                                                      ||         \    /     ||
 -------------->     CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS             || No       \  /      ||
 -------------->     Offset in diagram state machine:                                           ||           \/       ||
--------------->     CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          //  No    ||
-                                                                                               ||         //         ||
-                                                                                               ||        //          ||
-                                                                                               ||       //           ||
-                                                                                               ||      //            ||
-                                                                                               ||     //             ||
-                                                                                               ||    //              ||
-                                                                                               ||   //               ||
-                                                                                               ||  //                ||
-                                                                                               || //                 ||
-                                                                                               ||//                  ||
-                                                                                               |//                   ||
+-------------->     CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          /  No     ||
+                                                                                               ||         /          ||
+                                                                                               ||        /           ||
+                                                                                               ||       /            ||
+                                                                                               ||      /             ||
+                                                                                               ||     /              ||
+                                                                                               ||    /               ||
+                                                                                               ||   /                ||
+                                                                                               ||  /                 ||
+                                                                                               || /                  ||
+                                                                                               ||/                   ||
+                                                                                               |/                    ||
                                                                                                ||  No                ||
                     CHECK: Clock switch status.                                                \/                    ||
                      - Yes, switch after request succeeded.                                    /\                    ||
@@ -1220,17 +1392,17 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
                     CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS              \  /            ||     ||
                                                                                                \/             ||     ||
                                                                                                || No          /|     /|
-                                                                                               ||            //     //
-                                                                                          _____\/_____      //     //
-                                                                                         /            \    //     //
-                                                                                        |      END     |/_//_____//
+                                                                                               ||            /     /
+                                                                                          _____\/_____      /     /
+                                                                                         /            \    /     /
+                                                                                        |      END     |/_/_____/
                                                                                          \____________/ \
     */
 
 
     /* CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS */
     /* Check the switch status. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                         /* Register access: check a bitfield from register */
         CLOCK_IP_WAIT_SELECTOR_001_RETURN - CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,              /* The first branch offset */
@@ -1239,7 +1411,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_WAIT_TYPE,                                                          /* Operation type, service routine type. */
@@ -1275,18 +1450,18 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
                       Check hardware state:                                                      ||         \    /     ||
                       CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS             || No       \  /      ||
                       Offset in diagram state machine:                                           ||           \/       ||
-                      CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          //  No    ||
-                                                                                                 ||         //         ||
-                                                                                                 ||        //          ||
-                                                                                                 ||       //           ||
-                                                                                                 ||      //            ||
-                                                                                                 ||     //             ||
-                                                                                                 ||    //              ||
-                                                                                                 ||   //               ||
-                                                                                                 ||  //                ||
-                                                                                                 || //                 ||
-                                                                                                 ||//                  ||
-                                                                                                 |//                   ||
+                      CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          /  No     ||
+                                                                                                 ||         /          ||
+                                                                                                 ||        /           ||
+                                                                                                 ||       /            ||
+                                                                                                 ||      /             ||
+                                                                                                 ||     /              ||
+                                                                                                 ||    /               ||
+                                                                                                 ||   /                ||
+                                                                                                 ||  /                 ||
+                                                                                                 || /                  ||
+                                                                                                 ||/                   ||
+                                                                                                 |/                    ||
                                                                                                  ||  No                ||
                       CHECK: Clock switch status.                                                \/                    ||
                       - Yes, switch after request succeeded.                                     /\                    ||
@@ -1298,10 +1473,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
                       CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS              \  /            ||     ||
                                                                                                  \/             ||     ||
                                                                                                  || No          /|     /|
-                                                                                                 ||            //     //
-                                                                                            _____\/_____      //     //
-                                                                                           /            \    //     //
-                                                                                          |      END     |/_//_____//
+                                                                                                 ||            /     /
+                                                                                            _____\/_____      /     /
+                                                                                           /            \    /     /
+                                                                                          |      END     |/_/_____/
                                                                                            \____________/ \
     */
 
@@ -1310,7 +1485,7 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
 
     /* CLOCK_IP_WAIT_SELECTOR_001_CHECK_SWITCH_STATUS */
     /* Check the switch status. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                       /* Register access: check a bitfield from register */
         CLOCK_IP_WAIT_SELECTOR_001_RETURN - CLOCK_IP_WAIT_SELECTOR_001_CHECK_SWITCH_STATUS, /* The first branch offset */
@@ -1319,7 +1494,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_MASK,                                          /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED,                                     /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED                                      /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_WAIT_TYPE,                                                          /* Operation type, service routine type. */
@@ -1383,6 +1561,7 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip(void)
 #endif
 static void Clock_Ip_SetNameCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType SelectorName)
 {
+    /* Store selector name for subsequent operations */
     Clock_Ip_SelectorName = SelectorName;
 }
 static void Clock_Ip_ResetCgmXCscCssClkSwSwtrigSwipRmpSw(void)
@@ -1393,12 +1572,15 @@ static void Clock_Ip_ResetCgmXCscCssClkSwSwtrigSwipRmpSw(void)
 
     Clock_Ip_HwSelectorType *HwAddr;
 
+    /* Get selector hardware configuration from features table */
     SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
     SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
     HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
-
+     /* Read current selector value */
     RegValue = HwAddr->SetSelectorValue;
+    /* Clear selector field */
     RegValue &= ~SelectorMask;
+     /* Request safe clock switch */
     RegValue |= CLOCK_IP_MC_CGM_MUX_CSC_SAFE_SW_MASK;
     HwAddr->SetSelectorValue = RegValue;
 }
@@ -1414,6 +1596,7 @@ static void Clock_Ip_SetCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType Source)
     uint32 SelectorEntry;
     uint32 SelectorMask;
     uint32 SelectorShift;
+    uint32 ClocksPartition;
     uint32 SelectorValue;    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
 
     uint32 RegValue;
@@ -1439,8 +1622,8 @@ static void Clock_Ip_SetCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType Source)
     uint32 DivStartValue;
     uint32 DivEndValue;
 
-    uint32 AMax[CLOCK_IP_A_MAX_SIZE] = {5U,10U,150U,200U};
-    uint32 PcfsRate[CLOCK_IP_A_MAX_SIZE] = {12U,48U,112U,184U};
+    uint32 const AMax[CLOCK_IP_A_MAX_SIZE] = {5U,10U,150U,200U};
+    uint32 const PcfsRate[CLOCK_IP_A_MAX_SIZE] = {12U,48U,112U,184U};
 
     Clock_Ip_HwSelectorType *HwAddr;
     Clock_Ip_HwPcfsType (*HwPcfsArray)[];
@@ -1513,16 +1696,19 @@ static void Clock_Ip_SetCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType Source)
     DivStartValue = (uint32)(999U + ((Rate * K * (K+1U)) >> 1U));
     DivEndValue = (uint32)((Finput * 1000U / Fsafe) - 1U);
 
-    SelectorValue      = Clock_Ip_au16SelectorEntryHardwareValue[Source];    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
-
     SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
     SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
     SelectorShift      =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelShift;
     HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
-    HwPcfsArray        =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].PcfsAddress;
     Instance           =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Instance;
+    HwPcfsArray        =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].PcfsAddress;
+    ClocksPartition    =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
 
+    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    SelectorValue = Clock_Ip_au16SelectorEntryHardwareValue[ClocksPartition][Source];
 
+    if (SelectorValue != ((HwAddr->GetSelectorValue & SelectorMask) >> SelectorShift))
+    {
         Clock_Ip_StartTimeout(&StartTime, &ElapsedTime, &TimeoutTicks, CLOCK_IP_TIMEOUT_VALUE_US);
         do
         {
@@ -1556,15 +1742,17 @@ static void Clock_Ip_SetCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType Source)
             Clock_Ip_ReportClockErrors(CLOCK_IP_REPORT_TIMEOUT_ERROR, Clock_Ip_SelectorName);
         }
     }
+}
 static void Clock_Ip_WaitCgmXCscCssClkSwSwtrigSwipRmpSw(void)
 {
     boolean TimeoutOccurred = FALSE;
     uint32 StartTime;
     uint32 ElapsedTime;
     uint32 TimeoutTicks;
+    uint32 SwitchStatus;
 
     uint32 SelectorEntry            =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
-    Clock_Ip_HwSelectorType *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    Clock_Ip_HwSelectorType const *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
 
     Clock_Ip_StartTimeout(&StartTime, &ElapsedTime, &TimeoutTicks, CLOCK_IP_TIMEOUT_VALUE_US);
     /* Wait for acknowledge to be cleared. */
@@ -1577,7 +1765,9 @@ static void Clock_Ip_WaitCgmXCscCssClkSwSwtrigSwipRmpSw(void)
     if (FALSE == TimeoutOccurred)
     {
         /* Check the switch status. */
-        if (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED != ((HwAddr->GetSelectorValue & CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_MASK) >> CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SHIFT))
+        SwitchStatus = (HwAddr->GetSelectorValue & CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_MASK) >> CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SHIFT;
+        if ((SwitchStatus == CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_FAILED_INACTIVE_TARGET_CLOCK) ||
+            (SwitchStatus == CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_FAILED_INACTIVE_CURRENT_CLOCK))
         {
             Clock_Ip_ReportClockErrors(CLOCK_IP_REPORT_CLOCK_MUX_SWITCH_ERROR, Clock_Ip_SelectorName);
         }
@@ -1596,17 +1786,36 @@ static void Clock_Ip_SwitchCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType Sour
 static uint32 Clock_Ip_GetSelectorEntriesCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType (*SelectorEntries)[])
 {
     (void)SelectorEntries;
+    /* No implementation */
     return 0U;
 }
 static uint32 Clock_Ip_GetDividerChildrenCgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameType (*DividerChildren)[])
 {
     (void)DividerChildren;
+    /* No implementation */
     return 0U;
 }
 static Clock_Ip_NameType Clock_Ip_GetSourceCgmXCscCssClkSwSwtrigSwipRmpSw(void)
 {
-    /* No implementation */
-    return gated_clk;
+
+    uint32 SelectorEntry;
+    uint32 SelectorMask;
+    uint32 SelectorShift;
+    uint32 ClocksPartition;
+    uint32 HwSelectorValue;    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+
+    const Clock_Ip_HwSelectorType *HwAddr;
+
+    SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
+    SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
+    SelectorShift      =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelShift;
+    HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    ClocksPartition    =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
+
+    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    HwSelectorValue = ((HwAddr->GetSelectorValue & SelectorMask) >> SelectorShift);
+
+    return Clock_Ip_aeSelectorEntryNameTable[ClocksPartition][HwSelectorValue];
 }
 static ClockLLD_StatusReturnType Clock_Ip_GetStatusCgmXCscCssClkSwSwtrigSwipRmpSw(void)
 {
@@ -1620,6 +1829,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
     uint32 SelectorMask;
     uint32 SelectorShift;
     uint32 SelectorValue;    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    uint32 ClocksPartition;
     uint32 Index;
 
     uint64 Finput = 0U;
@@ -1638,10 +1848,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
     uint32 DivStartValue;
     uint32 DivEndValue;
 
-    uint32 AMax[CLOCK_IP_A_MAX_SIZE] = {5U,10U,150U,200U};
-    uint32 PcfsRate[CLOCK_IP_A_MAX_SIZE] = {12U,48U,112U,184U};
+    uint32 const AMax[CLOCK_IP_A_MAX_SIZE] = {5U,10U,150U,200U};
+    uint32 const PcfsRate[CLOCK_IP_A_MAX_SIZE] = {12U,48U,112U,184U};
 
-    Clock_Ip_HwSelectorType *HwAddr;
+    Clock_Ip_HwSelectorType const *HwAddr;
     Clock_Ip_HwPcfsType (*HwPcfsArray)[];
 
 
@@ -1712,7 +1922,6 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
     DivStartValue = (uint32)(999U + ((Rate * K * (K+1U)) >> 1U));
     DivEndValue = (uint32)((Finput * 1000U / Fsafe) - 1U);
 
-    SelectorValue      = Clock_Ip_au16SelectorEntryHardwareValue[Source];    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
 
     SelectorEntry      =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
     SelectorMask       =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].SelMask;
@@ -1720,8 +1929,13 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
     HwAddr             =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
     HwPcfsArray        =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].PcfsAddress;
     Instance           =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Instance;
+    ClocksPartition    =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
 
-    RegisterAccess
+    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    SelectorValue = Clock_Ip_au16SelectorEntryHardwareValue[ClocksPartition][Source];
+
+
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
         CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_CHANGE_RATE_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_STEP_DURATION_VALUE, /* The first branch offset */
@@ -1730,7 +1944,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
         &(*Clock_Ip_SwitchDuration[Instance]),                                       /* Register address. */
         NULL_PTR,                                                                    /* Register address read-only. */
         MC_CGM_PCFS_SDUR_SDUR_MASK,                                                  /* Register mask. */
-        MC_CGM_PCFS_SDUR_SDUR(Sdur),                                                 /* Register value. */
+        MC_CGM_PCFS_SDUR_SDUR(Sdur)                                                  /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -1739,61 +1956,73 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
         CLOCK_IP_SELECTOR_WRITE_PCFS_STEP_DURATION_VALUE                             /* Update hardware state */
     );
 
-    RegisterAccess
-    (
-        REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
-        CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_CHANGE_RATE_VALUE, /* The first branch offset */
-        CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_CHANGE_RATE_VALUE, /* The second branch offset */
-        REGISTER_ACCESS__NO_EVENT,                                                   /* No event to be reported */
-        &(*HwPcfsArray)[SelectorValue - 1U].DividerChange,                           /* Register address. */
-        NULL_PTR,                                                                    /* Register address read-only. */
-        MC_CGM_PCFS_DIVC_RATE_MASK | MC_CGM_PCFS_DIVC_INIT_MASK,                     /* Register mask. */
-        MC_CGM_PCFS_DIVC_RATE(DivcRate) | MC_CGM_PCFS_DIVC_INIT(DivcInit),           /* Register value. */
-        Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
-        CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
-        CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
-        0U,                                                                          /* Index of the buffer. */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                             /* Name of the function/service routine where register is accessed. */
-        CLOCK_IP_SELECTOR_WRITE_PCFS_CHANGE_RATE_VALUE                               /* Update hardware state */
-    );
+    /* Ramp up from firc or ramp down to firc (safe clock) */
+    if (Source != FIRC_CLK)
+    {
+        RegisterAccess_WriteRead
+        (
+            REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
+            CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_CHANGE_RATE_VALUE, /* The first branch offset */
+            CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_CHANGE_RATE_VALUE, /* The second branch offset */
+            REGISTER_ACCESS__NO_EVENT,                                                   /* No event to be reported */
+            &(*HwPcfsArray)[SelectorValue - 1U].DividerChange,                           /* Register address. */
+            NULL_PTR,                                                                    /* Register address read-only. */
+            MC_CGM_PCFS_DIVC_RATE_MASK | MC_CGM_PCFS_DIVC_INIT_MASK,                     /* Register mask. */
+            MC_CGM_PCFS_DIVC_RATE(DivcRate) | MC_CGM_PCFS_DIVC_INIT(DivcInit)            /* Register value. */
+        );
+        RegisterAccess_ClockContext
+        (
+            Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
+            CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
+            CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
+            0U,                                                                          /* Index of the buffer. */
+            CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                             /* Name of the function/service routine where register is accessed. */
+            CLOCK_IP_SELECTOR_WRITE_PCFS_CHANGE_RATE_VALUE                               /* Update hardware state */
+        );
 
-    RegisterAccess
-    (
-        REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
-        CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE, /* The first branch offset */
-        CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE, /* The second branch offset */
-        REGISTER_ACCESS__NO_EVENT,                                                   /* No event to be reported */
-        &(*HwPcfsArray)[SelectorValue - 1U].DividerStart,                            /* Register address. */
-        NULL_PTR,                                                                    /* Register address read-only. */
-        MC_CGM_PCFS_DIVS_DIVS_MASK,                                                  /* Register mask. */
-        MC_CGM_PCFS_DIVS_DIVS(DivStartValue),                                         /* Register value. */
-        Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
-        CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
-        CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
-        0U,                                                                          /* Index of the buffer. */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                             /* Name of the function/service routine where register is accessed. */
-        CLOCK_IP_SELECTOR_WRITE_PCFS_DIVIDER_START_VALUE                               /* Update hardware state */
-    );
+        RegisterAccess_WriteRead
+        (
+            REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
+            CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE, /* The first branch offset */
+            CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_START_VALUE, /* The second branch offset */
+            REGISTER_ACCESS__NO_EVENT,                                                   /* No event to be reported */
+            &(*HwPcfsArray)[SelectorValue - 1U].DividerStart,                            /* Register address. */
+            NULL_PTR,                                                                    /* Register address read-only. */
+            MC_CGM_PCFS_DIVS_DIVS_MASK,                                                  /* Register mask. */
+            MC_CGM_PCFS_DIVS_DIVS(DivStartValue)                                          /* Register value. */
+        );
+        RegisterAccess_ClockContext
+        (
+            Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
+            CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
+            CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
+            0U,                                                                          /* Index of the buffer. */
+            CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                             /* Name of the function/service routine where register is accessed. */
+            CLOCK_IP_SELECTOR_WRITE_PCFS_DIVIDER_START_VALUE                               /* Update hardware state */
+        );
 
 
-    RegisterAccess
-    (
-        REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
-        CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE, /* The first branch offset */
-        CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE, /* The second branch offset */
-        REGISTER_ACCESS__NO_EVENT,                                                   /* No event to be reported */
-        &(*HwPcfsArray)[SelectorValue - 1U].DividerEnd,                              /* Register address. */
-        NULL_PTR,                                                                    /* Register address read-only. */
-        MC_CGM_PCFS_DIVE_DIVE_MASK,                                                  /* Register mask. */
-        MC_CGM_PCFS_DIVE_DIVE(DivEndValue),                                          /* Register value. */
-        Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
-        CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
-        CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
-        0U,                                                                          /* Index of the buffer. */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                             /* Name of the function/service routine where register is accessed. */
-        CLOCK_IP_SELECTOR_WRITE_PCFS_DIVIDER_END_VALUE                               /* Update hardware state */
-    );
-
+        RegisterAccess_WriteRead
+        (
+            REGISTER_ACCESS__WRITE,                                                      /* Register access: read modify write */
+            CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE, /* The first branch offset */
+            CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE - CLOCK_IP_SET_SELECTOR_001_WRITE_PCFS_DIVIDER_END_VALUE, /* The second branch offset */
+            REGISTER_ACCESS__NO_EVENT,                                                   /* No event to be reported */
+            &(*HwPcfsArray)[SelectorValue - 1U].DividerEnd,                              /* Register address. */
+            NULL_PTR,                                                                    /* Register address read-only. */
+            MC_CGM_PCFS_DIVE_DIVE_MASK,                                                  /* Register mask. */
+            MC_CGM_PCFS_DIVE_DIVE(DivEndValue)                                           /* Register value. */
+        );
+        RegisterAccess_ClockContext
+        (
+            Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
+            CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
+            CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
+            0U,                                                                          /* Index of the buffer. */
+            CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                             /* Name of the function/service routine where register is accessed. */
+            CLOCK_IP_SELECTOR_WRITE_PCFS_DIVIDER_END_VALUE                               /* Update hardware state */
+        );
+    }
 
 
     /*
@@ -1854,7 +2083,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
 
     /* CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE */
     /* Do not configure mux if it is already set to the selector value from configuration. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                       /* Register access: check a bitfield from register */
         CLOCK_IP_SET_SELECTOR_001_RETURN - CLOCK_IP_SET_SELECTOR_001_CHECK_SELECTOR_VALUE,                            /* The first branch offset */
@@ -1863,7 +2092,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         SelectorMask,                                                                /* Register mask. */
-        SelectorValue << SelectorShift,                                              /* Register value. */
+        SelectorValue << SelectorShift                                               /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -1930,7 +2162,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
 
     /* CLOCK_IP_SET_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS */
     /* Check CLK_SW is cleared */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                       /* Register access: check a bitfield from register */
         CLOCK_IP_SET_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS - CLOCK_IP_SET_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS, /* The first branch offset */
@@ -1939,7 +2171,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -2007,7 +2242,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
 
     /* CLOCK_IP_SET_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS */
     /* Wait for CLK_SW to auto-clear */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                         /* Register access: check a bitfield from register */
         CLOCK_IP_SET_SELECTOR_001_RETURN - CLOCK_IP_SET_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,              /* The first branch offset */
@@ -2016,7 +2251,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -2087,7 +2325,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
 
     /* CLOCK_IP_SET_SELECTOR_001_SET_SELECTOR_VALUE */
     /* Set selector value. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__READ_MODIFY_WRITE,                                          /* Register access: read modify write */
         CLOCK_IP_SET_SELECTOR_001_RETURN - CLOCK_IP_SET_SELECTOR_001_SET_SELECTOR_VALUE, /* The first branch offset */
@@ -2096,7 +2334,10 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
         &HwAddr->SetSelectorValue,                                                   /* Register address. */
         NULL_PTR,                                                                    /* Register address read-only. */
         (SelectorMask),                                                              /* Register mask. */
-        ((SelectorValue << SelectorShift) | CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK | CLOCK_IP_MC_CGM_MUX_CSC_RMP_SW_MASK),    /* Register value. */
+        ((SelectorValue << SelectorShift) | CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK | CLOCK_IP_MC_CGM_MUX_CSC_RMP_SW_MASK)     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_SET_TYPE,                                                           /* Operation type, service routine type. */
@@ -2110,7 +2351,7 @@ static void Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(Clock_Ip_NameT
 static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
 {
     uint32 SelectorEntry            =  Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
-    Clock_Ip_HwSelectorType *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
+    Clock_Ip_HwSelectorType const *HwAddr =  Clock_Ip_axSelectorsDividersTable[SelectorEntry].Address;
 
 
     /*
@@ -2139,18 +2380,18 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
                     Check hardware state:                                                      ||         \    /     ||
                     CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS             || No       \  /      ||
                     Offset in diagram state machine:                                           ||           \/       ||
-                    CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          //  No    ||
-                                                                                               ||         //         ||
-                                                                                               ||        //          ||
-                                                                                               ||       //           ||
-                                                                                               ||      //            ||
-                                                                                               ||     //             ||
-                                                                                               ||    //              ||
-                                                                                               ||   //               ||
-                                                                                               ||  //                ||
-                                                                                               || //                 ||
-                                                                                               ||//                  ||
-                                                                                               |//                   ||
+                    CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          /  No     ||
+                                                                                               ||         /          ||
+                                                                                               ||        /           ||
+                                                                                               ||       /            ||
+                                                                                               ||      /             ||
+                                                                                               ||     /              ||
+                                                                                               ||    /               ||
+                                                                                               ||   /                ||
+                                                                                               ||  /                 ||
+                                                                                               || /                  ||
+                                                                                               ||/                   ||
+                                                                                               |/                    ||
                                                                                                ||  No                ||
                     CHECK: Clock switch status.                                                \/                    ||
                      - Yes, switch after request succeeded.                                    /\                    ||
@@ -2162,10 +2403,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
                     CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS              \  /            ||     ||
                                                                                                \/             ||     ||
                                                                                                || No          /|     /|
-                                                                                               ||            //     //
-                                                                                          _____\/_____      //     //
-                                                                                         /            \    //     //
-                                                                                        |      END     |/_//_____//
+                                                                                               ||            /     /
+                                                                                          _____\/_____      /     /
+                                                                                         /            \    /     /
+                                                                                        |      END     |/_/_____/
                                                                                          \____________/ \
     */
 
@@ -2173,7 +2414,7 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
 
     /* CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS */
     /* Wait for acknowledge to be cleared. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                       /* Register access: check a bitfield from register */
         CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS - CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS, /* The first branch offset */
@@ -2182,7 +2423,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_WAIT_TYPE,                                                          /* Operation type, service routine type. */
@@ -2218,18 +2462,18 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
 -------------->     Check hardware state:                                                      ||         \    /     ||
 -------------->     CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS             || No       \  /      ||
 -------------->     Offset in diagram state machine:                                           ||           \/       ||
--------------->     CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          //  No    ||
-                                                                                               ||         //         ||
-                                                                                               ||        //          ||
-                                                                                               ||       //           ||
-                                                                                               ||      //            ||
-                                                                                               ||     //             ||
-                                                                                               ||    //              ||
-                                                                                               ||   //               ||
-                                                                                               ||  //                ||
-                                                                                               || //                 ||
-                                                                                               ||//                  ||
-                                                                                               |//                   ||
+-------------->     CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          /  No     ||
+                                                                                               ||         /          ||
+                                                                                               ||        /           ||
+                                                                                               ||       /            ||
+                                                                                               ||      /             ||
+                                                                                               ||     /              ||
+                                                                                               ||    /               ||
+                                                                                               ||   /                ||
+                                                                                               ||  /                 ||
+                                                                                               || /                  ||
+                                                                                               ||/                   ||
+                                                                                               |/                    ||
                                                                                                ||  No                ||
                     CHECK: Clock switch status.                                                \/                    ||
                      - Yes, switch after request succeeded.                                    /\                    ||
@@ -2241,17 +2485,17 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
                     CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS              \  /            ||     ||
                                                                                                \/             ||     ||
                                                                                                || No          /|     /|
-                                                                                               ||            //     //
-                                                                                          _____\/_____      //     //
-                                                                                         /            \    //     //
-                                                                                        |      END     |/_//_____//
+                                                                                               ||            /     /
+                                                                                          _____\/_____      /     /
+                                                                                         /            \    /     /
+                                                                                        |      END     |/_/_____/
                                                                                          \____________/ \
     */
 
 
     /* CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS */
     /* Check the switch status. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                         /* Register access: check a bitfield from register */
         CLOCK_IP_WAIT_SELECTOR_001_RETURN - CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,              /* The first branch offset */
@@ -2260,7 +2504,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWIP_MASK,                                           /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS,                                    /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS                                     /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_WAIT_TYPE,                                                          /* Operation type, service routine type. */
@@ -2296,18 +2543,18 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
                       Check hardware state:                                                      ||         \    /     ||
                       CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS             || No       \  /      ||
                       Offset in diagram state machine:                                           ||           \/       ||
-                      CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          //  No    ||
-                                                                                                 ||         //         ||
-                                                                                                 ||        //          ||
-                                                                                                 ||       //           ||
-                                                                                                 ||      //            ||
-                                                                                                 ||     //             ||
-                                                                                                 ||    //              ||
-                                                                                                 ||   //               ||
-                                                                                                 ||  //                ||
-                                                                                                 || //                 ||
-                                                                                                 ||//                  ||
-                                                                                                 |//                   ||
+                      CLOCK_IP_WAIT_SELECTOR_001_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS    ||          /  No     ||
+                                                                                                 ||         /          ||
+                                                                                                 ||        /           ||
+                                                                                                 ||       /            ||
+                                                                                                 ||      /             ||
+                                                                                                 ||     /              ||
+                                                                                                 ||    /               ||
+                                                                                                 ||   /                ||
+                                                                                                 ||  /                 ||
+                                                                                                 || /                  ||
+                                                                                                 ||/                   ||
+                                                                                                 |/                    ||
                                                                                                  ||  No                ||
                       CHECK: Clock switch status.                                                \/                    ||
                       - Yes, switch after request succeeded.                                     /\                    ||
@@ -2319,10 +2566,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
                       CLOCK_IP_WAIT_SELECTOR_001_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS              \  /            ||     ||
                                                                                                  \/             ||     ||
                                                                                                  || No          /|     /|
-                                                                                                 ||            //     //
-                                                                                            _____\/_____      //     //
-                                                                                           /            \    //     //
-                                                                                          |      END     |/_//_____//
+                                                                                                 ||            /     /
+                                                                                            _____\/_____      /     /
+                                                                                           /            \    /     /
+                                                                                          |      END     |/_/_____/
                                                                                            \____________/ \
     */
 
@@ -2331,7 +2578,7 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
 
     /* CLOCK_IP_WAIT_SELECTOR_001_CHECK_SWITCH_STATUS */
     /* Check the switch status. */
-    RegisterAccess
+    RegisterAccess_WriteRead
     (
         REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                       /* Register access: check a bitfield from register */
         CLOCK_IP_WAIT_SELECTOR_001_RETURN - CLOCK_IP_WAIT_SELECTOR_001_CHECK_SWITCH_STATUS, /* The first branch offset */
@@ -2340,7 +2587,10 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
         NULL_PTR,                                                                    /* Register address. */
         &HwAddr->GetSelectorValue,                                                   /* Register address read-only. */
         CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_MASK,                                          /* Register mask. */
-        CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED,                                     /* Register value. */
+        CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED                                      /* Register value. */
+    );
+    RegisterAccess_ClockContext
+    (
         Clock_Ip_SelectorName,                                                       /* Clock Name by which selector identified. */
         CLOCK_IP_SELECTOR_TYPE,                                                      /* Type of the resource. */
         CLOCK_IP_WAIT_TYPE,                                                          /* Operation type, service routine type. */
@@ -2350,28 +2600,19 @@ static void Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw(void)
     );
 }
 #endif
-#ifdef CLOCK_IP_RTC_RTCC_CLKSELECT
-static void Clock_Ip_SetRtcRtccClksel(Clock_Ip_NameType Source)
-{
-#ifdef CLOCK_IP_ENABLE_USER_MODE_SUPPORT
-  #if (STD_ON == CLOCK_IP_ENABLE_USER_MODE_SUPPORT)
-    OsIf_Trusted_Call1param(Clock_Ip_SetRtcRtccClksel_TrustedCall,(Source));
-  #else
-    Clock_Ip_SetRtcRtccClksel_TrustedCall(Source);
-  #endif
-#endif /* CLOCK_IP_ENABLE_USER_MODE_SUPPORT */
-}
-#endif
 
 
 /*==================================================================================================
 *                                        GLOBAL FUNCTIONS
 ==================================================================================================*/
-#ifdef CLOCK_IP_RTC_RTCC_CLKSELECT
-void Clock_Ip_SetRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source)
+#ifdef CLOCK_IP_LPE_RTC_RTCC_CLKSEL
+void Clock_Ip_SetLpeRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source)
 {
     uint32 RegValue;
-    uint32 SelectorValue = Clock_Ip_au16SelectorEntryRtcHardwareValue[Source];    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+    uint32 SelectorEntry      = Clock_Ip_au16ClockFeatures[Clock_Ip_SelectorName][CLOCK_LLD_SELECTOR_ENTRY];
+    uint32 ClocksPartition    = Clock_Ip_axSelectorsDividersTable[SelectorEntry].Partition;
+    uint32 SelectorValue      = Clock_Ip_au16SelectorEntryHardwareValue[ClocksPartition][Source];    /* Hw value corresponding to selector entry. Translate input clock source to hardware value. */
+
     /* CLKSEL may only be updated when CNTEN is 0. */
     if (0U == ((IP_LPE_RTC->RTCC & RTC_RTCC_CNTEN_MASK) >> RTC_RTCC_CNTEN_SHIFT))
     {
@@ -2385,7 +2626,14 @@ void Clock_Ip_SetRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source)
         Clock_Ip_ReportClockErrors(CLOCK_IP_REPORT_CLOCK_MUX_SWITCH_ERROR, RR_RTC_CLK);
     }
 }
+Clock_Ip_NameType Clock_Ip_GetLpeRtcRtccClksel_TrustedCall(void)
+{
+    Clock_Ip_NameType Source;
+    Source = Clock_Ip_aeSelectorEntryNameTable[CLOCK_IP_RR_RTC_INDEX][((IP_LPE_RTC->RTCC & RTC_RTCC_CLKSEL_MASK) >> RTC_RTCC_CLKSEL_SHIFT)];             /*  Selector value */
+    return Source;
+}
 #endif
+
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 
@@ -2411,11 +2659,27 @@ const Clock_Ip_SelectorCallbackType Clock_Ip_axSelectorCallbacks[CLOCK_IP_SELECT
         &Clock_Ip_CallbackSelectorEmpty5,                        /* Switch */
         &Clock_Ip_CallbackSelectorEmpty6,                        /* GetSelectorEntries */
         &Clock_Ip_CallbackSelectorEmpty7,                        /* GetDividerChildren */
-        &Clock_Ip_CallbackSelectorEmpty2,                        /* GetSources */
+        &Clock_Ip_CallbackSelectorEmpty2,                        /* GetSource */
         &Clock_Ip_CallbackSelectorEmpty3,                        /* GetStatus */
         &Clock_Ip_CallbackSelectorEmpty5,                        /* Set_Optimized */
         &Clock_Ip_CallbackSelectorEmpty1,                        /* Wait_Optimized */
     },
+#ifdef CLOCK_IP_LPE_RTC_RTCC_CLKSEL
+    {
+        &Clock_Ip_SetNameLpeRtcRtccClksel,                            /* SetName */
+        &Clock_Ip_CallbackSelectorEmpty1,                             /* Reset */
+        &Clock_Ip_SetOptionalParameterLpeRtcRtccClksel,               /* SetOptionalParameter */
+        &Clock_Ip_SetLpeRtcRtccClksel,                                /* Set */
+        &Clock_Ip_CallbackSelectorEmpty1,                             /* Wait */
+        &Clock_Ip_SwitchLpeRtcRtccClksel,                             /* Switch */
+        &Clock_Ip_GetSelectorEntriesLpeRtcRtccClksel,                 /* GetSelectorEntries */
+        &Clock_Ip_GetDividerChildrenLpeRtcRtccClksel,                 /* GetDividerChildren */
+        &Clock_Ip_GetSourceLpeRtcRtccClksel,                          /* GetSource */
+        &Clock_Ip_GetStatusLpeRtcRtccClksel,                          /* GetStatus */
+        &Clock_Ip_Set_Optimized_LpeRtcRtccClksel,                     /* Set_Optimized */
+        &Clock_Ip_CallbackSelectorEmpty1,                             /* Wait_Optimized */
+    },
+#endif
 #ifdef CLOCK_IP_CGM_X_CSC_CSS_CLK_SW_SWTRIG_SWIP
     {
         &Clock_Ip_SetNameCgmXCscCssClkSwSwtrigSwip,                            /* SetName */
@@ -2426,7 +2690,7 @@ const Clock_Ip_SelectorCallbackType Clock_Ip_axSelectorCallbacks[CLOCK_IP_SELECT
         &Clock_Ip_SwitchCgmXCscCssClkSwSwtrigSwip,                             /* Switch */
         &Clock_Ip_GetSelectorEntriesCgmXCscCssClkSwSwtrigSwip,                 /* GetSelectorEntries */
         &Clock_Ip_GetDividerChildrenCgmXCscCssClkSwSwtrigSwip,                 /* GetDividerChildren */
-        &Clock_Ip_GetSourceCgmXCscCssClkSwSwtrigSwip,                          /* GetSources */
+        &Clock_Ip_GetSourceCgmXCscCssClkSwSwtrigSwip,                          /* GetSource */
         &Clock_Ip_GetStatusCgmXCscCssClkSwSwtrigSwip,                          /* GetStatus */
         &Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwip,                     /* Set_Optimized */
         &Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwip,                    /* Wait_Optimized */
@@ -2442,26 +2706,10 @@ const Clock_Ip_SelectorCallbackType Clock_Ip_axSelectorCallbacks[CLOCK_IP_SELECT
         &Clock_Ip_SwitchCgmXCscCssClkSwSwtrigSwipRmpSw,                             /* Switch */
         &Clock_Ip_GetSelectorEntriesCgmXCscCssClkSwSwtrigSwipRmpSw,                 /* GetSelectorEntries */
         &Clock_Ip_GetDividerChildrenCgmXCscCssClkSwSwtrigSwipRmpSw,                 /* GetDividerChildren */
-        &Clock_Ip_GetSourceCgmXCscCssClkSwSwtrigSwipRmpSw,                          /* GetSources */
+        &Clock_Ip_GetSourceCgmXCscCssClkSwSwtrigSwipRmpSw,                          /* GetSource */
         &Clock_Ip_GetStatusCgmXCscCssClkSwSwtrigSwipRmpSw,                          /* GetStatus */
         &Clock_Ip_Set_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw,                     /* Set_Optimized */
         &Clock_Ip_Wait_Optimized_CgmXCscCssClkSwSwtrigSwipRmpSw,                    /* Wait_Optimized */
-    },
-#endif
-#ifdef CLOCK_IP_RTC_RTCC_CLKSELECT
-    {
-        &Clock_Ip_CallbackSelectorEmptyName,                     /* SetName */
-        &Clock_Ip_CallbackSelectorEmpty1,                        /* Reset */
-        &Clock_Ip_CallbackSelectorEmpty4,                        /* SetOptionalParameter */
-        &Clock_Ip_SetRtcRtccClksel,                              /* Set */
-        &Clock_Ip_CallbackSelectorEmpty1,                        /* Wait */
-        &Clock_Ip_CallbackSelectorEmpty5,                        /* Switch */
-        &Clock_Ip_CallbackSelectorEmpty6,                        /* GetSelectorEntries */
-        &Clock_Ip_CallbackSelectorEmpty7,                        /* GetDividerChildren */
-        &Clock_Ip_CallbackSelectorEmpty2,                        /* GetSources */
-        &Clock_Ip_CallbackSelectorEmpty3,                        /* GetStatus */
-        &Clock_Ip_CallbackSelectorEmpty5,                        /* Set_Optimized */
-        &Clock_Ip_CallbackSelectorEmpty1,                        /* Wait_Optimized */
     },
 #endif
 };

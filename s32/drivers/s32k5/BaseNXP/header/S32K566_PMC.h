@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_PMC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_PMC
  *
  * This file contains register definitions and macros for easy access to their
@@ -329,15 +329,20 @@ typedef struct PMC_Struct {
 #define PMC_GNGFLAG_GNGVIOREFHIF_WIDTH           (1U)
 #define PMC_GNGFLAG_GNGVIOREFHIF(x)              (((uint32_t)(((uint32_t)(x)) << PMC_GNGFLAG_GNGVIOREFHIF_SHIFT)) & PMC_GNGFLAG_GNGVIOREFHIF_MASK)
 
-#define PMC_GNGFLAG_GNGFASTPLLF_MASK             (0x10U)
-#define PMC_GNGFLAG_GNGFASTPLLF_SHIFT            (4U)
-#define PMC_GNGFLAG_GNGFASTPLLF_WIDTH            (1U)
-#define PMC_GNGFLAG_GNGFASTPLLF(x)               (((uint32_t)(((uint32_t)(x)) << PMC_GNGFLAG_GNGFASTPLLF_SHIFT)) & PMC_GNGFLAG_GNGFASTPLLF_MASK)
+#define PMC_GNGFLAG_GNGSER18F_MASK               (0x8U)
+#define PMC_GNGFLAG_GNGSER18F_SHIFT              (3U)
+#define PMC_GNGFLAG_GNGSER18F_WIDTH              (1U)
+#define PMC_GNGFLAG_GNGSER18F(x)                 (((uint32_t)(((uint32_t)(x)) << PMC_GNGFLAG_GNGSER18F_SHIFT)) & PMC_GNGFLAG_GNGSER18F_MASK)
 
 #define PMC_GNGFLAG_GNGV181XF_MASK               (0xFE0U)
 #define PMC_GNGFLAG_GNGV181XF_SHIFT              (5U)
 #define PMC_GNGFLAG_GNGV181XF_WIDTH              (7U)
 #define PMC_GNGFLAG_GNGV181XF(x)                 (((uint32_t)(((uint32_t)(x)) << PMC_GNGFLAG_GNGV181XF_SHIFT)) & PMC_GNGFLAG_GNGV181XF_MASK)
+
+#define PMC_GNGFLAG_GNGSER08F_MASK               (0xC000U)
+#define PMC_GNGFLAG_GNGSER08F_SHIFT              (14U)
+#define PMC_GNGFLAG_GNGSER08F_WIDTH              (2U)
+#define PMC_GNGFLAG_GNGSER08F(x)                 (((uint32_t)(((uint32_t)(x)) << PMC_GNGFLAG_GNGSER08F_SHIFT)) & PMC_GNGFLAG_GNGSER08F_MASK)
 /*! @} */
 
 /*! @name MONSELF - Monitor Self-Test */

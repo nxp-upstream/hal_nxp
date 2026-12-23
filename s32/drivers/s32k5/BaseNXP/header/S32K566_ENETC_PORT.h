@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ENETC_PORT.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ENETC_PORT
  *
  * This file contains register definitions and macros for easy access to their
@@ -117,24 +117,26 @@ typedef struct ENETC_PORT_Struct {
     __IO uint32_t PTCCBSR2;                          /**< Port transmit traffic class 0 credit based shaper register 2..Port transmit traffic class 7 credit based shaper register 2, array offset: 0x218, array step: 0x20 */
     uint8_t RESERVED_1[4];
   } TCT_NUM[ENETC_PORT_TCT_NUM_COUNT];
-  uint8_t RESERVED_10[312];
-  __IO uint32_t PPCPDEIMR;                         /**< Port PCP DEI mapping register, offset: 0x438 */
-  uint8_t RESERVED_11[36];
+  uint8_t RESERVED_10[352];
   __IO uint32_t PISIDCR;                           /**< Port ingress stream identification configuration register, offset: 0x460 */
 } ENETC_PORT_Type, *ENETC_PORT_MemMapPtr;
 
 /** Number of instances of the ENETC_PORT module. */
-#define ENETC_PORT_INSTANCE_COUNT                (1u)
+#define ENETC_PORT_INSTANCE_COUNT                (2u)
 
 /* ENETC_PORT - Peripheral instance base addresses */
 /** Peripheral NETC__ENETC0_PORT base address */
 #define IP_NETC__ENETC0_PORT_BASE                (0x6D094000u)
 /** Peripheral NETC__ENETC0_PORT base pointer */
 #define IP_NETC__ENETC0_PORT                     ((ENETC_PORT_Type *)IP_NETC__ENETC0_PORT_BASE)
+/** Peripheral NETC__ENETC1_PORT base address */
+#define IP_NETC__ENETC1_PORT_BASE                (0x6D0D4000u)
+/** Peripheral NETC__ENETC1_PORT base pointer */
+#define IP_NETC__ENETC1_PORT                     ((ENETC_PORT_Type *)IP_NETC__ENETC1_PORT_BASE)
 /** Array initializer of ENETC_PORT peripheral base addresses */
-#define IP_ENETC_PORT_BASE_ADDRS                 { IP_NETC__ENETC0_PORT_BASE }
+#define IP_ENETC_PORT_BASE_ADDRS                 { IP_NETC__ENETC0_PORT_BASE, IP_NETC__ENETC1_PORT_BASE }
 /** Array initializer of ENETC_PORT peripheral base pointers */
-#define IP_ENETC_PORT_BASE_PTRS                  { IP_NETC__ENETC0_PORT }
+#define IP_ENETC_PORT_BASE_PTRS                  { IP_NETC__ENETC0_PORT, IP_NETC__ENETC1_PORT }
 
 /* ----------------------------------------------------------------------------
    -- ENETC_PORT Register Masks
@@ -256,11 +258,6 @@ typedef struct ENETC_PORT_Struct {
 #define ENETC_PORT_PIOCAPR_IO_VAR_WIDTH          (4U)
 #define ENETC_PORT_PIOCAPR_IO_VAR(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PIOCAPR_IO_VAR_SHIFT)) & ENETC_PORT_PIOCAPR_IO_VAR_MASK)
 
-#define ENETC_PORT_PIOCAPR_EMDIO_MASK            (0x10000000U)
-#define ENETC_PORT_PIOCAPR_EMDIO_SHIFT           (28U)
-#define ENETC_PORT_PIOCAPR_EMDIO_WIDTH           (1U)
-#define ENETC_PORT_PIOCAPR_EMDIO(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PIOCAPR_EMDIO_SHIFT)) & ENETC_PORT_PIOCAPR_EMDIO_MASK)
-
 #define ENETC_PORT_PIOCAPR_REVMII_RATE_MASK      (0x40000000U)
 #define ENETC_PORT_PIOCAPR_REVMII_RATE_SHIFT     (30U)
 #define ENETC_PORT_PIOCAPR_REVMII_RATE_WIDTH     (1U)
@@ -279,6 +276,11 @@ typedef struct ENETC_PORT_Struct {
 #define ENETC_PORT_PCR_HDR_FMT_SHIFT             (0U)
 #define ENETC_PORT_PCR_HDR_FMT_WIDTH             (1U)
 #define ENETC_PORT_PCR_HDR_FMT(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PCR_HDR_FMT_SHIFT)) & ENETC_PORT_PCR_HDR_FMT_MASK)
+
+#define ENETC_PORT_PCR_NS_TAG_PSI_MASK           (0x4U)
+#define ENETC_PORT_PCR_NS_TAG_PSI_SHIFT          (2U)
+#define ENETC_PORT_PCR_NS_TAG_PSI_WIDTH          (1U)
+#define ENETC_PORT_PCR_NS_TAG_PSI(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PCR_NS_TAG_PSI_SHIFT)) & ENETC_PORT_PCR_NS_TAG_PSI_MASK)
 
 #define ENETC_PORT_PCR_NS_TAG_PORT_MASK          (0x8U)
 #define ENETC_PORT_PCR_NS_TAG_PORT_SHIFT         (3U)
@@ -703,9 +705,9 @@ typedef struct ENETC_PORT_Struct {
 /*! @name PTGSTCOCR - Port time gate scheduling traffic class 0 overrun counter register..Port time gate scheduling traffic class 7 overrun counter register */
 /*! @{ */
 
-#define ENETC_PORT_PTGSTCOCR_TX_OVERRUN_MASK     (0xFU)
+#define ENETC_PORT_PTGSTCOCR_TX_OVERRUN_MASK     (0xFFFFFFFFU)
 #define ENETC_PORT_PTGSTCOCR_TX_OVERRUN_SHIFT    (0U)
-#define ENETC_PORT_PTGSTCOCR_TX_OVERRUN_WIDTH    (4U)
+#define ENETC_PORT_PTGSTCOCR_TX_OVERRUN_WIDTH    (32U)
 #define ENETC_PORT_PTGSTCOCR_TX_OVERRUN(x)       (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PTGSTCOCR_TX_OVERRUN_SHIFT)) & ENETC_PORT_PTGSTCOCR_TX_OVERRUN_MASK)
 /*! @} */
 
@@ -768,55 +770,6 @@ typedef struct ENETC_PORT_Struct {
 #define ENETC_PORT_PTCCBSR2_CBSE_SHIFT           (31U)
 #define ENETC_PORT_PTCCBSR2_CBSE_WIDTH           (1U)
 #define ENETC_PORT_PTCCBSR2_CBSE(x)              (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PTCCBSR2_CBSE_SHIFT)) & ENETC_PORT_PTCCBSR2_CBSE_MASK)
-/*! @} */
-
-/*! @name PPCPDEIMR - Port PCP DEI mapping register */
-/*! @{ */
-
-#define ENETC_PORT_PPCPDEIMR_IPCPMP_MASK         (0xFU)
-#define ENETC_PORT_PPCPDEIMR_IPCPMP_SHIFT        (0U)
-#define ENETC_PORT_PPCPDEIMR_IPCPMP_WIDTH        (4U)
-#define ENETC_PORT_PPCPDEIMR_IPCPMP(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_IPCPMP_SHIFT)) & ENETC_PORT_PPCPDEIMR_IPCPMP_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_IPCPMPV_MASK        (0x80U)
-#define ENETC_PORT_PPCPDEIMR_IPCPMPV_SHIFT       (7U)
-#define ENETC_PORT_PPCPDEIMR_IPCPMPV_WIDTH       (1U)
-#define ENETC_PORT_PPCPDEIMR_IPCPMPV(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_IPCPMPV_SHIFT)) & ENETC_PORT_PPCPDEIMR_IPCPMPV_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_EPCPMP_MASK         (0xF00U)
-#define ENETC_PORT_PPCPDEIMR_EPCPMP_SHIFT        (8U)
-#define ENETC_PORT_PPCPDEIMR_EPCPMP_WIDTH        (4U)
-#define ENETC_PORT_PPCPDEIMR_EPCPMP(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_EPCPMP_SHIFT)) & ENETC_PORT_PPCPDEIMR_EPCPMP_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_EPCPMPV_MASK        (0x8000U)
-#define ENETC_PORT_PPCPDEIMR_EPCPMPV_SHIFT       (15U)
-#define ENETC_PORT_PPCPDEIMR_EPCPMPV_WIDTH       (1U)
-#define ENETC_PORT_PPCPDEIMR_EPCPMPV(x)          (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_EPCPMPV_SHIFT)) & ENETC_PORT_PPCPDEIMR_EPCPMPV_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_DR0DEI_MASK         (0x10000U)
-#define ENETC_PORT_PPCPDEIMR_DR0DEI_SHIFT        (16U)
-#define ENETC_PORT_PPCPDEIMR_DR0DEI_WIDTH        (1U)
-#define ENETC_PORT_PPCPDEIMR_DR0DEI(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_DR0DEI_SHIFT)) & ENETC_PORT_PPCPDEIMR_DR0DEI_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_DR1DEI_MASK         (0x20000U)
-#define ENETC_PORT_PPCPDEIMR_DR1DEI_SHIFT        (17U)
-#define ENETC_PORT_PPCPDEIMR_DR1DEI_WIDTH        (1U)
-#define ENETC_PORT_PPCPDEIMR_DR1DEI(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_DR1DEI_SHIFT)) & ENETC_PORT_PPCPDEIMR_DR1DEI_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_DR2DEI_MASK         (0x40000U)
-#define ENETC_PORT_PPCPDEIMR_DR2DEI_SHIFT        (18U)
-#define ENETC_PORT_PPCPDEIMR_DR2DEI_WIDTH        (1U)
-#define ENETC_PORT_PPCPDEIMR_DR2DEI(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_DR2DEI_SHIFT)) & ENETC_PORT_PPCPDEIMR_DR2DEI_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_DR3DEI_MASK         (0x80000U)
-#define ENETC_PORT_PPCPDEIMR_DR3DEI_SHIFT        (19U)
-#define ENETC_PORT_PPCPDEIMR_DR3DEI_WIDTH        (1U)
-#define ENETC_PORT_PPCPDEIMR_DR3DEI(x)           (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_DR3DEI_SHIFT)) & ENETC_PORT_PPCPDEIMR_DR3DEI_MASK)
-
-#define ENETC_PORT_PPCPDEIMR_DRME_MASK           (0x100000U)
-#define ENETC_PORT_PPCPDEIMR_DRME_SHIFT          (20U)
-#define ENETC_PORT_PPCPDEIMR_DRME_WIDTH          (1U)
-#define ENETC_PORT_PPCPDEIMR_DRME(x)             (((uint32_t)(((uint32_t)(x)) << ENETC_PORT_PPCPDEIMR_DRME_SHIFT)) & ENETC_PORT_PPCPDEIMR_DRME_MASK)
 /*! @} */
 
 /*! @name PISIDCR - Port ingress stream identification configuration register */

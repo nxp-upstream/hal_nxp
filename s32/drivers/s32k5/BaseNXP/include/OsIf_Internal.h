@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file OsIf_Internal.h
 *   @implements OsIf_Internal.h_Artifact
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Driver header file.
 *   @details Specific driver header file.
@@ -35,6 +35,10 @@ extern "C"{
 #if defined(USING_OS_AUTOSAROS)
 #include "Os.h"
 #endif /* defined(USING_OS_AUTOSAROS) */
+
+#if defined(USING_OS_PX5_RTOS)
+#include "OsIf_Interrupts.h"
+#endif /* defined(USING_OS_PX5_RTOS) */
 
 #if defined(USING_OS_ZEPHYR)
 #include "OsIf_Interrupts.h"
@@ -77,8 +81,8 @@ extern uint8 OsIf_GetPartitionID(void);
 #define OSIF_INTERNAL_AR_RELEASE_MAJOR_VERSION     4
 #define OSIF_INTERNAL_AR_RELEASE_MINOR_VERSION     9
 #define OSIF_INTERNAL_AR_RELEASE_REVISION_VERSION  0
-#define OSIF_INTERNAL_SW_MAJOR_VERSION             0
-#define OSIF_INTERNAL_SW_MINOR_VERSION             8
+#define OSIF_INTERNAL_SW_MAJOR_VERSION             1
+#define OSIF_INTERNAL_SW_MINOR_VERSION             0
 #define OSIF_INTERNAL_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -168,7 +172,7 @@ extern uint8 OsIf_GetPartitionID(void);
 #define OsIf_Trusted_Call_Return6param(name,param1,param2,param3,param4,param5,param6) Call_##name##_TRUSTED(param1,param2,param3,param4,param5,param6)
 
 #else /* USING_OS_AUTOSAROS */
-/* Baremetal and FreeRTOS */
+/* Baremetal, FreeRTOS and and PX5 RTOS */
 #define OsIf_Trusted_Call(name)  \
     ((1UL == Sys_GoToSupervisor()) ? (name(), (void)Sys_GoToUser()) : (name(),(void)0U))
 #define OsIf_Trusted_Call1param(name,param)  \
@@ -207,7 +211,7 @@ extern uint8 OsIf_GetPartitionID(void);
 #ifdef USING_OS_AUTOSAROS
         #define OsIf_GetCoreID()    GetCoreID()
 #else /* USING_OS_AUTOSAROS */
-    /* Baremetal and FreeRTOS and ZephyrOS */
+    /* Baremetal and FreeRTOS and ZephyrOS and PX5 RTOS */
     #ifdef MCAL_ENABLE_USER_MODE_SUPPORT
         #define OsIf_GetCoreID()    OsIf_Trusted_Call_Return(Sys_GetCoreID)
     #else
@@ -238,7 +242,7 @@ extern uint8 OsIf_GetPartitionID(void);
  * OsIf_SuspendAllInterrupts
  * OsIf_ResumeAllInterrupts
  */
-#if (!defined(USING_OS_AUTOSAROS) && !defined(USING_OS_ZEPHYR))
+#if (!defined(USING_OS_AUTOSAROS) && !defined(USING_OS_ZEPHYR) && !defined(USING_OS_PX5_RTOS))
     #ifndef MCAL_ENABLE_USER_MODE_SUPPORT   /*Bare metal not enable user mode*/
         /* Baremetal or FreeRTOS case */
         #ifdef MCAL_PLATFORM_ARM
@@ -246,8 +250,13 @@ extern uint8 OsIf_GetPartitionID(void);
                 #define ResumeAllInterrupts()   ASM_KEYWORD(" msr DAIFClr,#0x3")
                 #define SuspendAllInterrupts()  ASM_KEYWORD(" msr DAIFSet,#0x3")
             #elif (MCAL_PLATFORM_ARM  == MCAL_ARM_AARCH32) || (MCAL_PLATFORM_ARM  == MCAL_ARM_RARCH)
-                #define ResumeAllInterrupts()   Sys_EL1ResumeInterrupts()
-                #define SuspendAllInterrupts()  Sys_EL1SuspendInterrupts()
+                #if defined(USING_OS_FREERTOS)
+                    #define ResumeAllInterrupts()   OsIf_Interrupts_ResumeAllInterrupts()
+                    #define SuspendAllInterrupts()  OsIf_Interrupts_SuspendAllInterrupts()
+                #else
+                    #define ResumeAllInterrupts()   Sys_EL1ResumeInterrupts()
+                    #define SuspendAllInterrupts()  Sys_EL1SuspendInterrupts()
+                #endif /* defined(USING_OS_FREERTOS) */
             #elif (MCAL_PLATFORM_ARM  == MCAL_ARM_MARCH)
                 #if defined(USING_OS_FREERTOS)
                     #define ResumeAllInterrupts()   OsIf_Interrupts_ResumeAllInterrupts()
@@ -282,9 +291,14 @@ extern uint8 OsIf_GetPartitionID(void);
                #define ResumeAllInterrupts() Sys_ResumeInterrupts()
                #define SuspendAllInterrupts() Sys_SuspendInterrupts()
             #endif /* #ifdef MCAL_PLATFORM_ZENV */
+            /*TODO*/
+            #ifdef MCAL_PLATFORM_XTENSA
+                #define ResumeAllInterrupts()
+                #define SuspendAllInterrupts()
+            #endif
         #endif /* #ifdef MCAL_PLATFORM_ARM */
     #endif /*MCAL_ENABLE_USER_MODE_SUPPORT */
-#elif defined(USING_OS_ZEPHYR)
+#elif (defined(USING_OS_ZEPHYR) || defined(USING_OS_PX5_RTOS))
     #ifdef MCAL_ENABLE_USER_MODE_SUPPORT
         #define ResumeAllInterrupts()   OsIf_Trusted_Call(OsIf_Interrupts_ResumeAllInterrupts)
         #define SuspendAllInterrupts()  OsIf_Trusted_Call(OsIf_Interrupts_SuspendAllInterrupts)
@@ -305,7 +319,7 @@ extern uint8 OsIf_GetPartitionID(void);
 #ifdef USING_OS_AUTOSAROS
 /* ISR() macro defined by Autosar OS*/
 #else
-/* Baremetal or FreeRTOS case */
+/* Baremetal or FreeRTOS or PX5 RTOS case */
 #if defined (USE_SW_VECTOR_MODE)
     #define ISR(IsrName)       void IsrName(void)
 #else
@@ -337,6 +351,8 @@ extern uint8 OsIf_GetPartitionID(void);
  */
 #ifdef USING_OS_AUTOSAROS
     #define OsIf_SetEvent(taskId, mask)    SetEvent(taskId, mask)
+#elif defined(USING_OS_PX5_RTOS)
+    /* specific PX5 RTOX API for setting events */
 #elif defined(USING_OS_ZEPHYR)
     /* specific Zephyr API for setting events */
 #elif defined(USING_OS_FREERTOS)
@@ -348,6 +364,8 @@ extern uint8 OsIf_GetPartitionID(void);
  */
 #ifdef USING_OS_AUTOSAROS
     #define OsIf_ClearEvent(mask)    ClearEvent(mask)
+#elif defined(USING_OS_PX5_RTOS)
+    /* specific PX5 RTOX API for clearing events */
 #elif defined(USING_OS_ZEPHYR)
     /* specific Zephyr API for clearing events */
 #elif defined(USING_OS_FREERTOS)
@@ -360,6 +378,8 @@ extern uint8 OsIf_GetPartitionID(void);
  */
 #ifdef USING_OS_AUTOSAROS
     #define OsIf_WaitEvent(mask)    WaitEvent(mask)
+#elif defined(USING_OS_PX5_RTOS)
+    /* specific PX5 RTOX API for waiting for events */
 #elif defined(USING_OS_ZEPHYR)
     /* specific Zephyr API for waiting for events */
 #elif defined(USING_OS_FREERTOS)
@@ -371,6 +391,8 @@ extern uint8 OsIf_GetPartitionID(void);
  */
 #ifdef USING_OS_AUTOSAROS
     #define OsIf_Schedule()    Schedule()
+#elif defined(USING_OS_PX5_RTOS)
+    /* specific PX5 RTOX API for scheduling */
 #elif defined(USING_OS_ZEPHYR)
     /* specific Zephyr API for scheduling */
 #elif defined(USING_OS_FREERTOS)
@@ -395,9 +417,6 @@ extern uint8 OsIf_GetPartitionID(void);
 /*==================================================================================================
 *                                       GLOBAL FUNCTIONS
 ==================================================================================================*/
-
-/*================================================================================================*/
-
 
 
 #ifdef __cplusplus

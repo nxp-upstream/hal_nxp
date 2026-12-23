@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ERM.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ERM
  *
  * This file contains register definitions and macros for easy access to their
@@ -78,17 +78,17 @@ typedef struct ERM_Struct {
   __IO uint32_t SR1;                               /**< ERM Status Register 1, offset: 0x14, available only on: ERM_0, ERM_1, ERM_2 (missing on ERM_3, LPE_ERM) */
   __IO uint32_t SR2;                               /**< ERM Status Register 2, offset: 0x18, available only on: ERM_1, ERM_2 (missing on ERM_0, ERM_3, LPE_ERM) */
   uint8_t RESERVED_1[228];
-  __I  uint32_t EAR0;                              /**< ERM Memory 0 Error Address Register, offset: 0x100, available only on: ERM_0, ERM_3, LPE_ERM (missing on ERM_1, ERM_2) */
+  __I  uint32_t EAR0;                              /**< ERM Memory 0 Error Address Register, offset: 0x100, available only on: ERM_3, LPE_ERM (missing on ERM_0, ERM_1, ERM_2) */
   __I  uint32_t SYN0;                              /**< ERM Memory 0 Syndrome Register, offset: 0x104, available only on: ERM_3 (missing on ERM_0, ERM_1, ERM_2, LPE_ERM) */
-  __IO uint32_t CORR_ERR_CNT0;                     /**< ERM Memory 0 Correctable Error Count Register, offset: 0x108 */
+  __IO uint32_t CORR_ERR_CNT0;                     /**< ERM Memory 0 Correctable Error Count Register, offset: 0x108, available only on: ERM_1, ERM_2, ERM_3, LPE_ERM (missing on ERM_0) */
   uint8_t RESERVED_2[4];
-  __I  uint32_t EAR1;                              /**< ERM Memory 1 Error Address Register, offset: 0x110, available only on: ERM_0, ERM_3, LPE_ERM (missing on ERM_1, ERM_2) */
+  __I  uint32_t EAR1;                              /**< ERM Memory 1 Error Address Register, offset: 0x110, available only on: ERM_3, LPE_ERM (missing on ERM_0, ERM_1, ERM_2) */
   __I  uint32_t SYN1;                              /**< ERM Memory 1 Syndrome Register, offset: 0x114, available only on: ERM_3 (missing on ERM_0, ERM_1, ERM_2, LPE_ERM) */
-  __IO uint32_t CORR_ERR_CNT1;                     /**< ERM Memory 1 Correctable Error Count Register, offset: 0x118 */
+  __IO uint32_t CORR_ERR_CNT1;                     /**< ERM Memory 1 Correctable Error Count Register, offset: 0x118, available only on: ERM_1, ERM_2, ERM_3, LPE_ERM (missing on ERM_0) */
   uint8_t RESERVED_3[4];
-  __I  uint32_t EAR2;                              /**< ERM Memory 2 Error Address Register, offset: 0x120, available only on: ERM_0, ERM_3, LPE_ERM (missing on ERM_1, ERM_2) */
+  __I  uint32_t EAR2;                              /**< ERM Memory 2 Error Address Register, offset: 0x120, available only on: ERM_3, LPE_ERM (missing on ERM_0, ERM_1, ERM_2) */
   __I  uint32_t SYN2;                              /**< ERM Memory 2 Syndrome Register, offset: 0x124, available only on: ERM_3, LPE_ERM (missing on ERM_0, ERM_1, ERM_2) */
-  __IO uint32_t CORR_ERR_CNT2;                     /**< ERM Memory 2 Correctable Error Count Register, offset: 0x128 */
+  __IO uint32_t CORR_ERR_CNT2;                     /**< ERM Memory 2 Correctable Error Count Register, offset: 0x128, available only on: ERM_1, ERM_2, ERM_3, LPE_ERM (missing on ERM_0) */
   uint8_t RESERVED_4[4];
   __I  uint32_t EAR3;                              /**< ERM Memory 3 Error Address Register, offset: 0x130, available only on: ERM_0, ERM_3 (missing on ERM_1, ERM_2, LPE_ERM) */
   __I  uint32_t SYN3;                              /**< ERM Memory 3 Syndrome Register, offset: 0x134, available only on: ERM_3 (missing on ERM_0, ERM_1, ERM_2, LPE_ERM) */
@@ -116,11 +116,11 @@ typedef struct ERM_Struct {
   uint8_t RESERVED_13[12];
   __IO uint32_t CORR_ERR_CNT10;                    /**< ERM Memory 10 Correctable Error Count Register, offset: 0x1A8, available only on: ERM_0, ERM_1, ERM_2 (missing on ERM_3, LPE_ERM) */
   uint8_t RESERVED_14[12];
-  __IO uint32_t CORR_ERR_CNT11;                    /**< ERM Memory 11 Correctable Error Count Register, offset: 0x1B8, available only on: ERM_0, ERM_1, ERM_2 (missing on ERM_3, LPE_ERM) */
+  __IO uint32_t CORR_ERR_CNT11;                    /**< ERM Memory 11 Correctable Error Count Register, offset: 0x1B8, available only on: ERM_1, ERM_2 (missing on ERM_0, ERM_3, LPE_ERM) */
   uint8_t RESERVED_15[12];
-  __IO uint32_t CORR_ERR_CNT12;                    /**< ERM Memory 12 Correctable Error Count Register, offset: 0x1C8, available only on: ERM_0, ERM_1, ERM_2 (missing on ERM_3, LPE_ERM) */
+  __IO uint32_t CORR_ERR_CNT12;                    /**< ERM Memory 12 Correctable Error Count Register, offset: 0x1C8, available only on: ERM_1, ERM_2 (missing on ERM_0, ERM_3, LPE_ERM) */
   uint8_t RESERVED_16[12];
-  __IO uint32_t CORR_ERR_CNT13;                    /**< ERM Memory 13 Correctable Error Count Register, offset: 0x1D8, available only on: ERM_0, ERM_1, ERM_2 (missing on ERM_3, LPE_ERM) */
+  __IO uint32_t CORR_ERR_CNT13;                    /**< ERM Memory 13 Correctable Error Count Register, offset: 0x1D8, available only on: ERM_1, ERM_2 (missing on ERM_0, ERM_3, LPE_ERM) */
   uint8_t RESERVED_17[12];
   __IO uint32_t CORR_ERR_CNT14;                    /**< ERM Memory 14 Correctable Error Count Register, offset: 0x1E8, available only on: ERM_1, ERM_2 (missing on ERM_0, ERM_3, LPE_ERM) */
   uint8_t RESERVED_18[12];

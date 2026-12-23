@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file    Devassert.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Devassert.
 *   @details
@@ -44,8 +44,8 @@ extern "C"{
 #define DEVASSERT_AR_RELEASE_MAJOR_VERSION     4
 #define DEVASSERT_AR_RELEASE_MINOR_VERSION     9
 #define DEVASSERT_AR_RELEASE_REVISION_VERSION  0
-#define DEVASSERT_SW_MAJOR_VERSION             0
-#define DEVASSERT_SW_MINOR_VERSION             8
+#define DEVASSERT_SW_MAJOR_VERSION             1
+#define DEVASSERT_SW_MINOR_VERSION             0
 #define DEVASSERT_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -94,18 +94,20 @@ extern "C"{
 #else
 
 
- #ifdef MCAL_PLATFORM_ZENV
-#define BREAKPOINT_INSTR        "EBREAK"
+ #if defined(MCAL_PLATFORM_ZENV)
+    #define BREAKPOINT_INSTR        "EBREAK"
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define BREAKPOINT_INSTR        "break 0, 0"
 #else
-#if ((MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64) || \
-     (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH32) || \
-     (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH))
-    #define BREAKPOINT_INSTR        "HLT #0"
-#elif (MCAL_PLATFORM_ARM == MCAL_ARM_MARCH)
-    #define BREAKPOINT_INSTR        "BKPT #0"
-#else
-    #error "Unsupported architecture!"
-#endif
+    #if ((MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64) || \
+        (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH32) || \
+        (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH))
+        #define BREAKPOINT_INSTR        "HLT #0"
+    #elif (MCAL_PLATFORM_ARM == MCAL_ARM_MARCH)
+        #define BREAKPOINT_INSTR        "BKPT #0"
+    #else
+        #error "Unsupported architecture!"
+    #endif
 #endif
     #if defined (CUSTOM_DEVASSERT)
         /* If the CUSTOM_DEVASSERT symbol is defined, then add the custom implementation */

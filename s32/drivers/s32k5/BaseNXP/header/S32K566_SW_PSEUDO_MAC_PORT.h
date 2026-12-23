@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_SW_PSEUDO_MAC_PORT.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_SW_PSEUDO_MAC_PORT
  *
  * This file contains register definitions and macros for easy access to their
@@ -91,20 +91,28 @@ typedef struct SW_PSEUDO_MAC_PORT_Struct {
   __I  uint32_t PPMTUFCR[SW_PSEUDO_MAC_PORT_PPMTUFCR_COUNT]; /**< Port pseudo MAC transmit unicast frame counter register, array offset: 0xC8, array step: 0x4 */
   __I  uint32_t PPMTMFCR[SW_PSEUDO_MAC_PORT_PPMTMFCR_COUNT]; /**< Port pseudo MAC transmit multicast frame counter register, array offset: 0xD0, array step: 0x4 */
   __I  uint32_t PPMTBFCR[SW_PSEUDO_MAC_PORT_PPMTBFCR_COUNT]; /**< Port pseudo MAC transmit broadcast frame counter register, array offset: 0xD8, array step: 0x4 */
+  __IO uint32_t PPM_IEVENT;                        /**< Port pseudo MAC Interrupt Event register, offset: 0xE0 */
+  __IO uint32_t PPM_IMASK;                         /**< Port pseudo MAC Interrupt Mask register, offset: 0xE4 */
+  uint8_t RESERVED_2[8];
+  __I  uint32_t PPMRERR;                           /**< Port pseudo MAC receive frame error counter register, offset: 0xF0 */
 } SW_PSEUDO_MAC_PORT_Type, *SW_PSEUDO_MAC_PORT_MemMapPtr;
 
 /** Number of instances of the SW_PSEUDO_MAC_PORT module. */
-#define SW_PSEUDO_MAC_PORT_INSTANCE_COUNT        (1u)
+#define SW_PSEUDO_MAC_PORT_INSTANCE_COUNT        (2u)
 
 /* SW_PSEUDO_MAC_PORT - Peripheral instance base addresses */
 /** Peripheral NETC__SW0_PSEUDO_MAC_PORT5 base address */
 #define IP_NETC__SW0_PSEUDO_MAC_PORT5_BASE       (0x6D019000u)
 /** Peripheral NETC__SW0_PSEUDO_MAC_PORT5 base pointer */
 #define IP_NETC__SW0_PSEUDO_MAC_PORT5            ((SW_PSEUDO_MAC_PORT_Type *)IP_NETC__SW0_PSEUDO_MAC_PORT5_BASE)
+/** Peripheral NETC__SW0_PSEUDO_MAC_PORT6 base address */
+#define IP_NETC__SW0_PSEUDO_MAC_PORT6_BASE       (0x6D01D000u)
+/** Peripheral NETC__SW0_PSEUDO_MAC_PORT6 base pointer */
+#define IP_NETC__SW0_PSEUDO_MAC_PORT6            ((SW_PSEUDO_MAC_PORT_Type *)IP_NETC__SW0_PSEUDO_MAC_PORT6_BASE)
 /** Array initializer of SW_PSEUDO_MAC_PORT peripheral base addresses */
-#define IP_SW_PSEUDO_MAC_PORT_BASE_ADDRS         { IP_NETC__SW0_PSEUDO_MAC_PORT5_BASE }
+#define IP_SW_PSEUDO_MAC_PORT_BASE_ADDRS         { IP_NETC__SW0_PSEUDO_MAC_PORT5_BASE, IP_NETC__SW0_PSEUDO_MAC_PORT6_BASE }
 /** Array initializer of SW_PSEUDO_MAC_PORT peripheral base pointers */
-#define IP_SW_PSEUDO_MAC_PORT_BASE_PTRS          { IP_NETC__SW0_PSEUDO_MAC_PORT5 }
+#define IP_SW_PSEUDO_MAC_PORT_BASE_PTRS          { IP_NETC__SW0_PSEUDO_MAC_PORT5, IP_NETC__SW0_PSEUDO_MAC_PORT6 }
 
 /* ----------------------------------------------------------------------------
    -- SW_PSEUDO_MAC_PORT Register Masks
@@ -199,6 +207,43 @@ typedef struct SW_PSEUDO_MAC_PORT_Struct {
 #define SW_PSEUDO_MAC_PORT_PPMTBFCR_TBCA_SHIFT   (0U)
 #define SW_PSEUDO_MAC_PORT_PPMTBFCR_TBCA_WIDTH   (32U)
 #define SW_PSEUDO_MAC_PORT_PPMTBFCR_TBCA(x)      (((uint32_t)(((uint32_t)(x)) << SW_PSEUDO_MAC_PORT_PPMTBFCR_TBCA_SHIFT)) & SW_PSEUDO_MAC_PORT_PPMTBFCR_TBCA_MASK)
+/*! @} */
+
+/*! @name PPM_IEVENT - Port pseudo MAC Interrupt Event register */
+/*! @{ */
+
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_UP_MASK (0x1000000U)
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_UP_SHIFT (24U)
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_UP_WIDTH (1U)
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_UP(x) (((uint32_t)(((uint32_t)(x)) << SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_UP_SHIFT)) & SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_UP_MASK)
+
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_DOWN_MASK (0x2000000U)
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_DOWN_SHIFT (25U)
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_DOWN_WIDTH (1U)
+#define SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_DOWN(x) (((uint32_t)(((uint32_t)(x)) << SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_DOWN_SHIFT)) & SW_PSEUDO_MAC_PORT_PPM_IEVENT_LINK_DOWN_MASK)
+/*! @} */
+
+/*! @name PPM_IMASK - Port pseudo MAC Interrupt Mask register */
+/*! @{ */
+
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_UP_MASK (0x1000000U)
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_UP_SHIFT (24U)
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_UP_WIDTH (1U)
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_UP(x)  (((uint32_t)(((uint32_t)(x)) << SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_UP_SHIFT)) & SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_UP_MASK)
+
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_DOWN_MASK (0x2000000U)
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_DOWN_SHIFT (25U)
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_DOWN_WIDTH (1U)
+#define SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_DOWN(x) (((uint32_t)(((uint32_t)(x)) << SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_DOWN_SHIFT)) & SW_PSEUDO_MAC_PORT_PPM_IMASK_LINK_DOWN_MASK)
+/*! @} */
+
+/*! @name PPMRERR - Port pseudo MAC receive frame error counter register */
+/*! @{ */
+
+#define SW_PSEUDO_MAC_PORT_PPMRERR_RERR_MASK     (0xFFU)
+#define SW_PSEUDO_MAC_PORT_PPMRERR_RERR_SHIFT    (0U)
+#define SW_PSEUDO_MAC_PORT_PPMRERR_RERR_WIDTH    (8U)
+#define SW_PSEUDO_MAC_PORT_PPMRERR_RERR(x)       (((uint32_t)(((uint32_t)(x)) << SW_PSEUDO_MAC_PORT_PPMRERR_RERR_SHIFT)) & SW_PSEUDO_MAC_PORT_PPMRERR_RERR_MASK)
 /*! @} */
 
 /*!

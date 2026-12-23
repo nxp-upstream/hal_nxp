@@ -1,8 +1,26 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
+/*==================================================================================================
+* Project : RTD AUTOSAR 4.9
+* Platform : CORTEXM
+* Peripheral : S32K56XM7
+* Dependencies : none
+*
+* Autosar Version : 4.9.0
+* Autosar Revision : ASR_REL_4_9_REV_0000
+* Autosar Conf.Variant :
+* SW Version : 1.0.0
+* Build Version : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+* Copyright 2024 - 2026 NXP
+*
+* NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
+
 
 #ifndef MODULES_H
 #define MODULES_H
@@ -44,8 +62,8 @@ extern "C" {
 #define MODULES_AR_RELEASE_MAJOR_VERSION_H      4
 #define MODULES_AR_RELEASE_MINOR_VERSION_H      9
 #define MODULES_AR_RELEASE_REVISION_VERSION_H   0
-#define MODULES_SW_MAJOR_VERSION_H              0
-#define MODULES_SW_MINOR_VERSION_H              8
+#define MODULES_SW_MAJOR_VERSION_H              1
+#define MODULES_SW_MINOR_VERSION_H              0
 #define MODULES_SW_PATCH_VERSION_H              0
 /**@}*/
 /*==================================================================================================
@@ -154,6 +172,16 @@ extern "C" {
 * @brief This constant used for other modules to check if Eth_43_GMAC is present in the project.   
 */
 #define USE_ETH_43_GMAC_MODULE      (STD_OFF)
+
+/** 
+* @brief This constant used for other modules to check if ETH_43_NETCV4 is present in the project.   
+*/
+#define USE_ETH_43_NETCV4_MODULE    (STD_OFF)
+
+/** 
+* @brief This constant used for other modules to check if ETHSWT_43_NETCV4 is present in the project.   
+*/
+#define USE_ETHSWT_43_NETCV4_MODULE (STD_OFF)
 
 /** 
 * @brief This constant used for other modules to check if ETH_43_NETC is present in the project.   
@@ -490,7 +518,7 @@ extern "C" {
 #define USE_WDG_43_VR5510_MODULE    (STD_OFF)
 
 /** 
-* @brief This constant used for other modules to check if WDG for chip vr5510 is present in the project.   
+* @brief This constant used for other modules to check if WDG for chip fs04 is present in the project.   
 */
 #define USE_WDG_43_FS04_MODULE      (STD_OFF)
 

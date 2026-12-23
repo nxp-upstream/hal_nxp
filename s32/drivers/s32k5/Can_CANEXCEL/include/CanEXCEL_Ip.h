@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -32,8 +32,8 @@ extern "C"{
 #define CANEXCEL_IP_AR_RELEASE_MAJOR_VERSION_H       4
 #define CANEXCEL_IP_AR_RELEASE_MINOR_VERSION_H       9
 #define CANEXCEL_IP_AR_RELEASE_REVISION_VERSION_H    0
-#define CANEXCEL_IP_SW_MAJOR_VERSION_H               0
-#define CANEXCEL_IP_SW_MINOR_VERSION_H               8
+#define CANEXCEL_IP_SW_MAJOR_VERSION_H               1
+#define CANEXCEL_IP_SW_MINOR_VERSION_H               0
 #define CANEXCEL_IP_SW_PATCH_VERSION_H               0
 
 /*==================================================================================================
@@ -67,7 +67,7 @@ extern "C"{
 #define CANEXCEL_IP_MB_RXFIFO    255U
 #define CANXL_IP_TX_TIMESTAMPL_INIT_VALUE   (0x00000000U)
 #define CANXL_IP_TX_TIMESTAMPH_INIT_VALUE   (0x00000001U)
-#define CANEXCEL_IP_MAX_SIZEOF_FIFO_OBJ_HEADER ((uint16)RX_XL_DATA + (3u*sizeof(uint32))) /*header + AF + timestamp + 1 word(in case payload length is not multiple of word)*/
+#define CANEXCEL_IP_MAX_SIZEOF_FIFO_OBJ_HEADER ((uint16)RX_XL_DATA + (3u)) /*header + AF + timestamp + 1 word(in case payload length is not multiple of word)*/
 /*==================================================================================================
 *                                GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
@@ -98,8 +98,9 @@ CANEXCEL_IP_STATE_EXT
  *          CANEXCEL_STATUS_ERROR if other error occurred;<br>
  *          CANEXCEL_STATUS_TIMEOUT if fail to configure in configured timeout value.<br>
  */
-Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_ConfigType * Config, Canexcel_Ip_StateType * pState);
+Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_ConfigType * Config, Canexcel_Ip_StateType * const pState);
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  *  @brief     CanEXCEL config XL Message for Tx with Id, SDT, VCAN, length
  *  @details   This function will config transmit parameters from Canexcel_Ip_TxDataInfoType and
@@ -110,6 +111,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_Init(uint8 instance, const Canexcel_Ip_Config
  *  @return    none
  */
 void Canexcel_Ip_ConfigXlTx(uint32 id,const Canexcel_Ip_TxDataInfoType * info, uint32 * TxMsg);
+#endif
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  *  @brief     CanEXCEL config FD Message for Tx with Id, length
  *  @details   This function will config transmit parameters from Canexcel_Ip_TxDataInfoType and
@@ -120,6 +124,7 @@ void Canexcel_Ip_ConfigXlTx(uint32 id,const Canexcel_Ip_TxDataInfoType * info, u
  *  @return    none
  */
 void Canexcel_Ip_ConfigFdTx(uint32 id, const Canexcel_Ip_TxDataInfoType * info, uint32 * TxMsg);
+#endif
 /**
  *  @brief     CanEXCEL receive message descriptor field configuration
  *  @details   This function will config receive parameters from Canexcel_Ip_RxMdConfigType and
@@ -132,6 +137,7 @@ void Canexcel_Ip_ConfigFdTx(uint32 id, const Canexcel_Ip_TxDataInfoType * info, 
  *             CANEXCEL_STATUS_BUSY if the descriptor is full.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigRx(uint8 instance, uint8 descNo, const Canexcel_Ip_RxMdConfigType * info);
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  *  @brief     Set the CanEXCEL message buffer storage pointer for the descriptor
  *  @details   This function will config receive message address for the descriptor where the CanEXCEL to store the received data.
@@ -148,8 +154,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRx(uint8 instance, uint8 descNo, const 
  *             CANEXCEL_STATUS_ERROR if the descriptor is not configured by Canexcel_Ip_ConfigRx.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_RxDescriptor(uint8 instance, uint8 descNo, uint32 rxPtrList);
+#endif
 
-
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  *  @brief     Pop received data from the RxFIFO.
  *  @details
@@ -160,6 +167,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_RxDescriptor(uint8 instance, uint8 descNo, ui
  *             CANEXCEL_STATUS_ERROR if the RXFIFO is not activated on CanEXCEL instance.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_RxFifoPop(uint8 instance);
+#endif
 
 /**
  *  @brief     Set the CanEXCEL message buffer storage pointer for the descriptor
@@ -177,6 +185,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_RxFifoPop(uint8 instance);
  *             CANEXCEL_STATUS_ERROR if the buffer txPtrList is not configured(Canexcel_Ip_ConfigFdTx/Canexcel_Ip_ConfigXlTx).
  */
 Canexcel_Ip_StatusType Canexcel_Ip_TxDescriptor(uint8 instance, uint8 descNo, uint32 txPtrList);
+
 /**
  *  @brief Receives a CAN Classic or FD frame using the specified message buffer.
  *  @details This function receives a CAN frame using a configured message descriptor. The function
@@ -232,6 +241,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_ReceiveXL(uint8 instance, uint8 descNo, const
  *             CANEXCEL_STATUS_ERROR if listen only mode or PWM transceiver mode is active.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_SendFDMsg(uint8 instance, uint8 mbIdx,const Canexcel_Ip_TxDataInfoType * info, uint32 id,const uint8 * dataPtr, uint32 * TxMsg);
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  *  @brief     Sends a CAN XL frame using the specified message buffer.
  *  @details   This function configure parameters form Canexcel_DataInfoType, ID and sends data as CAN frame using a specified message buffer.
@@ -251,6 +262,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_SendFDMsg(uint8 instance, uint8 mbIdx,const C
  *             CANEXCEL_STATUS_ERROR if listen only mode is active.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_SendXLMsg(uint8 instance, uint8 mbIdx,const Canexcel_Ip_TxDataInfoType * info, uint32 id,const uint8 * dataPtr, uint32 * TxMsg);
+#endif
 /**
  *  @brief     Get number of buffers completed tranfser.
  *  @details   This function returns the total number of buffers completed transfer, the number will be decreased
@@ -312,6 +324,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetRxBuffStatus(uint8 u8Instance, uint8 u8Des
  */
 Canexcel_Ip_StatusType Canexcel_Ip_GetTxBuffStatus(uint8 u8Instance, uint8 u8DescNo, uint32 * pTxPtrList, Canexcel_Ip_TxBuffStatusType * pTxBuffStatus);
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  *  @brief     Read a frame received by the Rx FIFO.
  *  @details   This function reads the first received frame in the Rx FIFO.
@@ -325,7 +338,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetTxBuffStatus(uint8 u8Instance, uint8 u8Des
  *             CANEXCEL_STATUS_NO_DATA_AVAILABLE if no frames are available.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_GetRxFifoStatus(uint8 u8Instance, uint32 * pRxPtrList, Canexcel_Ip_RxDataInfoType * pRxBuffInfor, boolean checkForSpecificFrameType);
+#endif
 
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  * @brief Returns whether the previous CanEXCEL transfer has finished.
  *
@@ -340,6 +355,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_GetRxFifoStatus(uint8 u8Instance, uint32 * pR
  *         CANEXCEL_STATUS_SUCCESS if a successful transfer finished.
  */
 Canexcel_Ip_StatusType Canexcel_Ip_GetTransferStatus(uint8 instance, uint8 descIdx);
+#endif
+
 /**
  *  @brief     Enter CanEXCEL Module in Freeze Mode.
  *  @details   This function will suspend bus activity of CanEXCEL module and
@@ -361,6 +378,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_EnterFreezeMode(uint8 instance);
  *
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ExitFreezeMode(uint8 instance);
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  *  @brief     Check a receive event.
  *  @details   This will check if message is received and read the message buffer or RxFifo.
@@ -377,6 +396,8 @@ void Canexcel_Ip_MainFunctionRead(uint8 instance, uint8 mb_idx);
  *
  */
 void Canexcel_Ip_MainFunctionWrite(uint8 instance, uint8 mb_idx);
+#endif
+
 /**
  *  @brief     CanEXCEL Rx FIFO field configuration
  *  @note This function requires the module to be in Stop or Freeze Mode.
@@ -413,6 +434,7 @@ boolean Canexcel_Ip_GetStopMode(uint8 instance);
  */
 boolean Canexcel_Ip_GetMdUnderrunError(uint8 instance);
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  *  @brief     Get RXFIFO buffer overrun Status
  *  @details   Check if a RXFIFO buffer overrun error was reported by CANEXCEL.
@@ -421,6 +443,7 @@ boolean Canexcel_Ip_GetMdUnderrunError(uint8 instance);
  *             False RXFEF cleared
  */
 boolean Canexcel_Ip_GetRxFifoOverrunError(uint8 instance);
+#endif
 
 /**
  *  @brief     Get RX SMB Overrun status
@@ -448,6 +471,7 @@ boolean Canexcel_Ip_GetStartMode(uint8 instance);
  *         CANEXCEL_STATUS_ERROR if the module is not in freeze Mode;<br>
  */
 Canexcel_Ip_StatusType Canexcel_Ip_EnableInterrupts(uint8 u8Instance);
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  * @brief Disable all interrupts.
  * @details Disable all interrupts.
@@ -457,6 +481,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_EnableInterrupts(uint8 u8Instance);
  */
 Canexcel_Ip_StatusType Canexcel_Ip_DisableInterrupts(uint8 u8Instance);
 #if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*!
  * @brief This function configure the timestamp settings.
  *
@@ -471,6 +496,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_DisableInterrupts(uint8 u8Instance);
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigTimeStamp(uint8 instance, const Canexcel_Ip_TimeStampConf_Type * time_stamp);
 #endif
+#endif
 /**
  * @brief Check if the descriptor is configured for reception of XL frame or not.
  *
@@ -479,6 +505,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTimeStamp(uint8 instance, const Canexce
  * @param[in]   maxNoOfMbDesc        Max number of descriptors of the controller
  */
 boolean Canexcel_Ip_IsXLFrameType(uint8 instance, uint8 descNo, uint8 maxNoOfMbDesc);
+#endif
 /**
  * @brief Enable\Disable an Error Interrupt
  * @note This function need to be call after the CANXL Instance is in FreezeMode
@@ -540,6 +567,8 @@ void Canexcel_Ip_ClearErrorStatus(uint8 instance, uint32 error);
  *
  */
 Canexcel_Ip_StatusType Canexcel_Ip_MainFunctionBusOff(uint8 instance);
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*!
  * @brief Recover manually from bus-off if possible.
  * @note This function should be used when bus-off auto recovery disabled and controller is in START mode.
@@ -551,6 +580,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_MainFunctionBusOff(uint8 instance);
  *         CANEXCEL_STATUS_TIMEOUT if fail to recover in configured time<br>
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ManualBusOffRecovery(uint8 instance);
+#endif
+
 /**
  * @brief Sets the bit rate for the data phase of FD frames.
  * @details This function requests the CanExcel module to be Freeze Mode and FD mode enabled.
@@ -664,6 +695,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_SetTDCOffsetXL(uint8 Instance, boolean TDCEna
  *            CANEXCEL_STATUS_ERROR if fail to set;<br>
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigTransceiverMode(uint8 Instance, const Canexcel_Ip_TransceiverModeType * Config);
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /**
  * @brief Configures Acceptance Filters for MDs on FiltersBank0.
  * @details This function request the CanExcel module to be in Freeze Mode.
@@ -675,6 +708,7 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigTransceiverMode(uint8 Instance, const C
  *            CANEXCEL_STATUS_ERROR if fail to set;<br>
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank0(uint8 Instance, const Canexcel_Ip_BankFilter * Config);
+
 /**
  * @brief Configures Acceptance Filters for MDs on FiltersBank1.
  * @details This function request the CanExcel module to be in Freeze Mode.
@@ -686,6 +720,9 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank0(uint8 Instance, const Canex
  *            CANEXCEL_STATUS_ERROR if fail to set;<br>
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccFltBank1(uint8 Instance, const Canexcel_Ip_BankFilter * Config);
+#endif
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  * @brief Configures Rejection Filters for MDs on FiltersBank0.
  * @details This function request the CanExcel module to be in Freeze Mode.
@@ -722,6 +759,8 @@ Canexcel_Ip_StatusType Canexcel_Ip_ConfigRejFltBank1(uint8 Instance, const Canex
  *            CANEXCEL_STATUS_ERROR if fail to set; Because is not in freezeMode;<br>
  */
 Canexcel_Ip_StatusType Canexcel_Ip_ConfigAccAddrFilter(uint8 Instance,const Canexcel_Ip_RxFifoFilterID_ADDR * filterValue, uint8 * filterNo);
+#endif
+
 /**
  * @brief   This function return the HardWare status of a specific Message Descriptor
  * @param[in]       Instance         A CanExcel instance number
@@ -744,6 +783,7 @@ Canexcel_Ip_DescState Canexcel_Ip_GetDescriptorStatus(uint8 Instance, uint8 desc
  */
 void Canexcel_Ip_SetMsgDescInterrupt(uint8 instance, uint8 descNo, boolean enable);
 
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /**
  * @brief   This function gets the Enable\Disable Interrput status for a specific Message Descriptor
  * @param[in]       Instance         A CanExcel instance number
@@ -758,6 +798,8 @@ boolean Canexcel_Ip_GetMsgDescInterrupt(uint8 instance, uint8 descNo);
  * @return       The Interrupt Status Flag Value.
  */
 uint8 Canexcel_Ip_GetMsgDescIntStatusFlag(uint8 instance, uint8 descNo);
+#endif
+
 /**
  * @brief De-activates the given Message Descriptor.
  * @details This function shall de-activate given Message descriptor and it can't participate in the message Tx or Rx process.

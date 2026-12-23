@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_XBIC.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_XBIC
  *
  * This file contains register definitions and macros for easy access to their
@@ -79,9 +79,13 @@ typedef struct XBIC_Struct {
 } XBIC_Type, *XBIC_MemMapPtr;
 
 /** Number of instances of the XBIC module. */
-#define XBIC_INSTANCE_COUNT                      (4u)
+#define XBIC_INSTANCE_COUNT                      (5u)
 
 /* XBIC - Peripheral instance base addresses */
+/** Peripheral DSP4__XBIC base address */
+#define IP_DSP4__XBIC_BASE                       (0x42630000u)
+/** Peripheral DSP4__XBIC base pointer */
+#define IP_DSP4__XBIC                            ((XBIC_Type *)IP_DSP4__XBIC_BASE)
 /** Peripheral LPE_XBIC base address */
 #define IP_LPE_XBIC_BASE                         (0x42000000u)
 /** Peripheral LPE_XBIC base pointer */
@@ -99,9 +103,9 @@ typedef struct XBIC_Struct {
 /** Peripheral XBIC_TCM base pointer */
 #define IP_XBIC_TCM                              ((XBIC_Type *)IP_XBIC_TCM_BASE)
 /** Array initializer of XBIC peripheral base addresses */
-#define IP_XBIC_BASE_ADDRS                       { IP_LPE_XBIC_BASE, IP_XBIC_AUX_BASE, IP_XBIC_PER_BASE, IP_XBIC_TCM_BASE }
+#define IP_XBIC_BASE_ADDRS                       { IP_DSP4__XBIC_BASE, IP_LPE_XBIC_BASE, IP_XBIC_AUX_BASE, IP_XBIC_PER_BASE, IP_XBIC_TCM_BASE }
 /** Array initializer of XBIC peripheral base pointers */
-#define IP_XBIC_BASE_PTRS                        { IP_LPE_XBIC, IP_XBIC_AUX, IP_XBIC_PER, IP_XBIC_TCM }
+#define IP_XBIC_BASE_PTRS                        { IP_DSP4__XBIC, IP_LPE_XBIC, IP_XBIC_AUX, IP_XBIC_PER, IP_XBIC_TCM }
 
 /* ----------------------------------------------------------------------------
    -- XBIC Register Masks
@@ -114,6 +118,11 @@ typedef struct XBIC_Struct {
 
 /*! @name MCR - XBIC Module Control */
 /*! @{ */
+
+#define XBIC_MCR_ME7_MASK                        (0x10000U)
+#define XBIC_MCR_ME7_SHIFT                       (16U)
+#define XBIC_MCR_ME7_WIDTH                       (1U)
+#define XBIC_MCR_ME7(x)                          (((uint32_t)(((uint32_t)(x)) << XBIC_MCR_ME7_SHIFT)) & XBIC_MCR_ME7_MASK)
 
 #define XBIC_MCR_ME6_MASK                        (0x20000U)
 #define XBIC_MCR_ME6_SHIFT                       (17U)
@@ -194,10 +203,10 @@ typedef struct XBIC_Struct {
 /*! @name EIR - XBIC Error Injection Attributes */
 /*! @{ */
 
-#define XBIC_EIR_MST_MASK                        (0x3FU)
+#define XBIC_EIR_MST_MASK                        (0x3FU)  /* Merged from fields with different position or width, of widths (4, 6), largest definition used */
 #define XBIC_EIR_MST_SHIFT                       (0U)
 #define XBIC_EIR_MST_WIDTH                       (6U)
-#define XBIC_EIR_MST(x)                          (((uint32_t)(((uint32_t)(x)) << XBIC_EIR_MST_SHIFT)) & XBIC_EIR_MST_MASK)
+#define XBIC_EIR_MST(x)                          (((uint32_t)(((uint32_t)(x)) << XBIC_EIR_MST_SHIFT)) & XBIC_EIR_MST_MASK)  /* Merged from fields with different position or width, of widths (4, 6), largest definition used */
 
 #define XBIC_EIR_SLV_MASK                        (0x700U)
 #define XBIC_EIR_SLV_SHIFT                       (8U)
@@ -222,10 +231,10 @@ typedef struct XBIC_Struct {
 /*! @name ESR - XBIC Error Status Attributes */
 /*! @{ */
 
-#define XBIC_ESR_MST_MASK                        (0x3FU)
+#define XBIC_ESR_MST_MASK                        (0x3FU)  /* Merged from fields with different position or width, of widths (4, 6), largest definition used */
 #define XBIC_ESR_MST_SHIFT                       (0U)
 #define XBIC_ESR_MST_WIDTH                       (6U)
-#define XBIC_ESR_MST(x)                          (((uint32_t)(((uint32_t)(x)) << XBIC_ESR_MST_SHIFT)) & XBIC_ESR_MST_MASK)
+#define XBIC_ESR_MST(x)                          (((uint32_t)(((uint32_t)(x)) << XBIC_ESR_MST_SHIFT)) & XBIC_ESR_MST_MASK)  /* Merged from fields with different position or width, of widths (4, 6), largest definition used */
 
 #define XBIC_ESR_SLV_MASK                        (0x700U)
 #define XBIC_ESR_SLV_SHIFT                       (8U)

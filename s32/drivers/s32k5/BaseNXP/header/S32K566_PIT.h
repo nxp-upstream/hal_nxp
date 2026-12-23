@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_PIT.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_PIT
  *
  * This file contains register definitions and macros for easy access to their
@@ -88,7 +88,7 @@ typedef struct PIT_Struct {
     __I  uint32_t CVAL;                              /**< Current Timer Value, array offset: 0x104, array step: 0x10 */
     __IO uint32_t TCTRL;                             /**< Timer Control, array offset: 0x108, array step: 0x10 */
     __IO uint32_t TFLG;                              /**< Timer Flag, array offset: 0x10C, array step: 0x10 */
-  } CHANNEL[PIT_TIMER_COUNT];
+  } TIMER[PIT_TIMER_COUNT];
 } PIT_Type, *PIT_MemMapPtr;
 
 /** Number of instances of the PIT module. */

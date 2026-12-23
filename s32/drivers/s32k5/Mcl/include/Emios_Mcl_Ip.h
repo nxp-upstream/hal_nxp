@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,7 +7,7 @@
 /**
  *   @file       Emios_Mcl_Ip.h
  *
- *   @version    0.8.0
+ *   @version    1.0.0
  *
  *   @brief      AUTOSAR Mcl - Emios Common driver header file.
  *
@@ -44,8 +44,8 @@ extern "C"{
 #define EMIOS_MCL_IP_AR_RELEASE_MAJOR_VERSION     4
 #define EMIOS_MCL_IP_AR_RELEASE_MINOR_VERSION     9
 #define EMIOS_MCL_IP_AR_RELEASE_REVISION_VERSION  0
-#define EMIOS_MCL_IP_SW_MAJOR_VERSION             0
-#define EMIOS_MCL_IP_SW_MINOR_VERSION             8
+#define EMIOS_MCL_IP_SW_MAJOR_VERSION             1
+#define EMIOS_MCL_IP_SW_MINOR_VERSION             0
 #define EMIOS_MCL_IP_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -92,10 +92,11 @@ extern "C"{
     #error "Software version numbers of Emios_Mcl_Ip.h and Emios_Mcl_Ip_Cfg.h are different."
 #endif
 
+#if (STD_ON == EMIOS_IP_IS_AVAILABLE)
 /*==================================================================================================
 *                                          CONSTANTS
 ==================================================================================================*/
-extern eMIOS_Type *const Emios_Ip_paxBase[eMIOS_INSTANCE_COUNT];
+extern eMIOS_Type* const Emios_Ip_paxBase[eMIOS_INSTANCE_COUNT];
 
 /*==================================================================================================
 *                                      DEFINES AND MACROS
@@ -280,6 +281,8 @@ void Emios_Mcl_Ip_SetClockMode(uint8 Instance, const Emios_Mcl_Ip_ConfigType* co
 
 #define MCL_STOP_SEC_CODE
 #include "Mcl_MemMap.h"
+
+#endif /*#if (STD_ON == EMIOS_IP_IS_AVAILABLE)*/
 
 #ifdef __cplusplus
 }

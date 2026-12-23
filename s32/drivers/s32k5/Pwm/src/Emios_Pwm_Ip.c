@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -38,15 +38,14 @@ extern "C"{
 #define EMIOS_PWM_IP_AR_RELEASE_MAJOR_VERSION_C       4
 #define EMIOS_PWM_IP_AR_RELEASE_MINOR_VERSION_C       9
 #define EMIOS_PWM_IP_AR_RELEASE_REVISION_VERSION_C    0
-#define EMIOS_PWM_IP_SW_MAJOR_VERSION_C               0
-#define EMIOS_PWM_IP_SW_MINOR_VERSION_C               8
+#define EMIOS_PWM_IP_SW_MAJOR_VERSION_C               1
+#define EMIOS_PWM_IP_SW_MINOR_VERSION_C               0
 #define EMIOS_PWM_IP_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
 *                                       FILE VERSION CHECKS
 ==================================================================================================*/
 #ifndef DISABLE_MCAL_INTERMODULE_ASR_CHECK
-
 #if (EMIOS_PWM_IP_USED == STD_ON)
     /* Check if header file and Emios_Mcl_Ip.h are of the same AUTOSAR version */
     #if ((EMIOS_PWM_IP_AR_RELEASE_MAJOR_VERSION_C != EMIOS_MCL_IP_AR_RELEASE_MAJOR_VERSION) || \
@@ -100,6 +99,8 @@ extern "C"{
     #error "Software version numbers of Emios_Pwm_Ip.c and Emios_Pwm_Ip_HwAccess.h are different."
 #endif
 
+#if (EMIOS_PWM_IP_USED == STD_ON)
+
 /*==================================================================================================
 *                           LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
 ==================================================================================================*/
@@ -120,164 +121,39 @@ extern "C"{
 *                                        GLOBAL CONSTANTS
 ==================================================================================================*/
 
-/*==================================================================================================
-*                                        GLOBAL VARIABLES
-==================================================================================================*/
-#if (EMIOS_PWM_IP_USED == STD_ON)
+#define PWM_START_SEC_CONST_8
+#include "Pwm_MemMap.h"
+
+/** @brief Arrays to store the channel logic Index State */
+const uint8 Emios_Pwm_Ip_IndexInChState[EMIOS_PWM_IP_INSTANCE_COUNT][EMIOS_PWM_IP_CHANNEL_COUNT] = EMIOS_PWM_IP_USED_CHANNELS;
+
+#define PWM_STOP_SEC_CONST_8
+#include "Pwm_MemMap.h"
+
 
 #define PWM_START_SEC_CONST_UNSPECIFIED
 #include "Pwm_MemMap.h"
 
 /** @brief Array with Base addresses for Emios instances available on platform */
-Emios_Pwm_Ip_HwAddrType *const Emios_Pwm_Ip_aBasePtr[EMIOS_PWM_IP_INSTANCE_COUNT] = IP_eMIOS_BASE_PTRS;
+Emios_Pwm_Ip_HwAddrType * const Emios_Pwm_Ip_aBasePtr[EMIOS_PWM_IP_INSTANCE_COUNT] = IP_eMIOS_BASE_PTRS;
 
 #define PWM_STOP_SEC_CONST_UNSPECIFIED
 #include "Pwm_MemMap.h"
 
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_INIT_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-/* Array with initial pwm modes for each Emios Channel */
-static Emios_Pwm_Ip_PwmModeType Emios_Pwm_Ip_aInitialModes[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8] = EMIOS_PWM_IP_INITIAL_MODES;
-
-/* Array with current pwm modes for each Emios Channel */
-Emios_Pwm_Ip_PwmModeType Emios_Pwm_Ip_aCurrentModes[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8] = EMIOS_PWM_IP_INITIAL_MODES;
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_INIT_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-/** @brief Array with notification handlers for all configurable channels */
-Emios_Pwm_Ip_NotificationType const *Emios_Pwm_Ip_aNotificationPtr[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_UNSPECIFIED
-#endif
-#include "Pwm_MemMap.h"
-
-#ifdef EMIOS_PWM_IP_TIMER_WIDTH_24BITS
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_32
-#endif
-#else
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_16_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_16
-#endif
-#endif
-#include "Pwm_MemMap.h"
-/** @brief Array with period for each channels */
-Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aPeriod[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
-/** @brief Array with deadtime for each channels */
-static Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aDeadTime[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-#endif
-
-#if (defined(EMIOS_PWM_IP_MODE_OPWM_USED) || defined(EMIOS_PWM_IP_MODE_OPWMB_USED) || defined(EMIOS_PWM_IP_MODE_OPWMT_USED))
-/** @brief Array to store register A value for each channels */
-static Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_aRegA[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-#endif
-
-/** @brief Array with duty cycle for all channels */
-Emios_Pwm_Ip_DutyType Emios_Pwm_Ip_aDutyCycle[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-#ifdef EMIOS_PWM_IP_TIMER_WIDTH_24BITS
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_32
-#endif
-#else
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_16_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_16
-#endif
-#endif
-#include "Pwm_MemMap.h"
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_CLEARED_8_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_CLEARED_8
-#endif
-#include "Pwm_MemMap.h"
-
-/** @brief Arrays to check the condition whether Channel can be enale notification or not */
-static uint8 Emios_Pwm_Ip_aNotif[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-/** @brief Arrays to check the state of Channel in the notification or not */
-uint8 Emios_Pwm_Ip_aCheckEnableNotif[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#if (defined(EMIOS_PWM_IP_MODE_OPWFM_USED) || defined(EMIOS_PWM_IP_MODE_DAOC_USED))
-/** @brief Arrays with the polarity of channels */
-static uint8 Emios_Pwm_Ip_aPolarity[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-#endif
-
-/** @brief Arrays to check the state of Channel is initial state or uninitialized state or idle state */
-uint8 Emios_Pwm_Ip_aCheckState[EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_CLEARED_8_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_CLEARED_8
-#endif
-#include "Pwm_MemMap.h"
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_INIT_8_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_INIT_8
-#endif
-#include "Pwm_MemMap.h"
-
-/* Arrays to store the channel logic Index State */
-uint8 eMios_Pwm_Ip_IndexInChState[EMIOS_PWM_IP_INSTANCE_COUNT][EMIOS_PWM_IP_CHANNEL_COUNT] = EMIOS_PWM_IP_USED_CHANNELS;
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_INIT_8_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_INIT_8
-#endif
-#include "Pwm_MemMap.h"
-
 #ifdef EMIOS_PWM_IP_ASR_IPL_MIXED_CONTEXT
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_INIT_BOOLEAN_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_INIT_BOOLEAN
-#endif
+#define PWM_START_SEC_CONST_BOOLEAN
 #include "Pwm_MemMap.h"
 
-/* Arrays to used to check which layer Emios_Pwm_Ip_DeInitChannel called in */
-boolean eMios_Pwm_Ip_aDeInitChannelCalledByASR[EMIOS_PWM_IP_INSTANCE_COUNT]  = EMIOS_PWM_IP_INITIAL_ARRAY;
+/*! @brief Arrays to used to check which layers are using an instance */
+static const boolean Emios_Pwm_Ip_aLocationInstancesInLayers[EMIOS_PWM_IP_INSTANCE_COUNT] = EMIOS_PWM_IP_LOCATION_INSTANCES_IN_LAYERS;
 
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_INIT_BOOLEAN_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_INIT_BOOLEAN
-#endif
+#define PWM_STOP_SEC_CONST_BOOLEAN
 #include "Pwm_MemMap.h"
 #endif
+
+/*==================================================================================================
+*                                        GLOBAL VARIABLES
+==================================================================================================*/
 
 /*==================================================================================================
 *                                    LOCAL FUNCTION PROTOTYPES
@@ -288,9 +164,12 @@ boolean eMios_Pwm_Ip_aDeInitChannelCalledByASR[EMIOS_PWM_IP_INSTANCE_COUNT]  = E
 ==================================================================================================*/
 #define PWM_START_SEC_CODE
 #include "Pwm_MemMap.h"
+#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMB_USED)  || \
+     (defined EMIOS_PWM_IP_MODE_OPWMT_USED)  || \
+     (FALSE))
 
-#if ((defined EMIOS_PWM_IP_MODE_OPWFM_USED) || (defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWMCB_USED) \
-  || (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWM_USED)  || (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
 /*FUNCTION**********************************************************************
  *
  * Function Name : Emios_Pwm_Ip_CheckEnableNotifAndClearFlag
@@ -302,8 +181,10 @@ static inline void Emios_Pwm_Ip_CheckEnableNotifAndClearFlag(uint8 Instance,
                                                             )
 {
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
-    if (1U == Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+    if (1U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx])
     {
         /* Clear interrupt flag */
         Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
@@ -311,87 +192,7 @@ static inline void Emios_Pwm_Ip_CheckEnableNotifAndClearFlag(uint8 Instance,
 }
 #endif
 
-#ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
-/*FUNCTION**********************************************************************
- *
- * Function Name : Emios_Pwm_Ip_SetOutputToNormalOpwfm
- * Description   : Set the polarity and Mode for current Channel as normal for OPWFM mode.
- *
- *END**************************************************************************/
-static inline void Emios_Pwm_Ip_SetOutputToNormalOpwfm(uint8 Instance,
-                                                       uint8 Channel,
-                                                       uint16 DutyPercent,
-                                                       Emios_Pwm_Ip_PolarityType Polarity,
-                                                       Emios_Pwm_Ip_PwmModeType  Mode
-                                                      )
-{
-    Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
 
-    if(0x0U == DutyPercent)
-    {
-       Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_HIGH : EMIOS_PWM_IP_ACTIVE_LOW);
-    }
-    else
-    {
-       Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_LOW : EMIOS_PWM_IP_ACTIVE_HIGH);
-    }
-
-    Emios_Pwm_Ip_SetPwmMode(Base, Channel, Mode);
-
-    if(0x8000U == DutyPercent)
-    {
-       Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_HIGH : EMIOS_PWM_IP_ACTIVE_LOW);
-    }
-    else
-    {
-        /* Do nothing */
-    }
-}
-#endif
-
-#ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-/*FUNCTION**********************************************************************
- *
- * Function Name : Emios_Pwm_Ip_SetOutputToNormalOpwm
- * Description   : Set the polarity and Mode for current Channel as normal for OPWM mode.
- *
- *END**************************************************************************/
-static inline void Emios_Pwm_Ip_SetOutputToNormalOpwm(uint8 Instance,
-                                                      uint8 Channel,
-                                                      uint16 DutyPercent,
-                                                      Emios_Pwm_Ip_PolarityType Polarity,
-                                                      Emios_Pwm_Ip_PwmModeType  Mode
-                                                     )
-{
-    Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-
-    if (0x8000U == DutyPercent)
-    {
-        /* To avoid spike pulse
-        If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
-        after that, EDPOL bit is restored valid value */
-        Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_LOW : EMIOS_PWM_IP_ACTIVE_HIGH);
-    }
-    else
-    {
-        Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_HIGH : EMIOS_PWM_IP_ACTIVE_LOW);
-    }
-
-    Emios_Pwm_Ip_SetPwmMode(Base, Channel, Mode);
-
-    if (0x8000U == DutyPercent)
-    {
-        /* Configure output pin polarity */
-        Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_HIGH : EMIOS_PWM_IP_ACTIVE_LOW);
-    }
-    else
-    {
-        /* Do nothing */
-    }
-
-    Emios_Pwm_Ip_SetEdgePolarity(Base, Channel, Polarity);
-}
-#endif
 
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
 /*---------------------Validation API------------------------*/
@@ -423,14 +224,11 @@ static inline boolean Emios_Pwm_Ip_ValidateMode(uint8  Instance,
     }
     return Ret;
 }
-
 #endif
-
 
 #if ((defined EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
      (defined EMIOS_PWM_IP_MODE_OPWMC_USED)  || \
      (defined EMIOS_PWM_IP_MODE_OPWMB_USED)  || \
-     (defined EMIOS_PWM_IP_MODE_OPWM_USED)   || \
      (defined EMIOS_PWM_IP_MODE_OPWMT_USED)  || \
      (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON))
 
@@ -446,11 +244,6 @@ static inline Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_GetCounterBusPeriod(uint8 Ins
                                                                        Emios_Pwm_Ip_CounterBusSourceType CounterBus
                                                                       )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
-
     Emios_Pwm_Ip_PeriodType ChPeriod = 0U;
     uint8 MasterBusCh = Emios_Pwm_Ip_GetTimebaseChannel(Channel, CounterBus);
 
@@ -494,7 +287,7 @@ static inline Emios_Pwm_Ip_MasterBusModeType Emios_Pwm_Ip_GetCounterBusMode(uint
             break;
         case EMIOS_PWM_IP_BUS_BCDE:
             CounterBusMode = (Emios_Pwm_Ip_MasterBusModeType)Emios_Pwm_Ip_GetChannelPwmMode(Base, (Channel & (uint8)EMIOS_PWM_IP_COUNTER_BUS_BCDE));
-            break;
+           break;
         case EMIOS_PWM_IP_BUS_F:
             CounterBusMode = (Emios_Pwm_Ip_MasterBusModeType)Emios_Pwm_Ip_GetChannelPwmMode(Base, EMIOS_PWM_IP_COUNTER_BUS_F);
             break;
@@ -520,20 +313,21 @@ static void Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmbMode(uint8 Instance,
                                                       )
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    boolean ValidMode = Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWFMB);
+
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
     /* Check Selected Channel is set for OPWFMB */
     DevAssert((UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWFMB_FLAG) ||
               (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWFMB_FLAG_BOTH));
     /* Check that Channel has internal counter for this Mode */
-    DevAssert(TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWFMB));
+    DevAssert(TRUE == ValidMode);
     /* Validate parametter */
     DevAssert(EMIOS_PWM_IP_MIN_CNT_VAL < UserChCfg->PeriodCount);
     DevAssert(UserChCfg->DutyCycle <= UserChCfg->PeriodCount);
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
     /* Configure OPWFMB special parameters */
     /* Configure Counter Bus used by this Channel */
@@ -543,11 +337,11 @@ static void Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmbMode(uint8 Instance,
     /* Configure Period in reg B */
     Emios_Pwm_Ip_SetUCRegB(Base, UserChCfg->ChannelId, UserChCfg->PeriodCount);
 
-    Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PeriodCount;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PeriodCount;
 
     if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
     {   /* 100% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
         /* To avoid spike pulse
         If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
         after that, EDPOL bit is restored valid value */
@@ -556,7 +350,7 @@ static void Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmbMode(uint8 Instance,
     else if(0U == UserChCfg->DutyCycle)
     {
         /* 0% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
         /* Configure output pin polarity */
         Emios_Pwm_Ip_SetEdgePolarity(Base,
                                      UserChCfg->ChannelId,
@@ -564,7 +358,7 @@ static void Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmbMode(uint8 Instance,
     }
     else
     {
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
     }
     /* Transition from GPIO Mode to OPWFMB Mode */
     Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
@@ -573,94 +367,55 @@ static void Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmbMode(uint8 Instance,
                                  UserChCfg->ChannelId,
                                  (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
     /* Stores the inital duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
 }
 #endif /* EMIOS_PWM_IP_MODE_OPWFMB_USED */
 
-#ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED)) && ( \
+     defined(EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+     defined(EMIOS_PWM_IP_MODE_DAOC_USED)   || \
+     (FALSE))
+
 /*FUNCTION**********************************************************************
  *
- * Function Name : Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmMode
- * Description   : Initial Output Pulse Width and Frequency Modulation Mode - OPWFM Mode.
- * This Mode provides waveforms with variable duty cycle and frequency. The internal Channel counter
- * is automatically selected as the time Base when this Mode is selected.
+ * Function Name : Emios_Pwm_Ip_InitModeWithDutyUseGpioOutputMode
+ * Description   : Force the output of channel to the desired state based on the duty cycle and period requested
+ * This function will configure the polarity of channel to force the output of channel to the desired state by using the gpio output mode.
+ *
  *END**************************************************************************/
-static void Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmMode(uint8 Instance,
-                                                      Emios_Pwm_Ip_ChannelConfigType const *UserChCfg
-                                                     )
+static void Emios_Pwm_Ip_InitModeWithDutyUseGpioOutputMode(uint8 Instance,
+                                                           Emios_Pwm_Ip_ChannelConfigType const *UserChCfg
+                                                          )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
-    /* Check Selected Channel is set for OPWFM*/
-    DevAssert((UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG) ||
-              (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH) ||
-              (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG) ||
-              (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH));
-    /* Check that Channel has internal counter for this Mode */
-    DevAssert(TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWFM));
-    /* Validate parametter */
-    DevAssert(EMIOS_PWM_IP_MIN_CNT_VAL < UserChCfg->PeriodCount);
-    DevAssert(UserChCfg->DutyCycle <= UserChCfg->PeriodCount);
-#endif
-
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
-    /* Configure OPWFM special parameters */
-    /* Configure Counter Bus used by this Channel */
-    Emios_Pwm_Ip_SetCounterBus(Base, UserChCfg->ChannelId, UserChCfg->Timebase);
-    /* Configure DutyCycle in reg A */
-    Emios_Pwm_Ip_SetUCRegA(Base, UserChCfg->ChannelId, UserChCfg->DutyCycle);
-    /* Configure Period in reg B */
-    Emios_Pwm_Ip_SetUCRegB(Base, UserChCfg->ChannelId, UserChCfg->PeriodCount);
-
-    Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PeriodCount;
-
-    if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
-    {   /* 100% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
-        /* To avoid spike pulse
-        If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
-        after that, EDPOL bit is restored valid value */
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
+    if (
+        ((UserChCfg->PeriodCount == UserChCfg->DutyCycle) && (UserChCfg->OutputPolarity  == EMIOS_PWM_IP_ACTIVE_HIGH)) ||
+        (((0U == UserChCfg->DutyCycle) || ((1U == UserChCfg->DutyCycle))) && (UserChCfg->OutputPolarity  == EMIOS_PWM_IP_ACTIVE_LOW))
+       )
+    {   /* Logic 1 is desired. */
+        Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, EMIOS_PWM_IP_ACTIVE_HIGH);
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckGpioOutputModeUsedAtInit[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = 1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
     }
-    else if(0U == UserChCfg->DutyCycle)
+    else if (
+             ((UserChCfg->PeriodCount == UserChCfg->DutyCycle) && (UserChCfg->OutputPolarity  == EMIOS_PWM_IP_ACTIVE_LOW)) ||
+             (((0U == UserChCfg->DutyCycle) || ((1U == UserChCfg->DutyCycle))) && (UserChCfg->OutputPolarity  == EMIOS_PWM_IP_ACTIVE_HIGH))
+            )
     {
-        /* 0% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
-        /* Configure output pin polarity */
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW );
+        /* Logic 0 is desired. */
+        Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, EMIOS_PWM_IP_ACTIVE_LOW);
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckGpioOutputModeUsedAtInit[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = 1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
     }
     else
     {
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
-        /* Configure output pin polarity */
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
+        /* Do nothing */
     }
-
-    /* Transition from GPIO Mode to OPWFM Mode */
-    Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
-
-    if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
-    {
-        /* Configure output pin polarity */
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : EMIOS_PWM_IP_ACTIVE_LOW );
-    }
-
-    /* Stores the inital duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
-    Emios_Pwm_Ip_aPolarity[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH)? 1U : 0U;
 }
-#endif /* EMIOS_PWM_IP_MODE_OPWFM_USED */
+#endif
+
 
 #ifdef EMIOS_PWM_IP_MODE_OPWFMB_USED
 /*FUNCTION**********************************************************************
@@ -676,26 +431,25 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwfmb(uint8  Ins
                                                                       Emios_Pwm_Ip_DutyType NewDutyCycle
                                                                      )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
 
     /* OPWFMB Mode */
-    if ((NewDutyCycle > Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) && ((Emios_Pwm_Ip_PeriodType)0U != Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]))
+    if ((NewDutyCycle > Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx]) && ((Emios_Pwm_Ip_PeriodType)0U !=
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx]))
     {   /* Duty cycle value should not be greater than the Channel Period. */
         Ret = EMIOS_PWM_IP_STATUS_ERROR;
     }
-    else if ((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+    else if ((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx])
     {
         /* Disable and clear interrupt flag */
         Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
         Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
         /* If new period is 0, set duty cycle to 0 */
         Emios_Pwm_Ip_SetUCRegA(Base, Channel, (Emios_Pwm_Ip_PeriodType)0U);
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
     }
     else
     {
@@ -704,165 +458,82 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwfmb(uint8  Ins
             /* Disable and clear interrupt flag */
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
-        else if (NewDutyCycle == Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+        else if (NewDutyCycle == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx])
         {
             /* Disable and clear interrupt flag */
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
         else
         {
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
             /* Clear the flag event if the flag enable of channel is set previously */
             Emios_Pwm_Ip_CheckEnableNotifAndClearFlag (Instance, Channel);
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == 0U)? FALSE : TRUE);
+            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] == 0U)? FALSE : TRUE);
         }
 
         Emios_Pwm_Ip_SetUCRegA(Base, Channel, NewDutyCycle);
     }
 
     /* Stores the new duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewDutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
 
     return Ret;
 }
 #endif
 
-#ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
-/*FUNCTION**********************************************************************
- *
- * Function Name : Emios_Pwm_Ip_EdgePolarityOpwfmConfig
- * Description   : Set Polarity Edge for the Channel in OPWFM Mode
- * This function will set polarity when channels is in active state
- *
- *END**************************************************************************/
-static inline void Emios_Pwm_Ip_EdgePolarityOpwfmConfig(Emios_Pwm_Ip_HwAddrType *const Base,
-                                                        uint8  Instance,
-                                                        uint8  Channel,
-                                                        Emios_Pwm_Ip_DutyType NewDutyCycle
-                                                       )
-{
-    if ((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
-    {
-        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
-        {
-            /* Reverse output pin polarity */
-            Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                         Channel,
-                                         (Emios_Pwm_Ip_aPolarity[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == (uint16)1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW );
-        }
-    }
-    else
-    {
-        if(NewDutyCycle == 0U)
-        {
-            if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
-            {
-                /* Reverse output pin polarity */
-                Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                             Channel,
-                                             (Emios_Pwm_Ip_aPolarity[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == (uint16)1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW );
-            }
-        }
-        else if (NewDutyCycle == Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
-        {
-            if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
-            {
-                /* Reverse output pin polarity */
-                Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                             Channel,
-                                             (Emios_Pwm_Ip_aPolarity[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == (uint16)1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW );
-            }
-        }
-        else
-        {
-            if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
-            {
-                /* Configure output pin polarity */
-                Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                             Channel,
-                                             (Emios_Pwm_Ip_aPolarity[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == (uint16)1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
-            }
-        }
-    }
-}
 
+
+#if (defined EMIOS_PWM_IP_MODE_OPWMCB_USED)
 /*FUNCTION**********************************************************************
  *
- * Function Name : Emios_Pwm_Ip_SetDutyCycleOpwfm
- * Description   : Set new duty cycle for the Channel in OPWFM Mode
- * This function will check the specific duty cycle and set new duty cycle for
- * this Channel
+ * Function Name : Emios_Pwm_Ip_InitEdgePolarityChannelDeadTimeMode
+ * Description   : Set polarity edge for the channel in OPWMCB Mode
+ * This function will set polarity edge for the channel in OPWMCB Mode based on the duty cycle requested
  *
  *END**************************************************************************/
-static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwfm(uint8  Instance,
-                                                                     uint8  Channel,
-                                                                     Emios_Pwm_Ip_DutyType NewDutyCycle
-                                                                    )
+static void Emios_Pwm_Ip_InitEdgePolarityChannelDeadTimeMode(uint8 Instance,
+                                                             Emios_Pwm_Ip_ChannelConfigType const *UserChCfg
+                                                            )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
-    /* OPWFM Mode */
-    if ((NewDutyCycle > Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) && ((Emios_Pwm_Ip_PeriodType)0U != Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]))
-    {   /* Duty cycle value should not be greater than the Channel Period. */
-        Ret = EMIOS_PWM_IP_STATUS_ERROR;
-    }
-    else if ((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
+    if ((EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]]) &&
+        ((UserChCfg->PeriodCount == UserChCfg->DutyCycle) || (0U == UserChCfg->DutyCycle) || (1U == UserChCfg->DutyCycle)))
     {
-        /* Disable and clear interrupt flag */
-        Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
-        Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-        /* If new period is 0, set duty cycle to 0 */
-        Emios_Pwm_Ip_SetUCRegA(Base, Channel, (Emios_Pwm_Ip_PeriodType)0U);
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
-        /* Set polarity when channels is in active state */
-        Emios_Pwm_Ip_EdgePolarityOpwfmConfig(Base, Instance, Channel, NewDutyCycle);
+        Emios_Pwm_Ip_InitModeWithDutyUseGpioOutputMode (Instance, UserChCfg);
     }
     else
     {
-        if(NewDutyCycle == 0U)
-        {
-            /* Disable and clear interrupt flag */
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
-            Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
-            /* Set polarity when channels is in active state */
-            Emios_Pwm_Ip_EdgePolarityOpwfmConfig(Base, Instance, Channel, NewDutyCycle);
+#endif
+        if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
+        {   /* 100% DutyCycle is desired. */
+            /* To avoid spike pulse
+            If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
+            after that, EDPOL bit is restored valid value */
+            Emios_Pwm_Ip_SetEdgePolarity(Base,
+                                        UserChCfg->ChannelId,
+                                        (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
         }
-        else if (NewDutyCycle == Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+        else if((0U == UserChCfg->DutyCycle) || (1U == UserChCfg->DutyCycle))
         {
-            /* Disable and clear interrupt flag */
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
-            Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
-            /* Set polarity when channels is in active state */
-            Emios_Pwm_Ip_EdgePolarityOpwfmConfig(Base, Instance, Channel, NewDutyCycle);
+            /* 0% DutyCycle is desired. */
+            Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
         }
         else
         {
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)0U;
-            /* Clear the flag event if the flag enable of channel is set previously */
-            Emios_Pwm_Ip_CheckEnableNotifAndClearFlag (Instance, Channel);
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == 0U)? FALSE : TRUE);
-            /* Set polarity when channels is in active state */
-            Emios_Pwm_Ip_EdgePolarityOpwfmConfig(Base, Instance, Channel, NewDutyCycle);
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
         }
-
-        Emios_Pwm_Ip_SetUCRegA(Base, Channel, NewDutyCycle);
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
     }
-
-    /* Stores the new duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewDutyCycle;
-
-    return Ret;
+#endif
 }
 #endif
 
@@ -887,8 +558,9 @@ static void Emios_Pwm_Ip_InitDeadTimeMode(uint8 Instance,
                                          )
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    boolean ValidModeMCB = Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMCB);
+    boolean ValidModeMC = Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMC);
+
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
     /* Check Selected Channel is set for OPWMCB or OPWMC*/
     DevAssert((UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
@@ -896,8 +568,7 @@ static void Emios_Pwm_Ip_InitDeadTimeMode(uint8 Instance,
               (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
               (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH));
     /* Check selected Channel supports OPWMCB or OPWMC Mode */
-    DevAssert((TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMCB)) ||
-              (TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMC)));
+    DevAssert((TRUE == ValidModeMCB) || (TRUE == ValidModeMC));
     /* Check selected counter bus is configured in MCB or MC Up-Down Mode */
     DevAssert((EMIOS_PWM_IP_MCB_UP_DOWN_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)) ||
               (EMIOS_PWM_IP_MC_UP_DOWN_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)));
@@ -906,14 +577,15 @@ static void Emios_Pwm_Ip_InitDeadTimeMode(uint8 Instance,
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    Emios_Pwm_Ip_PeriodType DutyCycle;
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    Emios_Pwm_Ip_PeriodType DutyCycle = 0U;
 
     if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
     {   /* 100% DutyCycle is desired. */
         if((UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
-           (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH) ||
-           (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
-           (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH))
+        (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH) ||
+        (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
+        (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH))
         {
             DutyCycle = 1U;
         }
@@ -921,28 +593,20 @@ static void Emios_Pwm_Ip_InitDeadTimeMode(uint8 Instance,
         {
             /* Do nothing */
         }
-        /* To avoid spike pulse
-        If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
-        after that, EDPOL bit is restored valid value */
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
     }
     else if((0U == UserChCfg->DutyCycle) || (1U == UserChCfg->DutyCycle))
     {
         /* 0% DutyCycle is desired. */
         DutyCycle = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, UserChCfg->ChannelId, UserChCfg->Timebase) + (uint8)1U;
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
-        Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
     }
     else
     {
         DutyCycle = (UserChCfg->DutyCycle) >> (uint8)1U;
         DutyCycle = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, UserChCfg->ChannelId, UserChCfg->Timebase) - DutyCycle;
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
         Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
     }
+
+    Emios_Pwm_Ip_InitEdgePolarityChannelDeadTimeMode (Instance, UserChCfg);
 
     /* Configure OPWMCB or OPWMC special parameters */
     /* Configure Counter Bus used by this Channel */
@@ -952,13 +616,25 @@ static void Emios_Pwm_Ip_InitDeadTimeMode(uint8 Instance,
     /* Configure DeadTime in reg B */
     Emios_Pwm_Ip_SetUCRegB(Base, UserChCfg->ChannelId, UserChCfg->DeadTime);
     /* Stores the inital deadtime in ticks */
-    Emios_Pwm_Ip_aDeadTime[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DeadTime;
-    /* Transition from GPIO Mode to OPWMCB or OPWMC Mode */
-    Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
-    /* Configure output pin polarity */
-    Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDeadTime[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DeadTime;
+
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
+    if ((EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]]) ||
+        ((EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]]) &&
+         (UserChCfg->PeriodCount != UserChCfg->DutyCycle) && (0U != UserChCfg->DutyCycle) && (1U != UserChCfg->DutyCycle)))
+    {
+#endif
+        /* Transition from GPIO Mode to OPWMCB or OPWMC Mode */
+        Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
+
+        /* Configure output pin polarity */
+        Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
+    }
+#endif
+
     /* Stores the inital duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
 }
 #endif
 
@@ -969,7 +645,7 @@ static inline void Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck(uint8 Instance,
                                                          )
 {
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    /* Get the value of channel Index */
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_PeriodType ChPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel));
 
@@ -981,8 +657,8 @@ static inline void Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck(uint8 Instance,
             ((ChPeriod + 1U) == Emios_Pwm_Ip_GetUCRegA(Base, Channel))
            )
         {
-            if((Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
-            (Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH))
+            if((Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
+            (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH))
             {
                 Emios_Pwm_Ip_SetForceMatchA(Base, Channel, TRUE);
             }
@@ -1000,8 +676,8 @@ static inline void Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck(uint8 Instance,
             ((ChPeriod + 1U) == Emios_Pwm_Ip_GetUCRegA(Base, Channel))
            )
         {
-            if((Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
-            (Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH))
+            if((Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
+            (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH))
             {
                 Emios_Pwm_Ip_SetForceMatchB(Base, Channel, TRUE);
             }
@@ -1012,7 +688,9 @@ static inline void Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck(uint8 Instance,
         }
     }
 }
+#endif /* EMIOS_PWM_IP_MODE_OPWMCB_USED */
 
+#ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Emios_Pwm_Ip_SetDutyCycleOpwmcb
@@ -1026,14 +704,10 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmcb(uint8  Ins
                                                                       Emios_Pwm_Ip_DutyType NewDutyCycle
                                                                      )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
     Emios_Pwm_Ip_PeriodType ChPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel));
-    /* Get the value of channel Index */
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
     if (ChannelIdx < EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8)
@@ -1052,7 +726,7 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmcb(uint8  Ins
             /* Set the value of deadtime stored in B register to zero to avoid a limiation of 0% duty cycle */
             Emios_Pwm_Ip_SetUCRegB(Base, Channel, 0U);
             Emios_Pwm_Ip_SetUCRegA(Base, Channel, ChPeriod + 1U);
-            Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
 
             Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck (Instance, Channel, FALSE);
         }
@@ -1065,23 +739,23 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmcb(uint8  Ins
             /* Set the value of deadtime stored in B register to zero to avoid a limiation of 0% duty cycle */
             Emios_Pwm_Ip_SetUCRegB(Base, Channel, 0U);
             Emios_Pwm_Ip_SetUCRegA(Base, Channel, 1U);
-            Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
 
-            Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck (Instance, Channel, TRUE);
+            Emios_Pwm_Ip_DutyCycleOpwmcbLimitCheck(Instance, Channel, TRUE);
         }
         else
         {
             /* Revert the value of deadtime stored in B register if reset previously due to requesting a 0%/100% duty cycle */
-            Emios_Pwm_Ip_SetUCRegB(Base, Channel, Emios_Pwm_Ip_aDeadTime[ChannelIdx]);
+            Emios_Pwm_Ip_SetUCRegB(Base, Channel, Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDeadTime[ChannelIdx]);
             Emios_Pwm_Ip_SetUCRegA(Base, Channel, (Emios_Pwm_Ip_PeriodType)(ChPeriod - (NewDutyCycle >> 1U)));
-            Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
             /* Clear the flag event if the flag enable of channel is set previously */
-            Emios_Pwm_Ip_CheckEnableNotifAndClearFlag (Instance, Channel);
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] == 0U)? FALSE : TRUE);
+            Emios_Pwm_Ip_CheckEnableNotifAndClearFlag(Instance, Channel);
+            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, ( Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] == 0U) ? FALSE : TRUE);
         }
 
         /* Stores the new duty cycle in ticks */
-        Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
     }
     else
     {
@@ -1090,95 +764,9 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmcb(uint8  Ins
 
     return Ret;
 }
-#endif
+#endif /* EMIOS_PWM_IP_MODE_OPWMCB_USED */
 
 
-#ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-/*FUNCTION**********************************************************************
- *
- * Function Name : Emios_Pwm_Ip_InitEdgePlacementOpwmMode
- * Description   : Initial Output Pulse Width Modulation (OPWM).
- * OPWM Mode is used to generate pulses with programmable leading and trailing edge placement.
- * An external counter driven in MC Up Mode must be selected from one of the counter buses.
- * UserChCfg defines the first edge and the second edge. The output signal polarity is defined
- * by OutputPolarity in UserChCfg.
- *
- *END**************************************************************************/
-static void Emios_Pwm_Ip_InitEdgePlacementOpwmMode(uint8 Instance,
-                                                   Emios_Pwm_Ip_ChannelConfigType const *UserChCfg
-                                                  )
-{
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
-    /* Check Selected Channel is set for OPWM */
-    DevAssert((UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG) ||
-              (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH) ||
-              (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG) ||
-              (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH));
-    /* Check selected Channel supports OPWM */
-    DevAssert(TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWM));
-    /* Check selected counter bus is configured in MCB Up-Down Mode */
-    DevAssert((EMIOS_PWM_IP_MC_UP_COUNTER_START == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)) ||
-              (EMIOS_PWM_IP_MC_UP_COUNTER_END == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)));
-    /* Validate OPWM parametter */
-    /* Phase Shift and DutyCycle cannot be bigger than the counter bus period */
-    DevAssert((Emios_Pwm_Ip_GetCounterBusPeriod(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)) >= (UserChCfg->PhaseShift + UserChCfg->DutyCycle));
-    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= (uint32)((uint32)UserChCfg->PhaseShift + (uint32)UserChCfg->DutyCycle));
-#endif
-
-    Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-
-    Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PhaseShift;
-
-    /* Configure Counter Bus used by this Channel */
-    Emios_Pwm_Ip_SetCounterBus(Base, UserChCfg->ChannelId, UserChCfg->Timebase);
-    /* Configure Phase Shift in reg A */
-    Emios_Pwm_Ip_SetUCRegA(Base, UserChCfg->ChannelId, UserChCfg->PhaseShift + (Emios_Pwm_Ip_PeriodType)1U);
-    /* Configure Trailing edge in reg B */
-    Emios_Pwm_Ip_SetUCRegB(Base, UserChCfg->ChannelId, UserChCfg->PhaseShift + UserChCfg->DutyCycle);
-
-    if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
-    {   /* 100% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
-        /* Write the same nonzero value to AS1 and BS1 */
-        Emios_Pwm_Ip_SetUCRegA(Base, UserChCfg->ChannelId, UserChCfg->PhaseShift + UserChCfg->DutyCycle);
-
-        /* To avoid spike pulse
-        If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
-        after that, EDPOL bit is restored valid value */
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
-    }
-    else if((0U == UserChCfg->DutyCycle) || (1U == UserChCfg->DutyCycle))
-    {
-        /* 0% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
-        /* Write 0 to AS1 */
-        Emios_Pwm_Ip_SetUCRegA(Base, UserChCfg->ChannelId, (Emios_Pwm_Ip_PeriodType)0U);
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW );
-    }
-    else
-    {
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
-        /* Configure output pin polarity */
-        Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
-    }
-
-    /* Transition from GPIO Mode to OPWM Mode */
-    Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
-
-    /* Configure output pin polarity */
-    Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
-
-    /* Stores the inital duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
-}
-#endif
 
 #ifdef EMIOS_PWM_IP_MODE_OPWMB_USED
 /*FUNCTION**********************************************************************
@@ -1196,14 +784,14 @@ static void Emios_Pwm_Ip_InitEdgePlacementOpwmbMode(uint8 Instance,
                                                    )
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    boolean ValidMode = Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMB);
+
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
     /* Check Selected Channel is set for OPWMB */
     DevAssert((UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMB_FLAG) ||
               (UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH));
     /* Check selected Channel supports OPWMB Mode */
-    DevAssert(TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMB));
+    DevAssert(TRUE == ValidMode);
     /* Check selected counter bus is configured in MCB Up-Down Mode */
     DevAssert(EMIOS_PWM_IP_MCB_UP_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase));
     /* Validate OPWMB parametter */
@@ -1213,8 +801,9 @@ static void Emios_Pwm_Ip_InitEdgePlacementOpwmbMode(uint8 Instance,
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
-    Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PhaseShift;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PhaseShift;
 
     /* Configure Counter Bus used by this Channel */
     Emios_Pwm_Ip_SetCounterBus(Base, UserChCfg->ChannelId, UserChCfg->Timebase);
@@ -1225,13 +814,13 @@ static void Emios_Pwm_Ip_InitEdgePlacementOpwmbMode(uint8 Instance,
 
     if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
     {   /* 100% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
         Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
     }
     else if((0U == UserChCfg->DutyCycle) || (1U == UserChCfg->DutyCycle))
     {
         /* 0% DutyCycle is desired. */
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
         /* To avoid spike pulse
         If duty cycle = 0%, when enter Mode, EDPOL bit get complement of polarity
         after that, EDPOL bit is restored valid value */
@@ -1241,14 +830,14 @@ static void Emios_Pwm_Ip_InitEdgePlacementOpwmbMode(uint8 Instance,
     }
     else
     {
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
     }
     /* Transition from GPIO Mode to OPWMB Mode */
     Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
     /* Configure output pin polarity */
     Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
     /* Stores the inital duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
 }
 #endif
 
@@ -1266,16 +855,14 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmb(uint8  Inst
                                                                      Emios_Pwm_Ip_DutyType NewDutyCycle
                                                                     )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
     Emios_Pwm_Ip_PeriodType ChPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel));
 
     /* OPWMB Mode */
-    if ((NewDutyCycle + Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) > ChPeriod)
+    if ((NewDutyCycle + Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx]) > ChPeriod)
     { /* New duty cycle puts trailing edge outside of counter bus period. */
         Ret = EMIOS_PWM_IP_STATUS_ERROR;
     }
@@ -1286,94 +873,32 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmb(uint8  Inst
             /* Disable and clear interrupt flag */
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
         else if (NewDutyCycle == ChPeriod)
         {
             /* Disable and clear interrupt flag */
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
         else
         {
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
             /* Clear the flag event if the flag enable of channel is set previously */
             Emios_Pwm_Ip_CheckEnableNotifAndClearFlag (Instance, Channel);
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == 0U)? FALSE : TRUE);
+            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] == 0U)? FALSE : TRUE);
         }
-        Emios_Pwm_Ip_SetUCRegB(Base, Channel, (NewDutyCycle + Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
+        Emios_Pwm_Ip_SetUCRegB(Base, Channel, (NewDutyCycle + Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx]));
     }
 
     /* Stores the new duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewDutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
 
     return Ret;
 }
 #endif
 
-#ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-/*FUNCTION**********************************************************************
- *
- * Function Name : Emios_Pwm_Ip_SetDutyCycleOpwm
- * Description   : Set new duty cycle for the Channel in OPWM Mode
- * This function will check the specific duty cycle and set new duty cycle for
- * this Channel
- *
- *END**************************************************************************/
-static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwm(uint8  Instance,
-                                                                    uint8  Channel,
-                                                                    Emios_Pwm_Ip_DutyType NewDutyCycle
-                                                                   )
-{
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
-    Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
-    Emios_Pwm_Ip_PeriodType ChPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel));
-
-    /* OPWM Mode */
-    if ((NewDutyCycle + Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) > ChPeriod)
-    { /* New duty cycle puts trailing edge outside of counter bus period. */
-        Ret = EMIOS_PWM_IP_STATUS_ERROR;
-    }
-    else
-    {
-        if(NewDutyCycle == 0U)
-        {
-            /* Disable and clear interrupt flag */
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
-            Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
-            Emios_Pwm_Ip_SetUCRegA(Base, Channel, (NewDutyCycle + Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
-        }
-        else if (NewDutyCycle == ChPeriod)
-        {
-            /* Disable and clear interrupt flag */
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
-            Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
-            Emios_Pwm_Ip_SetUCRegA(Base, Channel, (NewDutyCycle + Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
-        }
-        else
-        {
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)0U;
-            /* Clear the flag event if the flag enable of channel is set previously */
-            Emios_Pwm_Ip_CheckEnableNotifAndClearFlag (Instance, Channel);
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == 0U)? FALSE : TRUE);
-            Emios_Pwm_Ip_SetUCRegA(Base, Channel, (Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) + (Emios_Pwm_Ip_PeriodType)1U);
-        }
-        Emios_Pwm_Ip_SetUCRegB(Base, Channel, (NewDutyCycle + Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
-    }
-
-    /* Stores the new duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewDutyCycle;
-
-    return Ret;
-}
-#endif
 
 #ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
 /*FUNCTION**********************************************************************
@@ -1399,13 +924,13 @@ static void Emios_Pwm_Ip_InitTriggerMode(uint8 Instance,
                                         )
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    boolean ValidMode = Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMT);
+
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
     /* Check Selected Channel is set for OPWMT */
     DevAssert(UserChCfg->Mode == EMIOS_PWM_IP_MODE_OPWMT);
     /* Check selected Channel supports OPWMT Mode */
-    DevAssert(TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_OPWMT));
+    DevAssert(TRUE == ValidMode);
     /* Check selected counter bus is configured in MCB Up Mode or MC Up Mode */
     DevAssert((EMIOS_PWM_IP_MCB_UP_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)) ||
               (EMIOS_PWM_IP_MC_UP_COUNTER_START == Emios_Pwm_Ip_GetCounterBusMode(Instance, UserChCfg->ChannelId, UserChCfg->Timebase)) ||
@@ -1413,6 +938,7 @@ static void Emios_Pwm_Ip_InitTriggerMode(uint8 Instance,
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     Emios_Pwm_Ip_PeriodType CounterBusPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, UserChCfg->ChannelId, UserChCfg->Timebase);
     Emios_Pwm_Ip_DutyType TrailingEdge = 0x0000U;
     uint8 CounterStart = 0U;
@@ -1441,20 +967,20 @@ static void Emios_Pwm_Ip_InitTriggerMode(uint8 Instance,
     if (CounterBusPeriod == UserChCfg->DutyCycle)
     {   /* 100% DutyCycle is desired. Trailing edge must be placed outside counter bus period. */
         TrailingEdge = UserChCfg->DutyCycle + 1U;
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
     }
     else if ((0U == UserChCfg->DutyCycle) || (0U == CounterBusPeriod))
     {
         TrailingEdge = UserChCfg->PhaseShift;
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)1U;
     }
     else
     { /* Calculate trailing edge postion. Wrap-around if DutyCycle extends the signal past the counterbus period. */
         TrailingEdge = (UserChCfg->PhaseShift + UserChCfg->DutyCycle) % CounterBusPeriod;
-        Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (uint8)0U;
     }
 
-    Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PhaseShift + CounterStart;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PhaseShift + CounterStart;
 
     /* Configure Counter Bus used by this Channel */
     Emios_Pwm_Ip_SetCounterBus(Base, UserChCfg->ChannelId, UserChCfg->Timebase);
@@ -1482,9 +1008,11 @@ static void Emios_Pwm_Ip_InitTriggerMode(uint8 Instance,
     /* Configure output pin polarity */
     Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
     /* Stores the inital duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->DutyCycle;
 }
+#endif /* EMIOS_PWM_IP_MODE_OPWMT_USED */
 
+#ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Emios_Pwm_Ip_SetDutyCycleOpwmt
@@ -1498,11 +1026,9 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmt(uint8  Inst
                                                                      Emios_Pwm_Ip_DutyType NewDutyCycle
                                                                     )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
     Emios_Pwm_Ip_PeriodType ChPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel));
 
@@ -1520,7 +1046,7 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmt(uint8  Inst
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
 
             Emios_Pwm_Ip_SetUCRegB(Base, Channel, (NewDutyCycle + 1U));
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
         else if(0U == NewDutyCycle)
         {
@@ -1529,21 +1055,21 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleOpwmt(uint8  Inst
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
 
-            Emios_Pwm_Ip_SetUCRegB(Base, Channel, Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_SetUCRegB(Base, Channel, Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx]);
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
         else
         { /* Calculate trailing edge postion. Wrap-around if DutyCycle extends the signal past the counterbus period. */
-            Emios_Pwm_Ip_SetUCRegB(Base, Channel, (Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] + NewDutyCycle) % ChPeriod);
-            Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)0U;
+            Emios_Pwm_Ip_SetUCRegB(Base, Channel, (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx] + NewDutyCycle) % ChPeriod);
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
             /* Clear the flag event if the flag enable of channel is set previously */
             Emios_Pwm_Ip_CheckEnableNotifAndClearFlag (Instance, Channel);
-            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == 0U)? FALSE : TRUE);
+            Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] == 0U)? FALSE : TRUE);
         }
     }
 
     /* Stores the new duty cycle in ticks */
-    Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewDutyCycle;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
 
     return Ret;
 }
@@ -1555,9 +1081,10 @@ static inline void Emios_Pwm_Ip_InitDCModeWithDuty(uint8 Instance,
                                                   )
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]);
 #endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     Emios_Pwm_Ip_PeriodType DaocRegA = 0U;
     Emios_Pwm_Ip_PeriodType CounterMax = Emios_Pwm_Ip_GetUCRegA(Base, Emios_Pwm_Ip_GetMasterBusChannel(Instance, UserChCfg->ChannelId));
     uint8 ChannelIndex = Emios_Pwm_Ip_GetChannelIndex(Instance, UserChCfg->ChannelId);
@@ -1567,7 +1094,7 @@ static inline void Emios_Pwm_Ip_InitDCModeWithDuty(uint8 Instance,
         if(0U == UserChCfg->DutyCycle)
         {
             DaocRegA = 1U;
-            Emios_Pwm_Ip_aDutyCycle[ChannelIndex] = 0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIndex] = 0U;
 
             Emios_Pwm_Ip_SetForceMatchB(Base, UserChCfg->ChannelId, TRUE);
             /* Configure Leading Edge in reg A */
@@ -1575,33 +1102,39 @@ static inline void Emios_Pwm_Ip_InitDCModeWithDuty(uint8 Instance,
             /* Configure Trailing Edge in reg B */
             Emios_Pwm_Ip_SetUCRegB(Base, UserChCfg->ChannelId, (UserChCfg->DutyCycle + 1U));
 
-            Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIndex] = (uint8)1U;
 
-            Emios_Pwm_Ip_aNotif[ChannelIndex] = (uint8)1U;
-
+            if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIndex])
+            {
+                Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+            }
         }
         else if(UserChCfg->DutyCycle == UserChCfg->PeriodCount)
         {
-            DaocRegA = (Emios_Pwm_Ip_aPeriod[ChannelIndex] + Emios_Pwm_Ip_GetUCRegA(Base, UserChCfg->ChannelId)) % CounterMax;
+            DaocRegA = (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIndex] + Emios_Pwm_Ip_GetUCRegA(Base, UserChCfg->ChannelId)) % CounterMax;
 
-            Emios_Pwm_Ip_aDutyCycle[ChannelIndex] = 0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIndex] = 0U;
 
             Emios_Pwm_Ip_SetForceMatchA(Base, UserChCfg->ChannelId, TRUE);
             /* Configure Leading Edge in reg A */
             Emios_Pwm_Ip_SetUCRegA(Base, UserChCfg->ChannelId, (DaocRegA == 0U)? CounterMax : DaocRegA);
             /* Configure Trailing Edge in reg B */
             Emios_Pwm_Ip_SetUCRegB(Base, UserChCfg->ChannelId, (DaocRegA == 0U)? CounterMax : DaocRegA);
-            /* Invert the EDGE POLARITY in control register */
-            Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                         UserChCfg->ChannelId,
-                                         (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH);
 
-            Emios_Pwm_Ip_aNotif[ChannelIndex] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIndex] = (uint8)1U;
+
+            if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIndex])
+            {
+                /* Invert the EDGE POLARITY in control register */
+                Emios_Pwm_Ip_SetEdgePolarity(Base,
+                                            UserChCfg->ChannelId,
+                                            (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH);
+            }
         }
         else
         {
             DaocRegA = 1U;
-            Emios_Pwm_Ip_aDutyCycle[ChannelIndex] = UserChCfg->DutyCycle;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIndex] = UserChCfg->DutyCycle;
 
             /* Configure Leading Edge in reg A */
             Emios_Pwm_Ip_SetUCRegA(Base, UserChCfg->ChannelId, DaocRegA);
@@ -1610,7 +1143,7 @@ static inline void Emios_Pwm_Ip_InitDCModeWithDuty(uint8 Instance,
 
             Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
 
-            Emios_Pwm_Ip_aNotif[ChannelIndex] = (uint8)0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIndex] = (uint8)0U;
         }
     }
     else
@@ -1618,7 +1151,9 @@ static inline void Emios_Pwm_Ip_InitDCModeWithDuty(uint8 Instance,
         /* Do nothing */
     }
 }
+#endif /* EMIOS_PWM_IP_MODE_DAOC_USED */
 
+#ifdef EMIOS_PWM_IP_MODE_DAOC_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Emios_Pwm_Ip_InitDoubleCompareMode
@@ -1636,22 +1171,24 @@ static void Emios_Pwm_Ip_InitDoubleCompareMode(uint8 Instance,
                                               )
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(NULL_PTR != UserChCfg);
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    boolean ValidMode = Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_DAOC);
+
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > UserChCfg->ChannelId);
     /* Check Selected channel is set for DAOC mode */
     DevAssert((UserChCfg->Mode == EMIOS_PWM_IP_MODE_DAOC_FLAG) ||
               (UserChCfg->Mode == EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH));
     /* Check selected Channel supports DAOC Mode */
-    DevAssert(TRUE == Emios_Pwm_Ip_ValidateMode(Instance, UserChCfg->ChannelId, EMIOS_PWM_IP_HW_MODE_DAOC));
+    DevAssert(TRUE == ValidMode);
     /* Validate DAOC parametter */
     DevAssert(EMIOS_PWM_IP_MIN_CNT_VAL < UserChCfg->PeriodCount);
     DevAssert(UserChCfg->DutyCycle <= UserChCfg->PeriodCount);
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PeriodCount;
-    Emios_Pwm_Ip_aPolarity[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH)? 1U : 0U;
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = UserChCfg->PeriodCount;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPolarity[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH)? 1U : 0U;
 
     /* Clear the flag event */
     Emios_Pwm_Ip_ClearFlagEvent(Base, UserChCfg->ChannelId);
@@ -1660,25 +1197,39 @@ static void Emios_Pwm_Ip_InitDoubleCompareMode(uint8 Instance,
     /* Configure Counter Bus used by this channel */
     Emios_Pwm_Ip_SetCounterBus(Base, UserChCfg->ChannelId, UserChCfg->Timebase);
 
-    if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
+    if ((EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]]) &&
+        ((UserChCfg->PeriodCount == UserChCfg->DutyCycle) || (0U == UserChCfg->DutyCycle)))
     {
-        Emios_Pwm_Ip_SetEdgePolarity(Base,
-                                     UserChCfg->ChannelId,
-                                     (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
+        Emios_Pwm_Ip_InitModeWithDutyUseGpioOutputMode (Instance, UserChCfg);
     }
     else
     {
+#endif
+        if (UserChCfg->PeriodCount == UserChCfg->DutyCycle)
+        {
+            Emios_Pwm_Ip_SetEdgePolarity(Base,
+                                        UserChCfg->ChannelId,
+                                        (UserChCfg->OutputPolarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
+        }
+        else
+        {
+            Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+        }
+        /* Transition from GPIO mode to DAOC mode */
+        Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
+        /* Configure output pin polarity */
         Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
     }
-    /* Transition from GPIO mode to DAOC mode */
-    Emios_Pwm_Ip_SetPwmMode(Base, UserChCfg->ChannelId, UserChCfg->Mode);
-    /* Configure output pin polarity */
-    Emios_Pwm_Ip_SetEdgePolarity(Base, UserChCfg->ChannelId, UserChCfg->OutputPolarity);
+#endif
+
     /* With Duty cycle 0% */
     Emios_Pwm_Ip_InitDCModeWithDuty(Instance, UserChCfg);
-
 }
+#endif /* EMIOS_PWM_IP_MODE_DAOC_USED */
 
+#ifdef EMIOS_PWM_IP_MODE_DAOC_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Emios_Pwm_Ip_EdgePolarityDaocConfig
@@ -1687,40 +1238,48 @@ static void Emios_Pwm_Ip_InitDoubleCompareMode(uint8 Instance,
  *
  *END**************************************************************************/
 static inline void Emios_Pwm_Ip_EdgePolarityDaocConfig(Emios_Pwm_Ip_HwAddrType *const Base,
+                                                       uint8  Instance,
                                                        uint8  Channel,
                                                        uint8  ChannelIdx,
                                                        Emios_Pwm_Ip_DutyType NewDutyCycle
                                                       )
 {
-    if (((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_aPeriod[ChannelIdx]) || ((Emios_Pwm_Ip_DutyType)0U == NewDutyCycle))
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+
+    if (((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx]) || ((Emios_Pwm_Ip_DutyType)0U == NewDutyCycle))
     {
-        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
+        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
         {
             Emios_Pwm_Ip_SetEdgePolarity(Base,
                                          Channel,
-                                         (Emios_Pwm_Ip_aPolarity[ChannelIdx] == 1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW);
+                                         (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPolarity[ChannelIdx] == 1U) ?
+                                            (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW);
         }
     }
-    else if(NewDutyCycle == Emios_Pwm_Ip_aPeriod[ChannelIdx])
+    else if(NewDutyCycle == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx])
     {
-        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
+        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
         {
             Emios_Pwm_Ip_SetEdgePolarity(Base,
                                          Channel,
-                                         (Emios_Pwm_Ip_aPolarity[ChannelIdx] == 1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH);
+                                         (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPolarity[ChannelIdx] == 1U) ?
+                                            (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH);
         }
     }
     else
     {
-        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
+        if (EMIOS_PWM_IP_MODE_GPO != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
         {
             Emios_Pwm_Ip_SetEdgePolarity(Base,
                                          Channel,
-                                         (Emios_Pwm_Ip_aPolarity[ChannelIdx] == 1U) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW);
+                                         (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPolarity[ChannelIdx] == 1U) ?
+                                            (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW);
         }
     }
 }
+#endif /* EMIOS_PWM_IP_MODE_DAOC_USED */
 
+#ifdef EMIOS_PWM_IP_MODE_DAOC_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : Emios_Pwm_Ip_SetDutyCycleDaoc
@@ -1734,32 +1293,28 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleDaoc(uint8  Insta
                                                                     Emios_Pwm_Ip_DutyType NewDutyCycle
                                                                    )
 {
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
     Emios_Pwm_Ip_PeriodType DaocRegA = 0U;
     Emios_Pwm_Ip_PeriodType CounterMax = Emios_Pwm_Ip_GetUCRegA(Base, Emios_Pwm_Ip_GetMasterBusChannel(Instance, Channel));
-    /* Get the value of channel Index */
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
     if (ChannelIdx < EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8)
     {
         /* DAOC Mode */
-        if ((NewDutyCycle > Emios_Pwm_Ip_aPeriod[ChannelIdx]) && ((Emios_Pwm_Ip_PeriodType)0U != Emios_Pwm_Ip_aPeriod[ChannelIdx]))
+        if ((NewDutyCycle > Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx]) && ((Emios_Pwm_Ip_PeriodType)0U != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx]))
         {   /* Duty cycle value should not be greater than the Channel Period. */
             Ret = EMIOS_PWM_IP_STATUS_ERROR;
         }
-        else if (((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_aPeriod[ChannelIdx]) || ((Emios_Pwm_Ip_DutyType)0U == NewDutyCycle))
+        else if (((Emios_Pwm_Ip_PeriodType)0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx]) || ((Emios_Pwm_Ip_DutyType)0U == NewDutyCycle))
         {
             /* Disable and clear interrupt flag */
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
 
             /* If new period is 0, set duty cycle to 0 */
-            Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = 0U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = 0U;
 
             Emios_Pwm_Ip_SetForceMatchB(Base, Channel, TRUE);
             /* Configure Leading Edge in reg A */
@@ -1767,18 +1322,18 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleDaoc(uint8  Insta
             /* Configure Trailing Edge in reg B */
             Emios_Pwm_Ip_SetUCRegB(Base, Channel, (NewDutyCycle + 1U));
             /* Set polarity when channels is in active state */
-            Emios_Pwm_Ip_EdgePolarityDaocConfig(Base, Channel, ChannelIdx, NewDutyCycle);
+            Emios_Pwm_Ip_EdgePolarityDaocConfig(Base, Instance, Channel, ChannelIdx, NewDutyCycle);
 
-            Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
-        else if(NewDutyCycle == Emios_Pwm_Ip_aPeriod[ChannelIdx])
+        else if(NewDutyCycle == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx])
         {
             /* Disable and clear interrupt flag */
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
             Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
 
-            Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = 0U;
-            DaocRegA = (Emios_Pwm_Ip_aPeriod[ChannelIdx] + Emios_Pwm_Ip_GetUCRegA(Base, Channel)) % CounterMax;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = 0U;
+            DaocRegA = (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx] + Emios_Pwm_Ip_GetUCRegA(Base, Channel)) % CounterMax;
 
             Emios_Pwm_Ip_SetForceMatchA(Base, Channel, TRUE);
             /* Configure Leading Edge in reg A */
@@ -1787,9 +1342,9 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleDaoc(uint8  Insta
             Emios_Pwm_Ip_SetUCRegB(Base, Channel, (DaocRegA == 0U)? CounterMax : DaocRegA);
             /* Set polarity when channels is in active state */
             /* Invert the EDGE POLARITY in control register */
-            Emios_Pwm_Ip_EdgePolarityDaocConfig(Base, Channel, ChannelIdx, NewDutyCycle);
+            Emios_Pwm_Ip_EdgePolarityDaocConfig(Base, Instance, Channel, ChannelIdx, NewDutyCycle);
 
-            Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)1U;
         }
         else
         {
@@ -1798,16 +1353,15 @@ static inline Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycleDaoc(uint8  Insta
             /* FLAG event enabled. The Daoc Mode requires interrupt to calculate the next match value*/
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, TRUE);
 
-            Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] = NewDutyCycle;
             /* Configure Leading Edge in reg A */
             Emios_Pwm_Ip_SetUCRegA(Base, Channel, 1U);
             /* Configure Trailing Edge in reg B */
             Emios_Pwm_Ip_SetUCRegB(Base, Channel, NewDutyCycle + 1U);
             /* Set polarity when channels is in active state */
-            Emios_Pwm_Ip_EdgePolarityDaocConfig(Base, Channel, ChannelIdx, NewDutyCycle);
+            Emios_Pwm_Ip_EdgePolarityDaocConfig(Base, Instance, Channel, ChannelIdx, NewDutyCycle);
 
-            Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
-
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx] = (uint8)0U;
         }
     }
     else
@@ -1824,6 +1378,7 @@ static inline void Emios_Pwm_Ip_InitOutputIrqAndMode(uint8                      
                                                     )
 {
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
     if (EMIOS_PWM_IP_OUTPUT_DISABLE_NONE != UserChCfg->OutputDisableSource)
     {
@@ -1836,12 +1391,11 @@ static inline void Emios_Pwm_Ip_InitOutputIrqAndMode(uint8                      
     {
         Emios_Pwm_Ip_SetDMARequest(Base, UserChCfg->ChannelId, TRUE);
     }
-
     /* Configure Interrupt request */
     if (TRUE == UserChCfg->InterruptRequest)
     {
         /* Register the notification structure */
-        Emios_Pwm_Ip_aNotificationPtr[eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = &(UserChCfg->UserCallback);
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotificationPtr[Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]] = &(UserChCfg->UserCallback);
     }
 
     /* Configure CounterBus, DutyCycle, period, trigger, phase shift for selected Mode */
@@ -1854,16 +1408,9 @@ static inline void Emios_Pwm_Ip_InitOutputIrqAndMode(uint8                      
             Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmbMode(Instance, UserChCfg);
             break;
         #endif
-        #ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
-        case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-            /* OPWFM Mode initialization */
-            Emios_Pwm_Ip_InitPeriodDutyCycleOpwfmMode(Instance, UserChCfg);
-            break;
-        #endif
-        #if (defined EMIOS_PWM_IP_MODE_OPWMCB_USED)
+        #if ((defined EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+        (FALSE))
+
         #ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
         case EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG:
         case EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH:
@@ -1879,15 +1426,6 @@ static inline void Emios_Pwm_Ip_InitOutputIrqAndMode(uint8                      
         case EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH:
             /* OPWMB Mode initialization */
             Emios_Pwm_Ip_InitEdgePlacementOpwmbMode(Instance, UserChCfg);
-            break;
-        #endif
-        #ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-            /* OPWM Mode initialization */
-            Emios_Pwm_Ip_InitEdgePlacementOpwmMode(Instance, UserChCfg);
             break;
         #endif
         #ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
@@ -1915,7 +1453,7 @@ static inline void Emios_Pwm_Ip_OutputUpdateEnable(Emios_Pwm_Ip_HwAddrType *cons
                                                    uint8 Channel
                                                   )
 {
-    /* Get the value of channel Index */
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
     /* This statement is required to avoid limitation of 0% duty cycle (if call 100% to 0%) */
@@ -1923,16 +1461,16 @@ static inline void Emios_Pwm_Ip_OutputUpdateEnable(Emios_Pwm_Ip_HwAddrType *cons
     {
         if (ChannelIdx < EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8)
         {
-            if((Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
-               (Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH))
+            if((Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
+               (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH))
             {
                 /* Enable the output update for the corresponding Channel.*/
                 Emios_Mcl_Ip_ComparatorTransferEnable(Instance, (uint32)((uint32)1U << Channel));
 
                 Emios_Pwm_Ip_SetForceMatchB(Base, Channel, TRUE);
             }
-            else if ((Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
-                        (Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH))
+            else if ((Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
+                        (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH))
             {
                 /* Enable the output update for the corresponding Channel.*/
                 Emios_Mcl_Ip_ComparatorTransferEnable(Instance, (uint32)((uint32)1U << Channel));
@@ -1992,7 +1530,7 @@ void Emios_Pwm_Ip_InitChannel(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(NULL_PTR != UserChCfg);
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][UserChCfg->ChannelId]);
 
     if (TRUE == UserChCfg->InterruptRequest)
     {
@@ -2001,20 +1539,25 @@ void Emios_Pwm_Ip_InitChannel(uint8 Instance,
 #endif
 
     uint8 ChannelIndex = UserChCfg->ChannelId;
+    uint8 ChannelUsedIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, ChannelIndex);
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    /* Get timbase channel */
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     uint8 TimbaseCh = Emios_Pwm_Ip_GetTimebaseChannel(UserChCfg->ChannelId, UserChCfg->Timebase);
 
     /* Disable Channel pre-scaler (reset default) */
-    if (EMIOS_PWM_IP_MODE_OPWMT == UserChCfg->Mode)
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
+    if (EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelUsedIdx])
     {
-        /* Do not touch Polarity and Mode bits in control register to prevent spike if the desired mode is OPWMT */
+        /* Do not touch Polarity and Mode bits in control register to prevent spike */
         Emios_Pwm_Ip_aBasePtr[Instance]->CH.UC[UserChCfg->ChannelId].C &= (eMIOS_C_MODE_MASK | eMIOS_C_EDPOL_MASK);
     }
     else
     {
+#endif
         Emios_Pwm_Ip_aBasePtr[Instance]->CH.UC[UserChCfg->ChannelId].C = 0UL;
+#if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
     }
+#endif
 
     /* Enable the Output Update for Channel */
     Emios_Pwm_Ip_SetOutputUpdate(Base, UserChCfg->ChannelId, TRUE);
@@ -2047,17 +1590,17 @@ void Emios_Pwm_Ip_InitChannel(uint8 Instance,
     Emios_Pwm_Ip_SetExtendedPrescaler(Base, UserChCfg->ChannelId, UserChCfg->InternalPs);
     Emios_Pwm_Ip_SetPrescalerEnable(Base, UserChCfg->ChannelId, TRUE);
     /* Stores the inital modes of Channel. */
-    Emios_Pwm_Ip_aInitialModes[eMios_Pwm_Ip_IndexInChState[Instance][ChannelIndex]] = UserChCfg->Mode;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelUsedIdx] = UserChCfg->Mode;
     /* Stores the current modes of Channel. */
-    Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][ChannelIndex]] = UserChCfg->Mode;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelUsedIdx] = UserChCfg->Mode;
     /* Confirm the Channel is active*/
-    Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][ChannelIndex]] = (uint8)1U;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelUsedIdx] = (uint8)1U;
     /* If the counter buses to be used by the Unified Channel. */
     if (TimbaseCh < EMIOS_PWM_IP_CHANNEL_COUNT)
     {
         /* Confirm the timebase channel is active */
         /* Each channel that uses the master bus the Emios_Pwm_Ip_aCheckState variable will increment. */
-        Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]] += (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[Emios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]] += (uint8)1U;
     }
     else
     {
@@ -2080,20 +1623,19 @@ void Emios_Pwm_Ip_DeInitChannel(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-    /* Get Bus Select value */
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
     Emios_Pwm_Ip_CounterBusSourceType CounterBus = Emios_Pwm_Ip_GetCounterBus(Base, Channel);
-    /* Get timbase channel */
     uint8 TimbaseCh = Emios_Pwm_Ip_GetTimebaseChannel(Channel, CounterBus);
-    /* Get the value of channel Index */
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
+
     /* Clear control register 2 and stop clock for Channel */
     Base->CH.UC[Channel].C2 = 0UL;
 
 #ifdef EMIOS_PWM_IP_ASR_IPL_MIXED_CONTEXT
-    if (TRUE == eMios_Pwm_Ip_aDeInitChannelCalledByASR[Instance])
+    if (TRUE == Emios_Pwm_Ip_aLocationInstancesInLayers[Instance])
     {
         /* Clear control register for Channel */
         /* If this channel is working on ASR mode, do not touch Polarity and Mode bits in control register to prevent spike */
@@ -2123,25 +1665,26 @@ void Emios_Pwm_Ip_DeInitChannel(uint8 Instance,
     {
         /* Clear ALTAn if in PWM Trigger Mode */
 #ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
-        if (Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMT)
+        if (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMT)
         {
             Emios_Pwm_Ip_SetTrigger(Base, Channel, 0U);
         }
 #endif
-        Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] = (uint8)0U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] = (uint8)0U;
 
         /* Confirm the Channel is inactive*/
-        Emios_Pwm_Ip_aCheckState[ChannelIdx] = (uint8)0U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx] = (uint8)0U;
     }
 
     /* If the counter buses to be used by the Unified Channel. */
     if ((EMIOS_PWM_IP_BUS_INTERNAL != CounterBus) && (TimbaseCh < EMIOS_PWM_IP_CHANNEL_COUNT))
     {
-        if((uint8)0U != Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]])
+        if((uint8)0U != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[Emios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]])
         {
             /* Confirm the timebase channel is inactive if Emios_Pwm_Ip_aCheckState is 0U*/
             /* Decrement Emios_Pwm_Ip_aCheckState variable for each channel that uses the master bus, make sure the master bus is not marked inactive when there are still active channels. */
-            Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]] = Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]] - (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[Emios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]] =
+                Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[Emios_Pwm_Ip_IndexInChState[Instance][TimbaseCh]] - (uint8)1U;
         }
     }
     else
@@ -2224,47 +1767,48 @@ Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_GetPeriod(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
     const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_PwmModeType ChMode;
     Emios_Pwm_Ip_PeriodType ChPeriod = 0x00U;
     /* Channels shall be reactivated from idle state. */
-    if ((uint8)2U == Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+    if ((uint8)2U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx])
     {
-        ChMode = Emios_Pwm_Ip_aInitialModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+        ChMode = Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelIdx];
     }
     else
     {
-        ChMode =  Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+        ChMode =  Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx];
     }
 
     switch (ChMode)
     {
-#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWFM_USED) || (defined EMIOS_PWM_IP_MODE_DAOC_USED))
+#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_DAOC_USED)    || \
+     (FALSE))
+
         #ifdef EMIOS_PWM_IP_MODE_OPWFMB_USED
         case EMIOS_PWM_IP_MODE_OPWFMB_FLAG:
         case EMIOS_PWM_IP_MODE_OPWFMB_FLAG_BOTH:
-        #endif
-        #ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
-        case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
         #endif
         #ifdef EMIOS_PWM_IP_MODE_DAOC_USED
         case EMIOS_PWM_IP_MODE_DAOC_FLAG:
         case EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH:
         #endif
         /* Channel Mode is OPWFMB, OPWFM or DAOC Mode */
-        ChPeriod = Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+        ChPeriod = Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx];
 
         /* Prevent compiler warning */
         (void)Base;
             break;
 #endif
 
-#if (defined EMIOS_PWM_IP_MODE_OPWMCB_USED)
+        #if ((defined EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+        (FALSE))
+
         #ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
         case EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG:
         case EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH:
@@ -2277,16 +1821,12 @@ Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_GetPeriod(uint8 Instance,
         ChPeriod = (0U != ChPeriod) ? ((ChPeriod << 1U) - 2U) : 0U;
             break;
 #endif
-#if ((defined EMIOS_PWM_IP_MODE_OPWM_USED) || (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
+
+#if ((defined EMIOS_PWM_IP_MODE_OPWMT_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMB_USED))
         #ifdef EMIOS_PWM_IP_MODE_OPWMB_USED
         case EMIOS_PWM_IP_MODE_OPWMB_FLAG:
         case EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH:
-        #endif
-        #ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
         #endif
         #ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
         case EMIOS_PWM_IP_MODE_OPWMT:
@@ -2323,27 +1863,35 @@ void Emios_Pwm_Ip_SetPeriod(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= NewPeriod);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     /* Check Channel Mode is OPWFMB, OPWFM, DAOC or GPO Mode */
     DevAssert(
-#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWFM_USED) || (defined EMIOS_PWM_IP_MODE_DAOC_USED))
-              (EMIOS_PWM_IP_MODE_OPWFMB_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWFMB_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_DAOC_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
+#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_DAOC_USED)    || \
+     (FALSE))
+              (EMIOS_PWM_IP_MODE_OPWFMB_FLAG == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+              (EMIOS_PWM_IP_MODE_OPWFMB_FLAG_BOTH == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+                            (EMIOS_PWM_IP_MODE_DAOC_FLAG == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+              (EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
 #endif
-              (EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
+              (EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]));
 
+#ifdef EMIOS_PWM_IP_MODE_DAOC_USED
+    if ((EMIOS_PWM_IP_MODE_DAOC_FLAG == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+        (EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]))
+    {
+        DevAssert(Emios_Pwm_Ip_GetUCRegA(Base, Emios_Pwm_Ip_GetMasterBusChannel(Instance, Channel)) >= NewPeriod);
+    }
 #endif
+#endif /* EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON */
 
     /* If new period is 0, No change the period */
     if((Emios_Pwm_Ip_PeriodType)0U == NewPeriod)
@@ -2356,7 +1904,7 @@ void Emios_Pwm_Ip_SetPeriod(uint8 Instance,
         Emios_Pwm_Ip_SetUCRegB(Base, Channel, NewPeriod);
     }
     /* Store new period */
-    Emios_Pwm_Ip_aPeriod[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewPeriod;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx] = NewPeriod;
 }
 
 /**
@@ -2373,10 +1921,11 @@ Emios_Pwm_Ip_DutyType Emios_Pwm_Ip_GetDutyCycle(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
-    Emios_Pwm_Ip_DutyType DutyCycle = Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    Emios_Pwm_Ip_DutyType DutyCycle = Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[Emios_Pwm_Ip_IndexInChState[Instance][Channel]];
 
     return DutyCycle;
 }
@@ -2398,14 +1947,17 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycle(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= NewDutyCycle);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_StatusType Ret = EMIOS_PWM_IP_STATUS_SUCCESS;
     Emios_Pwm_Ip_PwmModeType ChMode;
     /* Channels shall be reactivated from idle state. */
-    ChMode = ((uint8)2U == Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ? Emios_Pwm_Ip_aInitialModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] : \
-                                                                                                       Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+    ChMode = ((uint8)2U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx]) ?
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aInitialModes[ChannelIdx] : Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx];
 
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_16();
 
@@ -2416,15 +1968,6 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycle(uint8 Instance,
         case EMIOS_PWM_IP_MODE_OPWFMB_FLAG_BOTH:
             /* OPWFMB Mode */
             Ret = Emios_Pwm_Ip_SetDutyCycleOpwfmb(Instance, Channel, NewDutyCycle);
-            break;
-        #endif
-        #ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
-        case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-            /* OPWFM Mode */
-            Ret = Emios_Pwm_Ip_SetDutyCycleOpwfm(Instance, Channel, NewDutyCycle);
             break;
         #endif
         #ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
@@ -2441,15 +1984,6 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetDutyCycle(uint8 Instance,
         case EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH:
             /* OPWMB Mode */
             Ret = Emios_Pwm_Ip_SetDutyCycleOpwmb(Instance, Channel, NewDutyCycle);
-            break;
-        #endif
-        #ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH:
-            /* OPWM Mode */
-            Ret = Emios_Pwm_Ip_SetDutyCycleOpwm(Instance, Channel, NewDutyCycle);
             break;
         #endif
         #ifdef EMIOS_PWM_IP_MODE_DAOC_USED
@@ -2490,20 +2024,21 @@ Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_GetPhaseShift(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
     const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-#if ((defined EMIOS_PWM_IP_MODE_OPWM_USED) || (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
-    DevAssert((EMIOS_PWM_IP_MODE_OPWMB_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWMT == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
-#endif
+
+#if ((EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON) && ( \
+     (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMT_USED)))
+
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
+
+    DevAssert((EMIOS_PWM_IP_MODE_OPWMB_FLAG == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+              (EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+              (EMIOS_PWM_IP_MODE_OPWMT == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]));
 #endif
 
     return Emios_Pwm_Ip_GetUCRegA(Base, Channel);
@@ -2525,13 +2060,17 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetPhaseShift(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= PhaseShift);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
     Emios_Pwm_Ip_StatusType Status = EMIOS_PWM_IP_STATUS_SUCCESS;
 
-#if ((defined EMIOS_PWM_IP_MODE_OPWM_USED) || (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
+#if ((defined EMIOS_PWM_IP_MODE_OPWMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
     Emios_Pwm_Ip_CounterBusSourceType CounterBus = Emios_Pwm_Ip_GetCounterBus(Base, Channel);
     Emios_Pwm_Ip_PeriodType ChPeriod;
     Emios_Pwm_Ip_DutyType DutyCycle;
@@ -2541,38 +2080,31 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetPhaseShift(uint8 Instance,
     uint8  CounterStart = 0U;
 #endif
 
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-#if ((defined EMIOS_PWM_IP_MODE_OPWM_USED) || (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
-    DevAssert((EMIOS_PWM_IP_MODE_OPWMB_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]) ||
-              (EMIOS_PWM_IP_MODE_OPWMT == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]));
-#endif
+#if ((EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON) && ( \
+     (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMT_USED)))
+    DevAssert((EMIOS_PWM_IP_MODE_OPWMB_FLAG == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+              (EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]) ||
+              (EMIOS_PWM_IP_MODE_OPWMT == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx]));
 #endif
 
-#if ((defined EMIOS_PWM_IP_MODE_OPWM_USED) || (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
+#if ((defined EMIOS_PWM_IP_MODE_OPWMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMT_USED))
 
     ChPeriod = Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, CounterBus);
-    DutyCycle = Emios_Pwm_Ip_aDutyCycle[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+    DutyCycle = Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx];
 
     /* Check that phase shift can be applied to the selected Channel */
-    switch (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+    switch (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
     {
-#if ((defined EMIOS_PWM_IP_MODE_OPWM_USED) || (defined EMIOS_PWM_IP_MODE_OPWMB_USED))
+
+#if ((defined EMIOS_PWM_IP_MODE_OPWMB_USED) || \
+     (FALSE))
 #ifdef EMIOS_PWM_IP_MODE_OPWMB_USED
         case EMIOS_PWM_IP_MODE_OPWMB_FLAG:
         case EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH:
 #endif
-#ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG:
-        case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-#endif
-            Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = PhaseShift;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx] = PhaseShift;
             if ((PhaseShift + DutyCycle) > ChPeriod)
             {
                 Status = EMIOS_PWM_IP_STATUS_ERROR;
@@ -2580,9 +2112,9 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetPhaseShift(uint8 Instance,
             else
             {
                 /* Set the new phase shift */
-                Emios_Pwm_Ip_SetUCRegA(Base, Channel, Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]);
+                Emios_Pwm_Ip_SetUCRegA(Base, Channel, Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx]);
                 /* Move trailing edge to keep the same duty cycle */
-                Emios_Pwm_Ip_SetUCRegB(Base, Channel, (Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] + DutyCycle));
+                Emios_Pwm_Ip_SetUCRegB(Base, Channel, (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx] + DutyCycle));
             }
             break;
 #endif
@@ -2590,7 +2122,7 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetPhaseShift(uint8 Instance,
         case EMIOS_PWM_IP_MODE_OPWMT:
             CounterStart = (EMIOS_PWM_IP_MCB_UP_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, Channel, CounterBus)) ? 0x01U : 0x00U;
 
-            Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = PhaseShift + CounterStart;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx] = PhaseShift + CounterStart;
             if (PhaseShift > ChPeriod)
             {
                 Status = EMIOS_PWM_IP_STATUS_ERROR;
@@ -2598,9 +2130,9 @@ Emios_Pwm_Ip_StatusType Emios_Pwm_Ip_SetPhaseShift(uint8 Instance,
             else
             {
                 /* Set the new phase shift */
-                Emios_Pwm_Ip_SetUCRegA(Base, Channel, Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]]);
+                Emios_Pwm_Ip_SetUCRegA(Base, Channel, Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx]);
                 /* Move trailing edge to keep the same duty cycle */
-                Emios_Pwm_Ip_SetUCRegB(Base, Channel, (Emios_Pwm_Ip_aRegA[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] + DutyCycle));
+                Emios_Pwm_Ip_SetUCRegB(Base, Channel, (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aRegA[ChannelIdx] + DutyCycle));
             }
             break;
 #endif
@@ -2632,16 +2164,21 @@ Emios_Pwm_Ip_PeriodType Emios_Pwm_Ip_GetDeadTime(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
     const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
 #ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
-    DevAssert((Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
-              (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH) ||
-              (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
-              (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH));
+
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
+
+    DevAssert((Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
+              (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH) ||
+              (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
+              (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH));
 #endif
 #endif
     /* Get the configured dead time */
@@ -2664,23 +2201,34 @@ void Emios_Pwm_Ip_SetDeadTime(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= NewDeadTime);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-#if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-#if (defined EMIOS_PWM_IP_MODE_OPWMCB_USED)
-    DevAssert((Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG) ||
-              (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH) ||
-              (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG) ||
-              (Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH));
+
+    #if ((defined EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+    (FALSE))
+
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 #endif
+
+#if ((EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON) && ( \
+     (defined EMIOS_PWM_IP_MODE_OPWMCB_USED)  || \
+     (FALSE)))
+
+    DevAssert((Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG)
+           || (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH)
+           || (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG)
+           || (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] == EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH)
+             );
 #endif
 
     /* Set the new dead time */
     Emios_Pwm_Ip_SetUCRegB(Base, Channel, NewDeadTime);
 #if (defined EMIOS_PWM_IP_MODE_OPWMCB_USED)
     /* Store the new dead time */
-    Emios_Pwm_Ip_aDeadTime[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = NewDeadTime;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDeadTime[ChannelIdx] = NewDeadTime;
 #endif
 }
 
@@ -2698,15 +2246,14 @@ uint32 Emios_Pwm_Ip_GetTriggerPlacement(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
     const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
     uint8 CounterStart                        = 0U;
 
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-#ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
-    DevAssert(Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMT);
-#endif
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    DevAssert(Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMT);
 #endif
 
     if (EMIOS_PWM_IP_MCB_UP_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel)))
@@ -2738,21 +2285,15 @@ void Emios_Pwm_Ip_SetTriggerPlacement(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
     uint8 CounterStart = 0U;
 
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
-#ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
-    DevAssert(Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMT);
-#endif
-    /* Check selected counter bus is configured in MCB Up Mode or MC Up Mode */
-    DevAssert((EMIOS_PWM_IP_MCB_UP_COUNTER == Emios_Pwm_Ip_GetCounterBusMode(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel))) ||
-              (EMIOS_PWM_IP_MC_UP_COUNTER_START == Emios_Pwm_Ip_GetCounterBusMode(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel))) ||
-              (EMIOS_PWM_IP_MC_UP_COUNTER_END == Emios_Pwm_Ip_GetCounterBusMode(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel)))
-             );
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    DevAssert(Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][Channel]] == EMIOS_PWM_IP_MODE_OPWMT);
     DevAssert((Emios_Pwm_Ip_GetCounterBusPeriod(Instance, Channel, Emios_Pwm_Ip_GetCounterBus(Base, Channel))) > NewTriggerPlacement);
 #endif
 
@@ -2874,9 +2415,14 @@ void Emios_Pwm_Ip_SetFlagRequest(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert((EMIOS_PWM_IP_NOTIFICATION_DISABLED == Event) || \
+              (EMIOS_PWM_IP_INTERRUPT_REQUEST == Event) || \
+              (EMIOS_PWM_IP_DMA_REQUEST == Event));
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_20();
     /* Clear Interrupt flag */
@@ -2885,22 +2431,22 @@ void Emios_Pwm_Ip_SetFlagRequest(uint8 Instance,
     switch (Event)
     {
     case EMIOS_PWM_IP_INTERRUPT_REQUEST:
-        if ((uint8)0U == Emios_Pwm_Ip_aNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+        if ((uint8)0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotif[ChannelIdx])
         {
             Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, TRUE);
             Emios_Pwm_Ip_SetDMARequest(Base, Channel, FALSE);
-            Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+            Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] = (uint8)1U;
         }
         break;
     case EMIOS_PWM_IP_DMA_REQUEST:
         Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, TRUE);
         Emios_Pwm_Ip_SetDMARequest(Base, Channel, TRUE);
-        Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)1U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] = (uint8)1U;
         break;
     case EMIOS_PWM_IP_NOTIFICATION_DISABLED:
         Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
         Emios_Pwm_Ip_SetDMARequest(Base, Channel, FALSE);
-        Emios_Pwm_Ip_aCheckEnableNotif[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)0U;
+        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx] = (uint8)0U;
         break;
     default:
         /* Nothig to do. All cases are treated.*/
@@ -2926,7 +2472,7 @@ Emios_Pwm_Ip_OutputStateType Emios_Pwm_Ip_GetOutputState(uint8 Instance,
 #endif
     const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
 
-    return (Emios_Pwm_Ip_GetOutputPinState(Base, Channel) == FALSE)? EMIOS_PWM_IP_OUTPUT_STATE_LOW : EMIOS_PWM_IP_OUTPUT_STATE_HIGH;
+    return (Emios_Pwm_Ip_GetOutputPinState(Base, Channel) == FALSE) ? EMIOS_PWM_IP_OUTPUT_STATE_LOW : EMIOS_PWM_IP_OUTPUT_STATE_HIGH;
 }
 
 /**
@@ -2944,9 +2490,14 @@ void Emios_Pwm_Ip_SetOutputState(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert((EMIOS_PWM_IP_OUTPUT_STATE_LOW == OutputState) || \
+              (EMIOS_PWM_IP_OUTPUT_STATE_HIGH == OutputState));
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
+
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_21();
     /* Set output pin polarity */
     if (EMIOS_PWM_IP_OUTPUT_STATE_LOW == OutputState)
@@ -2961,9 +2512,9 @@ void Emios_Pwm_Ip_SetOutputState(uint8 Instance,
     Emios_Pwm_Ip_SetPwmMode(Base, Channel, (Emios_Pwm_Ip_PwmModeType)EMIOS_PWM_IP_MODE_GPO);
 
 #ifdef EMIOS_PWM_IP_ASR_IPL_MIXED_CONTEXT
-    if (TRUE == eMios_Pwm_Ip_aDeInitChannelCalledByASR[Instance])
+    if (TRUE == Emios_Pwm_Ip_aLocationInstancesInLayers[Instance])
     {
-        if (0U == Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+        if (0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx])
         {
             /* Clear An and Bn registers */
             Emios_Pwm_Ip_SetUCRegA(Base, Channel, 0U);
@@ -2972,7 +2523,7 @@ void Emios_Pwm_Ip_SetOutputState(uint8 Instance,
     }
 #else
 #if (defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED))
-    if (0U == Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+    if (0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx])
     {
         /* Clear An and Bn registers */
         Emios_Pwm_Ip_SetUCRegA(Base, Channel, 0U);
@@ -2982,13 +2533,13 @@ void Emios_Pwm_Ip_SetOutputState(uint8 Instance,
 #endif
 
     /* Stored the current Mode */
-    Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (Emios_Pwm_Ip_PwmModeType)EMIOS_PWM_IP_MODE_GPO;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] = (Emios_Pwm_Ip_PwmModeType)EMIOS_PWM_IP_MODE_GPO;
     /* Disable Channel interrupts */
     Emios_Pwm_Ip_SetInterruptRequest(Base, Channel, FALSE);
     /* Clear pending interrupt flag for the Channel */
     Emios_Pwm_Ip_ClearFlagEvent(Base, Channel);
     /* Confirm the Channel is idle state */
-    Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = (uint8)2U;
+    Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx] = (uint8)2U;
     SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_21();
 }
 
@@ -3009,16 +2560,71 @@ void Emios_Pwm_Ip_SetOutputToNormal(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_MAX_DUTY_PERCENTAGE_VAL >= DutyPercent);
+    DevAssert((EMIOS_PWM_IP_ACTIVE_LOW == Polarity) ||
+              (EMIOS_PWM_IP_ACTIVE_HIGH == Polarity));
+    boolean ValidMode = (boolean)FALSE;
+#ifdef EMIOS_PWM_IP_MODE_OPWFMB_USED
+    if ((EMIOS_PWM_IP_MODE_OPWFMB_FLAG == Mode) ||
+        (EMIOS_PWM_IP_MODE_OPWFMB_FLAG_BOTH == Mode))
+    {
+        ValidMode = (boolean)TRUE;
+    }
 #endif
+#ifdef EMIOS_PWM_IP_MODE_OPWMB_USED
+    if ((EMIOS_PWM_IP_MODE_OPWMB_FLAG == Mode) ||
+        (EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH == Mode))
+    {
+        ValidMode = (boolean)TRUE;
+    }
+#endif
+#ifdef EMIOS_PWM_IP_MODE_DAOC_USED
+    if ((EMIOS_PWM_IP_MODE_DAOC_FLAG == Mode) ||
+        (EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH == Mode))
+    {
+        ValidMode = (boolean)TRUE;
+    }
+#endif
+#ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
+    if ((EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG == Mode)      ||
+        (EMIOS_PWM_IP_MODE_OPWMCB_TRAIL_EDGE_FLAG_BOTH == Mode) ||
+        (EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG == Mode)       ||
+        (EMIOS_PWM_IP_MODE_OPWMCB_LEAD_EDGE_FLAG_BOTH == Mode))
+    {
+        ValidMode = (boolean)TRUE;
+    }
+#endif
+#ifdef EMIOS_PWM_IP_MODE_OPWMT_USED
+    if (EMIOS_PWM_IP_MODE_OPWMT == Mode)
+    {
+        ValidMode = (boolean)TRUE;
+    }
+#endif
+    DevAssert(TRUE == ValidMode);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
+#endif /* (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON) */
+
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+    uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
 
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_22();
-    if (EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]])
+
+    if (
+        (EMIOS_PWM_IP_MODE_GPO == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
+#if ((defined(EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED) && (STD_ON == EMIOS_PWM_IP_AUTOSAR_MODE_IS_USED)) && ( \
+      defined(EMIOS_PWM_IP_MODE_OPWMCB_USED) || \
+      defined(EMIOS_PWM_IP_MODE_DAOC_USED)   || \
+      (FALSE)))
+       || (1U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckGpioOutputModeUsedAtInit[ChannelIdx])
+#endif
+       )
     {
-#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWFM_USED) || \
-     (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWM_USED) || \
-     (defined EMIOS_PWM_IP_MODE_DAOC_USED))
+
+#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMB_USED)  || \
+     (defined EMIOS_PWM_IP_MODE_DAOC_USED)   || \
+     (FALSE))
         switch (Mode)
         {
 #ifdef EMIOS_PWM_IP_MODE_OPWFMB_USED
@@ -3030,14 +2636,7 @@ void Emios_Pwm_Ip_SetOutputToNormal(uint8 Instance,
                                              (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_LOW : (Emios_Pwm_Ip_PolarityType)EMIOS_PWM_IP_ACTIVE_HIGH );
                 break;
 #endif
-#ifdef EMIOS_PWM_IP_MODE_OPWFM_USED
-            case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG:
-            case EMIOS_PWM_IP_MODE_OPWFM_IMMEDIATE_UPDATE_FLAG_BOTH:
-            case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG:
-            case EMIOS_PWM_IP_MODE_OPWFM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-                Emios_Pwm_Ip_SetOutputToNormalOpwfm(Instance, Channel, DutyPercent, Polarity, Mode);
-                break;
-#endif
+
 #ifdef EMIOS_PWM_IP_MODE_OPWMB_USED
             case EMIOS_PWM_IP_MODE_OPWMB_FLAG:
             case EMIOS_PWM_IP_MODE_OPWMB_FLAG_BOTH:
@@ -3045,18 +2644,12 @@ void Emios_Pwm_Ip_SetOutputToNormal(uint8 Instance,
                 Emios_Pwm_Ip_SetEdgePolarity(Base, Channel, Polarity);
                 break;
 #endif
-#ifdef EMIOS_PWM_IP_MODE_OPWM_USED
-            case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG:
-            case EMIOS_PWM_IP_MODE_OPWM_IMMEDIATE_UPDATE_FLAG_BOTH:
-            case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG:
-            case EMIOS_PWM_IP_MODE_OPWM_NEXT_PERIOD_UPDATE_FLAG_BOTH:
-                Emios_Pwm_Ip_SetOutputToNormalOpwm(Instance, Channel, DutyPercent, Polarity, Mode);
-                break;
-#endif
+
+
 #ifdef EMIOS_PWM_IP_MODE_DAOC_USED
             case EMIOS_PWM_IP_MODE_DAOC_FLAG:
             case EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH:
-                if(0x8000U == DutyPercent)
+                if(EMIOS_PWM_IP_MAX_DUTY_PERCENTAGE_VAL == DutyPercent)
                 {
                     Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_LOW : EMIOS_PWM_IP_ACTIVE_HIGH);
                 }
@@ -3065,16 +2658,17 @@ void Emios_Pwm_Ip_SetOutputToNormal(uint8 Instance,
                     Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, Polarity);
                 }
                 Emios_Pwm_Ip_SetPwmMode(Base, Channel, Mode);
-                Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]] = Mode;
+                Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx] = Mode;
                 break;
 #endif
+
             default:
                 /* To avoid spike pulse
                 If duty cycle = 100%, when enter Mode, EDPOL bit get complement of polarity
                 after that, EDPOL bit is restored valid value */
 
 #endif
-                if(0x8000U == DutyPercent)
+                if(EMIOS_PWM_IP_MAX_DUTY_PERCENTAGE_VAL == DutyPercent)
                 {
                     Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, (Polarity == EMIOS_PWM_IP_ACTIVE_HIGH) ? EMIOS_PWM_IP_ACTIVE_LOW : EMIOS_PWM_IP_ACTIVE_HIGH);
                     Emios_Pwm_Ip_SetEdgePolarity(Base, Channel, Polarity);
@@ -3083,9 +2677,10 @@ void Emios_Pwm_Ip_SetOutputToNormal(uint8 Instance,
                 {
                     Emios_Pwm_Ip_SetPwmModePol(Base, Channel, Mode, Polarity);
                 }
-#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWFM_USED) || \
-     (defined EMIOS_PWM_IP_MODE_OPWMB_USED) || (defined EMIOS_PWM_IP_MODE_OPWM_USED) || \
-     (defined EMIOS_PWM_IP_MODE_DAOC_USED))
+#if ((defined EMIOS_PWM_IP_MODE_OPWFMB_USED) || \
+     (defined EMIOS_PWM_IP_MODE_OPWMB_USED)  || \
+     (defined EMIOS_PWM_IP_MODE_DAOC_USED)   || \
+     (FALSE))
                 break;
         }
 #endif
@@ -3114,10 +2709,12 @@ Emios_Pwm_Ip_PwmModeType Emios_Pwm_Ip_GetChannelMode(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > eMios_Pwm_Ip_IndexInChState[Instance][Channel]);
+    DevAssert(EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8 > Emios_Pwm_Ip_IndexInChState[Instance][Channel]);
 #endif
 
-    Emios_Pwm_Ip_PwmModeType ChannelMode = Emios_Pwm_Ip_aCurrentModes[eMios_Pwm_Ip_IndexInChState[Instance][Channel]];
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
+
+    Emios_Pwm_Ip_PwmModeType ChannelMode = Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[Emios_Pwm_Ip_IndexInChState[Instance][Channel]];
 
     return ChannelMode;
 }
@@ -3138,9 +2735,7 @@ uint8 Emios_Pwm_Ip_GetMasterBusChannel(uint8 Instance,
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
 #endif
     const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
-
     uint8 ChannelMaster = Channel;
-
     Emios_Pwm_Ip_CounterBusSourceType CounterBus = Emios_Pwm_Ip_GetCounterBus(Base, Channel);
 
     switch (CounterBus)
@@ -3201,7 +2796,14 @@ void Emios_Pwm_Ip_SetBusSelected(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
-#endif
+    DevAssert(
+              (EMIOS_PWM_IP_BUS_A == Value) || \
+              (EMIOS_PWM_IP_BUS_BCDE == Value) || \
+              (EMIOS_PWM_IP_BUS_F == Value) || \
+              (EMIOS_PWM_IP_BUS_INTERNAL == Value)
+             );
+#endif /* EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON */
+
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_24();
     /* Set Bus Select bits.*/
@@ -3212,7 +2814,7 @@ void Emios_Pwm_Ip_SetBusSelected(uint8 Instance,
 /**
 *
 * Function Name : Emios_Pwm_Ip_SetClockPs
-* Description   : This function set the value of the prescaler on eMios channels
+* Description   : This function set the value of the prescaler on Emios channels
 *
 * @implements Emios_Pwm_Ip_SetClockPs_Activity
 **/
@@ -3224,14 +2826,16 @@ void Emios_Pwm_Ip_SetClockPs(uint8 Instance,
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
+    DevAssert(EMIOS_PWM_IP_CLOCK_NONE >= Value);
 #endif
+
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_25();
-    /* Stop eMios Channel - this will stop the internal counter */
+    /* Stop Emios Channel - this will stop the internal counter */
     Emios_Pwm_Ip_SetPrescalerEnable(Base, Channel, FALSE);
     /*Set Extended Prescaler bits */
     Emios_Pwm_Ip_SetExtendedPrescaler(Base, Channel, Value);
-    /* Re-start eMios Channel */
+    /* Re-start Emios Channel */
     Emios_Pwm_Ip_SetPrescalerEnable(Base, Channel, TRUE);
     SchM_Exit_Pwm_PWM_EXCLUSIVE_AREA_25();
 }
@@ -3247,6 +2851,7 @@ void Emios_Pwm_Ip_ComparatorTransferEnable(uint8 Instance, uint32 ChannelMask)
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    DevAssert(EMIOS_PWM_IP_MAX_MASK_VAL >= ChannelMask);
 #endif
 
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_26();
@@ -3268,6 +2873,7 @@ void Emios_Pwm_Ip_ComparatorTransferDisable(uint8 Instance, uint32 ChannelMask)
 {
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
+    DevAssert(EMIOS_PWM_IP_MAX_MASK_VAL >= ChannelMask);
 #endif
 
     SchM_Enter_Pwm_PWM_EXCLUSIVE_AREA_27();
@@ -3291,7 +2897,13 @@ void Emios_Pwm_Ip_SyncUpdate(uint8 Instance)
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
 #endif
+#ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
+    /* Base is used to update the output (write access) when OPWMCB masterbus mode is enabled */
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+#else
+    const Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
+#endif
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
     /* Read OUDIS register */
     uint32 OudisRegVal = (uint32)Emios_Pwm_Ip_GetOutputUpdateInstance(Base);
@@ -3308,7 +2920,8 @@ void Emios_Pwm_Ip_SyncUpdate(uint8 Instance)
     {
         OudisDisable = (uint8)((OudisRegVal & (uint32)((uint32)1U << ChannelId)) >> ChannelId);
 
-        if (((uint8)0U != Emios_Pwm_Ip_aCheckState[eMios_Pwm_Ip_IndexInChState[Instance][ChannelId]]) && ((uint8)1U == OudisDisable))
+        if (((uint8)0U != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[Emios_Pwm_Ip_IndexInChState[Instance][ChannelId]]) &&
+            ((uint8)1U == OudisDisable))
         {
 #ifdef EMIOS_PWM_IP_MODE_OPWMCB_USED
             Emios_Pwm_Ip_OutputUpdateEnable(Base, Instance, ChannelId);
@@ -3336,6 +2949,7 @@ void Emios_Pwm_Ip_UpdateUCRegA(uint8 Instance, uint8 Channel, Emios_Pwm_Ip_Perio
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
+    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= Value);
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
@@ -3356,6 +2970,7 @@ void Emios_Pwm_Ip_UpdateUCRegB(uint8 Instance, uint8 Channel, Emios_Pwm_Ip_Perio
 #if (EMIOS_PWM_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert(EMIOS_PWM_IP_INSTANCE_COUNT > Instance);
     DevAssert(EMIOS_PWM_IP_CHANNEL_COUNT > Channel);
+    DevAssert(EMIOS_PWM_IP_MAX_CNT_VAL >= Value);
 #endif
 
     Emios_Pwm_Ip_HwAddrType *const Base = Emios_Pwm_Ip_aBasePtr[Instance];
@@ -3365,8 +2980,8 @@ void Emios_Pwm_Ip_UpdateUCRegB(uint8 Instance, uint8 Channel, Emios_Pwm_Ip_Perio
 #define PWM_STOP_SEC_CODE
 #include "Pwm_MemMap.h"
 
-
 #endif /* EMIOS_PWM_IP_USED == STD_ON */
+
 #ifdef __cplusplus
 }
 #endif

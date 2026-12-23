@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -33,8 +33,8 @@ extern "C"{
 #define EMIOS_PWM_IP_IRQ_AR_RELEASE_MAJOR_VERSION_C       4
 #define EMIOS_PWM_IP_IRQ_AR_RELEASE_MINOR_VERSION_C       9
 #define EMIOS_PWM_IP_IRQ_AR_RELEASE_REVISION_VERSION_C    0
-#define EMIOS_PWM_IP_IRQ_SW_MAJOR_VERSION_C               0
-#define EMIOS_PWM_IP_IRQ_SW_MINOR_VERSION_C               8
+#define EMIOS_PWM_IP_IRQ_SW_MAJOR_VERSION_C               1
+#define EMIOS_PWM_IP_IRQ_SW_MINOR_VERSION_C               0
 #define EMIOS_PWM_IP_IRQ_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -97,6 +97,8 @@ extern "C"{
     #error "Software version numbers of Emios_Pwm_Ip_Irq.c and Emios_Pwm_Ip_Irq.h are different."
 #endif
 
+#if (EMIOS_PWM_IP_USED == STD_ON)
+
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
 ==================================================================================================*/
@@ -133,10 +135,9 @@ extern "C"{
 *                                       GLOBAL FUNCTIONS
 ==================================================================================================*/
 
-#if (EMIOS_PWM_IP_USED == STD_ON)
-
 #define PWM_START_SEC_CODE
 #include "Pwm_MemMap.h"
+
 #ifdef EMIOS_PWM_IP_MODE_DAOC_USED
 static void Emios_Pwm_Ip_IrqDaocHandler(uint8 Instance, uint8 Channel)
 {
@@ -148,31 +149,32 @@ static void Emios_Pwm_Ip_IrqDaocHandler(uint8 Instance, uint8 Channel)
     boolean OutputPin = Emios_Pwm_Ip_GetOutputPinState(Emios_Pwm_Ip_aBasePtr[Instance], Channel);
     /* Get the value of channel Index */
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
     if (ChannelIdx < EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8)
     {
-        if (EMIOS_PWM_IP_MODE_DAOC_FLAG == Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
+        if (EMIOS_PWM_IP_MODE_DAOC_FLAG == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
         {
-            DaocDuty = Emios_Pwm_Ip_aPeriod[ChannelIdx] - Emios_Pwm_Ip_aDutyCycle[ChannelIdx];
+            DaocDuty = Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx] - Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx];
             DaocRegA = ((DaocDuty + Emios_Pwm_Ip_GetUCRegB(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax);
 
             Emios_Pwm_Ip_SetUCRegA(Emios_Pwm_Ip_aBasePtr[Instance], Channel, (DaocRegA == 0U)? CounterMax : DaocRegA);
 
-            DaocRegB = (Emios_Pwm_Ip_aPeriod[ChannelIdx] + Emios_Pwm_Ip_GetUCRegB(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax;
+            DaocRegB = (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx] + Emios_Pwm_Ip_GetUCRegB(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax;
             Emios_Pwm_Ip_SetUCRegB(Emios_Pwm_Ip_aBasePtr[Instance], Channel, (DaocRegB == 0U)? CounterMax : DaocRegB);
 
         }
-        else if (EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH == Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
+        else if (EMIOS_PWM_IP_MODE_DAOC_FLAG_BOTH == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCurrentModes[ChannelIdx])
         {
             if (((EMIOS_PWM_IP_ACTIVE_HIGH == Polarity) && (FALSE == OutputPin)) ||
                 ((EMIOS_PWM_IP_ACTIVE_LOW == Polarity) && (TRUE == OutputPin)))
             {
-                DaocRegA = (Emios_Pwm_Ip_aPeriod[ChannelIdx] + Emios_Pwm_Ip_GetUCRegA(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax;
+                DaocRegA = (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aPeriod[ChannelIdx] + Emios_Pwm_Ip_GetUCRegA(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax;
                 Emios_Pwm_Ip_SetUCRegA(Emios_Pwm_Ip_aBasePtr[Instance], Channel, (DaocRegA == 0U)? CounterMax : DaocRegA);
             }
             else
             {
-                DaocRegB = (Emios_Pwm_Ip_aDutyCycle[ChannelIdx] + Emios_Pwm_Ip_GetUCRegA(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax;
+                DaocRegB = (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aDutyCycle[ChannelIdx] + Emios_Pwm_Ip_GetUCRegA(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) % CounterMax;
                 Emios_Pwm_Ip_SetUCRegB(Emios_Pwm_Ip_aBasePtr[Instance], Channel, (DaocRegB == 0U)? CounterMax : DaocRegB);
             }
         }
@@ -205,11 +207,12 @@ void Emios_Pwm_Ip_IrqHandler(uint8 Instance, uint8 Channel)
 {
     /* Get the value of channel Index */
     uint8 ChannelIdx = Emios_Pwm_Ip_GetChannelIndex(Instance, Channel);
+    uint32 PartitionId = Emios_Pwm_Ip_GetPartitionId();
 
     if (ChannelIdx < EMIOS_PWM_IP_NUM_OF_CHANNELS_USED_U8)
     {
         /* Check the state of Channel is uninitialized state */
-        if ((0U == Emios_Pwm_Ip_aCheckState[ChannelIdx]) &&
+        if ((0U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckState[ChannelIdx]) &&
             ((TRUE == Emios_Pwm_Ip_GetOverRunFlag(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) ||
             (TRUE == Emios_Pwm_Ip_GetOverFlagEvent(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) ||
             (TRUE == Emios_Pwm_Ip_GetOverFlowFlag(Emios_Pwm_Ip_aBasePtr[Instance], Channel))))
@@ -225,17 +228,18 @@ void Emios_Pwm_Ip_IrqHandler(uint8 Instance, uint8 Channel)
                 (TRUE == Emios_Pwm_Ip_GetOverFlagEvent(Emios_Pwm_Ip_aBasePtr[Instance], Channel)) ||
                 (TRUE == Emios_Pwm_Ip_GetOverFlowFlag(Emios_Pwm_Ip_aBasePtr[Instance], Channel))))
             {
-    #ifdef EMIOS_PWM_IP_MODE_DAOC_USED
+#ifdef EMIOS_PWM_IP_MODE_DAOC_USED
                 Emios_Pwm_Ip_IrqDaocHandler(Instance, Channel);
-    #endif
+#endif
                 /* Clear Interrupt flag */
                 Emios_Pwm_Ip_ClearFlagEvent(Emios_Pwm_Ip_aBasePtr[Instance], Channel);
 
-                if ((NULL_PTR != Emios_Pwm_Ip_aNotificationPtr[ChannelIdx]->CbFunction) &&
-                    (1U == Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx]))
+                if ((NULL_PTR != Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotificationPtr[ChannelIdx]->CbFunction) &&
+                    (1U == Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aCheckEnableNotif[ChannelIdx]))
                 {
                     /* Call the user notification callback with the provided parameter */
-                    (Emios_Pwm_Ip_aNotificationPtr[ChannelIdx]->CbFunction)(Emios_Pwm_Ip_aNotificationPtr[ChannelIdx]->CbParameter);
+                    (Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotificationPtr[ChannelIdx]->CbFunction)(
+                        Emios_Pwm_Ip_DriverState[PartitionId][Instance]->Emios_Pwm_Ip_aNotificationPtr[ChannelIdx]->CbParameter);
                 }
             }
         }
@@ -250,6 +254,7 @@ void Emios_Pwm_Ip_IrqHandler(uint8 Instance, uint8 Channel)
 #include "Pwm_MemMap.h"
 
 #endif /* EMIOS_PWM_IP_USED == STD_ON */
+
 #ifdef __cplusplus
 }
 #endif

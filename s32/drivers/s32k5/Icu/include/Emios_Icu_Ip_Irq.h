@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -26,7 +26,6 @@ extern "C"{
 ==================================================================================================*/
 #include "OsIf.h"
 #include "Emios_Icu_Ip_Cfg.h"
-
 #if (STD_ON == EMIOS_ICU_IP_USED)
     #if ((STD_ON == EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA_IPL) || (STD_ON == EMIOS_ICU_IP_TIMESTAMP_USES_DMA_IPL))
         #include "Dma_Ip.h"
@@ -39,8 +38,8 @@ extern "C"{
 #define EMIOS_ICU_IP_IRQ_AR_RELEASE_MAJOR_VERSION        4
 #define EMIOS_ICU_IP_IRQ_AR_RELEASE_MINOR_VERSION        9
 #define EMIOS_ICU_IP_IRQ_AR_RELEASE_REVISION_VERSION     0
-#define EMIOS_ICU_IP_IRQ_SW_MAJOR_VERSION                0
-#define EMIOS_ICU_IP_IRQ_SW_MINOR_VERSION                8
+#define EMIOS_ICU_IP_IRQ_SW_MAJOR_VERSION                1
+#define EMIOS_ICU_IP_IRQ_SW_MINOR_VERSION                0
 #define EMIOS_ICU_IP_IRQ_SW_PATCH_VERSION                0
 
 /*==================================================================================================

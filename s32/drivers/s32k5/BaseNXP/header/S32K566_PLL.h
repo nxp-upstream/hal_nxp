@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_PLL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_PLL
  *
  * This file contains register definitions and macros for easy access to their
@@ -219,11 +219,6 @@ typedef struct PLL_Struct {
 #define PLL_CTRL_MULTIPHASE_SDM_DISABLE_SHIFT    (12U)
 #define PLL_CTRL_MULTIPHASE_SDM_DISABLE_WIDTH    (1U)
 #define PLL_CTRL_MULTIPHASE_SDM_DISABLE(x)       (((uint32_t)(((uint32_t)(x)) << PLL_CTRL_MULTIPHASE_SDM_DISABLE_SHIFT)) & PLL_CTRL_MULTIPHASE_SDM_DISABLE_MASK)
-
-#define PLL_CTRL_REF_CLK_SEL_MASK                (0x10000U)
-#define PLL_CTRL_REF_CLK_SEL_SHIFT               (16U)
-#define PLL_CTRL_REF_CLK_SEL_WIDTH               (1U)
-#define PLL_CTRL_REF_CLK_SEL(x)                  (((uint32_t)(((uint32_t)(x)) << PLL_CTRL_REF_CLK_SEL_SHIFT)) & PLL_CTRL_REF_CLK_SEL_MASK)
 /*! @} */
 
 /*! @name SPREAD_SPECTRUM - PLL Spread Spectrum */

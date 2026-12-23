@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file    SchM_Mcu.c
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR Rte - module implementation
 *   @details This module implements stubs for the AUTOSAR Rte
@@ -40,8 +40,8 @@ extern "C"{
 #define SCHM_MCU_AR_RELEASE_MAJOR_VERSION_C     4
 #define SCHM_MCU_AR_RELEASE_MINOR_VERSION_C     9
 #define SCHM_MCU_AR_RELEASE_REVISION_VERSION_C  0
-#define SCHM_MCU_SW_MAJOR_VERSION_C             0
-#define SCHM_MCU_SW_MINOR_VERSION_C             8
+#define SCHM_MCU_SW_MAJOR_VERSION_C             1
+#define SCHM_MCU_SW_MINOR_VERSION_C             0
 #define SCHM_MCU_SW_PATCH_VERSION_C             0
 
 /*==================================================================================================
@@ -53,7 +53,7 @@ extern "C"{
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         #define ISR_STATE_MASK     ((uint32)0x00000080UL)   /**< @brief CPSR bit I */
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
             #define ISR_STATE_MASK     ((uint32)0x000000FFUL)   /**< @brief BASEPRI[7:0] mask */
         #else
             #define ISR_STATE_MASK     ((uint32)0x00000001UL)   /**< @brief PRIMASK bit 0 */
@@ -61,6 +61,8 @@ extern "C"{
     #endif
 #elif defined(MCAL_PLATFORM_ZENV)
     #define ISR_STATE_MASK     ((uint32)0x00000002UL)   /**< @brief SIE bit 1 (Supervisor Interrupt Enable) */
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define ISR_STATE_MASK     ((uint32)0x0000000FUL)   /**< @brief PS.INTLEVEL mask */
 #else
     #ifdef MCAL_PLATFORM_S12
         #define ISR_STATE_MASK     ((uint32)0x00000010UL)   /**< @brief I bit of CCR */
@@ -81,6 +83,8 @@ extern "C"{
     #endif
 #elif defined(MCAL_PLATFORM_ZENV)
     #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) != (uint32)0)
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) == (uint32)0)
 #else
     #ifdef MCAL_PLATFORM_S12
         #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) == (uint32)0)
@@ -103,12 +107,14 @@ extern "C"{
 ==================================================================================================*/
 #define RTE_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Rte_MemMap.h"
-VAR_SEC_NOCACHE(msr_MCU_EXCLUSIVE_AREA_00) static volatile uint32 msr_MCU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_MCU_EXCLUSIVE_AREA_00) static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_MCU_EXCLUSIVE_AREA_01) static volatile uint32 msr_MCU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_MCU_EXCLUSIVE_AREA_01) static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_MCU_EXCLUSIVE_AREA_02) static volatile uint32 msr_MCU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_MCU_EXCLUSIVE_AREA_02) static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
+static volatile uint32 msr_MCU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
+static volatile uint32 msr_MCU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
+static volatile uint32 msr_MCU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
+static volatile uint32 msr_MCU_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_MCU_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
 
 #define RTE_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Rte_MemMap.h"
@@ -170,7 +176,7 @@ ASM_KEYWORD uint32 Mcu_schm_read_msr(void)
 #else
 ASM_KEYWORD uint32 Mcu_schm_read_msr(void)
 {
-#if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+#if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
     mrs r0, BASEPRI
 #else
     mrs r0, PRIMASK
@@ -213,7 +219,7 @@ uint32 Mcu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -295,7 +301,7 @@ uint32 Mcu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -326,7 +332,7 @@ uint32 Mcu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -357,7 +363,7 @@ uint32 Mcu_schm_read_msr(void)
 #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
     __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
 #else
-    #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+    #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
     __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
     #else
     __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -388,7 +394,7 @@ uint32 Mcu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -419,6 +425,28 @@ uint32 Mcu_schm_read_msr(void)
     return (uint32)reg_tmp;
 }
 #endif   /* _ZEN_V_S32K5XX_ */
+
+#ifdef _XTENSA_S32K5XX_
+/**
+* @brief   This function returns the MSR register value (32 bits).
+* @details This function returns the MSR register value (32 bits).
+*
+* @param[in]     void        No input parameters
+* @return        uint32 msr  This function returns the MSR register value (32 bits).
+*
+* @pre  None
+* @post None
+*
+*/
+uint32 Mcu_schm_read_msr(void)
+{
+    register uint32 reg_tmp;
+
+    __asm volatile( " rsr %0, ps " : "=r" (reg_tmp) );
+
+    return (uint32)reg_tmp;
+}
+#endif   /* _XTENSA_S32K5XX_ */
 
 #define RTE_STOP_SEC_CODE
 #include "Rte_MemMap.h"
@@ -451,6 +479,16 @@ void SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_00(void)
         msr_MCU_EXCLUSIVE_AREA_00[u32CoreId] = msr;
     }
     reentry_guard_MCU_EXCLUSIVE_AREA_00[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_00::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_00:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_00(void)
@@ -465,6 +503,16 @@ void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_00(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_00::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_00:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_01(void)
@@ -489,6 +537,16 @@ void SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_01(void)
         msr_MCU_EXCLUSIVE_AREA_01[u32CoreId] = msr;
     }
     reentry_guard_MCU_EXCLUSIVE_AREA_01[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_01::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_01:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_01(void)
@@ -503,6 +561,16 @@ void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_01(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_01::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_01:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_02(void)
@@ -527,6 +595,16 @@ void SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_02(void)
         msr_MCU_EXCLUSIVE_AREA_02[u32CoreId] = msr;
     }
     reentry_guard_MCU_EXCLUSIVE_AREA_02[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_02::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_02:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_02(void)
@@ -541,6 +619,74 @@ void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_02(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_02::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_02:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_03(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_MCU_EXCLUSIVE_AREA_03[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Mcu_schm_read_msr);
+#else
+        msr = Mcu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_MCU_EXCLUSIVE_AREA_03[u32CoreId] = msr;
+    }
+    reentry_guard_MCU_EXCLUSIVE_AREA_03[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_03::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Mcu_MCU_EXCLUSIVE_AREA_03:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_03(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_MCU_EXCLUSIVE_AREA_03[u32CoreId]--;
+    if ((ISR_ON(msr_MCU_EXCLUSIVE_AREA_03[u32CoreId]))&&(0UL == reentry_guard_MCU_EXCLUSIVE_AREA_03[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_03::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Mcu_MCU_EXCLUSIVE_AREA_03:");
+#endif
+#endif
+#endif
 }
 
 
@@ -573,7 +719,11 @@ void SchM_Check_mcu(void)
     EU_ASSERT(0UL == reentry_guard_MCU_EXCLUSIVE_AREA_02[u32CoreId]);
     reentry_guard_MCU_EXCLUSIVE_AREA_02[u32CoreId] = 0UL; /*reset reentry_guard_MCU_EXCLUSIVE_AREA_02 for the next test in the suite*/
 
+    EU_ASSERT(0UL == reentry_guard_MCU_EXCLUSIVE_AREA_03[u32CoreId]);
+    reentry_guard_MCU_EXCLUSIVE_AREA_03[u32CoreId] = 0UL; /*reset reentry_guard_MCU_EXCLUSIVE_AREA_03 for the next test in the suite*/
 
+
+    (void)u32CoreId;
 }
 #endif /*MCAL_TESTING_ENVIRONMENT*/
 

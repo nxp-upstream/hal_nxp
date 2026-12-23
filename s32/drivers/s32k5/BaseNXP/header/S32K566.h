@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566
  *
  * This file contains register definitions and macros for easy access to their
@@ -74,6 +74,7 @@
 #include "S32K566_F16ASM.h"
 #include "S32K566_FLEXCAN.h"
 #include "S32K566_FLEXIO.h"
+#include "S32K566_FLEXRAY.h"
 #include "S32K566_FRO_SE.h"
 #include "S32K566_FTM.h"
 #include "S32K566_FXOSC.h"
@@ -104,6 +105,7 @@
 #include "S32K566_MAX_CORE.h"
 #include "S32K566_MCM.h"
 #include "S32K566_MC_CGM.h"
+#include "S32K566_MC_ME.h"
 #include "S32K566_MC_RGM.h"
 #include "S32K566_MRAMC.h"
 #include "S32K566_MRU.h"
@@ -118,6 +120,7 @@
 #include "S32K566_NETC_SW_COMMON.h"
 #include "S32K566_NETC_TMR_BASE.h"
 #include "S32K566_NETC_VF_PCI_HDR_TYPE0.h"
+#include "S32K566_OMU.h"
 #include "S32K566_PHY_CTRL_EX.h"
 #include "S32K566_PIT.h"
 #include "S32K566_PLL.h"
@@ -130,7 +133,9 @@
 #include "S32K566_SAI.h"
 #include "S32K566_SARADC.h"
 #include "S32K566_SEMA42.h"
+#include "S32K566_SENT.h"
 #include "S32K566_SINC.h"
+#include "S32K566_SIUL2.h"
 #include "S32K566_SPP_DMA5_MP.h"
 #include "S32K566_SPP_DMA5_TCD.h"
 #include "S32K566_SRAMCTL.h"
@@ -138,6 +143,16 @@
 #include "S32K566_SRAMCTL_1.h"
 #include "S32K566_SRAMCTL_2.h"
 #include "S32K566_SRAMCTL_CPE.h"
+#include "S32K566_SSI_0_MASTER.h"
+#include "S32K566_SSI_0_SLAVE.h"
+#include "S32K566_SSI_1_MASTER.h"
+#include "S32K566_SSI_1_SLAVE.h"
+#include "S32K566_SSI_2_MASTER.h"
+#include "S32K566_SSI_2_SLAVE.h"
+#include "S32K566_SSI_3_MASTER.h"
+#include "S32K566_SSI_3_SLAVE.h"
+#include "S32K566_STM.h"
+#include "S32K566_SWT.h"
 #include "S32K566_SW_GLOBAL.h"
 #include "S32K566_SW_PCI_HDR_TYPE0.h"
 #include "S32K566_SW_PORT.h"

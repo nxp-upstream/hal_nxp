@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file    BasicTypes.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Basic types.
 *   @details

@@ -1,12 +1,22 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
-
+/*==================================================================================================
+*   Project              : M4_SRC_PROJECT_NAME
+*   Platform             : M4_SRC_MCU_FAMILY
+*   Peripheral           : M4_SRC_USED_PERIPHERAL
+*   Dependencies         : M4_SRC_AR_MODULE_DEPENDENCY
+*
+*   Autosar Version      : M4_SRC_AR_SPEC_VERSION_MAJOR.M4_SRC_AR_SPEC_VERSION_MINOR.M4_SRC_AR_SPEC_VERSION_PATCH
+*   Autosar Revision     : M4_SRC_AR_RELEASE_REVISION
+*   Autosar Conf.Variant :
+*   SW Version           : M4_SRC_SW_VERSION_MAJOR.M4_SRC_SW_VERSION_MINOR.M4_SRC_SW_VERSION_PATCH
+*   Build Version        : M4_SRC_BUILD_ID
+*
+*   Copyright M4_SRC_YEAR_ID M4_SRC_COPYRIGHTED_TO
+*
+*   M4_SRC_LICENSE_INDICATOR
+==================================================================================================*/
 /**
 *   @file       Clock_Ip_Cfg.h
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   AUTOSAR Mcu - Clock configuration header file.
 *   @details This file is the header containing all the necessary information for CLOCK
@@ -41,8 +51,8 @@ extern "C"{
 #define CLOCK_IP_CFG_AR_RELEASE_MAJOR_VERSION       4
 #define CLOCK_IP_CFG_AR_RELEASE_MINOR_VERSION       9
 #define CLOCK_IP_CFG_AR_RELEASE_REVISION_VERSION    0
-#define CLOCK_IP_CFG_SW_MAJOR_VERSION               0
-#define CLOCK_IP_CFG_SW_MINOR_VERSION               8
+#define CLOCK_IP_CFG_SW_MAJOR_VERSION               1
+#define CLOCK_IP_CFG_SW_MINOR_VERSION               0
 #define CLOCK_IP_CFG_SW_PATCH_VERSION               0
 
 /*==================================================================================================

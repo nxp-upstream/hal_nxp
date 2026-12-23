@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file           Mcal.h
 *   @implements     Mcal.h_Artifact
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR BaseNXP - SWS Compiler abstraction specific for MCAL.
 *   @details The file Mcal.h provides MCAL specific macros used for compiler abstraction.
@@ -57,8 +57,8 @@ extern "C"{
 #define MCAL_AR_RELEASE_MAJOR_VERSION     4
 #define MCAL_AR_RELEASE_MINOR_VERSION     9
 #define MCAL_AR_RELEASE_REVISION_VERSION  0
-#define MCAL_SW_MAJOR_VERSION             0
-#define MCAL_SW_MINOR_VERSION             8
+#define MCAL_SW_MAJOR_VERSION             1
+#define MCAL_SW_MINOR_VERSION             0
 #define MCAL_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -281,6 +281,26 @@ extern "C"{
     #endif
 
 #endif /* #ifdef _ZEN_V_S32K5XX_ */
+/**************************************** XTENSA *********************************************/
+#ifdef _XTENSA_S32K5XX_
+    /**
+    * @brief Compiler abstraction for the intrinsic wait instruction.
+    */
+    #define EXECUTE_WAIT()  ASM_KEYWORD("waiti 0":::"memory");
+    /**
+     * @brief Compiler abstraction for MCAL Fault Injection tests
+    */
+    #ifdef MCAL_ENABLE_FAULT_INJECTION
+
+        #define MCAL_PUT_IN_QUOTES(x) #x
+
+        #define MCAL_FAULT_INJECTION_POINT(label) ASM_KEYWORD(MCAL_PUT_IN_QUOTES(label:))
+    #else
+
+        #define MCAL_FAULT_INJECTION_POINT(label)
+    #endif
+
+#endif /* #ifdef _XTENSA_S32K5XX_ */
 
 
 /* check that the compiler used is supported (otherwise some defines might not exist) */
@@ -293,7 +313,9 @@ extern "C"{
                         #ifndef _IAR_C_S32K5XX_
                             #ifndef _ARM_DS6_S32K5XX_
                                 #ifndef _ZEN_V_S32K5XX_
-                                    #error "Unsupported compiler. Compiler abstraction needs to be updated to use this compiler."
+                                    #ifndef _XTENSA_S32K5XX_
+                                        #error "Unsupported compiler. Compiler abstraction needs to be updated to use this compiler."
+                                    #endif
                                 #endif
                             #endif
                         #endif
@@ -337,6 +359,18 @@ extern "C"{
 * @brief  flushes the pipeline in the processor, so that all instructions following the ISB are fetched from cache or memory, after the ISB has been completed.
 */
 #define MCAL_INSTRUCTION_SYNC_BARRIER()  ASM_KEYWORD(" fence")
+#endif
+
+#ifdef MCAL_PLATFORM_XTENSA
+/**
+* @brief Data Synchronization Barrier (DSB) completes when all instructions before this instruction complete
+*/
+#define MCAL_DATA_SYNC_BARRIER()  ASM_KEYWORD(" MEMW")
+
+/**
+* @brief  flushes the pipeline in the processor, so that all instructions following the ISB are fetched from cache or memory, after the ISB has been completed.
+*/
+#define MCAL_INSTRUCTION_SYNC_BARRIER()  ASM_KEYWORD(" ISYNC")
 #endif
 
 #if !defined(USING_OS_AUTOSAROS)

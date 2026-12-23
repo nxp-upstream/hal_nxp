@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file    SchM_Pwm.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR Rte - module interface
 *   @details This file contains the functions prototypes and data types of the AUTOSAR Rte.
@@ -35,8 +35,8 @@ extern "C" {
 #define SCHM_PWM_AR_RELEASE_MAJOR_VERSION     4
 #define SCHM_PWM_AR_RELEASE_MINOR_VERSION     9
 #define SCHM_PWM_AR_RELEASE_REVISION_VERSION  0
-#define SCHM_PWM_SW_MAJOR_VERSION             0
-#define SCHM_PWM_SW_MINOR_VERSION             8
+#define SCHM_PWM_SW_MAJOR_VERSION             1
+#define SCHM_PWM_SW_MINOR_VERSION             0
 #define SCHM_PWM_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -51,7 +51,11 @@ extern "C" {
 /*==================================================================================================
 *                                       DEFINES AND MACROS
 ==================================================================================================*/
+#ifdef RTE_NUMBER_OF_CORES
+#define NUMBER_OF_CORES         (RTE_NUMBER_OF_CORES)
+#else
 #define NUMBER_OF_CORES         (uint8)(8U)
+#endif
 
 /*==================================================================================================
 *                                             ENUMS

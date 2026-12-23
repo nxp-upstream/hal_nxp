@@ -1,12 +1,28 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
-
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.9
+*   Platform             : CORTEXM
+*   Peripheral           : S32K56XM7
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.9.0
+*   Autosar Revision     : ASR_REL_4_9_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+*   Copyright 2024 - 2026 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 /**
 *   @file Soc_Ips.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Driver header file.
 *   @details Specific driver header file.
@@ -39,8 +55,8 @@ extern "C"{
 #define SOC_IPS_AR_RELEASE_MAJOR_VERSION     4
 #define SOC_IPS_AR_RELEASE_MINOR_VERSION     9
 #define SOC_IPS_AR_RELEASE_REVISION_VERSION  0
-#define SOC_IPS_SW_MAJOR_VERSION             0
-#define SOC_IPS_SW_MINOR_VERSION             8
+#define SOC_IPS_SW_MAJOR_VERSION             1
+#define SOC_IPS_SW_MINOR_VERSION             0
 #define SOC_IPS_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -194,6 +210,38 @@ MCB mode transition
 */
 #define ERR_IPV_EMIOS_009978        (STD_ON)
 
+/**
+* @brief Hardware errata for DMA_CRC: (ERR052727)
+* @details ERR052727: DMA_CRC: Final CRC checksum value reflection and XOR not calculated at 
+correct time
+*/
+#define ERR_IPV_DMA_052727        (STD_ON)
+
+/**
+* @brief Hardware errata for MCU: (ERR052720)
+* @details ERR052720: MC_RGM PSTATx_0 not providing status of the Peripheral reset value
+*/
+#define ERR_IPV_MC_RGM_E052720         (STD_OFF)
+
+/**
+* @brief Hardware errata for NETC: (ERR052663)
+* @details ERR052663: NETC: missing support for 802.1Qci PSFP streamBlockedDueToOversizeFrame
+*/
+#define ERR_IPV_NETC_052663         (STD_OFF)
+
+/**
+* @brief Hardware errata for NETC: (ERR052991)
+* @details ERR052991: NETC: Possible data corruption of cut-through frames from lower speed links,
+* set Port cut through forwarding configuration register (PCTFCR[ADD_HB]=0b0001)
+*/
+#define ERR_IPV_NETC_052991         (STD_OFF)
+
+/**
+* @brief Hardware errata for NETC: (ERR052520)
+* @details ERR052520: NETC: Multibit ECC or EDC error detected is not reported as a fault iferror detected is for internal link frame transfers
+*
+*/
+#define ERR_IPV_NETC_052520         (STD_OFF)
 /*==================================================================================================
 *                                       DEFINES AND MACROS
 ==================================================================================================*/

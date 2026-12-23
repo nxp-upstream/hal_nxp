@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_XRDC_B.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_XRDC_B
  *
  * This file contains register definitions and macros for easy access to their
@@ -81,7 +81,7 @@
 #define XRDC_B_MRCN_COUNT                         9u
 #define XRDC_B_MRCN_MRGDN_COUNT                   16u
 #define XRDC_B_PDACN4_COUNT                       107u
-#define XRDC_B_PDACN5_COUNT                       112u
+#define XRDC_B_PDACN5_COUNT                       118u
 
 /** XRDC_B - Register Layout Typedef */
 typedef struct XRDC_B_Struct {
@@ -174,8 +174,8 @@ typedef struct XRDC_B_Struct {
   } PDACN2[XRDC_B_PDACN2_COUNT];
   uint8_t RESERVED_23[8];
   struct XRDC_B_PDACN3 {                           /* offset: 0x1C00, array step: 0x8 */
-    __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x1C00, array step: 0x8, valid indices: [2-7, 26-69, 82] */
-    __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x1C04, array step: 0x8, valid indices: [2-7, 26-69, 82] */
+    __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x1C00, array step: 0x8, valid indices: [2-6, 26-69, 82] */
+    __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x1C04, array step: 0x8, valid indices: [2-6, 26-69, 82] */
   } PDACN3[XRDC_B_PDACN3_COUNT];
   uint8_t RESERVED_24[360];
   struct XRDC_B_MRGDN {                            /* offset: 0x2000, array step: index*0x200, index2*0x20 */
@@ -192,8 +192,8 @@ typedef struct XRDC_B_Struct {
   } PDACN4[XRDC_B_PDACN4_COUNT];
   uint8_t RESERVED_26[168];
   struct XRDC_B_PDACN5 {                           /* offset: 0x4400, array step: 0x8 */
-    __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x4400, array step: 0x8, valid indices: [1, 24, 70-73, 76-81, 83-85, 87-88, 90-92, 107-111] */
-    __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x4404, array step: 0x8, valid indices: [1, 24, 70-73, 76-81, 83-85, 87-88, 90-92, 107-111] */
+    __IO uint32_t PDAC_W0;                           /**< Peripheral Domain Access Control Word 0, array offset: 0x4400, array step: 0x8, valid indices: [1, 24, 70-73, 76-81, 83-85, 87-88, 90-92, 107-117] */
+    __IO uint32_t PDAC_W1;                           /**< Peripheral Domain Access Control Word 1, array offset: 0x4404, array step: 0x8, valid indices: [1, 24, 70-73, 76-81, 83-85, 87-88, 90-92, 107-117] */
   } PDACN5[XRDC_B_PDACN5_COUNT];
 } XRDC_B_Type, *XRDC_B_MemMapPtr;
 

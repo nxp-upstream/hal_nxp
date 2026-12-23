@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL_DSC_CONTROL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL_DSC_CONTROL
  *
  * This file contains register definitions and macros for easy access to their
@@ -85,17 +85,21 @@ typedef struct CANXL_DSC_CONTROL_Struct {
 } CANXL_DSC_CONTROL_Type, *CANXL_DSC_CONTROL_MemMapPtr;
 
 /** Number of instances of the CANXL_DSC_CONTROL module. */
-#define CANXL_DSC_CONTROL_INSTANCE_COUNT         (1u)
+#define CANXL_DSC_CONTROL_INSTANCE_COUNT         (2u)
 
 /* CANXL_DSC_CONTROL - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__DSC_CONTROL base address */
-#define IP_CANEXCEL__DSC_CONTROL_BASE            (0x6A024000u)
-/** Peripheral CANEXCEL__DSC_CONTROL base pointer */
-#define IP_CANEXCEL__DSC_CONTROL                 ((CANXL_DSC_CONTROL_Type *)IP_CANEXCEL__DSC_CONTROL_BASE)
+/** Peripheral CANEXCEL0__DSC_CONTROL base address */
+#define IP_CANEXCEL0__DSC_CONTROL_BASE           (0x6A024000u)
+/** Peripheral CANEXCEL0__DSC_CONTROL base pointer */
+#define IP_CANEXCEL0__DSC_CONTROL                ((CANXL_DSC_CONTROL_Type *)IP_CANEXCEL0__DSC_CONTROL_BASE)
+/** Peripheral CANEXCEL1__DSC_CONTROL base address */
+#define IP_CANEXCEL1__DSC_CONTROL_BASE           (0x6A424000u)
+/** Peripheral CANEXCEL1__DSC_CONTROL base pointer */
+#define IP_CANEXCEL1__DSC_CONTROL                ((CANXL_DSC_CONTROL_Type *)IP_CANEXCEL1__DSC_CONTROL_BASE)
 /** Array initializer of CANXL_DSC_CONTROL peripheral base addresses */
-#define IP_CANXL_DSC_CONTROL_BASE_ADDRS          { IP_CANEXCEL__DSC_CONTROL_BASE }
+#define IP_CANXL_DSC_CONTROL_BASE_ADDRS          { IP_CANEXCEL0__DSC_CONTROL_BASE, IP_CANEXCEL1__DSC_CONTROL_BASE }
 /** Array initializer of CANXL_DSC_CONTROL peripheral base pointers */
-#define IP_CANXL_DSC_CONTROL_BASE_PTRS           { IP_CANEXCEL__DSC_CONTROL }
+#define IP_CANXL_DSC_CONTROL_BASE_PTRS           { IP_CANEXCEL0__DSC_CONTROL, IP_CANEXCEL1__DSC_CONTROL }
 
 /* ----------------------------------------------------------------------------
    -- CANXL_DSC_CONTROL Register Masks

@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_VIRT_WRAP.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_VIRT_WRAP
  *
  * This file contains register definitions and macros for easy access to their
@@ -109,7 +109,10 @@ typedef struct VIRT_WRAP_Struct {
   __IO uint32_t REG_A131_128;                      /**< Parameter_n Register, offset: 0x80, available only on: VWRAP_1 (missing on LPE_VWRAP, VWRAP_0, VWRAP_3, VWRAP_4) */
   __IO uint32_t REG_A135_132;                      /**< Parameter_n Register, offset: 0x84, available only on: VWRAP_1 (missing on LPE_VWRAP, VWRAP_0, VWRAP_3, VWRAP_4) */
   __IO uint32_t REG_A139_136;                      /**< Parameter_n Register, offset: 0x88, available only on: VWRAP_1 (missing on LPE_VWRAP, VWRAP_0, VWRAP_3, VWRAP_4) */
-  uint8_t RESERVED_1[20];
+  uint8_t RESERVED_1[8];
+  __IO uint32_t REG_A151_148;                      /**< Parameter_n Register, offset: 0x94, available only on: LPE_VWRAP (missing on VWRAP_0, VWRAP_1, VWRAP_3, VWRAP_4) */
+  uint8_t RESERVED_2[4];
+  __IO uint32_t REG_A159_156;                      /**< Parameter_n Register, offset: 0x9C, available only on: LPE_VWRAP (missing on VWRAP_0, VWRAP_1, VWRAP_3, VWRAP_4) */
   __IO uint32_t REG_A163_160;                      /**< Parameter_n Register, offset: 0xA0, available only on: LPE_VWRAP (missing on VWRAP_0, VWRAP_1, VWRAP_3, VWRAP_4) */
   __IO uint32_t REG_A167_164;                      /**< Parameter_n Register, offset: 0xA4, available only on: LPE_VWRAP (missing on VWRAP_0, VWRAP_1, VWRAP_3, VWRAP_4) */
   __IO uint32_t REG_A171_168;                      /**< Parameter_n Register, offset: 0xA8, available only on: LPE_VWRAP (missing on VWRAP_0, VWRAP_1, VWRAP_3, VWRAP_4) */
@@ -136,7 +139,8 @@ typedef struct VIRT_WRAP_Struct {
   __IO uint32_t REG_A255_252;                      /**< Parameter_n Register, offset: 0xFC, available only on: VWRAP_3 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_4) */
   __IO uint32_t REG_A259_256;                      /**< Parameter_n Register, offset: 0x100, available only on: VWRAP_3 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_4) */
   __IO uint32_t REG_A263_260;                      /**< Parameter_n Register, offset: 0x104, available only on: VWRAP_3 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_4) */
-  uint8_t RESERVED_2[40];
+  __IO uint32_t REG_A267_264;                      /**< Parameter_n Register, offset: 0x108, available only on: VWRAP_3 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_4) */
+  uint8_t RESERVED_3[36];
   __IO uint32_t REG_A307_304;                      /**< Parameter_n Register, offset: 0x130, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
   __IO uint32_t REG_A311_308;                      /**< Parameter_n Register, offset: 0x134, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
   __IO uint32_t REG_A315_312;                      /**< Parameter_n Register, offset: 0x138, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
@@ -152,7 +156,12 @@ typedef struct VIRT_WRAP_Struct {
   __IO uint32_t REG_A355_352;                      /**< Parameter_n Register, offset: 0x160, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
   __IO uint32_t REG_A359_356;                      /**< Parameter_n Register, offset: 0x164, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
   __IO uint32_t REG_A363_360;                      /**< Parameter_n Register, offset: 0x168, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
-  uint8_t RESERVED_3[660];
+  __IO uint32_t REG_A367_364;                      /**< Parameter_n Register, offset: 0x16C, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
+  __IO uint32_t REG_A371_368;                      /**< Parameter_n Register, offset: 0x170, available only on: VWRAP_4 (missing on LPE_VWRAP, VWRAP_0, VWRAP_1, VWRAP_3) */
+  uint8_t RESERVED_4[60];
+  __IO uint32_t REG_A435_432;                      /**< Parameter_n Register, offset: 0x1B0, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
+  __IO uint32_t REG_A439_436;                      /**< Parameter_n Register, offset: 0x1B4, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
+  uint8_t RESERVED_5[584];
   __IO uint32_t REG_B3_0;                          /**< Parameter_n Register, offset: 0x400 */
   __IO uint32_t REG_B7_4;                          /**< Parameter_n Register, offset: 0x404 */
   __IO uint32_t REG_B11_8;                         /**< Parameter_n Register, offset: 0x408 */
@@ -211,15 +220,17 @@ typedef struct VIRT_WRAP_Struct {
   __IO uint32_t REG_B223_220;                      /**< Parameter_n Register, offset: 0x4DC, available only on: VWRAP_0, VWRAP_3 (missing on LPE_VWRAP, VWRAP_1, VWRAP_4) */
   __IO uint32_t REG_B227_224;                      /**< Parameter_n Register, offset: 0x4E0, available only on: VWRAP_0, VWRAP_3 (missing on LPE_VWRAP, VWRAP_1, VWRAP_4) */
   __IO uint32_t REG_B231_228;                      /**< Parameter_n Register, offset: 0x4E4, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
-  __IO uint32_t REG_B235_232;                      /**< Parameter_n Register, offset: 0x4E8, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
-  __IO uint32_t REG_B239_236;                      /**< Parameter_n Register, offset: 0x4EC, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
-  __IO uint32_t REG_B243_240;                      /**< Parameter_n Register, offset: 0x4F0, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
-  __IO uint32_t REG_B247_244;                      /**< Parameter_n Register, offset: 0x4F4, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
+  __IO uint32_t REG_B235_232;                      /**< Parameter_n Register, offset: 0x4E8, available only on: VWRAP_0, VWRAP_1, VWRAP_3, VWRAP_4 (missing on LPE_VWRAP) */
+  __IO uint32_t REG_B239_236;                      /**< Parameter_n Register, offset: 0x4EC, available only on: VWRAP_0, VWRAP_1, VWRAP_3 (missing on LPE_VWRAP, VWRAP_4) */
+  __IO uint32_t REG_B243_240;                      /**< Parameter_n Register, offset: 0x4F0, available only on: VWRAP_0, VWRAP_1, VWRAP_3 (missing on LPE_VWRAP, VWRAP_4) */
+  __IO uint32_t REG_B247_244;                      /**< Parameter_n Register, offset: 0x4F4, available only on: VWRAP_0, VWRAP_1, VWRAP_3 (missing on LPE_VWRAP, VWRAP_4) */
   __IO uint32_t REG_B251_248;                      /**< Parameter_n Register, offset: 0x4F8, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
   __IO uint32_t REG_B255_252;                      /**< Parameter_n Register, offset: 0x4FC, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
-  uint8_t RESERVED_4[768];
+  uint8_t RESERVED_6[4];
+  __IO uint32_t REG_B263_260;                      /**< Parameter_n Register, offset: 0x504, available only on: VWRAP_0 (missing on LPE_VWRAP, VWRAP_1, VWRAP_3, VWRAP_4) */
+  uint8_t RESERVED_7[760];
   __IO uint32_t REG_C[VIRT_WRAP_REG_C_COUNT];      /**< Parameter_n Register, array offset: 0x800, array step: 0x4 */
-  uint8_t RESERVED_5[1020];
+  uint8_t RESERVED_8[1020];
   __IO uint32_t REG_D[VIRT_WRAP_REG_D_COUNT];      /**< Parameter_n Register, array offset: 0xC00, array step: 0x4 */
 } VIRT_WRAP_Type, *VIRT_WRAP_MemMapPtr;
 
@@ -782,6 +793,11 @@ typedef struct VIRT_WRAP_Struct {
 /*! @name REG_A91_88 - Parameter_n Register */
 /*! @{ */
 
+#define VIRT_WRAP_REG_A91_88_PAD_0_MASK          (0xFU)
+#define VIRT_WRAP_REG_A91_88_PAD_0_SHIFT         (0U)
+#define VIRT_WRAP_REG_A91_88_PAD_0_WIDTH         (4U)
+#define VIRT_WRAP_REG_A91_88_PAD_0(x)            (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A91_88_PAD_0_SHIFT)) & VIRT_WRAP_REG_A91_88_PAD_0_MASK)
+
 #define VIRT_WRAP_REG_A91_88_PAD_1_MASK          (0xF00U)
 #define VIRT_WRAP_REG_A91_88_PAD_1_SHIFT         (8U)
 #define VIRT_WRAP_REG_A91_88_PAD_1_WIDTH         (4U)
@@ -800,6 +816,11 @@ typedef struct VIRT_WRAP_Struct {
 
 /*! @name REG_A95_92 - Parameter_n Register */
 /*! @{ */
+
+#define VIRT_WRAP_REG_A95_92_PAD_0_MASK          (0xFU)
+#define VIRT_WRAP_REG_A95_92_PAD_0_SHIFT         (0U)
+#define VIRT_WRAP_REG_A95_92_PAD_0_WIDTH         (4U)
+#define VIRT_WRAP_REG_A95_92_PAD_0(x)            (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A95_92_PAD_0_SHIFT)) & VIRT_WRAP_REG_A95_92_PAD_0_MASK)
 
 #define VIRT_WRAP_REG_A95_92_PAD_1_MASK          (0xF00U)
 #define VIRT_WRAP_REG_A95_92_PAD_1_SHIFT         (8U)
@@ -920,6 +941,21 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A115_112_PAD_0_SHIFT       (0U)
 #define VIRT_WRAP_REG_A115_112_PAD_0_WIDTH       (4U)
 #define VIRT_WRAP_REG_A115_112_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A115_112_PAD_0_SHIFT)) & VIRT_WRAP_REG_A115_112_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A115_112_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A115_112_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A115_112_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A115_112_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A115_112_PAD_1_SHIFT)) & VIRT_WRAP_REG_A115_112_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A115_112_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A115_112_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A115_112_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A115_112_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A115_112_PAD_2_SHIFT)) & VIRT_WRAP_REG_A115_112_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A115_112_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A115_112_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A115_112_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A115_112_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A115_112_PAD_3_SHIFT)) & VIRT_WRAP_REG_A115_112_PAD_3_MASK)
 /*! @} */
 
 /*! @name REG_A119_116 - Parameter_n Register */
@@ -1010,6 +1046,39 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A139_136_PAD_2_SHIFT       (16U)
 #define VIRT_WRAP_REG_A139_136_PAD_2_WIDTH       (4U)
 #define VIRT_WRAP_REG_A139_136_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A139_136_PAD_2_SHIFT)) & VIRT_WRAP_REG_A139_136_PAD_2_MASK)
+/*! @} */
+
+/*! @name REG_A151_148 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A151_148_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A151_148_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A151_148_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A151_148_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A151_148_PAD_0_SHIFT)) & VIRT_WRAP_REG_A151_148_PAD_0_MASK)
+/*! @} */
+
+/*! @name REG_A159_156 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A159_156_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A159_156_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A159_156_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A159_156_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A159_156_PAD_0_SHIFT)) & VIRT_WRAP_REG_A159_156_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A159_156_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A159_156_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A159_156_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A159_156_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A159_156_PAD_1_SHIFT)) & VIRT_WRAP_REG_A159_156_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A159_156_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A159_156_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A159_156_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A159_156_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A159_156_PAD_2_SHIFT)) & VIRT_WRAP_REG_A159_156_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A159_156_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A159_156_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A159_156_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A159_156_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A159_156_PAD_3_SHIFT)) & VIRT_WRAP_REG_A159_156_PAD_3_MASK)
 /*! @} */
 
 /*! @name REG_A163_160 - Parameter_n Register */
@@ -1312,6 +1381,16 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A211_208_PAD_1_SHIFT       (8U)
 #define VIRT_WRAP_REG_A211_208_PAD_1_WIDTH       (4U)
 #define VIRT_WRAP_REG_A211_208_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A211_208_PAD_1_SHIFT)) & VIRT_WRAP_REG_A211_208_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A211_208_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A211_208_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A211_208_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A211_208_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A211_208_PAD_2_SHIFT)) & VIRT_WRAP_REG_A211_208_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A211_208_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A211_208_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A211_208_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A211_208_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A211_208_PAD_3_SHIFT)) & VIRT_WRAP_REG_A211_208_PAD_3_MASK)
 /*! @} */
 
 /*! @name REG_A215_212 - Parameter_n Register */
@@ -1365,6 +1444,16 @@ typedef struct VIRT_WRAP_Struct {
 /*! @name REG_A223_220 - Parameter_n Register */
 /*! @{ */
 
+#define VIRT_WRAP_REG_A223_220_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A223_220_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A223_220_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A223_220_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A223_220_PAD_0_SHIFT)) & VIRT_WRAP_REG_A223_220_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A223_220_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A223_220_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A223_220_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A223_220_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A223_220_PAD_1_SHIFT)) & VIRT_WRAP_REG_A223_220_PAD_1_MASK)
+
 #define VIRT_WRAP_REG_A223_220_PAD_2_MASK        (0xF0000U)
 #define VIRT_WRAP_REG_A223_220_PAD_2_SHIFT       (16U)
 #define VIRT_WRAP_REG_A223_220_PAD_2_WIDTH       (4U)
@@ -1407,6 +1496,11 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A231_228_PAD_0_SHIFT       (0U)
 #define VIRT_WRAP_REG_A231_228_PAD_0_WIDTH       (4U)
 #define VIRT_WRAP_REG_A231_228_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A231_228_PAD_0_SHIFT)) & VIRT_WRAP_REG_A231_228_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A231_228_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A231_228_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A231_228_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A231_228_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A231_228_PAD_1_SHIFT)) & VIRT_WRAP_REG_A231_228_PAD_1_MASK)
 
 #define VIRT_WRAP_REG_A231_228_PAD_3_MASK        (0xF000000U)
 #define VIRT_WRAP_REG_A231_228_PAD_3_SHIFT       (24U)
@@ -1513,10 +1607,20 @@ typedef struct VIRT_WRAP_Struct {
 /*! @name REG_A251_248 - Parameter_n Register */
 /*! @{ */
 
+#define VIRT_WRAP_REG_A251_248_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A251_248_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A251_248_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A251_248_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A251_248_PAD_0_SHIFT)) & VIRT_WRAP_REG_A251_248_PAD_0_MASK)
+
 #define VIRT_WRAP_REG_A251_248_PAD_1_MASK        (0xF00U)
 #define VIRT_WRAP_REG_A251_248_PAD_1_SHIFT       (8U)
 #define VIRT_WRAP_REG_A251_248_PAD_1_WIDTH       (4U)
 #define VIRT_WRAP_REG_A251_248_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A251_248_PAD_1_SHIFT)) & VIRT_WRAP_REG_A251_248_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A251_248_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A251_248_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A251_248_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A251_248_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A251_248_PAD_2_SHIFT)) & VIRT_WRAP_REG_A251_248_PAD_2_MASK)
 
 #define VIRT_WRAP_REG_A251_248_PAD_3_MASK        (0xF000000U)
 #define VIRT_WRAP_REG_A251_248_PAD_3_SHIFT       (24U)
@@ -1527,6 +1631,11 @@ typedef struct VIRT_WRAP_Struct {
 /*! @name REG_A255_252 - Parameter_n Register */
 /*! @{ */
 
+#define VIRT_WRAP_REG_A255_252_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A255_252_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A255_252_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A255_252_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A255_252_PAD_0_SHIFT)) & VIRT_WRAP_REG_A255_252_PAD_0_MASK)
+
 #define VIRT_WRAP_REG_A255_252_PAD_1_MASK        (0xF00U)
 #define VIRT_WRAP_REG_A255_252_PAD_1_SHIFT       (8U)
 #define VIRT_WRAP_REG_A255_252_PAD_1_WIDTH       (4U)
@@ -1536,6 +1645,11 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A255_252_PAD_2_SHIFT       (16U)
 #define VIRT_WRAP_REG_A255_252_PAD_2_WIDTH       (4U)
 #define VIRT_WRAP_REG_A255_252_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A255_252_PAD_2_SHIFT)) & VIRT_WRAP_REG_A255_252_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A255_252_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A255_252_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A255_252_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A255_252_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A255_252_PAD_3_SHIFT)) & VIRT_WRAP_REG_A255_252_PAD_3_MASK)
 /*! @} */
 
 /*! @name REG_A259_256 - Parameter_n Register */
@@ -1584,6 +1698,15 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A263_260_PAD_3_SHIFT       (24U)
 #define VIRT_WRAP_REG_A263_260_PAD_3_WIDTH       (4U)
 #define VIRT_WRAP_REG_A263_260_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A263_260_PAD_3_SHIFT)) & VIRT_WRAP_REG_A263_260_PAD_3_MASK)
+/*! @} */
+
+/*! @name REG_A267_264 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A267_264_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A267_264_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A267_264_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A267_264_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A267_264_PAD_0_SHIFT)) & VIRT_WRAP_REG_A267_264_PAD_0_MASK)
 /*! @} */
 
 /*! @name REG_A307_304 - Parameter_n Register */
@@ -1944,6 +2067,92 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_A363_360_PAD_3_SHIFT       (24U)
 #define VIRT_WRAP_REG_A363_360_PAD_3_WIDTH       (4U)
 #define VIRT_WRAP_REG_A363_360_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A363_360_PAD_3_SHIFT)) & VIRT_WRAP_REG_A363_360_PAD_3_MASK)
+/*! @} */
+
+/*! @name REG_A367_364 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A367_364_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A367_364_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A367_364_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A367_364_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A367_364_PAD_0_SHIFT)) & VIRT_WRAP_REG_A367_364_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A367_364_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A367_364_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A367_364_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A367_364_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A367_364_PAD_1_SHIFT)) & VIRT_WRAP_REG_A367_364_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A367_364_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A367_364_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A367_364_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A367_364_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A367_364_PAD_2_SHIFT)) & VIRT_WRAP_REG_A367_364_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A367_364_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A367_364_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A367_364_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A367_364_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A367_364_PAD_3_SHIFT)) & VIRT_WRAP_REG_A367_364_PAD_3_MASK)
+/*! @} */
+
+/*! @name REG_A371_368 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A371_368_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A371_368_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A371_368_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A371_368_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A371_368_PAD_0_SHIFT)) & VIRT_WRAP_REG_A371_368_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A371_368_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A371_368_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A371_368_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A371_368_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A371_368_PAD_1_SHIFT)) & VIRT_WRAP_REG_A371_368_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A371_368_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A371_368_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A371_368_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A371_368_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A371_368_PAD_2_SHIFT)) & VIRT_WRAP_REG_A371_368_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A371_368_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A371_368_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A371_368_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A371_368_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A371_368_PAD_3_SHIFT)) & VIRT_WRAP_REG_A371_368_PAD_3_MASK)
+/*! @} */
+
+/*! @name REG_A435_432 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A435_432_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A435_432_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A435_432_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A435_432_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A435_432_PAD_0_SHIFT)) & VIRT_WRAP_REG_A435_432_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A435_432_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A435_432_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A435_432_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A435_432_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A435_432_PAD_1_SHIFT)) & VIRT_WRAP_REG_A435_432_PAD_1_MASK)
+
+#define VIRT_WRAP_REG_A435_432_PAD_2_MASK        (0xF0000U)
+#define VIRT_WRAP_REG_A435_432_PAD_2_SHIFT       (16U)
+#define VIRT_WRAP_REG_A435_432_PAD_2_WIDTH       (4U)
+#define VIRT_WRAP_REG_A435_432_PAD_2(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A435_432_PAD_2_SHIFT)) & VIRT_WRAP_REG_A435_432_PAD_2_MASK)
+
+#define VIRT_WRAP_REG_A435_432_PAD_3_MASK        (0xF000000U)
+#define VIRT_WRAP_REG_A435_432_PAD_3_SHIFT       (24U)
+#define VIRT_WRAP_REG_A435_432_PAD_3_WIDTH       (4U)
+#define VIRT_WRAP_REG_A435_432_PAD_3(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A435_432_PAD_3_SHIFT)) & VIRT_WRAP_REG_A435_432_PAD_3_MASK)
+/*! @} */
+
+/*! @name REG_A439_436 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_A439_436_PAD_0_MASK        (0xFU)
+#define VIRT_WRAP_REG_A439_436_PAD_0_SHIFT       (0U)
+#define VIRT_WRAP_REG_A439_436_PAD_0_WIDTH       (4U)
+#define VIRT_WRAP_REG_A439_436_PAD_0(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A439_436_PAD_0_SHIFT)) & VIRT_WRAP_REG_A439_436_PAD_0_MASK)
+
+#define VIRT_WRAP_REG_A439_436_PAD_1_MASK        (0xF00U)
+#define VIRT_WRAP_REG_A439_436_PAD_1_SHIFT       (8U)
+#define VIRT_WRAP_REG_A439_436_PAD_1_WIDTH       (4U)
+#define VIRT_WRAP_REG_A439_436_PAD_1(x)          (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_A439_436_PAD_1_SHIFT)) & VIRT_WRAP_REG_A439_436_PAD_1_MASK)
 /*! @} */
 
 /*! @name REG_B3_0 - Parameter_n Register */
@@ -3281,6 +3490,16 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_B235_232_INMUX_0_WIDTH     (4U)
 #define VIRT_WRAP_REG_B235_232_INMUX_0(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B235_232_INMUX_0_SHIFT)) & VIRT_WRAP_REG_B235_232_INMUX_0_MASK)
 
+#define VIRT_WRAP_REG_B235_232_INMUX_1_MASK      (0xF00U)
+#define VIRT_WRAP_REG_B235_232_INMUX_1_SHIFT     (8U)
+#define VIRT_WRAP_REG_B235_232_INMUX_1_WIDTH     (4U)
+#define VIRT_WRAP_REG_B235_232_INMUX_1(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B235_232_INMUX_1_SHIFT)) & VIRT_WRAP_REG_B235_232_INMUX_1_MASK)
+
+#define VIRT_WRAP_REG_B235_232_INMUX_2_MASK      (0xF0000U)
+#define VIRT_WRAP_REG_B235_232_INMUX_2_SHIFT     (16U)
+#define VIRT_WRAP_REG_B235_232_INMUX_2_WIDTH     (4U)
+#define VIRT_WRAP_REG_B235_232_INMUX_2(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B235_232_INMUX_2_SHIFT)) & VIRT_WRAP_REG_B235_232_INMUX_2_MASK)
+
 #define VIRT_WRAP_REG_B235_232_INMUX_3_MASK      (0xF000000U)
 #define VIRT_WRAP_REG_B235_232_INMUX_3_SHIFT     (24U)
 #define VIRT_WRAP_REG_B235_232_INMUX_3_WIDTH     (4U)
@@ -3395,6 +3614,25 @@ typedef struct VIRT_WRAP_Struct {
 #define VIRT_WRAP_REG_B255_252_INMUX_1_SHIFT     (8U)
 #define VIRT_WRAP_REG_B255_252_INMUX_1_WIDTH     (4U)
 #define VIRT_WRAP_REG_B255_252_INMUX_1(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B255_252_INMUX_1_SHIFT)) & VIRT_WRAP_REG_B255_252_INMUX_1_MASK)
+/*! @} */
+
+/*! @name REG_B263_260 - Parameter_n Register */
+/*! @{ */
+
+#define VIRT_WRAP_REG_B263_260_INMUX_0_MASK      (0xFU)
+#define VIRT_WRAP_REG_B263_260_INMUX_0_SHIFT     (0U)
+#define VIRT_WRAP_REG_B263_260_INMUX_0_WIDTH     (4U)
+#define VIRT_WRAP_REG_B263_260_INMUX_0(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B263_260_INMUX_0_SHIFT)) & VIRT_WRAP_REG_B263_260_INMUX_0_MASK)
+
+#define VIRT_WRAP_REG_B263_260_INMUX_1_MASK      (0xF00U)
+#define VIRT_WRAP_REG_B263_260_INMUX_1_SHIFT     (8U)
+#define VIRT_WRAP_REG_B263_260_INMUX_1_WIDTH     (4U)
+#define VIRT_WRAP_REG_B263_260_INMUX_1(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B263_260_INMUX_1_SHIFT)) & VIRT_WRAP_REG_B263_260_INMUX_1_MASK)
+
+#define VIRT_WRAP_REG_B263_260_INMUX_2_MASK      (0xF0000U)
+#define VIRT_WRAP_REG_B263_260_INMUX_2_SHIFT     (16U)
+#define VIRT_WRAP_REG_B263_260_INMUX_2_WIDTH     (4U)
+#define VIRT_WRAP_REG_B263_260_INMUX_2(x)        (((uint32_t)(((uint32_t)(x)) << VIRT_WRAP_REG_B263_260_INMUX_2_SHIFT)) & VIRT_WRAP_REG_B263_260_INMUX_2_MASK)
 /*! @} */
 
 /*! @name REG_C - Parameter_n Register */

@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_SEMA42.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_SEMA42
  *
  * This file contains register definitions and macros for easy access to their
@@ -97,14 +97,18 @@ typedef struct SEMA42_Struct {
 #define IP_SEMA42_0_BASE                         (0x40154000u)
 /** Peripheral SEMA42_0 base pointer */
 #define IP_SEMA42_0                              ((SEMA42_Type *)IP_SEMA42_0_BASE)
+/** Peripheral SEMA42_0 base address */
+#define IP_SEMA42_0_Alias2_BASE                  (0x50154000u)
+/** Peripheral SEMA42_0 base pointer */
+#define IP_SEMA42_0_Alias2                       ((SEMA42_Type *)IP_SEMA42_0_Alias2_BASE)
 /** Peripheral SEMA42_1 base address */
 #define IP_SEMA42_1_BASE                         (0x404A4000u)
 /** Peripheral SEMA42_1 base pointer */
 #define IP_SEMA42_1                              ((SEMA42_Type *)IP_SEMA42_1_BASE)
 /** Array initializer of SEMA42 peripheral base addresses */
-#define IP_SEMA42_BASE_ADDRS                     { IP_CPE_SEMA42_BASE, IP_LPE_SEMA42_BASE, IP_SEMA42_0_BASE, IP_SEMA42_1_BASE }
+#define IP_SEMA42_BASE_ADDRS                     { IP_CPE_SEMA42_BASE, IP_LPE_SEMA42_BASE, IP_SEMA42_0_BASE, IP_SEMA42_0_Alias2_BASE, IP_SEMA42_1_BASE }
 /** Array initializer of SEMA42 peripheral base pointers */
-#define IP_SEMA42_BASE_PTRS                      { IP_CPE_SEMA42, IP_LPE_SEMA42, IP_SEMA42_0, IP_SEMA42_1 }
+#define IP_SEMA42_BASE_PTRS                      { IP_CPE_SEMA42, IP_LPE_SEMA42, IP_SEMA42_0, IP_SEMA42_0_Alias2, IP_SEMA42_1 }
 
 /* ----------------------------------------------------------------------------
    -- SEMA42 Register Masks

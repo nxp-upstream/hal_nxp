@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file       Clock_Ip_Irq.c
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK driver implementations.
 *   @details CLOCK driver implementations.
@@ -33,8 +33,8 @@ extern "C"{
 #define CLOCK_IP_IRQ_AR_RELEASE_MAJOR_VERSION_C       4
 #define CLOCK_IP_IRQ_AR_RELEASE_MINOR_VERSION_C       9
 #define CLOCK_IP_IRQ_AR_RELEASE_REVISION_VERSION_C    0
-#define CLOCK_IP_IRQ_SW_MAJOR_VERSION_C               0
-#define CLOCK_IP_IRQ_SW_MINOR_VERSION_C               8
+#define CLOCK_IP_IRQ_SW_MAJOR_VERSION_C               1
+#define CLOCK_IP_IRQ_SW_MINOR_VERSION_C               0
 #define CLOCK_IP_IRQ_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -92,6 +92,19 @@ extern "C"{
 /*==================================================================================================
 *                                    GLOBAL FUNCTION PROTOTYPES
 ==================================================================================================*/
+#ifdef CLOCK_IP_CMU_FC_FCE_REF_CNT_LFREF_HFREF_RS
+#define MCU_START_SEC_CODE
+#include "Mcu_MemMap.h"
+#ifdef CLOCK_IP_CMU_INSTANCES_ARRAY_SIZE
+#if CLOCK_IP_CMU_INSTANCES_ARRAY_SIZE > 0U
+
+ISR(Mcu_Cmu_ClockFail_IRQHandler);
+
+#endif
+#endif
+#define MCU_STOP_SEC_CODE
+#include "Mcu_MemMap.h"
+#endif
 
 /*==================================================================================================
 *                                         LOCAL FUNCTIONS
@@ -103,6 +116,27 @@ extern "C"{
 #define MCU_START_SEC_CODE
 
 #include "Mcu_MemMap.h"
+#ifdef CLOCK_IP_CMU_FC_FCE_REF_CNT_LFREF_HFREF_RS
+#ifdef CLOCK_IP_CMU_INSTANCES_ARRAY_SIZE
+#if CLOCK_IP_CMU_INSTANCES_ARRAY_SIZE > 0U
+
+/**
+* @brief        This function clear the CMU interrupt flag from CMU module.
+* @details      Called by RGM ISR routine when a user notification for CMU FCCU events is configured
+*
+* @return       void
+*
+*/
+ISR(Mcu_Cmu_ClockFail_IRQHandler)
+{
+    Clock_Ip_CMU_ClockFailInt();
+    /*LDRA_NOANALYSIS*/
+    EXIT_INTERRUPT();
+    /*LDRA_ANALYSIS*/
+}
+#endif
+#endif
+#endif
 
 #define MCU_STOP_SEC_CODE
 

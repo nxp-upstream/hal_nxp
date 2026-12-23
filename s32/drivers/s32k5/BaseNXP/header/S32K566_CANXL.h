@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL
  *
  * This file contains register definitions and macros for easy access to their
@@ -81,17 +81,21 @@ typedef struct CANXL_Struct {
 } CANXL_Type, *CANXL_MemMapPtr;
 
 /** Number of instances of the CANXL module. */
-#define CANXL_INSTANCE_COUNT                     (1u)
+#define CANXL_INSTANCE_COUNT                     (2u)
 
 /* CANXL - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__CBLM base address */
-#define IP_CANEXCEL__CBLM_BASE                   (0x6A01A000u)
-/** Peripheral CANEXCEL__CBLM base pointer */
-#define IP_CANEXCEL__CBLM                        ((CANXL_Type *)IP_CANEXCEL__CBLM_BASE)
+/** Peripheral CANEXCEL0__CBLM base address */
+#define IP_CANEXCEL0__CBLM_BASE                  (0x6A01A000u)
+/** Peripheral CANEXCEL0__CBLM base pointer */
+#define IP_CANEXCEL0__CBLM                       ((CANXL_Type *)IP_CANEXCEL0__CBLM_BASE)
+/** Peripheral CANEXCEL1__CBLM base address */
+#define IP_CANEXCEL1__CBLM_BASE                  (0x6A41A000u)
+/** Peripheral CANEXCEL1__CBLM base pointer */
+#define IP_CANEXCEL1__CBLM                       ((CANXL_Type *)IP_CANEXCEL1__CBLM_BASE)
 /** Array initializer of CANXL peripheral base addresses */
-#define IP_CANXL_BASE_ADDRS                      { IP_CANEXCEL__CBLM_BASE }
+#define IP_CANXL_BASE_ADDRS                      { IP_CANEXCEL0__CBLM_BASE, IP_CANEXCEL1__CBLM_BASE }
 /** Array initializer of CANXL peripheral base pointers */
-#define IP_CANXL_BASE_PTRS                       { IP_CANEXCEL__CBLM }
+#define IP_CANXL_BASE_PTRS                       { IP_CANEXCEL0__CBLM, IP_CANEXCEL1__CBLM }
 
 /* ----------------------------------------------------------------------------
    -- CANXL Register Masks

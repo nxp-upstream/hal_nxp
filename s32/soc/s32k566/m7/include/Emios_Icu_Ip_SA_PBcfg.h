@@ -1,15 +1,32 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.9
+*   Platform             : CORTEXM
+*   Peripheral           : Emios Siul2 Wkpu LpCmp Ftm
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.9.0
+*   Autosar Revision     : ASR_REL_4_9_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+*   Copyright 2024 - 2026 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 
 #ifndef EMIOS_ICU_IP_SA_PBCFG_H
 #define EMIOS_ICU_IP_SA_PBCFG_H
 
 /**
  *   @file    Emios_Icu_Ip_SA_PBCfg.h
- *   @version 0.8.0
+ *   @version 1.0.0
  *
  *   @brief   AUTOSAR Icu - contains the data exported by the ICU module.
  *   @details Contains the information that will be exported by the module, as requested by Autosar.
@@ -36,8 +53,8 @@ extern "C"{
 #define EMIOS_ICU_IP_SA_PBCFG_AR_RELEASE_MAJOR_VERSION     4
 #define EMIOS_ICU_IP_SA_PBCFG_AR_RELEASE_MINOR_VERSION     9
 #define EMIOS_ICU_IP_SA_PBCFG_AR_RELEASE_REVISION_VERSION  0
-#define EMIOS_ICU_IP_SA_PBCFG_SW_MAJOR_VERSION             0
-#define EMIOS_ICU_IP_SA_PBCFG_SW_MINOR_VERSION             8
+#define EMIOS_ICU_IP_SA_PBCFG_SW_MAJOR_VERSION             1
+#define EMIOS_ICU_IP_SA_PBCFG_SW_MINOR_VERSION             0
 #define EMIOS_ICU_IP_SA_PBCFG_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -72,7 +89,9 @@ extern "C"{
 ==================================================================================================*/
 #if (STD_ON == EMIOS_ICU_IP_USED)
 
-#define EMIOS_ICU_CONFIG_SA_PB
+#define EMIOS_ICU_CONFIG_SA_PB \
+        extern const eMios_Icu_Ip_ChannelConfigType  eMios_Icu_Ip_0_ChannelConfig_PB[1U]; \
+        extern const eMios_Icu_Ip_ConfigType         eMios_Icu_Ip_0_Config_PB; \
 
 #endif  /* EMIOS_ICU_IP_USED */
 

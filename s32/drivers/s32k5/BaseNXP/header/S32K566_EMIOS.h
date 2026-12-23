@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_eMIOS.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_eMIOS
  *
  * This file contains register definitions and macros for easy access to their
@@ -93,7 +93,7 @@ typedef struct eMIOS_Struct {
 } eMIOS_Type, *eMIOS_MemMapPtr;
 
 /** Number of instances of the eMIOS module. */
-#define eMIOS_INSTANCE_COUNT                     (3)
+#define eMIOS_INSTANCE_COUNT                     (3u)
 
 /* eMIOS - Peripheral instance base addresses */
 /** Peripheral EMIOS_0 base address */

@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_DSPI.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_DSPI
  *
  * This file contains register definitions and macros for easy access to their
@@ -80,7 +80,7 @@ typedef struct DSPI_Struct {
   uint8_t RESERVED_0[4];
   __IO uint32_t TCR;                               /**< Transfer Count Register, offset: 0x8 */
   union {                                          /* offset: 0xC */
-    __IO uint32_t CTAR[DSPI_MODE_CTAR_CTAR_COUNT];   /**< Clock and Transfer Attributes Register (In Master Mode), array offset: 0xC, array step: 0x4 */
+    __IO uint32_t CTAR[DSPI_MODE_CTAR_CTAR_COUNT];   /**< Clock and Transfer Attributes Register (In Controller Mode), array offset: 0xC, array step: 0x4 */
   } MODE;
   uint8_t RESERVED_1[8];
   __IO uint32_t SR;                                /**< Status Register, offset: 0x2C */
@@ -90,7 +90,7 @@ typedef struct DSPI_Struct {
       __IO uint16_t CMD;                               /**< DSPI_CMD register, offset: 0x34 */
       __IO uint16_t TX;                                /**< DSPI_TX register, offset: 0x36 */
     } FIFO;
-    __IO uint32_t PUSHR;                             /**< PUSH TX FIFO Register In Master Mode, offset: 0x34 */
+    __IO uint32_t PUSHR;                             /**< PUSH TX FIFO Register In Controller Mode, offset: 0x34 */
   } PUSHR;
   __I  uint32_t POPR;                              /**< POP RX FIFO Register, offset: 0x38 */
   __I  uint32_t TXFR[DSPI_TXFR_COUNT];             /**< Transmit FIFO Registers, array offset: 0x3C, array step: 0x4 */
@@ -245,7 +245,7 @@ typedef struct DSPI_Struct {
 #define DSPI_TCR_SPI_TCNT(x)                     (((uint32_t)(((uint32_t)(x)) << DSPI_TCR_SPI_TCNT_SHIFT)) & DSPI_TCR_SPI_TCNT_MASK)
 /*! @} */
 
-/*! @name CTAR - Clock and Transfer Attributes Register (In Master Mode) */
+/*! @name CTAR - Clock and Transfer Attributes Register (In Controller Mode) */
 /*! @{ */
 
 #define DSPI_CTAR_BR_MASK                        (0xFU)
@@ -505,7 +505,7 @@ typedef struct DSPI_Struct {
 #define DSPI_TX_TX(x)                            (((uint16_t)(((uint16_t)(x)) << DSPI_TX_TX_SHIFT)) & DSPI_TX_TX_MASK)
 /*! @} */
 
-/*! @name PUSHR - PUSH TX FIFO Register In Master Mode */
+/*! @name PUSHR - PUSH TX FIFO Register In Controller Mode */
 /*! @{ */
 
 #define DSPI_PUSHR_TXDATA_MASK                   (0xFFFFU)

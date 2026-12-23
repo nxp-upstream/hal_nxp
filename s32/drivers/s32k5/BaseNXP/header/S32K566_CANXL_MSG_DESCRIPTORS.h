@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL_MSG_DESCRIPTORS.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL_MSG_DESCRIPTORS
  *
  * This file contains register definitions and macros for easy access to their
@@ -94,17 +94,21 @@ typedef struct CANXL_MSG_DESCRIPTORS_Struct {
 } CANXL_MSG_DESCRIPTORS_Type, *CANXL_MSG_DESCRIPTORS_MemMapPtr;
 
 /** Number of instances of the CANXL_MSG_DESCRIPTORS module. */
-#define CANXL_MSG_DESCRIPTORS_INSTANCE_COUNT     (1u)
+#define CANXL_MSG_DESCRIPTORS_INSTANCE_COUNT     (2u)
 
 /* CANXL_MSG_DESCRIPTORS - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__MSG_DESCRIPTORS base address */
-#define IP_CANEXCEL__MSG_DESCRIPTORS_BASE        (0x6A020000u)
-/** Peripheral CANEXCEL__MSG_DESCRIPTORS base pointer */
-#define IP_CANEXCEL__MSG_DESCRIPTORS             ((CANXL_MSG_DESCRIPTORS_Type *)IP_CANEXCEL__MSG_DESCRIPTORS_BASE)
+/** Peripheral CANEXCEL0__MSG_DESCRIPTORS base address */
+#define IP_CANEXCEL0__MSG_DESCRIPTORS_BASE       (0x6A020000u)
+/** Peripheral CANEXCEL0__MSG_DESCRIPTORS base pointer */
+#define IP_CANEXCEL0__MSG_DESCRIPTORS            ((CANXL_MSG_DESCRIPTORS_Type *)IP_CANEXCEL0__MSG_DESCRIPTORS_BASE)
+/** Peripheral CANEXCEL1__MSG_DESCRIPTORS base address */
+#define IP_CANEXCEL1__MSG_DESCRIPTORS_BASE       (0x6A420000u)
+/** Peripheral CANEXCEL1__MSG_DESCRIPTORS base pointer */
+#define IP_CANEXCEL1__MSG_DESCRIPTORS            ((CANXL_MSG_DESCRIPTORS_Type *)IP_CANEXCEL1__MSG_DESCRIPTORS_BASE)
 /** Array initializer of CANXL_MSG_DESCRIPTORS peripheral base addresses */
-#define IP_CANXL_MSG_DESCRIPTORS_BASE_ADDRS      { IP_CANEXCEL__MSG_DESCRIPTORS_BASE }
+#define IP_CANXL_MSG_DESCRIPTORS_BASE_ADDRS      { IP_CANEXCEL0__MSG_DESCRIPTORS_BASE, IP_CANEXCEL1__MSG_DESCRIPTORS_BASE }
 /** Array initializer of CANXL_MSG_DESCRIPTORS peripheral base pointers */
-#define IP_CANXL_MSG_DESCRIPTORS_BASE_PTRS       { IP_CANEXCEL__MSG_DESCRIPTORS }
+#define IP_CANXL_MSG_DESCRIPTORS_BASE_PTRS       { IP_CANEXCEL0__MSG_DESCRIPTORS, IP_CANEXCEL1__MSG_DESCRIPTORS }
 
 /* ----------------------------------------------------------------------------
    -- CANXL_MSG_DESCRIPTORS Register Masks

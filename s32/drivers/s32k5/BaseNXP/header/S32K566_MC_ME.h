@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_MC_ME.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_MC_ME
  *
  * This file contains register definitions and macros for easy access to their
@@ -75,12 +75,12 @@ typedef struct MC_ME_Struct {
   __IO uint32_t PRTN0_PCONF;                       /**< Partition 0 Process Configuration Register, offset: 0x100 */
   __IO uint32_t PRTN0_PUPD;                        /**< Partition 0 Process Update Register, offset: 0x104 */
   __I  uint32_t PRTN0_STAT;                        /**< Partition 0 Status Register, offset: 0x108 */
-  __IO uint32_t PRTN0_CORE_LOCKSTEP;               /**< Partition 0 Core Lockstep Control Register, offset: 0x10C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
+  uint8_t RESERVED_1[4];
   __I  uint32_t PRTN0_COFB0_STAT;                  /**< Partition 0 COFB Set 0 Clock Status Register, offset: 0x110 */
   __I  uint32_t PRTN0_COFB1_STAT;                  /**< Partition 0 COFB Set 1 Clock Status Register, offset: 0x114 */
   __I  uint32_t PRTN0_COFB2_STAT;                  /**< Partition 0 COFB Set 2 Clock Status Register, offset: 0x118, available only on: LPE_MC_ME, MC_ME (missing on CPE_MC_ME) */
   __I  uint32_t PRTN0_COFB3_STAT;                  /**< Partition 0 COFB Set 3 Clock Status Register, offset: 0x11C, available only on: LPE_MC_ME (missing on CPE_MC_ME, MC_ME) */
-  uint8_t RESERVED_1[16];
+  uint8_t RESERVED_2[16];
   __IO uint32_t PRTN0_COFB0_CLKEN;                 /**< Partition 0 COFB Set 0 Clock Enable Register, offset: 0x130 */
   __IO uint32_t PRTN0_COFB1_CLKEN;                 /**< Partition 0 COFB Set 1 Clock Enable Register, offset: 0x134 */
   __IO uint32_t PRTN0_COFB2_CLKEN;                 /**< Partition 0 COFB Set 2 Clock Enable Register, offset: 0x138, available only on: LPE_MC_ME, MC_ME (missing on CPE_MC_ME) */
@@ -89,98 +89,100 @@ typedef struct MC_ME_Struct {
   __IO uint32_t PRTN0_CORE0_PUPD;                  /**< Partition 0 Core 0 Process Update Register, offset: 0x144 */
   __I  uint32_t PRTN0_CORE0_STAT;                  /**< Partition 0 Core 0 Status Register, offset: 0x148 */
   __IO uint32_t PRTN0_CORE0_ADDR;                  /**< Partition 0 Core 0 Address Register, offset: 0x14C */
-  uint8_t RESERVED_2[16];
+  uint8_t RESERVED_3[16];
   __IO uint32_t PRTN0_CORE1_PCONF;                 /**< Partition 0 Core 1 Process Configuration Register, offset: 0x160, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE1_PUPD;                  /**< Partition 0 Core 1 Process Update Register, offset: 0x164, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE1_STAT;                  /**< Partition 0 Core 1 Status Register, offset: 0x168, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE1_ADDR;                  /**< Partition 0 Core 1 Address Register, offset: 0x16C, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
-  uint8_t RESERVED_3[16];
+  uint8_t RESERVED_4[16];
   __IO uint32_t PRTN0_CORE2_PCONF;                 /**< Partition 0 Core 2 Process Configuration Register, offset: 0x180, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE2_PUPD;                  /**< Partition 0 Core 2 Process Update Register, offset: 0x184, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE2_STAT;                  /**< Partition 0 Core 2 Status Register, offset: 0x188, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE2_ADDR;                  /**< Partition 0 Core 2 Address Register, offset: 0x18C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_4[16];
+  uint8_t RESERVED_5[16];
   __IO uint32_t PRTN0_CORE3_PCONF;                 /**< Partition 0 Core 3 Process Configuration Register, offset: 0x1A0, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE3_PUPD;                  /**< Partition 0 Core 3 Process Update Register, offset: 0x1A4, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE3_STAT;                  /**< Partition 0 Core 3 Status Register, offset: 0x1A8, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE3_ADDR;                  /**< Partition 0 Core 3 Address Register, offset: 0x1AC, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_5[16];
+  uint8_t RESERVED_6[16];
   __IO uint32_t PRTN0_CORE4_PCONF;                 /**< Partition 0 Core 4 Process Configuration Register, offset: 0x1C0, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE4_PUPD;                  /**< Partition 0 Core 4 Process Update Register, offset: 0x1C4, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE4_STAT;                  /**< Partition 0 Core 4 Status Register, offset: 0x1C8, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE4_ADDR;                  /**< Partition 0 Core 4 Address Register, offset: 0x1CC, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_6[16];
+  uint8_t RESERVED_7[16];
   __IO uint32_t PRTN0_CORE5_PCONF;                 /**< Partition 0 Core 5 Process Configuration Register, offset: 0x1E0, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE5_PUPD;                  /**< Partition 0 Core 5 Process Update Register, offset: 0x1E4, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE5_STAT;                  /**< Partition 0 Core 5 Status Register, offset: 0x1E8, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE5_ADDR;                  /**< Partition 0 Core 5 Address Register, offset: 0x1EC, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_7[24];
+  uint8_t RESERVED_8[24];
   __I  uint32_t PRTN0_CORE6_STAT;                  /**< Partition 0 Core 6 Status Register, offset: 0x208, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE6_ADDR;                  /**< Partition 0 Core 6 Address Register, offset: 0x20C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_8[16];
+  uint8_t RESERVED_9[16];
   __IO uint32_t PRTN0_CORE7_PCONF;                 /**< Partition 0 Core 7 Process Configuration Register, offset: 0x220, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE7_PUPD;                  /**< Partition 0 Core 7 Process Update Register, offset: 0x224, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN0_CORE7_STAT;                  /**< Partition 0 Core 7 Status Register, offset: 0x228, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN0_CORE7_ADDR;                  /**< Partition 0 Core 7 Address Register, offset: 0x22C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_9[208];
+  uint8_t RESERVED_10[208];
   __IO uint32_t PRTN1_PCONF;                       /**< Partition 1 Process Configuration Register, offset: 0x300, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __IO uint32_t PRTN1_PUPD;                        /**< Partition 1 Process Update Register, offset: 0x304, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __I  uint32_t PRTN1_STAT;                        /**< Partition 1 Status Register, offset: 0x308, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
-  uint8_t RESERVED_10[4];
+  uint8_t RESERVED_11[4];
   __I  uint32_t PRTN1_COFB0_STAT;                  /**< Partition 1 COFB Set 0 Clock Status Register, offset: 0x310, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __I  uint32_t PRTN1_COFB1_STAT;                  /**< Partition 1 COFB Set 1 Clock Status Register, offset: 0x314, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_11[24];
+  __I  uint32_t PRTN1_COFB2_STAT;                  /**< Partition 1 COFB Set 2 Clock Status Register, offset: 0x318, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
+  uint8_t RESERVED_12[20];
   __IO uint32_t PRTN1_COFB0_CLKEN;                 /**< Partition 1 COFB Set 0 Clock Enable Register, offset: 0x330, available only on: CPE_MC_ME, MC_ME (missing on LPE_MC_ME) */
   __IO uint32_t PRTN1_COFB1_CLKEN;                 /**< Partition 1 COFB Set 1 Clock Enable Register, offset: 0x334, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_12[8];
+  __IO uint32_t PRTN1_COFB2_CLKEN;                 /**< Partition 1 COFB Set 2 Clock Enable Register, offset: 0x338, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
+  uint8_t RESERVED_13[4];
   __IO uint32_t PRTN1_CORE0_PCONF;                 /**< Partition 1 Core 0 Process Configuration Register, offset: 0x340, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN1_CORE0_PUPD;                  /**< Partition 1 Core 0 Process Update Register, offset: 0x344, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN1_CORE0_STAT;                  /**< Partition 1 Core 0 Status Register, offset: 0x348, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN1_CORE0_ADDR;                  /**< Partition 1 Core 0 Address Register, offset: 0x34C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_13[432];
+  uint8_t RESERVED_14[432];
   __IO uint32_t PRTN2_PCONF;                       /**< Partition 2 Process Configuration Register, offset: 0x500, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN2_PUPD;                        /**< Partition 2 Process Update Register, offset: 0x504, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN2_STAT;                        /**< Partition 2 Status Register, offset: 0x508, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_14[4];
+  uint8_t RESERVED_15[4];
   __I  uint32_t PRTN2_COFB0_STAT;                  /**< Partition 2 COFB Set 0 Clock Status Register, offset: 0x510, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN2_COFB1_STAT;                  /**< Partition 2 COFB Set 1 Clock Status Register, offset: 0x514, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN2_COFB2_STAT;                  /**< Partition 2 COFB Set 2 Clock Status Register, offset: 0x518, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN2_COFB3_STAT;                  /**< Partition 2 COFB Set 3 Clock Status Register, offset: 0x51C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_15[16];
+  uint8_t RESERVED_16[16];
   __IO uint32_t PRTN2_COFB0_CLKEN;                 /**< Partition 2 COFB Set 0 Clock Enable Register, offset: 0x530, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN2_COFB1_CLKEN;                 /**< Partition 2 COFB Set 1 Clock Enable Register, offset: 0x534, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN2_COFB2_CLKEN;                 /**< Partition 2 COFB Set 2 Clock Enable Register, offset: 0x538, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN2_COFB3_CLKEN;                 /**< Partition 2 COFB Set 3 Clock Enable Register, offset: 0x53C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_16[448];
+  uint8_t RESERVED_17[448];
   __IO uint32_t PRTN3_PCONF;                       /**< Partition 3 Process Configuration Register, offset: 0x700, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN3_PUPD;                        /**< Partition 3 Process Update Register, offset: 0x704, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN3_STAT;                        /**< Partition 3 Status Register, offset: 0x708, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_17[4];
+  uint8_t RESERVED_18[4];
   __I  uint32_t PRTN3_COFB0_STAT;                  /**< Partition 3 COFB Set 0 Clock Status Register, offset: 0x710, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN3_COFB1_STAT;                  /**< Partition 3 COFB Set 1 Clock Status Register, offset: 0x714, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_18[24];
+  uint8_t RESERVED_19[24];
   __IO uint32_t PRTN3_COFB0_CLKEN;                 /**< Partition 3 COFB Set 0 Clock Enable Register, offset: 0x730, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN3_COFB1_CLKEN;                 /**< Partition 3 COFB Set 1 Clock Enable Register, offset: 0x734, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_19[456];
+  uint8_t RESERVED_20[456];
   __IO uint32_t PRTN4_PCONF;                       /**< Partition 4 Process Configuration Register, offset: 0x900, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN4_PUPD;                        /**< Partition 4 Process Update Register, offset: 0x904, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN4_STAT;                        /**< Partition 4 Status Register, offset: 0x908, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_20[4];
+  uint8_t RESERVED_21[4];
   __I  uint32_t PRTN4_COFB0_STAT;                  /**< Partition 4 COFB Set 0 Clock Status Register, offset: 0x910, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN4_COFB1_STAT;                  /**< Partition 4 COFB Set 1 Clock Status Register, offset: 0x914, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_21[24];
+  uint8_t RESERVED_22[24];
   __IO uint32_t PRTN4_COFB0_CLKEN;                 /**< Partition 4 COFB Set 0 Clock Enable Register, offset: 0x930, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN4_COFB1_CLKEN;                 /**< Partition 4 COFB Set 1 Clock Enable Register, offset: 0x934, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_22[456];
+  uint8_t RESERVED_23[456];
   __IO uint32_t PRTN5_PCONF;                       /**< Partition 5 Process Configuration Register, offset: 0xB00, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN5_PUPD;                        /**< Partition 5 Process Update Register, offset: 0xB04, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN5_STAT;                        /**< Partition 5 Status Register, offset: 0xB08, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_23[4];
+  uint8_t RESERVED_24[4];
   __I  uint32_t PRTN5_COFB0_STAT;                  /**< Partition 5 COFB Set 0 Clock Status Register, offset: 0xB10, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN5_COFB1_STAT;                  /**< Partition 5 COFB Set 1 Clock Status Register, offset: 0xB14, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN5_COFB2_STAT;                  /**< Partition 5 COFB Set 2 Clock Status Register, offset: 0xB18, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __I  uint32_t PRTN5_COFB3_STAT;                  /**< Partition 5 COFB Set 3 Clock Status Register, offset: 0xB1C, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
-  uint8_t RESERVED_24[16];
+  uint8_t RESERVED_25[16];
   __IO uint32_t PRTN5_COFB0_CLKEN;                 /**< Partition 5 COFB Set 0 Clock Enable Register, offset: 0xB30, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN5_COFB1_CLKEN;                 /**< Partition 5 COFB Set 1 Clock Enable Register, offset: 0xB34, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
   __IO uint32_t PRTN5_COFB2_CLKEN;                 /**< Partition 5 COFB Set 2 Clock Enable Register, offset: 0xB38, available only on: MC_ME (missing on CPE_MC_ME, LPE_MC_ME) */
@@ -251,20 +253,6 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN0_STAT_PCS_SHIFT               (0U)
 #define MC_ME_PRTN0_STAT_PCS_WIDTH               (1U)
 #define MC_ME_PRTN0_STAT_PCS(x)                  (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_STAT_PCS_SHIFT)) & MC_ME_PRTN0_STAT_PCS_MASK)
-/*! @} */
-
-/*! @name PRTN0_CORE_LOCKSTEP - Partition 0 Core Lockstep Control Register */
-/*! @{ */
-
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS0_MASK       (0x1U)
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS0_SHIFT      (0U)
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS0_WIDTH      (1U)
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS0(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_CORE_LOCKSTEP_LS0_SHIFT)) & MC_ME_PRTN0_CORE_LOCKSTEP_LS0_MASK)
-
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS2_MASK       (0x4U)
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS2_SHIFT      (2U)
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS2_WIDTH      (1U)
-#define MC_ME_PRTN0_CORE_LOCKSTEP_LS2(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_CORE_LOCKSTEP_LS2_SHIFT)) & MC_ME_PRTN0_CORE_LOCKSTEP_LS2_MASK)
 /*! @} */
 
 /*! @name PRTN0_COFB0_STAT - Partition 0 COFB Set 0 Clock Status Register */
@@ -797,11 +785,6 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN0_COFB3_STAT_BLOCK102_WIDTH    (1U)
 #define MC_ME_PRTN0_COFB3_STAT_BLOCK102(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB3_STAT_BLOCK102_SHIFT)) & MC_ME_PRTN0_COFB3_STAT_BLOCK102_MASK)
 
-#define MC_ME_PRTN0_COFB3_STAT_BLOCK103_MASK     (0x80U)
-#define MC_ME_PRTN0_COFB3_STAT_BLOCK103_SHIFT    (7U)
-#define MC_ME_PRTN0_COFB3_STAT_BLOCK103_WIDTH    (1U)
-#define MC_ME_PRTN0_COFB3_STAT_BLOCK103(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB3_STAT_BLOCK103_SHIFT)) & MC_ME_PRTN0_COFB3_STAT_BLOCK103_MASK)
-
 #define MC_ME_PRTN0_COFB3_STAT_BLOCK104_MASK     (0x100U)
 #define MC_ME_PRTN0_COFB3_STAT_BLOCK104_SHIFT    (8U)
 #define MC_ME_PRTN0_COFB3_STAT_BLOCK104_WIDTH    (1U)
@@ -921,30 +904,10 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ19_WIDTH      (1U)
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ19(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB0_CLKEN_REQ19_SHIFT)) & MC_ME_PRTN0_COFB0_CLKEN_REQ19_MASK)
 
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ20_MASK       (0x100000U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ20_SHIFT      (20U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ20_WIDTH      (1U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ20(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB0_CLKEN_REQ20_SHIFT)) & MC_ME_PRTN0_COFB0_CLKEN_REQ20_MASK)
-
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ21_MASK       (0x200000U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ21_SHIFT      (21U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ21_WIDTH      (1U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ21(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB0_CLKEN_REQ21_SHIFT)) & MC_ME_PRTN0_COFB0_CLKEN_REQ21_MASK)
-
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ22_MASK       (0x400000U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ22_SHIFT      (22U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ22_WIDTH      (1U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ22(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB0_CLKEN_REQ22_SHIFT)) & MC_ME_PRTN0_COFB0_CLKEN_REQ22_MASK)
-
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ23_MASK       (0x800000U)
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ23_SHIFT      (23U)
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ23_WIDTH      (1U)
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ23(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB0_CLKEN_REQ23_SHIFT)) & MC_ME_PRTN0_COFB0_CLKEN_REQ23_MASK)
-
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ24_MASK       (0x1000000U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ24_SHIFT      (24U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ24_WIDTH      (1U)
-#define MC_ME_PRTN0_COFB0_CLKEN_REQ24(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB0_CLKEN_REQ24_SHIFT)) & MC_ME_PRTN0_COFB0_CLKEN_REQ24_MASK)
 
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ25_MASK       (0x2000000U)
 #define MC_ME_PRTN0_COFB0_CLKEN_REQ25_SHIFT      (25U)
@@ -980,6 +943,16 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ35_WIDTH      (1U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ35(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ35_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ35_MASK)
 
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ36_MASK       (0x10U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ36_SHIFT      (4U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ36_WIDTH      (1U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ36(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ36_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ36_MASK)
+
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ37_MASK       (0x20U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ37_SHIFT      (5U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ37_WIDTH      (1U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ37(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ37_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ37_MASK)
+
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ40_MASK       (0x100U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ40_SHIFT      (8U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ40_WIDTH      (1U)
@@ -989,6 +962,11 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ41_SHIFT      (9U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ41_WIDTH      (1U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ41(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ41_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ41_MASK)
+
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ42_MASK       (0x400U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ42_SHIFT      (10U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ42_WIDTH      (1U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ42(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ42_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ42_MASK)
 
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ46_MASK       (0x4000U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ46_SHIFT      (14U)
@@ -1009,6 +987,21 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ49_SHIFT      (17U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ49_WIDTH      (1U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ49(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ49_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ49_MASK)
+
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ50_MASK       (0x40000U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ50_SHIFT      (18U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ50_WIDTH      (1U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ50(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ50_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ50_MASK)
+
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ51_MASK       (0x80000U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ51_SHIFT      (19U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ51_WIDTH      (1U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ51(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ51_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ51_MASK)
+
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ52_MASK       (0x100000U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ52_SHIFT      (20U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ52_WIDTH      (1U)
+#define MC_ME_PRTN0_COFB1_CLKEN_REQ52(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN0_COFB1_CLKEN_REQ52_SHIFT)) & MC_ME_PRTN0_COFB1_CLKEN_REQ52_MASK)
 
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ53_MASK       (0x200000U)
 #define MC_ME_PRTN0_COFB1_CLKEN_REQ53_SHIFT      (21U)
@@ -1878,15 +1871,24 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN1_COFB1_STAT_BLOCK61_WIDTH     (1U)
 #define MC_ME_PRTN1_COFB1_STAT_BLOCK61(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB1_STAT_BLOCK61_SHIFT)) & MC_ME_PRTN1_COFB1_STAT_BLOCK61_MASK)
 
-#define MC_ME_PRTN1_COFB1_STAT_BLOCK62_MASK      (0x40000000U)
-#define MC_ME_PRTN1_COFB1_STAT_BLOCK62_SHIFT     (30U)
-#define MC_ME_PRTN1_COFB1_STAT_BLOCK62_WIDTH     (1U)
-#define MC_ME_PRTN1_COFB1_STAT_BLOCK62(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB1_STAT_BLOCK62_SHIFT)) & MC_ME_PRTN1_COFB1_STAT_BLOCK62_MASK)
-
 #define MC_ME_PRTN1_COFB1_STAT_BLOCK63_MASK      (0x80000000U)
 #define MC_ME_PRTN1_COFB1_STAT_BLOCK63_SHIFT     (31U)
 #define MC_ME_PRTN1_COFB1_STAT_BLOCK63_WIDTH     (1U)
 #define MC_ME_PRTN1_COFB1_STAT_BLOCK63(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB1_STAT_BLOCK63_SHIFT)) & MC_ME_PRTN1_COFB1_STAT_BLOCK63_MASK)
+/*! @} */
+
+/*! @name PRTN1_COFB2_STAT - Partition 1 COFB Set 2 Clock Status Register */
+/*! @{ */
+
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK64_MASK      (0x1U)
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK64_SHIFT     (0U)
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK64_WIDTH     (1U)
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK64(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB2_STAT_BLOCK64_SHIFT)) & MC_ME_PRTN1_COFB2_STAT_BLOCK64_MASK)
+
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK65_MASK      (0x2U)
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK65_SHIFT     (1U)
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK65_WIDTH     (1U)
+#define MC_ME_PRTN1_COFB2_STAT_BLOCK65(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB2_STAT_BLOCK65_SHIFT)) & MC_ME_PRTN1_COFB2_STAT_BLOCK65_MASK)
 /*! @} */
 
 /*! @name PRTN1_COFB0_CLKEN - Partition 1 COFB Set 0 Clock Enable Register */
@@ -2122,6 +2124,20 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN1_COFB1_CLKEN_REQ60(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB1_CLKEN_REQ60_SHIFT)) & MC_ME_PRTN1_COFB1_CLKEN_REQ60_MASK)
 /*! @} */
 
+/*! @name PRTN1_COFB2_CLKEN - Partition 1 COFB Set 2 Clock Enable Register */
+/*! @{ */
+
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ64_MASK       (0x1U)
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ64_SHIFT      (0U)
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ64_WIDTH      (1U)
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ64(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB2_CLKEN_REQ64_SHIFT)) & MC_ME_PRTN1_COFB2_CLKEN_REQ64_MASK)
+
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ65_MASK       (0x2U)
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ65_SHIFT      (1U)
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ65_WIDTH      (1U)
+#define MC_ME_PRTN1_COFB2_CLKEN_REQ65(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN1_COFB2_CLKEN_REQ65_SHIFT)) & MC_ME_PRTN1_COFB2_CLKEN_REQ65_MASK)
+/*! @} */
+
 /*! @name PRTN1_CORE0_PCONF - Partition 1 Core 0 Process Configuration Register */
 /*! @{ */
 
@@ -2268,74 +2284,14 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN2_COFB0_STAT_BLOCK22_WIDTH     (1U)
 #define MC_ME_PRTN2_COFB0_STAT_BLOCK22(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK22_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK22_MASK)
 
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK23_MASK      (0x800000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK23_SHIFT     (23U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK23_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK23(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK23_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK23_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK24_MASK      (0x1000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK24_SHIFT     (24U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK24_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK24(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK24_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK24_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK25_MASK      (0x2000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK25_SHIFT     (25U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK25_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK25(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK25_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK25_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK26_MASK      (0x4000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK26_SHIFT     (26U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK26_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK26(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK26_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK26_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK27_MASK      (0x8000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK27_SHIFT     (27U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK27_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK27(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK27_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK27_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK28_MASK      (0x10000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK28_SHIFT     (28U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK28_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK28(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK28_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK28_MASK)
-
 #define MC_ME_PRTN2_COFB0_STAT_BLOCK29_MASK      (0x20000000U)
 #define MC_ME_PRTN2_COFB0_STAT_BLOCK29_SHIFT     (29U)
 #define MC_ME_PRTN2_COFB0_STAT_BLOCK29_WIDTH     (1U)
 #define MC_ME_PRTN2_COFB0_STAT_BLOCK29(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK29_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK29_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK30_MASK      (0x40000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK30_SHIFT     (30U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK30_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK30(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK30_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK30_MASK)
-
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK31_MASK      (0x80000000U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK31_SHIFT     (31U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK31_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB0_STAT_BLOCK31(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_STAT_BLOCK31_SHIFT)) & MC_ME_PRTN2_COFB0_STAT_BLOCK31_MASK)
 /*! @} */
 
 /*! @name PRTN2_COFB1_STAT - Partition 2 COFB Set 1 Clock Status Register */
 /*! @{ */
-
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK32_MASK      (0x1U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK32_SHIFT     (0U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK32_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK32(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_STAT_BLOCK32_SHIFT)) & MC_ME_PRTN2_COFB1_STAT_BLOCK32_MASK)
-
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK33_MASK      (0x2U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK33_SHIFT     (1U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK33_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK33(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_STAT_BLOCK33_SHIFT)) & MC_ME_PRTN2_COFB1_STAT_BLOCK33_MASK)
-
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK34_MASK      (0x4U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK34_SHIFT     (2U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK34_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK34(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_STAT_BLOCK34_SHIFT)) & MC_ME_PRTN2_COFB1_STAT_BLOCK34_MASK)
-
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK35_MASK      (0x8U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK35_SHIFT     (3U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK35_WIDTH     (1U)
-#define MC_ME_PRTN2_COFB1_STAT_BLOCK35(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_STAT_BLOCK35_SHIFT)) & MC_ME_PRTN2_COFB1_STAT_BLOCK35_MASK)
 
 #define MC_ME_PRTN2_COFB1_STAT_BLOCK36_MASK      (0x10U)
 #define MC_ME_PRTN2_COFB1_STAT_BLOCK36_SHIFT     (4U)
@@ -2849,74 +2805,14 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN2_COFB0_CLKEN_REQ21_WIDTH      (1U)
 #define MC_ME_PRTN2_COFB0_CLKEN_REQ21(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ21_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ21_MASK)
 
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ23_MASK       (0x800000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ23_SHIFT      (23U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ23_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ23(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ23_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ23_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ24_MASK       (0x1000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ24_SHIFT      (24U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ24_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ24(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ24_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ24_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ25_MASK       (0x2000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ25_SHIFT      (25U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ25_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ25(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ25_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ25_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ26_MASK       (0x4000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ26_SHIFT      (26U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ26_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ26(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ26_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ26_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ27_MASK       (0x8000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ27_SHIFT      (27U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ27_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ27(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ27_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ27_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ28_MASK       (0x10000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ28_SHIFT      (28U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ28_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ28(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ28_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ28_MASK)
-
 #define MC_ME_PRTN2_COFB0_CLKEN_REQ29_MASK       (0x20000000U)
 #define MC_ME_PRTN2_COFB0_CLKEN_REQ29_SHIFT      (29U)
 #define MC_ME_PRTN2_COFB0_CLKEN_REQ29_WIDTH      (1U)
 #define MC_ME_PRTN2_COFB0_CLKEN_REQ29(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ29_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ29_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ30_MASK       (0x40000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ30_SHIFT      (30U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ30_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ30(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ30_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ30_MASK)
-
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ31_MASK       (0x80000000U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ31_SHIFT      (31U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ31_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB0_CLKEN_REQ31(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB0_CLKEN_REQ31_SHIFT)) & MC_ME_PRTN2_COFB0_CLKEN_REQ31_MASK)
 /*! @} */
 
 /*! @name PRTN2_COFB1_CLKEN - Partition 2 COFB Set 1 Clock Enable Register */
 /*! @{ */
-
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ32_MASK       (0x1U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ32_SHIFT      (0U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ32_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ32(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_CLKEN_REQ32_SHIFT)) & MC_ME_PRTN2_COFB1_CLKEN_REQ32_MASK)
-
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ33_MASK       (0x2U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ33_SHIFT      (1U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ33_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ33(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_CLKEN_REQ33_SHIFT)) & MC_ME_PRTN2_COFB1_CLKEN_REQ33_MASK)
-
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ34_MASK       (0x4U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ34_SHIFT      (2U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ34_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ34(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_CLKEN_REQ34_SHIFT)) & MC_ME_PRTN2_COFB1_CLKEN_REQ34_MASK)
-
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ35_MASK       (0x8U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ35_SHIFT      (3U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ35_WIDTH      (1U)
-#define MC_ME_PRTN2_COFB1_CLKEN_REQ35(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN2_COFB1_CLKEN_REQ35_SHIFT)) & MC_ME_PRTN2_COFB1_CLKEN_REQ35_MASK)
 
 #define MC_ME_PRTN2_COFB1_CLKEN_REQ36_MASK       (0x10U)
 #define MC_ME_PRTN2_COFB1_CLKEN_REQ36_SHIFT      (4U)
@@ -3581,11 +3477,6 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK56_WIDTH     (1U)
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK56(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_STAT_BLOCK56_SHIFT)) & MC_ME_PRTN3_COFB1_STAT_BLOCK56_MASK)
 
-#define MC_ME_PRTN3_COFB1_STAT_BLOCK58_MASK      (0x4000000U)
-#define MC_ME_PRTN3_COFB1_STAT_BLOCK58_SHIFT     (26U)
-#define MC_ME_PRTN3_COFB1_STAT_BLOCK58_WIDTH     (1U)
-#define MC_ME_PRTN3_COFB1_STAT_BLOCK58(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_STAT_BLOCK58_SHIFT)) & MC_ME_PRTN3_COFB1_STAT_BLOCK58_MASK)
-
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK59_MASK      (0x8000000U)
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK59_SHIFT     (27U)
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK59_WIDTH     (1U)
@@ -3600,6 +3491,16 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK61_SHIFT     (29U)
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK61_WIDTH     (1U)
 #define MC_ME_PRTN3_COFB1_STAT_BLOCK61(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_STAT_BLOCK61_SHIFT)) & MC_ME_PRTN3_COFB1_STAT_BLOCK61_MASK)
+
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK62_MASK      (0x40000000U)
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK62_SHIFT     (30U)
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK62_WIDTH     (1U)
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK62(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_STAT_BLOCK62_SHIFT)) & MC_ME_PRTN3_COFB1_STAT_BLOCK62_MASK)
+
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK63_MASK      (0x80000000U)
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK63_SHIFT     (31U)
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK63_WIDTH     (1U)
+#define MC_ME_PRTN3_COFB1_STAT_BLOCK63(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_STAT_BLOCK63_SHIFT)) & MC_ME_PRTN3_COFB1_STAT_BLOCK63_MASK)
 /*! @} */
 
 /*! @name PRTN3_COFB0_CLKEN - Partition 3 COFB Set 0 Clock Enable Register */
@@ -3718,6 +3619,16 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN3_COFB1_CLKEN_REQ61_SHIFT      (29U)
 #define MC_ME_PRTN3_COFB1_CLKEN_REQ61_WIDTH      (1U)
 #define MC_ME_PRTN3_COFB1_CLKEN_REQ61(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_CLKEN_REQ61_SHIFT)) & MC_ME_PRTN3_COFB1_CLKEN_REQ61_MASK)
+
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ62_MASK       (0x40000000U)
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ62_SHIFT      (30U)
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ62_WIDTH      (1U)
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ62(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_CLKEN_REQ62_SHIFT)) & MC_ME_PRTN3_COFB1_CLKEN_REQ62_MASK)
+
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ63_MASK       (0x80000000U)
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ63_SHIFT      (31U)
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ63_WIDTH      (1U)
+#define MC_ME_PRTN3_COFB1_CLKEN_REQ63(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN3_COFB1_CLKEN_REQ63_SHIFT)) & MC_ME_PRTN3_COFB1_CLKEN_REQ63_MASK)
 /*! @} */
 
 /*! @name PRTN4_PCONF - Partition 4 Process Configuration Register */
@@ -3919,6 +3830,11 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK32_WIDTH     (1U)
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK32(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN4_COFB1_STAT_BLOCK32_SHIFT)) & MC_ME_PRTN4_COFB1_STAT_BLOCK32_MASK)
 
+#define MC_ME_PRTN4_COFB1_STAT_BLOCK34_MASK      (0x4U)
+#define MC_ME_PRTN4_COFB1_STAT_BLOCK34_SHIFT     (2U)
+#define MC_ME_PRTN4_COFB1_STAT_BLOCK34_WIDTH     (1U)
+#define MC_ME_PRTN4_COFB1_STAT_BLOCK34(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN4_COFB1_STAT_BLOCK34_SHIFT)) & MC_ME_PRTN4_COFB1_STAT_BLOCK34_MASK)
+
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK35_MASK      (0x8U)
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK35_SHIFT     (3U)
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK35_WIDTH     (1U)
@@ -4004,11 +3920,6 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK55_WIDTH     (1U)
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK55(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN4_COFB1_STAT_BLOCK55_SHIFT)) & MC_ME_PRTN4_COFB1_STAT_BLOCK55_MASK)
 
-#define MC_ME_PRTN4_COFB1_STAT_BLOCK57_MASK      (0x2000000U)
-#define MC_ME_PRTN4_COFB1_STAT_BLOCK57_SHIFT     (25U)
-#define MC_ME_PRTN4_COFB1_STAT_BLOCK57_WIDTH     (1U)
-#define MC_ME_PRTN4_COFB1_STAT_BLOCK57(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN4_COFB1_STAT_BLOCK57_SHIFT)) & MC_ME_PRTN4_COFB1_STAT_BLOCK57_MASK)
-
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK58_MASK      (0x4000000U)
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK58_SHIFT     (26U)
 #define MC_ME_PRTN4_COFB1_STAT_BLOCK58_WIDTH     (1U)
@@ -4031,6 +3942,11 @@ typedef struct MC_ME_Struct {
 
 /*! @name PRTN4_COFB1_CLKEN - Partition 4 COFB Set 1 Clock Enable Register */
 /*! @{ */
+
+#define MC_ME_PRTN4_COFB1_CLKEN_REQ34_MASK       (0x4U)
+#define MC_ME_PRTN4_COFB1_CLKEN_REQ34_SHIFT      (2U)
+#define MC_ME_PRTN4_COFB1_CLKEN_REQ34_WIDTH      (1U)
+#define MC_ME_PRTN4_COFB1_CLKEN_REQ34(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN4_COFB1_CLKEN_REQ34_SHIFT)) & MC_ME_PRTN4_COFB1_CLKEN_REQ34_MASK)
 
 #define MC_ME_PRTN4_COFB1_CLKEN_REQ35_MASK       (0x8U)
 #define MC_ME_PRTN4_COFB1_CLKEN_REQ35_SHIFT      (3U)
@@ -4222,36 +4138,6 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN5_COFB0_STAT_BLOCK24_SHIFT     (24U)
 #define MC_ME_PRTN5_COFB0_STAT_BLOCK24_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB0_STAT_BLOCK24(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK24_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK24_MASK)
-
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK26_MASK      (0x4000000U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK26_SHIFT     (26U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK26_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK26(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK26_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK26_MASK)
-
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK27_MASK      (0x8000000U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK27_SHIFT     (27U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK27_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK27(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK27_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK27_MASK)
-
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK28_MASK      (0x10000000U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK28_SHIFT     (28U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK28_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK28(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK28_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK28_MASK)
-
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK29_MASK      (0x20000000U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK29_SHIFT     (29U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK29_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK29(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK29_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK29_MASK)
-
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK30_MASK      (0x40000000U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK30_SHIFT     (30U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK30_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK30(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK30_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK30_MASK)
-
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK31_MASK      (0x80000000U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK31_SHIFT     (31U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK31_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB0_STAT_BLOCK31(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_STAT_BLOCK31_SHIFT)) & MC_ME_PRTN5_COFB0_STAT_BLOCK31_MASK)
 /*! @} */
 
 /*! @name PRTN5_COFB1_STAT - Partition 5 COFB Set 1 Clock Status Register */
@@ -4262,179 +4148,29 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK32_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK32(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK32_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK32_MASK)
 
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK33_MASK      (0x2U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK33_SHIFT     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK33_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK33(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK33_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK33_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK34_MASK      (0x4U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK34_SHIFT     (2U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK34_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK34(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK34_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK34_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK35_MASK      (0x8U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK35_SHIFT     (3U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK35_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK35(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK35_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK35_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK36_MASK      (0x10U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK36_SHIFT     (4U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK36_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK36(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK36_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK36_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK37_MASK      (0x20U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK37_SHIFT     (5U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK37_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK37(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK37_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK37_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK38_MASK      (0x40U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK38_SHIFT     (6U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK38_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK38(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK38_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK38_MASK)
-
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK39_MASK      (0x80U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK39_SHIFT     (7U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK39_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK39(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK39_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK39_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK40_MASK      (0x100U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK40_SHIFT     (8U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK40_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK40(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK40_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK40_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK41_MASK      (0x200U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK41_SHIFT     (9U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK41_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK41(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK41_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK41_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK42_MASK      (0x400U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK42_SHIFT     (10U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK42_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK42(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK42_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK42_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK43_MASK      (0x800U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK43_SHIFT     (11U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK43_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK43(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK43_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK43_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK44_MASK      (0x1000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK44_SHIFT     (12U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK44_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK44(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK44_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK44_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK45_MASK      (0x2000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK45_SHIFT     (13U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK45_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK45(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK45_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK45_MASK)
 
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK46_MASK      (0x4000U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK46_SHIFT     (14U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK46_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK46(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK46_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK46_MASK)
 
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK47_MASK      (0x8000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK47_SHIFT     (15U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK47_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK47(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK47_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK47_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK48_MASK      (0x10000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK48_SHIFT     (16U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK48_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK48(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK48_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK48_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK49_MASK      (0x20000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK49_SHIFT     (17U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK49_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK49(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK49_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK49_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK50_MASK      (0x40000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK50_SHIFT     (18U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK50_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK50(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK50_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK50_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK51_MASK      (0x80000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK51_SHIFT     (19U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK51_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK51(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK51_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK51_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK52_MASK      (0x100000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK52_SHIFT     (20U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK52_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK52(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK52_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK52_MASK)
-
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK53_MASK      (0x200000U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK53_SHIFT     (21U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK53_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK53(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK53_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK53_MASK)
 
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK54_MASK      (0x400000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK54_SHIFT     (22U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK54_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK54(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK54_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK54_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK55_MASK      (0x800000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK55_SHIFT     (23U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK55_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK55(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK55_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK55_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK56_MASK      (0x1000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK56_SHIFT     (24U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK56_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK56(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK56_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK56_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK57_MASK      (0x2000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK57_SHIFT     (25U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK57_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK57(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK57_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK57_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK58_MASK      (0x4000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK58_SHIFT     (26U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK58_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK58(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK58_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK58_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK59_MASK      (0x8000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK59_SHIFT     (27U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK59_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK59(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK59_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK59_MASK)
-
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK60_MASK      (0x10000000U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK60_SHIFT     (28U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK60_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB1_STAT_BLOCK60(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK60_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK60_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK61_MASK      (0x20000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK61_SHIFT     (29U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK61_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK61(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK61_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK61_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK62_MASK      (0x40000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK62_SHIFT     (30U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK62_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK62(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK62_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK62_MASK)
-
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK63_MASK      (0x80000000U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK63_SHIFT     (31U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK63_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB1_STAT_BLOCK63(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_STAT_BLOCK63_SHIFT)) & MC_ME_PRTN5_COFB1_STAT_BLOCK63_MASK)
 /*! @} */
 
 /*! @name PRTN5_COFB2_STAT - Partition 5 COFB Set 2 Clock Status Register */
 /*! @{ */
-
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK64_MASK      (0x1U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK64_SHIFT     (0U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK64_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK64(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB2_STAT_BLOCK64_SHIFT)) & MC_ME_PRTN5_COFB2_STAT_BLOCK64_MASK)
-
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK65_MASK      (0x2U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK65_SHIFT     (1U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK65_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK65(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB2_STAT_BLOCK65_SHIFT)) & MC_ME_PRTN5_COFB2_STAT_BLOCK65_MASK)
-
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK66_MASK      (0x4U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK66_SHIFT     (2U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK66_WIDTH     (1U)
-#define MC_ME_PRTN5_COFB2_STAT_BLOCK66(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB2_STAT_BLOCK66_SHIFT)) & MC_ME_PRTN5_COFB2_STAT_BLOCK66_MASK)
 
 #define MC_ME_PRTN5_COFB2_STAT_BLOCK67_MASK      (0x8U)
 #define MC_ME_PRTN5_COFB2_STAT_BLOCK67_SHIFT     (3U)
@@ -4644,6 +4380,36 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN5_COFB3_STAT_BLOCK111_SHIFT    (15U)
 #define MC_ME_PRTN5_COFB3_STAT_BLOCK111_WIDTH    (1U)
 #define MC_ME_PRTN5_COFB3_STAT_BLOCK111(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK111_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK111_MASK)
+
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK112_MASK     (0x10000U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK112_SHIFT    (16U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK112_WIDTH    (1U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK112(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK112_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK112_MASK)
+
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK113_MASK     (0x20000U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK113_SHIFT    (17U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK113_WIDTH    (1U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK113(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK113_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK113_MASK)
+
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK114_MASK     (0x40000U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK114_SHIFT    (18U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK114_WIDTH    (1U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK114(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK114_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK114_MASK)
+
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK115_MASK     (0x80000U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK115_SHIFT    (19U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK115_WIDTH    (1U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK115(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK115_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK115_MASK)
+
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK116_MASK     (0x100000U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK116_SHIFT    (20U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK116_WIDTH    (1U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK116(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK116_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK116_MASK)
+
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK117_MASK     (0x200000U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK117_SHIFT    (21U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK117_WIDTH    (1U)
+#define MC_ME_PRTN5_COFB3_STAT_BLOCK117(x)       (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_STAT_BLOCK117_SHIFT)) & MC_ME_PRTN5_COFB3_STAT_BLOCK117_MASK)
 /*! @} */
 
 /*! @name PRTN5_COFB0_CLKEN - Partition 5 COFB Set 0 Clock Enable Register */
@@ -4718,36 +4484,6 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN5_COFB0_CLKEN_REQ22_SHIFT      (22U)
 #define MC_ME_PRTN5_COFB0_CLKEN_REQ22_WIDTH      (1U)
 #define MC_ME_PRTN5_COFB0_CLKEN_REQ22(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ22_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ22_MASK)
-
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ26_MASK       (0x4000000U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ26_SHIFT      (26U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ26_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ26(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ26_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ26_MASK)
-
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ27_MASK       (0x8000000U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ27_SHIFT      (27U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ27_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ27(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ27_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ27_MASK)
-
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ28_MASK       (0x10000000U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ28_SHIFT      (28U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ28_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ28(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ28_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ28_MASK)
-
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ29_MASK       (0x20000000U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ29_SHIFT      (29U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ29_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ29(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ29_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ29_MASK)
-
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ30_MASK       (0x40000000U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ30_SHIFT      (30U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ30_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ30(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ30_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ30_MASK)
-
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ31_MASK       (0x80000000U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ31_SHIFT      (31U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ31_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB0_CLKEN_REQ31(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB0_CLKEN_REQ31_SHIFT)) & MC_ME_PRTN5_COFB0_CLKEN_REQ31_MASK)
 /*! @} */
 
 /*! @name PRTN5_COFB1_CLKEN - Partition 5 COFB Set 1 Clock Enable Register */
@@ -4758,179 +4494,29 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ32_WIDTH      (1U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ32(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ32_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ32_MASK)
 
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ33_MASK       (0x2U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ33_SHIFT      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ33_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ33(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ33_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ33_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ34_MASK       (0x4U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ34_SHIFT      (2U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ34_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ34(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ34_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ34_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ35_MASK       (0x8U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ35_SHIFT      (3U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ35_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ35(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ35_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ35_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ36_MASK       (0x10U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ36_SHIFT      (4U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ36_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ36(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ36_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ36_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ37_MASK       (0x20U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ37_SHIFT      (5U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ37_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ37(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ37_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ37_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ38_MASK       (0x40U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ38_SHIFT      (6U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ38_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ38(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ38_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ38_MASK)
-
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ39_MASK       (0x80U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ39_SHIFT      (7U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ39_WIDTH      (1U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ39(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ39_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ39_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ40_MASK       (0x100U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ40_SHIFT      (8U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ40_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ40(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ40_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ40_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ41_MASK       (0x200U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ41_SHIFT      (9U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ41_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ41(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ41_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ41_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ42_MASK       (0x400U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ42_SHIFT      (10U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ42_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ42(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ42_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ42_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ43_MASK       (0x800U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ43_SHIFT      (11U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ43_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ43(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ43_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ43_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ44_MASK       (0x1000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ44_SHIFT      (12U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ44_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ44(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ44_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ44_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ45_MASK       (0x2000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ45_SHIFT      (13U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ45_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ45(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ45_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ45_MASK)
 
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ46_MASK       (0x4000U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ46_SHIFT      (14U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ46_WIDTH      (1U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ46(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ46_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ46_MASK)
 
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ47_MASK       (0x8000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ47_SHIFT      (15U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ47_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ47(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ47_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ47_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ48_MASK       (0x10000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ48_SHIFT      (16U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ48_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ48(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ48_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ48_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ49_MASK       (0x20000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ49_SHIFT      (17U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ49_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ49(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ49_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ49_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ50_MASK       (0x40000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ50_SHIFT      (18U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ50_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ50(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ50_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ50_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ51_MASK       (0x80000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ51_SHIFT      (19U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ51_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ51(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ51_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ51_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ52_MASK       (0x100000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ52_SHIFT      (20U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ52_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ52(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ52_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ52_MASK)
-
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ53_MASK       (0x200000U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ53_SHIFT      (21U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ53_WIDTH      (1U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ53(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ53_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ53_MASK)
 
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ54_MASK       (0x400000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ54_SHIFT      (22U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ54_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ54(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ54_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ54_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ55_MASK       (0x800000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ55_SHIFT      (23U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ55_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ55(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ55_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ55_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ56_MASK       (0x1000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ56_SHIFT      (24U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ56_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ56(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ56_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ56_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ57_MASK       (0x2000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ57_SHIFT      (25U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ57_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ57(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ57_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ57_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ58_MASK       (0x4000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ58_SHIFT      (26U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ58_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ58(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ58_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ58_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ59_MASK       (0x8000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ59_SHIFT      (27U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ59_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ59(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ59_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ59_MASK)
-
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ60_MASK       (0x10000000U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ60_SHIFT      (28U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ60_WIDTH      (1U)
 #define MC_ME_PRTN5_COFB1_CLKEN_REQ60(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ60_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ60_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ61_MASK       (0x20000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ61_SHIFT      (29U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ61_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ61(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ61_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ61_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ62_MASK       (0x40000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ62_SHIFT      (30U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ62_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ62(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ62_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ62_MASK)
-
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ63_MASK       (0x80000000U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ63_SHIFT      (31U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ63_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB1_CLKEN_REQ63(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB1_CLKEN_REQ63_SHIFT)) & MC_ME_PRTN5_COFB1_CLKEN_REQ63_MASK)
 /*! @} */
 
 /*! @name PRTN5_COFB2_CLKEN - Partition 5 COFB Set 2 Clock Enable Register */
 /*! @{ */
-
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ64_MASK       (0x1U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ64_SHIFT      (0U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ64_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ64(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB2_CLKEN_REQ64_SHIFT)) & MC_ME_PRTN5_COFB2_CLKEN_REQ64_MASK)
-
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ65_MASK       (0x2U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ65_SHIFT      (1U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ65_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ65(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB2_CLKEN_REQ65_SHIFT)) & MC_ME_PRTN5_COFB2_CLKEN_REQ65_MASK)
-
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ66_MASK       (0x4U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ66_SHIFT      (2U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ66_WIDTH      (1U)
-#define MC_ME_PRTN5_COFB2_CLKEN_REQ66(x)         (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB2_CLKEN_REQ66_SHIFT)) & MC_ME_PRTN5_COFB2_CLKEN_REQ66_MASK)
 
 #define MC_ME_PRTN5_COFB2_CLKEN_REQ67_MASK       (0x8U)
 #define MC_ME_PRTN5_COFB2_CLKEN_REQ67_SHIFT      (3U)
@@ -5055,6 +4641,36 @@ typedef struct MC_ME_Struct {
 #define MC_ME_PRTN5_COFB3_CLKEN_REQ106_SHIFT     (10U)
 #define MC_ME_PRTN5_COFB3_CLKEN_REQ106_WIDTH     (1U)
 #define MC_ME_PRTN5_COFB3_CLKEN_REQ106(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ106_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ106_MASK)
+
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ112_MASK      (0x10000U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ112_SHIFT     (16U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ112_WIDTH     (1U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ112(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ112_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ112_MASK)
+
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ113_MASK      (0x20000U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ113_SHIFT     (17U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ113_WIDTH     (1U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ113(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ113_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ113_MASK)
+
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ114_MASK      (0x40000U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ114_SHIFT     (18U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ114_WIDTH     (1U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ114(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ114_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ114_MASK)
+
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ115_MASK      (0x80000U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ115_SHIFT     (19U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ115_WIDTH     (1U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ115(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ115_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ115_MASK)
+
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ116_MASK      (0x100000U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ116_SHIFT     (20U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ116_WIDTH     (1U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ116(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ116_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ116_MASK)
+
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ117_MASK      (0x200000U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ117_SHIFT     (21U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ117_WIDTH     (1U)
+#define MC_ME_PRTN5_COFB3_CLKEN_REQ117(x)        (((uint32_t)(((uint32_t)(x)) << MC_ME_PRTN5_COFB3_CLKEN_REQ117_SHIFT)) & MC_ME_PRTN5_COFB3_CLKEN_REQ117_MASK)
 /*! @} */
 
 /*!

@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_TENBASET_PHY.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_TENBASET_PHY
  *
  * This file contains register definitions and macros for easy access to their
@@ -96,7 +96,7 @@ typedef struct TENBASET_PHY_Struct {
   __IO uint16_t WKCFG;                             /**< Wake Configuration, offset: 0x3D2C22 */
   uint8_t RESERVED_6[2];
   __IO uint16_t WUPCTRL;                           /**< Wake Control, offset: 0x3D2C26 */
-  __IO uint16_t WUPCFG;                            /**< Wakeup Confguration, offset: 0x3D2C28 */
+  __IO uint16_t WUPCFG;                            /**< Wakeup Configuration, offset: 0x3D2C28 */
   __I  uint16_t WUPSTAT;                           /**< Wakeup Status, offset: 0x3D2C2A */
   uint8_t RESERVED_7[20];
   __IO uint16_t SMIDATA;                           /**< SMI Frame DATA, offset: 0x3D2C40 */
@@ -124,8 +124,7 @@ typedef struct TENBASET_PHY_Struct {
   __IO uint16_t MSKTXCDIAG;                        /**< Mask Control TXCDIAG Flag, offset: 0x3D2CB4 */
   uint8_t RESERVED_12[42];
   __IO uint16_t ACCESSCTRL;                        /**< Global Access Control, offset: 0x3D2CE0 */
-  __IO uint16_t DBGCTRL;                           /**< Debug Control, offset: 0x3D2CE2 */
-  uint8_t RESERVED_13[26];
+  uint8_t RESERVED_13[28];
   __I  uint16_t VERSION;                           /**< Version Information, offset: 0x3D2CFE */
   uint8_t RESERVED_14[157440];
   __I  uint16_t PLCAIDVER;                         /**< PLCA Identification and Version, offset: 0x3F9400 */
@@ -136,31 +135,6 @@ typedef struct TENBASET_PHY_Struct {
   __IO uint16_t PLCABURST;                         /**< PLCA Burst Mode Configuration, offset: 0x3F940A */
   __IO uint16_t PLCADIAG1;                         /**< PLCA TC14 Adv diagnostics, offset: 0x3F940C */
 } TENBASET_PHY_Type, *TENBASET_PHY_MemMapPtr;
-
-/** Number of instances of the TENBASET_PHY module. */
-#define TENBASET_PHY_INSTANCE_COUNT              (4u)
-
-/* TENBASET_PHY - Peripheral instance base addresses */
-/** Peripheral TENBASET_PHY_0 base address */
-#define IP_TENBASET_PHY_0_BASE                   (0x400B8000u)
-/** Peripheral TENBASET_PHY_0 base pointer */
-#define IP_TENBASET_PHY_0                        ((TENBASET_PHY_Type *)IP_TENBASET_PHY_0_BASE)
-/** Peripheral TENBASET_PHY_1 base address */
-#define IP_TENBASET_PHY_1_BASE                   (0x400BC000u)
-/** Peripheral TENBASET_PHY_1 base pointer */
-#define IP_TENBASET_PHY_1                        ((TENBASET_PHY_Type *)IP_TENBASET_PHY_1_BASE)
-/** Peripheral TENBASET_PHY_2 base address */
-#define IP_TENBASET_PHY_2_BASE                   (0x400C0000u)
-/** Peripheral TENBASET_PHY_2 base pointer */
-#define IP_TENBASET_PHY_2                        ((TENBASET_PHY_Type *)IP_TENBASET_PHY_2_BASE)
-/** Peripheral TENBASET_PHY_3 base address */
-#define IP_TENBASET_PHY_3_BASE                   (0x400C4000u)
-/** Peripheral TENBASET_PHY_3 base pointer */
-#define IP_TENBASET_PHY_3                        ((TENBASET_PHY_Type *)IP_TENBASET_PHY_3_BASE)
-/** Array initializer of TENBASET_PHY peripheral base addresses */
-#define IP_TENBASET_PHY_BASE_ADDRS               { IP_TENBASET_PHY_0_BASE, IP_TENBASET_PHY_1_BASE, IP_TENBASET_PHY_2_BASE, IP_TENBASET_PHY_3_BASE }
-/** Array initializer of TENBASET_PHY peripheral base pointers */
-#define IP_TENBASET_PHY_BASE_PTRS                { IP_TENBASET_PHY_0, IP_TENBASET_PHY_1, IP_TENBASET_PHY_2, IP_TENBASET_PHY_3 }
 
 /* ----------------------------------------------------------------------------
    -- TENBASET_PHY Register Masks
@@ -442,7 +416,7 @@ typedef struct TENBASET_PHY_Struct {
 #define TENBASET_PHY_WUPCTRL_ABORTCMD(x)         (((uint16_t)(((uint16_t)(x)) << TENBASET_PHY_WUPCTRL_ABORTCMD_SHIFT)) & TENBASET_PHY_WUPCTRL_ABORTCMD_MASK)
 /*! @} */
 
-/*! @name WUPCFG - Wakeup Confguration */
+/*! @name WUPCFG - Wakeup Configuration */
 /*! @{ */
 
 #define TENBASET_PHY_WUPCFG_LCLWKWUP_MASK        (0x1U)
@@ -1323,15 +1297,6 @@ typedef struct TENBASET_PHY_Struct {
 #define TENBASET_PHY_ACCESSCTRL_ACCESS_SHIFT     (0U)
 #define TENBASET_PHY_ACCESSCTRL_ACCESS_WIDTH     (1U)
 #define TENBASET_PHY_ACCESSCTRL_ACCESS(x)        (((uint16_t)(((uint16_t)(x)) << TENBASET_PHY_ACCESSCTRL_ACCESS_SHIFT)) & TENBASET_PHY_ACCESSCTRL_ACCESS_MASK)
-/*! @} */
-
-/*! @name DBGCTRL - Debug Control */
-/*! @{ */
-
-#define TENBASET_PHY_DBGCTRL_DEBUG_MASK          (0xFFU)
-#define TENBASET_PHY_DBGCTRL_DEBUG_SHIFT         (0U)
-#define TENBASET_PHY_DBGCTRL_DEBUG_WIDTH         (8U)
-#define TENBASET_PHY_DBGCTRL_DEBUG(x)            (((uint16_t)(((uint16_t)(x)) << TENBASET_PHY_DBGCTRL_DEBUG_SHIFT)) & TENBASET_PHY_DBGCTRL_DEBUG_MASK)
 /*! @} */
 
 /*! @name VERSION - Version Information */

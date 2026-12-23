@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file OsIf_Timer_System_Internal_GenericTimer.c
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Implements the driver functionality.
 *   @details Implements the APIs for Generic timer.
@@ -37,8 +37,8 @@ extern "C"{
 #define OSIF_TIMER_SYS_INTER_GENERICTIMER_AR_RELEASE_MAJOR_VERSION_C     4
 #define OSIF_TIMER_SYS_INTER_GENERICTIMER_AR_RELEASE_MINOR_VERSION_C     9
 #define OSIF_TIMER_SYS_INTER_GENERICTIMER_AR_RELEASE_REVISION_VERSION_C  0
-#define OSIF_TIMER_SYS_INTER_GENERICTIMER_SW_MAJOR_VERSION_C             0
-#define OSIF_TIMER_SYS_INTER_GENERICTIMER_SW_MINOR_VERSION_C             8
+#define OSIF_TIMER_SYS_INTER_GENERICTIMER_SW_MAJOR_VERSION_C             1
+#define OSIF_TIMER_SYS_INTER_GENERICTIMER_SW_MINOR_VERSION_C             0
 #define OSIF_TIMER_SYS_INTER_GENERICTIMER_SW_PATCH_VERSION_C             0
 
 /*==================================================================================================
@@ -184,6 +184,7 @@ static void write_CNTFRQ(uint32 val)
     );
 /*LDRA_ANALYSIS*/
 }
+#endif /* (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64) */
 
 /*FUNCTION**********************************************************************
  *
@@ -194,6 +195,7 @@ static void write_CNTFRQ(uint32 val)
 static void write_CNTP_CTL(uint32 val);
 static void write_CNTP_CTL(uint32 val)
 {
+#if (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64)
     /* Force assembler to use a 64-bit register on AARCH64 */
     uint64 u64Val = val;
 
@@ -204,6 +206,17 @@ static void write_CNTP_CTL(uint32 val)
         : [Rd]"r"(u64Val)
     );
 /*LDRA_ANALYSIS*/
+#elif ((MCAL_PLATFORM_ARM == MCAL_ARM_AARCH32) || (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH))
+    uint32 u32Val = val;
+
+/*LDRA_NOANALYSIS*/
+    ASMV_KEYWORD(
+        WRITE_CNTP_CTL_INSTR
+        : /* No Output */
+        : [Rd]"r"(u32Val)
+    );
+/*LDRA_ANALYSIS*/
+#endif /* (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64) */
 }
 
 /*FUNCTION**********************************************************************
@@ -215,6 +228,7 @@ static void write_CNTP_CTL(uint32 val)
 static void write_CNTP_TVAL(uint32 val);
 static void write_CNTP_TVAL(uint32 val)
 {
+#if (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64)
     /* Force assembler to use a 64-bit register on AARCH64 */
     uint64 u64Val = val;
 
@@ -225,6 +239,17 @@ static void write_CNTP_TVAL(uint32 val)
         : [Rd]"r"(u64Val)
     );
 /*LDRA_ANALYSIS*/
+#elif ((MCAL_PLATFORM_ARM == MCAL_ARM_AARCH32) || (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH))
+    uint32 u32Val = val;
+
+/*LDRA_NOANALYSIS*/
+    ASMV_KEYWORD(
+        WRITE_CNTP_TVAL_INSTR
+        : /* No Output */
+        : [Rd]"r"(u32Val)
+    );
+/*LDRA_ANALYSIS*/
+#endif /* (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64) */
 }
 
 /*FUNCTION**********************************************************************
@@ -236,6 +261,7 @@ static void write_CNTP_TVAL(uint32 val)
 static uint32 read_CNTP_TVAL(void);
 static uint32 read_CNTP_TVAL(void)
 {
+#if (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64)
     uint64 u64Cntp_tval = 0U;
 
 /*LDRA_NOANALYSIS*/
@@ -245,57 +271,7 @@ static uint32 read_CNTP_TVAL(void)
     );
 /*LDRA_ANALYSIS*/
     return u64Cntp_tval;
-}
 #elif ((MCAL_PLATFORM_ARM == MCAL_ARM_AARCH32) || (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH))
-/*FUNCTION**********************************************************************
- *
- * Function Name : write_CNTP_CTL.
- * Description   : Write to generic timer CNTP_CTL register.
- *
- *END**************************************************************************/
-static void write_CNTP_CTL(uint32 val);
-static void write_CNTP_CTL(uint32 val)
-{
-    uint32 u32Val = val;
-
-/*LDRA_NOANALYSIS*/
-    ASMV_KEYWORD(
-        WRITE_CNTP_CTL_INSTR
-        : /* No Output */
-        : [Rd]"r"(u32Val)
-    );
-/*LDRA_ANALYSIS*/
-}
-
-/*FUNCTION**********************************************************************
- *
- * Function Name : write_CNTP_TVAL.
- * Description   : Write to generic timer CNTP_TVAL register.
- *
- *END**************************************************************************/
-static void write_CNTP_TVAL(uint32 val);
-static void write_CNTP_TVAL(uint32 val)
-{
-    uint32 u32Val = val;
-
-/*LDRA_NOANALYSIS*/
-    ASMV_KEYWORD(
-        WRITE_CNTP_TVAL_INSTR
-        : /* No Output */
-        : [Rd]"r"(u32Val)
-    );
-/*LDRA_ANALYSIS*/
-}
-
-/*FUNCTION**********************************************************************
- *
- * Function Name : read_CNTP_TVAL.
- * Description   : Read value from generic timer CNTP_TVAL register.
- *
- *END**************************************************************************/
-static uint32 read_CNTP_TVAL(void);
-static uint32 read_CNTP_TVAL(void)
-{
     uint32 u32Cntp_tval = 0U;
 
 /*LDRA_NOANALYSIS*/
@@ -305,8 +281,9 @@ static uint32 read_CNTP_TVAL(void)
     );
 /*LDRA_ANALYSIS*/
     return u32Cntp_tval;
+#endif /* (MCAL_PLATFORM_ARM == MCAL_ARM_AARCH64) */
 }
-#endif
+
 #define BASENXP_STOP_SEC_CODE
 #include "BaseNXP_MemMap.h"
 

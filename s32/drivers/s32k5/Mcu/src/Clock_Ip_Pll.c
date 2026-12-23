@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file       Clock_Ip_Pll.c
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK driver implementations.
 *   @details CLOCK driver implementations.
@@ -35,8 +35,8 @@ extern "C"{
 #define CLOCK_IP_PLL_AR_RELEASE_MAJOR_VERSION_C       4
 #define CLOCK_IP_PLL_AR_RELEASE_MINOR_VERSION_C       9
 #define CLOCK_IP_PLL_AR_RELEASE_REVISION_VERSION_C    0
-#define CLOCK_IP_PLL_SW_MAJOR_VERSION_C               0
-#define CLOCK_IP_PLL_SW_MINOR_VERSION_C               8
+#define CLOCK_IP_PLL_SW_MAJOR_VERSION_C               1
+#define CLOCK_IP_PLL_SW_MINOR_VERSION_C               0
 #define CLOCK_IP_PLL_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -88,6 +88,16 @@ static Clock_Ip_NameType Clock_Ip_PllName = RESERVED_CLK;
 /* Clock stop initialized section data */
 #define MCU_STOP_SEC_VAR_INIT_UNSPECIFIED
 #include "Mcu_MemMap.h"
+
+/* Clock start cleared section data */
+#define MCU_START_SEC_VAR_CLEARED_8
+#include "Mcu_MemMap.h"
+
+static volatile uint8 Clock_Ip_PllEmptyCallbackState;
+
+/* Clock stop cleared section data */
+#define MCU_STOP_SEC_VAR_CLEARED_8
+#include "Mcu_MemMap.h"
 /*==================================================================================================
 *                                        GLOBAL CONSTANTS
 ==================================================================================================*/
@@ -99,38 +109,44 @@ static Clock_Ip_NameType Clock_Ip_PllName = RESERVED_CLK;
 /*==================================================================================================
 *                                    GLOBAL FUNCTION PROTOTYPES
 ==================================================================================================*/
+
+
+/*==================================================================================================
+*                                    LOCAL FUNCTION PROTOTYPES
+==================================================================================================*/
 /* Clock start section code */
 #define MCU_START_SEC_CODE
 
 #include "Mcu_MemMap.h"
 
-/*==================================================================================================
-*                                    LOCAL FUNCTION PROTOTYPES
-==================================================================================================*/
-
 static void Clock_Ip_CallbackPllEmptyName(Clock_Ip_NameType PllName);
 static void Clock_Ip_CallbackPllEmpty1(void);
 static void Clock_Ip_CallbackPllEmpty2(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value);
-static void Clock_Ip_CallbackPllEmpty3(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float MultiplierValue,uint32 PostdividerValue);
+static void Clock_Ip_CallbackPllEmpty3(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float32 MultiplierValue,uint32 PostdividerValue);
 static ClockLLD_StatusReturnType Clock_Ip_CallbackPllEmpty4(void);
-static uint32 Clock_Ip_CallbackPllEmpty5(Clock_Ip_NameType (*InputReferences)[]);
-static uint32 Clock_Ip_CallbackPllEmpty6(Clock_Ip_NameType (*DividerChildren)[]);
-static uint32 Clock_Ip_CallbackPllEmpty7(void);
+static uint32 Clock_Ip_CallbackPllEmpty5(Clock_Ip_NameType *InputReferenceName, uint32 *PredividerValue, float32 *MultiplierValue, uint32 *PostdividerValue, uint32 (*OptionalParameters)[]);
+static uint32 Clock_Ip_CallbackPllEmpty6(Clock_Ip_NameType (*InputReferences)[]);
+static uint32 Clock_Ip_CallbackPllEmpty7(Clock_Ip_NameType (*DividerChildren)[]);
+static uint32 Clock_Ip_CallbackPllEmpty8(void);
+static boolean Clock_Ip_CallbackPllEmpty9(void);
 
-#ifdef CLOCK_IP_PLL_POWERUP_RDIV_MFI_ENABLE_SPREADCTL_STEP_STOP_MFN_REF_CLK_SEL
-static void Clock_Ip_SetNamePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType Name);
-static void Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void);
-static void Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value);
-static void Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float MultiplierValue,uint32 PostdividerValue);
-static void Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void);
-static void Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void);
-static void Clock_Ip_LockPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float MultiplierValue,uint32 PostdividerValue);
-static ClockLLD_StatusReturnType Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void);
-static uint32 Clock_Ip_GetInputReferencesPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType (*InputReferences)[]);
-static uint32 Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType (*DividerChildren)[]);
-static uint32 Clock_Ip_GetMaximumPredividerValuePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void);
-static uint32 Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void);
+#ifdef CLOCK_IP_PLL_POWERUP_RDIV_MFI_ENABLE_SPREADCTL_STEP_STOP_MFN
+static void Clock_Ip_SetNamePllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType Name);
+static void Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
+static void Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStepStop(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value);
+static void Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float32 MultiplierValue,uint32 PostdividerValue);
+static void Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
+static void Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
+static void Clock_Ip_LockPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float32 MultiplierValue,uint32 PostdividerValue);
+static ClockLLD_StatusReturnType Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
+static boolean Clock_Ip_GetStatePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
+static uint32 Clock_Ip_GetPllValuesPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType *InputReferenceName, uint32 *PredividerValue, float32 *MultiplierValue, uint32 *PostdividerValue, uint32 (*OptionalParameters)[]);
+static uint32 Clock_Ip_GetInputReferencesPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType (*InputReferences)[]);
+static uint32 Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType (*DividerChildren)[]);
+static uint32 Clock_Ip_GetMaximumPredividerValuePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
+static uint32 Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void);
 #endif
+
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 
@@ -154,6 +170,8 @@ static void Clock_Ip_CallbackPllEmptyName(Clock_Ip_NameType PllName)
 static void Clock_Ip_CallbackPllEmpty1(void)
 {
     /* No implementation */
+    Clock_Ip_PllEmptyCallbackState = 0U;
+    (void)Clock_Ip_PllName;
 }
 static void Clock_Ip_CallbackPllEmpty2(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value)
 {
@@ -161,7 +179,7 @@ static void Clock_Ip_CallbackPllEmpty2(ClockLLD_PllParameterIdentifierType Param
     (void)Value;
     /* No implementation */
 }
-static void Clock_Ip_CallbackPllEmpty3(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float MultiplierValue,uint32 PostdividerValue)
+static void Clock_Ip_CallbackPllEmpty3(Clock_Ip_NameType InputReferenceName,uint32 PredividerValue,float32 MultiplierValue,uint32 PostdividerValue)
 {
     (void)InputReferenceName;
     (void)PredividerValue;
@@ -174,40 +192,50 @@ static ClockLLD_StatusReturnType Clock_Ip_CallbackPllEmpty4(void)
     /* No implementation */
     return CLOCK_LLD_PLL_LOCKED_STATUS;
 }
-static uint32 Clock_Ip_CallbackPllEmpty5(Clock_Ip_NameType (*InputReferences)[])
+static uint32 Clock_Ip_CallbackPllEmpty5(Clock_Ip_NameType *InputReferenceName, uint32 *PredividerValue, float32 *MultiplierValue, uint32 *PostdividerValue, uint32 (*OptionalParameters)[])
+{
+    (void)InputReferenceName;
+    (void)PredividerValue;
+    (void)MultiplierValue;
+    (void)PostdividerValue;
+    (void)OptionalParameters;
+    /* No implementation */
+    return 0U;
+}
+static uint32 Clock_Ip_CallbackPllEmpty6(Clock_Ip_NameType (*InputReferences)[])
 {
     (void)InputReferences;
     /* No implementation */
     return 0U;
 }
-static uint32 Clock_Ip_CallbackPllEmpty6(Clock_Ip_NameType (*DividerChildren)[])
+static uint32 Clock_Ip_CallbackPllEmpty7(Clock_Ip_NameType (*DividerChildren)[])
 {
     (void)DividerChildren;
     /* No implementation */
     return 0U;
 }
-static uint32 Clock_Ip_CallbackPllEmpty7(void)
+static uint32 Clock_Ip_CallbackPllEmpty8(void)
 {
     /* No implementation */
     return 0U;
 }
+static boolean Clock_Ip_CallbackPllEmpty9(void)
+{
+    /* No implementation */
+    return FALSE;
+}
 
-#ifdef CLOCK_IP_PLL_POWERUP_RDIV_MFI_ENABLE_SPREADCTL_STEP_STOP_MFN_REF_CLK_SEL
-#ifndef CLOCK_IP_FIRC_PLL_REFERENCE
-    #define CLOCK_IP_FIRC_PLL_REFERENCE 0U
-#endif
-#ifndef CLOCK_IP_FXOSC_PLL_REFERENCE
-    #define CLOCK_IP_FXOSC_PLL_REFERENCE 1U
-#endif
+#ifdef CLOCK_IP_PLL_POWERUP_RDIV_MFI_ENABLE_SPREADCTL_STEP_STOP_MFN
 #ifndef CLOCK_IP_DENOMINATOR_VALUE
     #define CLOCK_IP_DENOMINATOR_VALUE 18432U
 #endif
-static void Clock_Ip_SetNamePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType Name)
+static void Clock_Ip_SetNamePllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType Name)
 {
+    /*Set PLL clock name*/
     Clock_Ip_PllName = Name;
 }
 
-static void Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void)
+static void Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
     uint32 Instance = 0U;
     uint32 RegValue;
@@ -216,43 +244,59 @@ static void Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(v
     {
 #if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
         case COREPLL_VCO_CLK:
-        {
-            Instance = 0U;
-        }
-        break;
 #endif
-#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
-        case PERIPHPLL_VCO_CLK:
-        {
-            Instance = 1U;
-        }
-        break;
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
-        case CLOCK_IP_HAS_PLL0_CLK:
+        case PLL0_CLK:
+#endif
         {
             Instance = 0U;
         }
         break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
-        case CLOCK_IP_HAS_PLL1_CLK:
+        case PLL1_CLK:
+#endif
         {
             Instance = 1U;
         }
         break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CLOCK_IP_HAS_CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
         {
             Instance = 2U;
         }
         break;
-#endif
+
         default:
         {
             /* Invalid pll name */
+            Instance = 0U;
         }
+        break;
     }
 
     /* Power down PLL */
@@ -262,7 +306,7 @@ static void Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(v
     Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW = RegValue;
 }
 
-static void Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value)
+static void Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStepStop(ClockLLD_PllParameterIdentifierType ParamId, uint32 Value)
 {
     uint32 RegValue;
     uint32 Instance = 0U;
@@ -271,44 +315,61 @@ static void Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStep
     {
 #if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
         case COREPLL_VCO_CLK:
-        {
-            Instance = 0U;
-        }
-        break;
 #endif
-#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
-        case PERIPHPLL_VCO_CLK:
-        {
-            Instance = 1U;
-        }
-        break;
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
-        case CLOCK_IP_HAS_PLL0_CLK:
+        case PLL0_CLK:
+#endif
         {
             Instance = 0U;
         }
         break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
-        case CLOCK_IP_HAS_PLL1_CLK:
+        case PLL1_CLK:
+#endif
         {
             Instance = 1U;
         }
         break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CLOCK_IP_HAS_CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
         {
             Instance = 2U;
         }
         break;
-#endif
+
         default:
         {
             /* Invalid pll name */
+            Instance = 0U;
         }
+        break;
     }
+
 
 
     switch(ParamId)
@@ -361,100 +422,115 @@ static void Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStep
         {
             /* Invalid parameter type */
         }
+        break;
     }
 }
 
-static void Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(
+static void Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStop(
     Clock_Ip_NameType InputReferenceName,
     uint32 PredividerValue,
-    float MultiplierValue,
+    float32 MultiplierValue,
     uint32 PostdividerValue
     )
 {
     uint32 RegValue;
     uint32 Instance = 0U;
+    float32 MultiplierScaled;
+    uint32 MultiplierScaledU32;
+    (void)InputReferenceName;
+
+    (void)InputReferenceName;;
 
     switch (Clock_Ip_PllName)
     {
 #if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
         case COREPLL_VCO_CLK:
-        {
-            Instance = 0U;
-        }
-        break;
 #endif
-#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
-        case PERIPHPLL_VCO_CLK:
-        {
-            Instance = 1U;
-        }
-        break;
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
-        case CLOCK_IP_HAS_PLL0_CLK:
+        case PLL0_CLK:
+#endif
         {
             Instance = 0U;
         }
         break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
-        case CLOCK_IP_HAS_PLL1_CLK:
+        case PLL1_CLK:
+#endif
         {
             Instance = 1U;
         }
         break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CLOCK_IP_HAS_CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
         {
             Instance = 2U;
         }
         break;
-#endif
+
         default:
         {
             /* Invalid pll name */
+            Instance = 0U;
         }
+        break;
     }
 
+    /* Store float composite result in intermediate variable to avoid Misra violation */
+    MultiplierScaled = MultiplierValue * (float32)CLOCK_IP_DENOMINATOR_VALUE;
 
-    (void)PostdividerValue;
-
-    /* Name of the input reference clock */
-    switch (InputReferenceName)
+    /* Ensure MultiplierScaled is within the representable range of uint32 before conversion */
+    if ((MultiplierScaled >= 0.0f) && (MultiplierScaled < 4294967296.0f))
     {
-        case FIRC_CLK:
-            /* Select input reference. */
-            RegValue = Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW;
-            RegValue &= ~PLL_CTRL_REF_CLK_SEL_MASK;
-            RegValue |= PLL_CTRL_REF_CLK_SEL(CLOCK_IP_FIRC_PLL_REFERENCE);
-            Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW = RegValue;
-            break;
-        case FXOSC_CLK:
-            /* Select input reference. */
-            RegValue = Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW;
-            RegValue &= ~PLL_CTRL_REF_CLK_SEL_MASK;
-            RegValue |= PLL_CTRL_REF_CLK_SEL(CLOCK_IP_FXOSC_PLL_REFERENCE);
-            Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW = RegValue;
-            break;
-        default:
-            /* Command is not implemented on this platform */
-            break;
+        MultiplierScaledU32 = (uint32)MultiplierScaled;
+    }
+    else
+    {
+        MultiplierScaledU32 = 0U;
     }
 
     /* Configure PLL: predivider and multiplier */
     RegValue = Clock_Ip_apxPll[Instance].PllInstance->DIV.RW;
     RegValue &= ~(PLL_DIV_RDIV_MASK | PLL_DIV_MFI_MASK);
     RegValue |= (uint32) (PLL_DIV_RDIV(PredividerValue)   |
-                       PLL_DIV_MFI((int)(((int)(MultiplierValue * CLOCK_IP_DENOMINATOR_VALUE)) / CLOCK_IP_DENOMINATOR_VALUE)));
+                       PLL_DIV_MFI(MultiplierScaledU32 / CLOCK_IP_DENOMINATOR_VALUE));
     Clock_Ip_apxPll[Instance].PllInstance->DIV.RW = RegValue;
+#ifdef CLOCK_IP_PLL_POSTDIV_SUPPORT
+    Clock_Ip_apxPll[Instance].PllInstance->PLL_CLK_ODIV.RW = PLL_PLL_CLK_ODIV_ODIV(PostdividerValue);
+#else
+    (void)PostdividerValue;
+#endif
 
     Clock_Ip_apxPll[Instance].PllInstance->DENOMINATOR.RW = PLL_DENOMINATOR_MFD(CLOCK_IP_DENOMINATOR_VALUE);
 
-    Clock_Ip_apxPll[Instance].PllInstance->NUMERATOR.RW = PLL_NUMERATOR_MFN(((int)(MultiplierValue * CLOCK_IP_DENOMINATOR_VALUE)) % CLOCK_IP_DENOMINATOR_VALUE);
+    Clock_Ip_apxPll[Instance].PllInstance->NUMERATOR.RW = PLL_NUMERATOR_MFN(MultiplierScaledU32 % CLOCK_IP_DENOMINATOR_VALUE);
 }
 
-static void Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel()
+static void Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
     uint32 RegValue;
     uint32 Instance = 0U;
@@ -463,44 +539,61 @@ static void Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(
     {
 #if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
         case COREPLL_VCO_CLK:
-        {
-            Instance = 0U;
-        }
-        break;
 #endif
-#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
-        case PERIPHPLL_VCO_CLK:
-        {
-            Instance = 1U;
-        }
-        break;
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
-        case CLOCK_IP_HAS_PLL0_CLK:
+        case PLL0_CLK:
+#endif
         {
             Instance = 0U;
         }
         break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
-        case CLOCK_IP_HAS_PLL1_CLK:
+        case PLL1_CLK:
+#endif
         {
             Instance = 1U;
         }
         break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CLOCK_IP_HAS_CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
         {
             Instance = 2U;
         }
         break;
-#endif
+
         default:
         {
             /* Invalid pll name */
+            Instance = 0U;
         }
+        break;
     }
+
 
 
     /* Generate LOL signal */
@@ -513,7 +606,7 @@ static void Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(
     Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW = RegValue;
 }
 
-static void Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void)
+static void Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
     boolean TimeoutOccurred = FALSE;
     uint32 StartTime;
@@ -526,44 +619,61 @@ static void Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(vo
     {
 #if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
         case COREPLL_VCO_CLK:
-        {
-            Instance = 0U;
-        }
-        break;
 #endif
-#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
-        case PERIPHPLL_VCO_CLK:
-        {
-            Instance = 1U;
-        }
-        break;
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
-        case CLOCK_IP_HAS_PLL0_CLK:
+        case PLL0_CLK:
+#endif
         {
             Instance = 0U;
         }
         break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
-        case CLOCK_IP_HAS_PLL1_CLK:
+        case PLL1_CLK:
+#endif
         {
             Instance = 1U;
         }
         break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CLOCK_IP_HAS_CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
         {
             Instance = 2U;
         }
         break;
-#endif
+
         default:
         {
             /* Invalid pll name */
+            Instance = 0U;
         }
+        break;
     }
+
 
 
     if (0U != (Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW & PLL_CTRL_POWERUP_MASK))
@@ -585,24 +695,27 @@ static void Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(vo
     }
 }
 
-static void Clock_Ip_LockPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(
+static void Clock_Ip_LockPllPowerupRdivMfiMfnEnableSpreadctlStepStop(
     Clock_Ip_NameType InputReferenceName,
     uint32 PredividerValue,
-    float MultiplierValue,
+    float32 MultiplierValue,
     uint32 PostdividerValue
     )
 {
-    Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(
+    /*Set PLL Rdiv Mfi MFn Odiv*/
+    Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStop(
         InputReferenceName,
         PredividerValue,
         MultiplierValue,
         PostdividerValue
     );
-    Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel();
-    Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel();
+    /*Enable PLL*/
+    Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStop();
+    /*wait PLL Power Up*/
+    Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStop();
 }
 
-static ClockLLD_StatusReturnType Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void)
+static ClockLLD_StatusReturnType Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
     ClockLLD_StatusReturnType PllStatus = CLOCK_LLD_PLL_LOCKED_STATUS;
     uint32 PllLockStatus;
@@ -612,44 +725,61 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpr
     {
 #if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
         case COREPLL_VCO_CLK:
-        {
-            Instance = 0U;
-        }
-        break;
 #endif
-#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
-        case PERIPHPLL_VCO_CLK:
-        {
-            Instance = 1U;
-        }
-        break;
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
-        case CLOCK_IP_HAS_PLL0_CLK:
+        case PLL0_CLK:
+#endif
         {
             Instance = 0U;
         }
         break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
 #endif
 #if defined(CLOCK_IP_HAS_PLL1_CLK)
-        case CLOCK_IP_HAS_PLL1_CLK:
+        case PLL1_CLK:
+#endif
         {
             Instance = 1U;
         }
         break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CLOCK_IP_HAS_CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
         {
             Instance = 2U;
         }
         break;
-#endif
+
         default:
         {
             /* Invalid pll name */
+            Instance = 0U;
         }
+        break;
     }
+
 
 
     /* Check whether pll was enabled */
@@ -669,17 +799,178 @@ static ClockLLD_StatusReturnType Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpr
 
     return PllStatus;
 }
-
-
-static uint32 Clock_Ip_GetInputReferencesPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType (*InputReferences)[])
+static boolean Clock_Ip_GetStatePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
+    boolean ReturnStatus;
+    uint32 Instance = 0U;
+
+    switch (Clock_Ip_PllName)
+    {
+#if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
+        case COREPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_CLK)
+        case PLL0_CLK:
+#endif
+        {
+            Instance = 0U;
+        }
+        break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_CLK)
+        case PLL1_CLK:
+#endif
+        {
+            Instance = 1U;
+        }
+        break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
+        {
+            Instance = 2U;
+        }
+        break;
+
+        default:
+        {
+            /* Invalid pll name */
+            Instance = 0U;
+        }
+        break;
+    }
+
+    if ((Clock_Ip_apxPll[Instance].PllInstance->CTRL.RW & PLL_CTRL_POWERUP_MASK) == 0U)
+	{
+		/* Return FALSE */
+		ReturnStatus = FALSE;
+	}
+	else
+	{
+		/* Return TRUE */
+		ReturnStatus = TRUE;
+	}
+    return ReturnStatus;
+}
+
+static uint32 Clock_Ip_GetPllValuesPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType *InputReferenceName, uint32 *PredividerValue, float32 *MultiplierValue, uint32 *PostdividerValue, uint32 (*OptionalParameters)[])
+{
+    (void)OptionalParameters;
+    uint32 Mfi;
+    uint32 Mfn;
+    uint32 Instance = 0U;
+    uint32 DivValue;
+
+    switch (Clock_Ip_PllName)
+    {
+#if defined(CLOCK_IP_HAS_COREPLL_VCO_CLK)
+        case COREPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_COREPLL_CLK)
+        case COREPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL0_CLK)
+        case PLL0_CLK:
+#endif
+        {
+            Instance = 0U;
+        }
+        break;
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_CLK)
+        case PLL1_CLK:
+#endif
+        {
+            Instance = 1U;
+        }
+        break;
+#if defined(CLOCK_IP_HAS_PERIPHPLL_VCO_CLK)
+        case PERIPHPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_PERIPHPLL_CLK)
+        case PERIPHPLL_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+#endif
+        {
+            Instance = 2U;
+        }
+        break;
+
+        default:
+        {
+            /* Invalid pll name */
+            Instance = 0U;
+        }
+        break;
+    }
+
+    DivValue = Clock_Ip_apxPll[Instance].PllInstance->DIV.RW;
+    Mfi = (Clock_Ip_apxPll[Instance].PllInstance->DIV.RW & PLL_DIV_MFI_MASK) >> PLL_DIV_MFI_SHIFT;
+    Mfn = (Clock_Ip_apxPll[Instance].PllInstance->NUMERATOR.RW  & PLL_NUMERATOR_MFN_MASK) >> PLL_NUMERATOR_MFN_SHIFT;
+
+    *PredividerValue = (DivValue & PLL_DIV_RDIV_MASK) >> PLL_DIV_RDIV_SHIFT;
+
+    *MultiplierValue = (float32)Mfi + ((float32)Mfn / ((float32)(CLOCK_IP_DENOMINATOR_VALUE)));
+
+
+    *PostdividerValue = 2U;
+
+    *InputReferenceName = FXOSC_CLK;
+
+    /* Number of optional parameters */
+    return 0U;
+}
+
+static uint32 Clock_Ip_GetInputReferencesPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType (*InputReferences)[])
+{
+    /* FXOSC is the only supported input reference clock */
     (*InputReferences)[0] = FXOSC_CLK;
     return 1U;
 }
 
-static uint32 Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(Clock_Ip_NameType (*DividerChildren)[])
+static uint32 Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStepStop(Clock_Ip_NameType (*DividerChildren)[])
 {
     uint32 DividerChildrenNo = 0U;
+    (void)DividerChildren;
 
     switch (Clock_Ip_PllName)
     {
@@ -691,16 +982,35 @@ static uint32 Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStep
         case PERIPHPLL_VCO_CLK:
         break;
 #endif
+#if defined(CLOCK_IP_HAS_PLL0_VCO_CLK)
+        case PLL0_VCO_CLK:
+        {
+            (*DividerChildren)[0] = PLL0_DIV0_CLK;
+            (*DividerChildren)[1] = PLL0_DFS0_CLK;
+            (*DividerChildren)[2] = PLL0_DFS1_CLK;
+            (*DividerChildren)[3] = PLL0_DFS2_CLK;
+            (*DividerChildren)[4] = PLL0_DFS3_CLK;
+            DividerChildrenNo = 5U;
+        }
+        break;
+#endif
 #if defined(CLOCK_IP_HAS_PLL0_CLK)
         case PLL0_CLK:
         {
             (*DividerChildren)[0] = PLL0_DIV0_CLK;
-            (*DividerChildren)[1] = PLL0_DIV4_CLK;
-            (*DividerChildren)[2] = PLL0_DFS0_CLK;
-            (*DividerChildren)[3] = PLL0_DFS1_CLK;
-            (*DividerChildren)[4] = PLL0_DFS2_CLK;
-            (*DividerChildren)[5] = PLL0_DFS3_CLK;
-            DividerChildrenNo = 6U;
+            (*DividerChildren)[1] = PLL0_DFS0_CLK;
+            (*DividerChildren)[2] = PLL0_DFS1_CLK;
+            (*DividerChildren)[3] = PLL0_DFS2_CLK;
+            (*DividerChildren)[4] = PLL0_DFS3_CLK;
+            DividerChildrenNo = 5U;
+        }
+        break;
+#endif
+#if defined(CLOCK_IP_HAS_PLL1_VCO_CLK)
+        case PLL1_VCO_CLK:
+        {
+            (*DividerChildren)[0] = PLL1_DIV0_CLK;
+            DividerChildrenNo = 1U;
         }
         break;
 #endif
@@ -712,25 +1022,40 @@ static uint32 Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStep
         }
         break;
 #endif
-#if defined(CLOCK_IP_HAS_CPE_PLL_CLK)
-        case CPE_PLL_CLK:
+#if defined(CLOCK_IP_HAS_CPEPLL_VCO_CLK)
+        case CPEPLL_VCO_CLK:
+        break;
+#endif
+#if defined(CLOCK_IP_HAS_CPEPLL_CLK)
+        case CPEPLL_CLK:
+        break;
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_VCO_CLK)
+        case LJPLL_VCO_CLK:
+        break;
+#endif
+#if defined(CLOCK_IP_HAS_LJPLL_CLK)
+        case LJPLL_CLK:
         break;
 #endif
         default:
         {
             /* Invalid pll name */
         }
+        break;
     }
     return DividerChildrenNo;
 }
 
-static uint32 Clock_Ip_GetMaximumPredividerValuePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void)
+static uint32 Clock_Ip_GetMaximumPredividerValuePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
+    /* Maximum predivider value supported by PLL hardware */
     return 7U;
 }
 
-static uint32 Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel(void)
+static uint32 Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSpreadctlStepStop(void)
 {
+    /* Maximum denominator value for PLL fractional divider */
     return 65535U;
 }
 
@@ -739,6 +1064,7 @@ static uint32 Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSprea
 /*==================================================================================================
 *                                        GLOBAL FUNCTIONS
 ==================================================================================================*/
+
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 
@@ -764,27 +1090,31 @@ const Clock_Ip_PllCallbackType Clock_Ip_axPllCallbacks[CLOCK_IP_PLL_CALLBACKS_CO
         &Clock_Ip_CallbackPllEmpty1,                 /* Wait */
         &Clock_Ip_CallbackPllEmpty3,                 /* Lock */
         &Clock_Ip_CallbackPllEmpty4,            /* GetStatus */
-        &Clock_Ip_CallbackPllEmpty5,   /* GetInputReferences */
-        &Clock_Ip_CallbackPllEmpty6,   /* GetDividerChildren */
-        &Clock_Ip_CallbackPllEmpty7,   /* GetMaximumPredividerValue */
-        &Clock_Ip_CallbackPllEmpty7,   /* GetMaximumDenominatorValue */
+        &Clock_Ip_CallbackPllEmpty9,             /* GetState */
+        &Clock_Ip_CallbackPllEmpty5,         /* GetPllValues */
+        &Clock_Ip_CallbackPllEmpty6,   /* GetInputReferences */
+        &Clock_Ip_CallbackPllEmpty7,   /* GetDividerChildren */
+        &Clock_Ip_CallbackPllEmpty8,   /* GetMaximumPredividerValue */
+        &Clock_Ip_CallbackPllEmpty8,   /* GetMaximumDenominatorValue */
     },
-#ifdef CLOCK_IP_PLL_POWERUP_RDIV_MFI_ENABLE_SPREADCTL_STEP_STOP_MFN_REF_CLK_SEL
+#ifdef CLOCK_IP_PLL_POWERUP_RDIV_MFI_ENABLE_SPREADCTL_STEP_STOP_MFN
     {
-        &Clock_Ip_SetNamePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,              /* Name */
-        &Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,                /* Reset */
-        &Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,                /* Disable */
-        &Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel, /* SetOptionalParameter */
-        &Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,                  /* Set */
-        &Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,               /* Start */
-        &Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,               /* Enable */
-        &Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,                 /* Wait */
-        &Clock_Ip_LockPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,                 /* Lock */
-        &Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,            /* GetStatus */
-        &Clock_Ip_GetInputReferencesPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,   /* GetInputReferences */
-        &Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,   /* GetDividerChildren */
-        &Clock_Ip_GetMaximumPredividerValuePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,   /* GetMaximumPredividerValue */
-        &Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSpreadctlStepStopRefClkSel,   /* GetMaximumDenominatorValue */
+        &Clock_Ip_SetNamePllPowerupRdivMfiMfnEnableSpreadctlStepStop,              /* Name */
+        &Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStop,                /* Reset */
+        &Clock_Ip_ResetPllPowerupRdivMfiMfnEnableSpreadctlStepStop,                /* Disable */
+        &Clock_Ip_SetOptionalParameterPllPowerupRdivMfiMfnEnableSpreadctlStepStop, /* SetOptionalParameter */
+        &Clock_Ip_SetPllPowerupRdivMfiMfnEnableSpreadctlStepStop,                  /* Set */
+        &Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStop,               /* Start */
+        &Clock_Ip_EnablePllPowerupRdivMfiMfnEnableSpreadctlStepStop,               /* Enable */
+        &Clock_Ip_WaitPllPowerupRdivMfiMfnEnableSpreadctlStepStop,                 /* Wait */
+        &Clock_Ip_LockPllPowerupRdivMfiMfnEnableSpreadctlStepStop,                 /* Lock */
+        &Clock_Ip_GetStatusPllPowerupRdivMfiMfnEnableSpreadctlStepStop,            /* GetStatus */
+        &Clock_Ip_GetStatePllPowerupRdivMfiMfnEnableSpreadctlStepStop,             /* GetState */
+        &Clock_Ip_GetPllValuesPllPowerupRdivMfiMfnEnableSpreadctlStepStop,         /* GetPllValues */
+        &Clock_Ip_GetInputReferencesPllPowerupRdivMfiMfnEnableSpreadctlStepStop,   /* GetInputReferences */
+        &Clock_Ip_GetDividerChildrenPllPowerupRdivMfiMfnEnableSpreadctlStepStop,   /* GetDividerChildren */
+        &Clock_Ip_GetMaximumPredividerValuePllPowerupRdivMfiMfnEnableSpreadctlStepStop,   /* GetMaximumPredividerValue */
+        &Clock_Ip_GetMaximumDenominatorValuePllPowerupRdivMfiMfnEnableSpreadctlStepStop,   /* GetMaximumDenominatorValue */
     },
 #endif
 };

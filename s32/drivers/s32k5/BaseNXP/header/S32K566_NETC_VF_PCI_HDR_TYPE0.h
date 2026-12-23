@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_NETC_VF_PCI_HDR_TYPE0.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_NETC_VF_PCI_HDR_TYPE0
  *
  * This file contains register definitions and macros for easy access to their
@@ -74,10 +74,10 @@ typedef struct NETC_VF_PCI_HDR_TYPE0_Struct {
   __IO uint16_t PCI_CFH_CMD;                       /**< PCI command register, offset: 0x4 */
   __I  uint16_t PCI_CFH_STAT;                      /**< PCI status register, offset: 0x6 */
   __I  uint32_t PCI_CFH_REVID_CLASSCODE;           /**< PCI revision ID and classcode register, offset: 0x8 */
-       uint8_t PCI_CFH_CL_SIZE;                    /**< PCI cache line size register, offset: 0xC */
-       uint8_t PCI_CFH_LAT_TIMER;                  /**< PCI latency timer register, offset: 0xD */
+  __I  uint8_t PCI_CFH_CL_SIZE;                    /**< PCI cache line size register, offset: 0xC */
+  __I  uint8_t PCI_CFH_LAT_TIMER;                  /**< PCI latency timer register, offset: 0xD */
   __I  uint8_t PCI_CFH_HDR_TYPE;                   /**< PCI header type register, offset: 0xE */
-       uint8_t PCI_CFH_BIST;                       /**< PCI BIST register, offset: 0xF */
+  __I  uint8_t PCI_CFH_BIST;                       /**< PCI BIST register, offset: 0xF */
   __I  uint32_t PCI_CFH_BAR0;                      /**< PCI base address register 0, offset: 0x10 */
   __I  uint32_t PCI_CFH_BAR1;                      /**< PCI base address register 1, offset: 0x14 */
   __I  uint32_t PCI_CFH_BAR2;                      /**< PCI base address register 2, offset: 0x18 */
@@ -122,33 +122,37 @@ typedef struct NETC_VF_PCI_HDR_TYPE0_Struct {
 } NETC_VF_PCI_HDR_TYPE0_Type, *NETC_VF_PCI_HDR_TYPE0_MemMapPtr;
 
 /** Number of instances of the NETC_VF_PCI_HDR_TYPE0 module. */
-#define NETC_VF_PCI_HDR_TYPE0_INSTANCE_COUNT     (5u)
+#define NETC_VF_PCI_HDR_TYPE0_INSTANCE_COUNT     (6u)
 
 /* NETC_VF_PCI_HDR_TYPE0 - Peripheral instance base addresses */
 /** Peripheral NETC__VF1_PCI_HDR_TYPE0 base address */
-#define IP_NETC__VF1_PCI_HDR_TYPE0_BASE          (0x6D440000u)
+#define IP_NETC__VF1_PCI_HDR_TYPE0_BASE          (0x6D5C0000u)
 /** Peripheral NETC__VF1_PCI_HDR_TYPE0 base pointer */
 #define IP_NETC__VF1_PCI_HDR_TYPE0               ((NETC_VF_PCI_HDR_TYPE0_Type *)IP_NETC__VF1_PCI_HDR_TYPE0_BASE)
 /** Peripheral NETC__VF2_PCI_HDR_TYPE0 base address */
-#define IP_NETC__VF2_PCI_HDR_TYPE0_BASE          (0x6D480000u)
+#define IP_NETC__VF2_PCI_HDR_TYPE0_BASE          (0x6D440000u)
 /** Peripheral NETC__VF2_PCI_HDR_TYPE0 base pointer */
 #define IP_NETC__VF2_PCI_HDR_TYPE0               ((NETC_VF_PCI_HDR_TYPE0_Type *)IP_NETC__VF2_PCI_HDR_TYPE0_BASE)
 /** Peripheral NETC__VF3_PCI_HDR_TYPE0 base address */
-#define IP_NETC__VF3_PCI_HDR_TYPE0_BASE          (0x6D4C0000u)
+#define IP_NETC__VF3_PCI_HDR_TYPE0_BASE          (0x6D480000u)
 /** Peripheral NETC__VF3_PCI_HDR_TYPE0 base pointer */
 #define IP_NETC__VF3_PCI_HDR_TYPE0               ((NETC_VF_PCI_HDR_TYPE0_Type *)IP_NETC__VF3_PCI_HDR_TYPE0_BASE)
 /** Peripheral NETC__VF4_PCI_HDR_TYPE0 base address */
-#define IP_NETC__VF4_PCI_HDR_TYPE0_BASE          (0x6D500000u)
+#define IP_NETC__VF4_PCI_HDR_TYPE0_BASE          (0x6D4C0000u)
 /** Peripheral NETC__VF4_PCI_HDR_TYPE0 base pointer */
 #define IP_NETC__VF4_PCI_HDR_TYPE0               ((NETC_VF_PCI_HDR_TYPE0_Type *)IP_NETC__VF4_PCI_HDR_TYPE0_BASE)
 /** Peripheral NETC__VF5_PCI_HDR_TYPE0 base address */
-#define IP_NETC__VF5_PCI_HDR_TYPE0_BASE          (0x6D540000u)
+#define IP_NETC__VF5_PCI_HDR_TYPE0_BASE          (0x6D500000u)
 /** Peripheral NETC__VF5_PCI_HDR_TYPE0 base pointer */
 #define IP_NETC__VF5_PCI_HDR_TYPE0               ((NETC_VF_PCI_HDR_TYPE0_Type *)IP_NETC__VF5_PCI_HDR_TYPE0_BASE)
+/** Peripheral NETC__VF6_PCI_HDR_TYPE0 base address */
+#define IP_NETC__VF6_PCI_HDR_TYPE0_BASE          (0x6D540000u)
+/** Peripheral NETC__VF6_PCI_HDR_TYPE0 base pointer */
+#define IP_NETC__VF6_PCI_HDR_TYPE0               ((NETC_VF_PCI_HDR_TYPE0_Type *)IP_NETC__VF6_PCI_HDR_TYPE0_BASE)
 /** Array initializer of NETC_VF_PCI_HDR_TYPE0 peripheral base addresses */
-#define IP_NETC_VF_PCI_HDR_TYPE0_BASE_ADDRS      { IP_NETC__VF1_PCI_HDR_TYPE0_BASE, IP_NETC__VF2_PCI_HDR_TYPE0_BASE, IP_NETC__VF3_PCI_HDR_TYPE0_BASE, IP_NETC__VF4_PCI_HDR_TYPE0_BASE, IP_NETC__VF5_PCI_HDR_TYPE0_BASE }
+#define IP_NETC_VF_PCI_HDR_TYPE0_BASE_ADDRS      { IP_NETC__VF1_PCI_HDR_TYPE0_BASE, IP_NETC__VF2_PCI_HDR_TYPE0_BASE, IP_NETC__VF3_PCI_HDR_TYPE0_BASE, IP_NETC__VF4_PCI_HDR_TYPE0_BASE, IP_NETC__VF5_PCI_HDR_TYPE0_BASE, IP_NETC__VF6_PCI_HDR_TYPE0_BASE }
 /** Array initializer of NETC_VF_PCI_HDR_TYPE0 peripheral base pointers */
-#define IP_NETC_VF_PCI_HDR_TYPE0_BASE_PTRS       { IP_NETC__VF1_PCI_HDR_TYPE0, IP_NETC__VF2_PCI_HDR_TYPE0, IP_NETC__VF3_PCI_HDR_TYPE0, IP_NETC__VF4_PCI_HDR_TYPE0, IP_NETC__VF5_PCI_HDR_TYPE0 }
+#define IP_NETC_VF_PCI_HDR_TYPE0_BASE_PTRS       { IP_NETC__VF1_PCI_HDR_TYPE0, IP_NETC__VF2_PCI_HDR_TYPE0, IP_NETC__VF3_PCI_HDR_TYPE0, IP_NETC__VF4_PCI_HDR_TYPE0, IP_NETC__VF5_PCI_HDR_TYPE0, IP_NETC__VF6_PCI_HDR_TYPE0 }
 
 /* ----------------------------------------------------------------------------
    -- NETC_VF_PCI_HDR_TYPE0 Register Masks

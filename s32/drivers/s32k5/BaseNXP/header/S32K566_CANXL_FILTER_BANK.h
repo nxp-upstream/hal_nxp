@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL_FILTER_BANK.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL_FILTER_BANK
  *
  * This file contains register definitions and macros for easy access to their
@@ -480,17 +480,21 @@ typedef struct CANXL_FILTER_BANK_Struct {
 } CANXL_FILTER_BANK_Type, *CANXL_FILTER_BANK_MemMapPtr;
 
 /** Number of instances of the CANXL_FILTER_BANK module. */
-#define CANXL_FILTER_BANK_INSTANCE_COUNT         (1u)
+#define CANXL_FILTER_BANK_INSTANCE_COUNT         (2u)
 
 /* CANXL_FILTER_BANK - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__FILTER_BANK base address */
-#define IP_CANEXCEL__FILTER_BANK_BASE            (0x6A022000u)
-/** Peripheral CANEXCEL__FILTER_BANK base pointer */
-#define IP_CANEXCEL__FILTER_BANK                 ((CANXL_FILTER_BANK_Type *)IP_CANEXCEL__FILTER_BANK_BASE)
+/** Peripheral CANEXCEL0__FILTER_BANK base address */
+#define IP_CANEXCEL0__FILTER_BANK_BASE           (0x6A022000u)
+/** Peripheral CANEXCEL0__FILTER_BANK base pointer */
+#define IP_CANEXCEL0__FILTER_BANK                ((CANXL_FILTER_BANK_Type *)IP_CANEXCEL0__FILTER_BANK_BASE)
+/** Peripheral CANEXCEL1__FILTER_BANK base address */
+#define IP_CANEXCEL1__FILTER_BANK_BASE           (0x6A422000u)
+/** Peripheral CANEXCEL1__FILTER_BANK base pointer */
+#define IP_CANEXCEL1__FILTER_BANK                ((CANXL_FILTER_BANK_Type *)IP_CANEXCEL1__FILTER_BANK_BASE)
 /** Array initializer of CANXL_FILTER_BANK peripheral base addresses */
-#define IP_CANXL_FILTER_BANK_BASE_ADDRS          { IP_CANEXCEL__FILTER_BANK_BASE }
+#define IP_CANXL_FILTER_BANK_BASE_ADDRS          { IP_CANEXCEL0__FILTER_BANK_BASE, IP_CANEXCEL1__FILTER_BANK_BASE }
 /** Array initializer of CANXL_FILTER_BANK peripheral base pointers */
-#define IP_CANXL_FILTER_BANK_BASE_PTRS           { IP_CANEXCEL__FILTER_BANK }
+#define IP_CANXL_FILTER_BANK_BASE_PTRS           { IP_CANEXCEL0__FILTER_BANK, IP_CANEXCEL1__FILTER_BANK }
 
 /* ----------------------------------------------------------------------------
    -- CANXL_FILTER_BANK Register Masks

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -22,14 +22,22 @@ extern "C"{
 *  It depends on platform header files to be included before including it */
 
 /*==================================================================================================
+*                                        INCLUDE FILES
+* 1) system and project includes
+* 2) needed interfaces from external units
+* 3) internal and external interfaces from this unit
+==================================================================================================*/
+#include "Std_Types.h"
+
+/*==================================================================================================
 *                                SOURCE FILE VERSION INFORMATION
 ==================================================================================================*/
 #define ADC_SAR_IP_VENDOR_ID_HEADERWRAPPER_S32K5                      43
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION_HEADERWRAPPER_S32K5       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION_HEADERWRAPPER_S32K5       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION_HEADERWRAPPER_S32K5    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION_HEADERWRAPPER_S32K5               0
-#define ADC_SAR_IP_SW_MINOR_VERSION_HEADERWRAPPER_S32K5               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION_HEADERWRAPPER_S32K5               1
+#define ADC_SAR_IP_SW_MINOR_VERSION_HEADERWRAPPER_S32K5               0
 #define ADC_SAR_IP_SW_PATCH_VERSION_HEADERWRAPPER_S32K5               0
 
 /*==================================================================================================
@@ -44,7 +52,7 @@ typedef struct {
   __IO uint32_t MSR;                                /**< Main Status, offset: 0x4 */
   __IO uint32_t CALBISTREG;                           /**< Control and Calibration Status, offset: 0x8 */
   uint8_t RESERVED_0[4];
-  __IO uint32_t ISR;                                /**< Interrupt Status, offset: 0x10 */
+  __IO uint32_t IS;                                /**< Interrupt Status, offset: 0x10 */
   __IO uint32_t CEOCF0;                            /**< Channel End of Conversion Flag for Type 0, offset: 0x14 */
   __IO uint32_t CEOCF1;                            /**< Channel End of Conversion Flag for Type 1, offset: 0x18 */
   __IO uint32_t CEOCF2;                            /**< Channel End of Conversion Flag for Type 2, offset: 0x1C */
@@ -72,7 +80,7 @@ typedef struct {
   __IO uint32_t JCM2;                              /**< Injected Conversion Mask for Type 2, offset: 0xBC */
   uint8_t RESERVED_5[4];
   __IO uint32_t DSD;                               /**< Delay Start of Data Conversion, offset: 0xC4 */
-  __IO uint32_t PDEDR;                             /**< Power Up Delay, offset: 0xC8 */
+  __IO uint32_t PDEDR;                             /**< PUDLY register (Power Up Delay), offset: 0xC8 */
   uint8_t RESERVED_6[52];
   __I  uint32_t CD0_P[SARADC_CD0_P_COUNT];         /**< Type 0 Input n Conversion Data, array offset: 0x100, array step: 0x4 */
   __I  uint32_t CD0_M[SARADC_CD0_M_COUNT];         /**< Type 0 Input n Conversion Data, array offset: 0x140, array step: 0x4 */
@@ -127,7 +135,8 @@ typedef struct {
   __IO uint32_t STAWCAPM;                          /**< Self Test Analog Watchdog Threshold for MSB Capacitor, offset: 0x394 */
   __IO uint32_t STAWCAPI;                          /**< Self Test Analog Watchdog Threshold for ISB Capacitor, offset: 0x398 */
   __IO uint32_t STAWCAPL;                          /**< Self Test Analog Watchdog Threshold for LSB Capacitor, offset: 0x39C */
-  uint8_t RESERVED_13[8];
+  __IO uint32_t AMSIO;                             /**< Analog Miscellaneous I/O, offset: 0x3A0 */
+  uint8_t RESERVED_13[4];
   __IO uint32_t GCC_P;                             /**< Gain Calibration Control for P-SARADC Converter, offset: 0x3A8 */
   __IO uint32_t GCC_M;                             /**< Gain Calibration Control for M-SARADC SARADC Converter, offset: 0x3AC */
   __IO uint32_t GCR_P;                             /**< Gain Calculation Result for P-SARADC Converter, offset: 0x3B0 */
@@ -137,7 +146,12 @@ typedef struct {
   __I  uint32_t CALSTSP1;                          /**< Calibration Fail Status 1 for P-SARADC, offset: 0x4C8 */
   __I  uint32_t CALSTSM0;                          /**< Calibration Fail Status 0 for M-SARADC, offset: 0x4CC */
   __I  uint32_t CALSTSM1;                          /**< Calibration Fail Status 1 for M-SARADC, offset: 0x4D0 */
-} ADC_Type, *ADC_MemMapPtr;
+  uint8_t RESERVED_15[44];
+  __IO uint32_t ADVENA;                            /**< Enabling of advanced features, offset: 0x500 */
+  __IO uint32_t ADVCTYPECFG[SARADC_ADVCTYPECFG_COUNT]; /**< Configuration of advanced mode for CTYPE, array offset: 0x504, array step: 0x4 */
+  __IO uint32_t ADVAVGENA[SARADC_ADVAVGENA_COUNT]; /**< Individual enable for averaging, array offset: 0x51C, array step: 0x4 */
+  __IO uint32_t ADVAVGS[SARADC_ADVAVGS_COUNT];     /**< Configuration of advanced mode for AVG, number of conversions, array offset: 0x528, array step: 0x4 */
+} ADC_Type;
 
 
 #define ADC_SAR_IP_NUM_GROUP_CHAN           (3U)
@@ -145,7 +159,7 @@ typedef struct {
 #define ADC_SAR_IP_INSTANCE_COUNT           (ADC_INSTANCE_COUNT)
 #define ADC_INSTANCE_COUNT                  (SARADC_INSTANCE_COUNT)
 #define ADC_SAR_IP_THRHLR_COUNT             (SARADC_THRHLN_COUNT)
-#define ADC_SAR_IP_MAX_RESOLUTION           (11U)
+#define ADC_SAR_IP_MAX_RESOLUTION           (14U)
 #define ADC_SAR_IP_RESULT_RESOLUTION        (16U) /* Resolution of the result written by the ADC module */
 #define ADC_SAR_IP_HAS_THRHLR_ARRAY         (1U)
 #define ADC_SAR_IP_CALIBRATION_USES_MCR     (0U)
@@ -161,14 +175,27 @@ typedef struct {
 #define ADC_SAR_IP_HAS_CTU                  (1U)
 #define ADC_SAR_IP_HAS_CLKSEL_EXTENDED      (1U)
 #define ADC_SAR_IP_W1C_ABORT                (1U)
-#define ADC_SAR_IP_HAS_TEMPSENSE_CHN        (1U)
+#define ADC_SAR_IP_HAS_TEMPSENSE_CHN        (0U)
 #define ADC_SAR_IP_SELFTEST_FULL_CLK        (1U)
 #define ADC_SAR_IP_HAS_SELFTEST_STCR1       (1U)
 #define ADC_SAR_IP_HAS_SELFTEST_STCR3       (0U)
 #define ADC_SAR_IP_HAS_BANDGAP_STATUS       (0U)
 #define ADC_SAR_IP_HAS_SELFTEST_USE_CH32    (0U)
 #define ADC_SAR_IP_ABORTCHAIN_WORKAROUND    (0U)
+#define ADC_SAR_IP_CWSELR_COUNT             (12U)
 
+#define ADC_SAR_IP_HAS_CWSELR0                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR1                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR2                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR3                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR4                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR5                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR6                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR7                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR8                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR9                            (1U)
+#define ADC_SAR_IP_HAS_CWSELR10                           (1U)
+#define ADC_SAR_IP_HAS_CWSELR11                           (1U)
 
 #if (ADC_SAR_IP_INSTANCE_COUNT == 3U)
                                       /* 31-28   3-0  63-60  35-32 95-92  67-64
@@ -204,31 +231,42 @@ typedef struct {
 #error "Unknown platform!"
 #endif /* (ADC_SAR_IP_INSTANCE_COUNT > 3U) */
 
-#define REG_ACCESS(reg, index)          (*(volatile uint32*)(&(((&(reg))[(index)]))))
-#define REG_READ(reg, index)            (*(volatile const uint32*)(&(((&(reg))[(index)]))))
-
-#define CEOCFR(base, regIndex)          REG_ACCESS((base)->CEOCF0, (regIndex))
-#define CIMR(base, regIndex)            REG_ACCESS((base)->CIM0, (regIndex))
-#define DMAR(base, regIndex)            REG_ACCESS((base)->DMA0, (regIndex))
-#define NCMR(base, regIndex)            REG_ACCESS((base)->NCM0, (regIndex))
-#define JCMR(base, regIndex)            REG_ACCESS((base)->JCM0, (regIndex))
-#define THRHLR(base, regIndex)          REG_ACCESS((base)->THRHLREG[0U], (regIndex))
-#define CWSELR(base, regIndex)          REG_ACCESS((base)->CWSEL_0_0, (regIndex))
-#define CWENR(base, regIndex)           REG_ACCESS((base)->CWEN0, (regIndex))
-#define AWORR(base, regIndex)           REG_ACCESS((base)->AWOR0, (regIndex))
-#define CDR(base, chanIndex)            REG_READ((base)->CD0_P[0U], (chanIndex))
-#define ADC_CWSELR_WSEL_CH0_MASK        SARADC_CWSEL_0_0_WSEL_T00_0_MASK
-#define ADC_CWSELR_WSEL_CH0(x)          SARADC_CWSEL_0_0_WSEL_T00_0(x)
-#define ADC_CWSELR_WSEL_CH1_SHIFT       SARADC_CWSEL_0_0_WSEL_T00_1_SHIFT
+#define ADC_CWSELR0_WSEL_CH0_MASK       SARADC_CWSEL_0_0_WSEL_T00_0_MASK
+#define ADC_CWSELR0_WSEL_CH0(x)         SARADC_CWSEL_0_0_WSEL_T00_0(x)
+#define ADC_CWSELR0_WSEL_CH1_SHIFT      SARADC_CWSEL_0_0_WSEL_T00_1_SHIFT
 #define IP_LPE_ADC                      ((ADC_Type *)IP_LPE_SARADC_BASE)
 #define IP_ADC_0                        ((ADC_Type *)IP_SARADC_0_BASE)
 #define IP_ADC_1                        ((ADC_Type *)IP_SARADC_1_BASE)
 #define IP_ADC_BASE_PTRS                { IP_ADC_0, IP_ADC_1, IP_LPE_ADC }
 
+
+/* Redefinition of registers because K5 has different names */
+#define CEOCFR0                         CEOCF0
+#define CIMR0                           CIM0
+#define DMAR0                           DMA0
+#define NCMR0                           NCM0
+#define JCMR0                           JCM0
+#define THRHLR                          THRHLREG
+#define CWSELR0                         CWSEL_0_0
+#define CWSELR1                         CWSEL_0_1
+#define CWSELR2                         CWSEL_0_2
+#define CWSELR3                         CWSEL_0_3
+#define CWSELR4                         CWSEL_1_0
+#define CWSELR5                         CWSEL_1_1
+#define CWSELR6                         CWSEL_1_2
+#define CWSELR7                         CWSEL_1_3
+#define CWSELR8                         CWSEL_2_0
+#define CWSELR9                         CWSEL_2_1
+#define CWSELR10                        CWSEL_2_2
+#define CWSELR11                        CWSEL_2_3
+#define CWENR0                          CWEN0
+#define AWORR0                          AWOR0
+#define PCDR                            CD0_P
+
 /* MC Register Configuration Macros */
 #define ADC_MCR_PWDN(x)                 SARADC_MC_PWDN(x)
 #define ADC_MCR_ADCLKSEL_MASK           SARADC_MC_ADCLKSEL_MASK
-#define ADC_MCR_ADCLKSEL(x)             SARADC_MC_ADCLKSEL(x)
+#define ADC_MCR_ADCLKSEL(x)             SARADC_MC_ADCLKSEL((uint32)(x)-1U) /* in case x = 0 means full bus and ADCLKSEL does not matter */
 #define ADC_MCR_ADCLKDIV_MASK           SARADC_MC_ADCLKDIV_MASK
 #define ADC_MCR_ADCLKDIV(x)             SARADC_MC_ADCLKDIV(x)
 #define ADC_MCR_ACKO_MASK               SARADC_MC_ACKO_MASK
@@ -253,8 +291,6 @@ typedef struct {
 #define ADC_MCR_TRGEN_MASK              SARADC_MC_TRGEN_MASK
 #define ADC_MCR_MODE_MASK               SARADC_MC_MODE_MASK
 #define ADC_MCR_MODE(x)                 SARADC_MC_MODE(x)
-#define ADC_MCR_WLSIDE_MASK             SARADC_MC_WLSIDE_MASK
-#define ADC_MCR_WLSIDE(x)               SARADC_MC_WLSIDE(x)
 #define ADC_MCR_OWREN_MASK              SARADC_MC_OWREN_MASK
 
 /* MS Register Configuration Macros */
@@ -291,7 +327,7 @@ typedef struct {
 #define ADC_IMR_MSKEOC(x)               SARADC_IM_MSKEOC(x)
 #define ADC_IMR_MSKJECH_MASK            SARADC_IM_MSKJECH_MASK
 #define ADC_IMR_MSKJECH(x)              SARADC_IM_MSKJECH(x)
-#define ADC_IMR_MSKJEOC_MASK			SARADC_IM_MSKJEOC_MASK
+#define ADC_IMR_MSKJEOC_MASK            SARADC_IM_MSKJEOC_MASK
 #define ADC_IMR_MSKJEOC(x)              SARADC_IM_MSKJEOC(x)
 #define ADC_IMR_MSKEOCTU_MASK           SARADC_IM_MSKEOBCTU_MASK
 #define ADC_IMR_MSKEOCTU(x)             SARADC_IM_MSKEOBCTU(x)
@@ -301,9 +337,6 @@ typedef struct {
 #define ADC_DMAE_DMAEN(x)               SARADC_DMAE_DMAEN(x)
 #define ADC_DMAE_DCLR_MASK              SARADC_DMAE_DCLR_MASK
 #define ADC_DMAE_DCLR(x)                SARADC_DMAE_DCLR(x)
-
-/* NCMR */
-#define ADC_NCMR_CH0(x)                 SARADC_NCM0_CH0(x)
 
 /* THRHLR Register Configuration Macros for Threshold High/Low */
 #define ADC_THRHLR_THRL(x)              SARADC_THRHL_THRL(x)
@@ -335,10 +368,59 @@ typedef struct {
 #define ADC_SAR_IP_CALBISTREG_TEST_CAP_EN(x)     SARADC_CALBIST_CAP_REQ(x)
 #define ADC_SAR_IP_CALBISTREG_TEST_EN_MASK       SARADC_CALBIST_OFS_REQ_MASK
 #define ADC_SAR_IP_CALBISTREG_TEST_EN(x)         SARADC_CALBIST_OFS_REQ(x)
+#define ADC_SAR_IP_CALBISTREG_TSAMP_MASK         SARADC_CALBIST_CST_LONG_MASK
+#define ADC_SAR_IP_CALBISTREG_TSAMP(x)           SARADC_CALBIST_CST_LONG(x)
 
 /* STCR */
 #define ADC_STCR2_EN(x)                          SARADC_STC2_ST_EN(x)
 #define ADC_STCR2_ALG(x)                         SARADC_STC2_ALG(x)
+
+/* SMPLTSEL */
+#define ADC_SMPLTSEL_STS(x, y)                   (((x)==0U) ?  SARADC_SMPLTSEL_STS_0((y)) : \
+                                                 ((x)==1U) ?  SARADC_SMPLTSEL_STS_1((y)) : \
+                                                 ((x)==2U) ?  SARADC_SMPLTSEL_STS_2((y)) : 0U)
+/* NCMR */
+#define ADC_NCMR0_CH0_MASK                       SARADC_NCM0_CH0_MASK
+
+
+
+/* AMSIO */
+#define ADC_AMSIO_PWRSEL_MASK                   (0x10U)
+#define ADC_AMSIO_PWRSEL_SHIFT                  (4U)
+#define ADC_AMSIO_PWRSEL_WIDTH                  (1U)
+#define ADC_AMSIO_PWRSEL(x)                     (((uint32_t)(((uint32_t)(x)) << ADC_AMSIO_PWRSEL_SHIFT)) & ADC_AMSIO_PWRSEL_MASK)
+
+#define ADC_AMSIO_CONV_RES_MASK                 (0x40U)
+#define ADC_AMSIO_CONV_RES_SHIFT                (6U)
+#define ADC_AMSIO_CONV_RES_WIDTH                (1U)
+#define ADC_AMSIO_CONV_RES(x)                   (((uint32_t)(((uint32_t)(x)) << ADC_AMSIO_CONV_RES_SHIFT)) & ADC_AMSIO_CONV_RES_MASK)
+
+#define ADC_AMSIO_TUNE_MASK                     (0x300U)
+#define ADC_AMSIO_TUNE_SHIFT                    (8U)
+#define ADC_AMSIO_TUNE_WIDTH                    (2U)
+#define ADC_AMSIO_TUNE(x)                       (((uint32_t)(((uint32_t)(x)) << ADC_AMSIO_TUNE_SHIFT)) & ADC_AMSIO_TUNE_MASK)
+
+#define ADC_AMSIO_PWREN_MASK                    (0x800U)
+#define ADC_AMSIO_PWREN_SHIFT                   (11U)
+#define ADC_AMSIO_PWREN_WIDTH                   (1U)
+#define ADC_AMSIO_PWREN(x)                      (((uint32_t)(((uint32_t)(x)) << ADC_AMSIO_PWREN_SHIFT)) & ADC_AMSIO_PWREN_MASK)
+
+#define ADC_AMSIO_CONV_RES_VAL_MASK             (0x1U)
+#define ADC_AMSIO_TUNE_MODE_VAL_MASK            (0xFU)
+#define ADC_AMSIO_TUNE_MODE_VAL_SHIFT           (0x4U)
+
+/* MCR[EXTMUXSE] */
+
+#define ADC_MC_EXTMUXSE_MASK                    (0x800000U)
+#define ADC_MC_EXTMUXSE_SHIFT                   (23U)
+#define ADC_MC_EXTMUXSE_WIDTH                   (1U)
+#define ADC_MC_EXTMUXSE(x)                      (((uint32_t)(((uint32_t)(x)) << ADC_MC_EXTMUXSE_SHIFT)) & ADC_MC_EXTMUXSE_MASK)
+
+/* Advanced features */
+
+#define ADC_SAR_IP_ADVENA_AVGENA_MASK           SARADC_ADVENA_AVGENA_MASK
+#define ADC_SAR_IP_ADVENA_AVGENA(x)             SARADC_ADVENA_AVGENA(x)
+
 #ifdef __cplusplus
 }
 #endif

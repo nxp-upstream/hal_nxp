@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,7 +9,7 @@
 
 /**
 *   @file    Clock_Ip_TrustedFunctions.h
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK IP type header file.
 *   @details CLOCK IP type header file.
@@ -37,8 +37,8 @@ extern "C"{
 #define CLOCK_IP_TRUSTEDFUNCTIONS_AR_RELEASE_MAJOR_VERSION        4
 #define CLOCK_IP_TRUSTEDFUNCTIONS_AR_RELEASE_MINOR_VERSION        9
 #define CLOCK_IP_TRUSTEDFUNCTIONS_AR_RELEASE_REVISION_VERSION     0
-#define CLOCK_IP_TRUSTEDFUNCTIONS_SW_MAJOR_VERSION                0
-#define CLOCK_IP_TRUSTEDFUNCTIONS_SW_MINOR_VERSION                8
+#define CLOCK_IP_TRUSTEDFUNCTIONS_SW_MAJOR_VERSION                1
+#define CLOCK_IP_TRUSTEDFUNCTIONS_SW_MINOR_VERSION                0
 #define CLOCK_IP_TRUSTEDFUNCTIONS_SW_PATCH_VERSION                0
 
 /*==================================================================================================
@@ -134,20 +134,39 @@ extern "C"{
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES
 ==================================================================================================*/
-/* Clock start section code */
-#define MCU_START_SEC_CODE
-#include "Mcu_MemMap.h"
+
 
 #if (defined(CLOCK_IP_ENABLE_USER_MODE_SUPPORT))
   #if (STD_ON == CLOCK_IP_ENABLE_USER_MODE_SUPPORT)
+#ifdef CLOCK_IP_HAS_RAM_WAIT_STATES
+
+/* Clock start section code */
+#define MCU_START_SEC_CODE_AC
+#include "Mcu_MemMap.h"
+
 /**
- * @brief        Set user access allowed for some clock register
+ * @brief        Set Ram wait state
  *
- * @param        None
- * @return       None
+ * @param[in] IwsSetting  Initialization Wait States value
+ *
+ * @param[in] SramInsCount  Number of instances of the SRAMCTL module.
+ *
+ * @param[in] SramBasePtr    Array initializer of SRAMCTL peripheral base pointers
+ *
+ * @return       void
  *
  */
-extern void Clock_Ip_SpecificSetUserAccessAllowed(void);
+extern void Clock_Ip_SRAMControllerSetRamIWS(uint32 IwsSetting, uint32 SramInsCount, SRAMCTL_Type* const SramBasePtr[]);
+
+/* Clock stop section code */
+#define MCU_STOP_SEC_CODE_AC
+#include "Mcu_MemMap.h"
+
+#endif
+
+/* Clock start section code */
+#define MCU_START_SEC_CODE
+#include "Mcu_MemMap.h"
 
 #ifdef CLOCK_IP_RTC_RTCC_CLKSELECT
 /**
@@ -169,13 +188,51 @@ extern void Clock_Ip_SetRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source);
  */
 extern uint64 Clock_Ip_Get_RR_RTC_CLK_Frequency_TrustedCall(void);
 
-  #endif
-#endif /* CLOCK_IP_ENABLE_USER_MODE_SUPPORT */
+/**
+ * @brief        Read a register value in privileged mode
+ *
+ * @param[in]    RegAddr    Address of register to be read.
+ *
+ * @return       Value of the register
+ */
+extern uint32 Clock_Ip_GetRegisterValue(volatile const uint32 * RegAddr);
 
+/**
+ * @brief        Clear a bit in a register in privileged mode
+ *
+ * @param[in]    RegAddr      Address of register to be modified.
+ * @param[in]    BitPosition  Position of the bit to clear.
+ *
+ * @return       void
+ */
+extern void Clock_Ip_ClearBit(volatile uint32 * RegAddr, uint32 BitPosition);
+
+/**
+ * @brief        Set LpeRtcRtccClksel in privileged mode
+ *
+ * @param[in]    Source      Clock ip name.
+ *
+ * @return       void
+ */
+extern void Clock_Ip_SetLpeRtcRtccClksel_TrustedCall(Clock_Ip_NameType Source);
+
+/**
+ * @brief        Get LpeRtcRtccClksel in privileged mode
+ *
+ * @param[in]    void
+ *
+ * @return       LpeRtcRtccClksel
+ */
+Clock_Ip_NameType Clock_Ip_GetLpeRtcRtccClksel_TrustedCall(void);
 
 /* Clock stop section code */
 #define MCU_STOP_SEC_CODE
 #include "Mcu_MemMap.h"
+
+  #endif
+#endif /* CLOCK_IP_ENABLE_USER_MODE_SUPPORT */
+
+
 
 
 

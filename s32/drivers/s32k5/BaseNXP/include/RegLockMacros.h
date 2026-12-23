@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file    RegLockMacros.h
 *
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR BaseNXP - IP module versions.
 *   @details Implements macros for soft and hard lock on CORTEXM hardware platform
@@ -40,8 +40,8 @@ extern "C"{
 #define REGLOCKMACROS_AR_RELEASE_MAJOR_VERSION     4
 #define REGLOCKMACROS_AR_RELEASE_MINOR_VERSION     9
 #define REGLOCKMACROS_AR_RELEASE_REVISION_VERSION  0
-#define REGLOCKMACROS_SW_MAJOR_VERSION             0
-#define REGLOCKMACROS_SW_MINOR_VERSION             8
+#define REGLOCKMACROS_SW_MAJOR_VERSION             1
+#define REGLOCKMACROS_SW_MINOR_VERSION             0
 #define REGLOCKMACROS_SW_PATCH_VERSION             0
 
 /*==================================================================================================

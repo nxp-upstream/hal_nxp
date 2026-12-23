@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -39,8 +39,8 @@ extern "C"{
 #define CANEXCEL_IP_IRQ_AR_RELEASE_MAJOR_VERSION_H       4
 #define CANEXCEL_IP_IRQ_AR_RELEASE_MINOR_VERSION_H       9
 #define CANEXCEL_IP_IRQ_AR_RELEASE_REVISION_VERSION_H    0
-#define CANEXCEL_IP_IRQ_SW_MAJOR_VERSION_H               0
-#define CANEXCEL_IP_IRQ_SW_MINOR_VERSION_H               8
+#define CANEXCEL_IP_IRQ_SW_MAJOR_VERSION_H               1
+#define CANEXCEL_IP_IRQ_SW_MINOR_VERSION_H               0
 #define CANEXCEL_IP_IRQ_SW_PATCH_VERSION_H               0
 /*==================================================================================================
 *                                     FILE VERSION CHECKS
@@ -71,21 +71,43 @@ extern "C"{
 #define CAN_43_CANEXCEL_START_SEC_CODE
 #include "Can_43_CANEXCEL_MemMap.h"
 ISR(CANXL0_RX_TX_DATA_IRQHandler);
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
 ISR(CANXL0_INT_ERROR_IRQHandler);
+#endif
 
 #if (CANXL_SIC_INSTANCE_COUNT > 1U)
 ISR(CANXL1_RX_TX_DATA_IRQHandler);
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
 ISR(CANXL1_INT_ERROR_IRQHandler);
+#endif
 #endif /* (CANXL_SIC_INSTANCE_COUNT > 1U) */
 
 #if (CANXL_SIC_INSTANCE_COUNT > 2U)
 ISR(CANXL2_RX_TX_DATA_IRQHandler);
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
 ISR(CANXL2_INT_ERROR_IRQHandler);
+#endif
 #endif /* (CANXL_SIC_INSTANCE_COUNT > 2U) */
 
 #if (CANXL_SIC_INSTANCE_COUNT > 3U)
 ISR(CANXL3_RX_TX_DATA_IRQHandler);
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
 ISR(CANXL3_INT_ERROR_IRQHandler);
+#endif
+#endif /* (CANXL_SIC_INSTANCE_COUNT > 3U) */
+
+#if (CANXL_SIC_INSTANCE_COUNT > 4U)
+ISR(CANXL4_RX_TX_DATA_IRQHandler);
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
+ISR(CANXL4_INT_ERROR_IRQHandler);
+#endif
+#endif /* (CANXL_SIC_INSTANCE_COUNT > 3U) */
+
+#if (CANXL_SIC_INSTANCE_COUNT > 5U)
+ISR(CANXL5_RX_TX_DATA_IRQHandler);
+#if (CANEXCEL_IP_HAS_DEDICATED_COM_ERR_EVT == STD_ON)
+ISR(CANXL5_INT_ERROR_IRQHandler);
+#endif
 #endif /* (CANXL_SIC_INSTANCE_COUNT > 3U) */
 
 

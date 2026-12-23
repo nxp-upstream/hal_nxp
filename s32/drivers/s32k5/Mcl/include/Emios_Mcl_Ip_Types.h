@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,7 +7,7 @@
 /**
  *   @file       Emios_Mcl_Ip_Types.h
  *
- *   @version    0.8.0
+ *   @version    1.0.0
  *
  *   @brief      AUTOSAR Mcl - Emios Common driver header file.
  *
@@ -38,8 +38,8 @@ extern "C"{
 #define EMIOS_MCL_IP_TYPES_AR_RELEASE_MAJOR_VERSION        4
 #define EMIOS_MCL_IP_TYPES_AR_RELEASE_MINOR_VERSION        9
 #define EMIOS_MCL_IP_TYPES_AR_RELEASE_REVISION_VERSION     0
-#define EMIOS_MCL_IP_TYPES_SW_MAJOR_VERSION                0
-#define EMIOS_MCL_IP_TYPES_SW_MINOR_VERSION                8
+#define EMIOS_MCL_IP_TYPES_SW_MAJOR_VERSION                1
+#define EMIOS_MCL_IP_TYPES_SW_MINOR_VERSION                0
 #define EMIOS_MCL_IP_TYPES_SW_PATCH_VERSION                0
 /*==================================================================================================
 *                                      FILE VERSION CHECKS
@@ -180,7 +180,6 @@ typedef enum
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES
 ==================================================================================================*/
-
 #ifdef __cplusplus
 }
 #endif

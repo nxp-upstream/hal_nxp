@@ -1,12 +1,28 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
-
+/*==================================================================================================
+* Project : RTD AUTOSAR 4.9
+* Platform : CORTEXM
+* Peripheral : S32K56XM7
+* Dependencies : none
+*
+* Autosar Version : 4.9.0
+* Autosar Revision : ASR_REL_4_9_REV_0000
+* Autosar Conf.Variant :
+* SW Version : 1.0.0
+* Build Version : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+* Copyright 2024 - 2026 NXP
+*
+* NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 /**
 *   @file OsIf_Cfg.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Driver header file.
 *   @details Specific driver header file.
@@ -40,8 +56,8 @@ extern "C"{
 #define OSIF_CFG_AR_RELEASE_MAJOR_VERSION     4
 #define OSIF_CFG_AR_RELEASE_MINOR_VERSION     9
 #define OSIF_CFG_AR_RELEASE_REVISION_VERSION  0
-#define OSIF_CFG_SW_MAJOR_VERSION             0
-#define OSIF_CFG_SW_MINOR_VERSION             8
+#define OSIF_CFG_SW_MAJOR_VERSION             1
+#define OSIF_CFG_SW_MINOR_VERSION             0
 #define OSIF_CFG_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -95,16 +111,19 @@ extern "C"{
 
 #define OSIF_MAX_COREIDX_SUPPORTED       (1U)
 
+#define OSIF_MAX_NUM_PARTITION_SUPPORTED (OSIF_MAX_COREIDX_SUPPORTED)
+
 #define OSIF_MAX_APPIDX_SUPPORTED        (1U)
 
 #define OSIF_DEV_ERROR_DETECT            (STD_ON)
 
 #define USING_COHORT_DOMAIN_ID     (STD_OFF)
+
 #define USING_OS_ZEPHYR
 
 #define USING_GET_CORE_ID
 
-#define OSIF_USE_SYSTEM_TIMER            (STD_OFF)
+#define OSIF_USE_SYSTEM_TIMER            (STD_ON)
 
 #define OSIF_USE_CUSTOM_TIMER            (STD_OFF)
 
@@ -112,7 +131,6 @@ extern "C"{
 #define OSIF_GET_PHYSICAL_CORE_ID_ENABLE  (STD_OFF)
 
 #define OSIF_SOFTWARE_SEMAPHORE_ENABLE  (STD_OFF)
-
 /* Autosar OS Specific */
 
 /* Baremetal Specific */

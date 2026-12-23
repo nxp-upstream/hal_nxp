@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,7 +9,7 @@
 
 /**
 *   @file    Clock_Ip.h
-*   @version    0.8.0
+*   @version    1.0.0
 *
 *   @brief   CLOCK IP driver header file.
 *   @details CLOCK IP driver header file.
@@ -38,8 +38,8 @@ extern "C"{
 #define CLOCK_IP_AR_RELEASE_MAJOR_VERSION        4
 #define CLOCK_IP_AR_RELEASE_MINOR_VERSION        9
 #define CLOCK_IP_AR_RELEASE_REVISION_VERSION     0
-#define CLOCK_IP_SW_MAJOR_VERSION                0
-#define CLOCK_IP_SW_MINOR_VERSION                8
+#define CLOCK_IP_SW_MAJOR_VERSION                1
+#define CLOCK_IP_SW_MINOR_VERSION                0
 #define CLOCK_IP_SW_PATCH_VERSION                0
 
 /*==================================================================================================
@@ -231,6 +231,28 @@ void Clock_Ip_DisableModuleClock(Clock_Ip_NameType ClockName);
  * @return void
  */
 void Clock_Ip_EnableModuleClock(Clock_Ip_NameType ClockName);
+
+
+#if (defined(CLOCK_IP_POWER_NOTIFICATIONS))
+  #if (STD_ON == CLOCK_IP_POWER_NOTIFICATIONS)
+
+/*!
+ * @brief Sends notifications regarding power mode transition
+ *
+ * This function sends notifications regarding power mode transition.
+ * It is called by power driver each time power mode is changed.
+ *
+ *
+ * @param[in] PowerMode  Power mode.
+ * @param[in] PowerMode  Power mode notification.
+ *
+ * @return void
+ */
+void Clock_Ip_PowerNotifications(  Clock_Ip_PowerModesType PowerMode,
+                                            Clock_Ip_PowerNotificationType Notification
+                                          );
+  #endif
+#endif
 
 
 #if (defined(CLOCK_IP_ENABLE_USER_MODE_SUPPORT))

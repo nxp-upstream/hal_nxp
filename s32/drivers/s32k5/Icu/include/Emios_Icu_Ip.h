@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,11 +8,11 @@
 #define EMIOS_ICU_IP_H
 
 /**
- *   @file       Emios_Icu_Ip_Types.h
- *   @version    0.8.0
+ *   @file       Emios_Icu_Ip.h
+ *   @version    1.0.0
  *
- *   @brief      AUTOSAR Icu - eMIOS ICU IP driver type definitions
- *   @details    Contains the type definitions, enumerations, and structure declarations used by the eMIOS ICU IP driver.
+ *   @brief      AUTOSAR Icu - Header file of eMIOS module
+ *   @details    This file contains signatures for all the functions which are related to eMIOS module.
  *
  *   @addtogroup emios_icu_ip EMIOS IPL
  *   @{
@@ -45,8 +45,8 @@ extern "C"
 #define EMIOS_ICU_IP_AR_RELEASE_MAJOR_VERSION            4
 #define EMIOS_ICU_IP_AR_RELEASE_MINOR_VERSION            9
 #define EMIOS_ICU_IP_AR_RELEASE_REVISION_VERSION         0
-#define EMIOS_ICU_IP_SW_MAJOR_VERSION                    0
-#define EMIOS_ICU_IP_SW_MINOR_VERSION                    8
+#define EMIOS_ICU_IP_SW_MAJOR_VERSION                    1
+#define EMIOS_ICU_IP_SW_MINOR_VERSION                    0
 #define EMIOS_ICU_IP_SW_PATCH_VERSION                    0
 
 /*==================================================================================================
@@ -101,69 +101,18 @@ EMIOS_ICU_CONFIG_EXT
 #include "Icu_MemMap.h"
 #endif
 /*==================================================================================================
-*                                        GLOBAL VARIABLE DECLARATIONS
+*                                        GLOBAL CONSTANTS
 ==================================================================================================*/
-
-#if (EMIOS_ICU_IP_NO_CACHE_USED == STD_ON)
-    #define ICU_START_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define ICU_START_SEC_VAR_CLEARED_UNSPECIFIED
-#endif
-#include "Icu_MemMap.h"
-#if (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)
-extern eMios_Icu_Ip_MeasStatusType eMios_Icu_Ip_aeInt_Counter[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-extern eMios_Icu_ValueType eMios_Icu_Ip_auCapturedActivePulseWidth[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-extern eMios_Icu_ValueType eMios_Icu_Ip_auTimeStart[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-#endif /* EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON */
-#if (EMIOS_ICU_IP_TIMESTAMP_API == STD_ON)
-extern eMios_Icu_ValueType eMios_Icu_Ip_auBufferPtr[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-#endif /* EMIOS_ICU_IP_TIMESTAMP_API == STD_ON */
-
-extern eMios_Icu_Ip_ChStateType eMios_Icu_Ip_axChState[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-
-#if (EMIOS_ICU_IP_NO_CACHE_USED == STD_ON)
-    #define ICU_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
-#else
-    #define ICU_STOP_SEC_VAR_CLEARED_UNSPECIFIED
-#endif
-#include "Icu_MemMap.h"
-
-#if (EMIOS_ICU_IP_NO_CACHE_USED == STD_ON)
-    #define ICU_START_SEC_VAR_INIT_8_NO_CACHEABLE
-#else
-    #define ICU_START_SEC_VAR_INIT_8
-#endif
-#include "Icu_MemMap.h"
-/* This array stores the positions in the eMios_Icu_Ip_axChState array of the configured eMios channels. */
-extern uint8 eMios_Icu_Ip_u8IndexInChState[EMIOS_ICU_IP_INSTANCE_COUNT][EMIOS_ICU_IP_NUM_OF_CHANNELS];
-#if (EMIOS_ICU_IP_NO_CACHE_USED == STD_ON)
-    #define ICU_STOP_SEC_VAR_INIT_8_NO_CACHEABLE
-#else
-    #define ICU_STOP_SEC_VAR_INIT_8
-#endif
-#include "Icu_MemMap.h"
-
 #define ICU_START_SEC_CONST_UNSPECIFIED
 #include "Icu_MemMap.h"
+
 extern eMIOS_Type * const s_emiosBase[];
+
+extern eMios_Icu_Ip_ChannelIndexType * const eMios_Icu_Ip_apChannelIndex[];
+
+extern eMios_Icu_Ip_GlobalStateType * const eMios_Icu_Ip_apGlobalState[];
+
 #define ICU_STOP_SEC_CONST_UNSPECIFIED
-#include "Icu_MemMap.h"
-
-#define ICU_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
-#include "Icu_MemMap.h"
-#if (STD_ON == EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA_IPL)
-/** @brief Array for saving value of DMA **/
-extern volatile uint32 Emios_Icu_Ip_aDmaBuffer[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED][EMIOS_ICU_IP_DMA_MAJORLOOP_COUNT];
-
-/** @brief Array for saving the period */
-extern volatile uint32 Emios_Icu_Ip_aIsSecondInterrupt[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-
-/** @brief Array for saving the period */
-extern volatile uint32 Emios_Icu_Ip_aFirstEdgeTimeStamp[EMIOS_ICU_IP_NUM_OF_CHANNELS_USED];
-
-#endif /* EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA_IPL */
-
-#define ICU_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Icu_MemMap.h"
 
 /*==================================================================================================
@@ -172,11 +121,6 @@ extern volatile uint32 Emios_Icu_Ip_aFirstEdgeTimeStamp[EMIOS_ICU_IP_NUM_OF_CHAN
 
 /*==================================================================================================
                                  STRUCTURES AND OTHER TYPEDEFS
-==================================================================================================*/
-
-
-/*==================================================================================================
-                                 GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
 
 /*==================================================================================================
@@ -414,7 +358,6 @@ uint16 Emios_Icu_Ip_GetTimestampIndex
 */
 void Emios_Icu_Ip_StopTimestamp(uint8 instance, uint8 hwChannel);
 #endif  /* EMIOS_ICU_IP_TIMESTAMP_API */
-
 #if ((EMIOS_ICU_IP_SIGNALMEASUREMENT_USES_DMA == STD_ON) || (EMIOS_ICU_IP_TIMESTAMP_USES_DMA == STD_ON))
 /**
 * @brief      Get DMA transfer source address for eMIOS channel
@@ -895,35 +838,6 @@ uint32 Emios_Icu_Ip_GetCaptureRegValue
 * @note       Measurement accuracy depends on polling frequency and system load
 */
 void Emios_Icu_Ip_GetPulseWidth
-(
-    uint8 instance,
-    uint8 hwChannel
-);
-#endif /* ((EMIOS_ICU_IP_GET_PULSE_WIDTH_API == STD_ON) &&  (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON))*/
-
-#if ((EMIOS_ICU_IP_VALIDATE_GLOBAL_CALL == STD_ON) && ((EMIOS_ICU_IP_GET_PULSE_WIDTH_API == STD_ON) && (EMIOS_ICU_IP_SIGNAL_MEASUREMENT_API == STD_ON)))
-/**
-* @brief      Validate channel for non-interrupt signal measurement
-* @details    This function validates whether the specified eMIOS channel is properly
-*             configured and suitable for non-interrupt based signal measurement.
-*             It checks:
-*             - Channel initialization status
-*             - Channel configuration for signal measurement mode
-*             - Hardware availability and readiness
-*             - Input signal presence and stability
-*             - Compatibility with polling-based measurement
-*
-* @param[in]  instance   - eMIOS hardware instance number
-* @param[in]  hwChannel  - eMIOS hardware channel number
-*
-* @return     Std_ReturnType
-* @retval     E_OK     - Channel is valid and ready for non-interrupt measurement
-* @retval     E_NOT_OK - Channel is not suitable for non-interrupt measurement
-*
-* @pre        Emios_Icu_Ip_Init must be called before
-* @post       Returns validation status without affecting channel configuration
-*/
-Std_ReturnType Emios_Icu_Ip_ValidateSignalMeasureWithoutInterrupt
 (
     uint8 instance,
     uint8 hwChannel

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -21,8 +21,8 @@
 #define CANEXCEL_IP_HWACCESS_AR_RELEASE_MAJOR_VERSION_C       4
 #define CANEXCEL_IP_HWACCESS_AR_RELEASE_MINOR_VERSION_C       9
 #define CANEXCEL_IP_HWACCESS_AR_RELEASE_REVISION_VERSION_C    0
-#define CANEXCEL_IP_HWACCESS_SW_MAJOR_VERSION_C               0
-#define CANEXCEL_IP_HWACCESS_SW_MINOR_VERSION_C               8
+#define CANEXCEL_IP_HWACCESS_SW_MAJOR_VERSION_C               1
+#define CANEXCEL_IP_HWACCESS_SW_MINOR_VERSION_C               0
 #define CANEXCEL_IP_HWACCESS_SW_PATCH_VERSION_C               0
 /*==================================================================================================
 *                                     FILE VERSION CHECKS
@@ -74,6 +74,13 @@
 /*==================================================================================================
 *                                      GLOBAL VARIABLES
 ==================================================================================================*/
+
+#define CAN_43_CANEXCEL_START_SEC_CONST_UNSPECIFIED
+#include "Can_43_CANEXCEL_MemMap.h"
+static const CANXL_FILTER_BANK_Type resetFilterCfg = {0u};
+#define CAN_43_CANEXCEL_STOP_SEC_CONST_UNSPECIFIED
+#include "Can_43_CANEXCEL_MemMap.h"
+
 
 #define CAN_43_CANEXCEL_START_SEC_CODE
 #include "Can_43_CANEXCEL_MemMap.h"
@@ -279,12 +286,8 @@ void CanXL_ClearRAM(const CANEXCEL_StructType * CANXL, uint8 instance)
            base_Msg_Desc->MSGDSC[idx].RESERVED_0[i] = 0U;
        }
    }
-   /* Clear the filter bank check the size in device reg as CANXL_IP_FILTER_BANK_SIZE */
-   volatile uint32 * ptr = (volatile uint32 *)&CANXL->FILTER[instance]->AFCFG0;
-   for (idx = 0u; idx <= (uint16)(CANXL_IP_FILTER_BANK_SIZE/4U); idx++)
-   {
-       ptr[idx] = 0U;
-   }
+
+   *CANXL->FILTER[instance] = resetFilterCfg;
    /* Clear and initilize RXFIFO memory */
    CANXL_RXFIFO_Type * base_RxFifo = CANXL->RXFIFO[instance];
    base_RxFifo->RXFFCTR = 0U;
@@ -620,6 +623,8 @@ void CanXL_EnableInterrupts(CANXL_SIC_Type * base)
     base->SYSMDHICFG = CANXL_SIC_SYSMDHICFG_TXDCFGHI0_0_MASK | CANXL_SIC_SYSMDHICFG_TXDCFGHI0_1_MASK | CANXL_SIC_SYSMDHICFG_TXDCFGHI0_2_MASK | CANXL_SIC_SYSMDHICFG_TXDCFGHI0_3_MASK |
                        CANXL_SIC_SYSMDHICFG_RXDCFGHI0_0_MASK | CANXL_SIC_SYSMDHICFG_RXDCFGHI0_1_MASK | CANXL_SIC_SYSMDHICFG_RXDCFGHI0_2_MASK | CANXL_SIC_SYSMDHICFG_RXDCFGHI0_3_MASK;
 }
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_DisableInterrupts
@@ -629,6 +634,8 @@ void CanXL_DisableInterrupts(CANXL_SIC_Type * base)
 {
     base->SYSMDHICFG = 0U;
 }
+#endif
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_ResetImaskBuff (uses in Canexcel_Ip_Init function only)
@@ -779,7 +786,7 @@ void CanXL_ConfigSDUFilter(CANXL_RXFIFO_Type * base,const Canexcel_Ip_RxFifoFilt
         base->SAMRCFG &= (~mask);
     }
     /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-    base->SAFLT[filtIdx>>2U] = 0U;
+    base->SAFLT[filtIdx>>1U] = 0U;
     if (0U == (filtIdx % 2U))
     {
         base->SAFLT[filtIdx>>1U] |= CANXL_RXFIFO_SAFLT_SDUa_H(filter->sduVcanFilterH) | CANXL_RXFIFO_SAFLT_SDUa_L(filter->sduVcanFilterL);
@@ -807,7 +814,7 @@ void CanXL_ConfigVCANFilter(CANXL_RXFIFO_Type * base,const Canexcel_Ip_RxFifoFil
         base->VAMRCFG &= (~mask);
     }
     /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-    base->VAFLT[filtIdx>>2U] = 0U;
+    base->VAFLT[filtIdx>>1U] = 0U;
     if (0U == (filtIdx % 2U))
     {
         base->VAFLT[filtIdx>>1U] |= CANXL_RXFIFO_VAFLT_VCANa_H(filter->sduVcanFilterH) | CANXL_RXFIFO_VAFLT_VCANa_L(filter->sduVcanFilterL);
@@ -824,15 +831,91 @@ void CanXL_ConfigVCANFilter(CANXL_RXFIFO_Type * base,const Canexcel_Ip_RxFifoFil
  *END**************************************************************************/
 void CanXL_ConfigAccAddrFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterID_ADDR * filter, uint8 filtIdx)
 {
-    uint32 mask = 1UL << (filtIdx%32U);
-    typedef struct {
-        uint32 AAFLTx_L;
-        uint32 AAFLTx_H;
-    } AddrFilterAAType;
+    uint32 mask = 0u;
+
+    uint8 allowedFiltIdx = 0u;
+
+    if(filtIdx >= CANEXCEL_IP_MAX_FILTER_BANK)
+    {
+        allowedFiltIdx = CANEXCEL_IP_MAX_FILTER_BANK -1u;
+    }
+    else
+    {
+        allowedFiltIdx = filtIdx;
+    }
+    mask = 1UL << allowedFiltIdx;
+
     if (0U == bank)
     {
         /* MISRA Rule 11.3: When detected for casting integer pointers to integer pointers of different size: This operation is allowed, as it does not lead to incompatible alignment. */
-        volatile AddrFilterAAType * FilterStr = (volatile AddrFilterAAType *)&base->AAFLT0_0L;
+        volatile uint32 * const FilterStrL[] = {
+                                                    (volatile uint32 *)&base->AAFLT0_0L,
+                                                    (volatile uint32 *)&base->AAFLT0_1L,
+                                                    (volatile uint32 *)&base->AAFLT0_2L,
+                                                    (volatile uint32 *)&base->AAFLT0_3L,
+                                                    (volatile uint32 *)&base->AAFLT0_4L,
+                                                    (volatile uint32 *)&base->AAFLT0_5L,
+                                                    (volatile uint32 *)&base->AAFLT0_6L,
+                                                    (volatile uint32 *)&base->AAFLT0_7L,
+                                                    (volatile uint32 *)&base->AAFLT0_8L,
+                                                    (volatile uint32 *)&base->AAFLT0_9L,
+                                                    (volatile uint32 *)&base->AAFLT0_10L,
+                                                    (volatile uint32 *)&base->AAFLT0_11L,
+                                                    (volatile uint32 *)&base->AAFLT0_12L,
+                                                    (volatile uint32 *)&base->AAFLT0_13L,
+                                                    (volatile uint32 *)&base->AAFLT0_14L,
+                                                    (volatile uint32 *)&base->AAFLT0_15L,
+                                                    (volatile uint32 *)&base->AAFLT0_16L,
+                                                    (volatile uint32 *)&base->AAFLT0_17L,
+                                                    (volatile uint32 *)&base->AAFLT0_18L,
+                                                    (volatile uint32 *)&base->AAFLT0_19L,
+                                                    (volatile uint32 *)&base->AAFLT0_20L,
+                                                    (volatile uint32 *)&base->AAFLT0_21L,
+                                                    (volatile uint32 *)&base->AAFLT0_22L,
+                                                    (volatile uint32 *)&base->AAFLT0_23L,
+                                                    (volatile uint32 *)&base->AAFLT0_24L,
+                                                    (volatile uint32 *)&base->AAFLT0_25L,
+                                                    (volatile uint32 *)&base->AAFLT0_26L,
+                                                    (volatile uint32 *)&base->AAFLT0_27L,
+                                                    (volatile uint32 *)&base->AAFLT0_28L,
+                                                    (volatile uint32 *)&base->AAFLT0_29L,
+                                                    (volatile uint32 *)&base->AAFLT0_30L,
+                                                    (volatile uint32 *)&base->AAFLT0_31L
+                                                };
+        volatile uint32 * const FilterStrH[] = {
+                                                    (volatile uint32 *)&base->AAFLT0_0H,
+                                                    (volatile uint32 *)&base->AAFLT0_1H,
+                                                    (volatile uint32 *)&base->AAFLT0_2H,
+                                                    (volatile uint32 *)&base->AAFLT0_3H,
+                                                    (volatile uint32 *)&base->AAFLT0_4H,
+                                                    (volatile uint32 *)&base->AAFLT0_5H,
+                                                    (volatile uint32 *)&base->AAFLT0_6H,
+                                                    (volatile uint32 *)&base->AAFLT0_7H,
+                                                    (volatile uint32 *)&base->AAFLT0_8H,
+                                                    (volatile uint32 *)&base->AAFLT0_9H,
+                                                    (volatile uint32 *)&base->AAFLT0_10H,
+                                                    (volatile uint32 *)&base->AAFLT0_11H,
+                                                    (volatile uint32 *)&base->AAFLT0_12H,
+                                                    (volatile uint32 *)&base->AAFLT0_13H,
+                                                    (volatile uint32 *)&base->AAFLT0_14H,
+                                                    (volatile uint32 *)&base->AAFLT0_15H,
+                                                    (volatile uint32 *)&base->AAFLT0_16H,
+                                                    (volatile uint32 *)&base->AAFLT0_17H,
+                                                    (volatile uint32 *)&base->AAFLT0_18H,
+                                                    (volatile uint32 *)&base->AAFLT0_19H,
+                                                    (volatile uint32 *)&base->AAFLT0_20H,
+                                                    (volatile uint32 *)&base->AAFLT0_21H,
+                                                    (volatile uint32 *)&base->AAFLT0_22H,
+                                                    (volatile uint32 *)&base->AAFLT0_23H,
+                                                    (volatile uint32 *)&base->AAFLT0_24H,
+                                                    (volatile uint32 *)&base->AAFLT0_25H,
+                                                    (volatile uint32 *)&base->AAFLT0_26H,
+                                                    (volatile uint32 *)&base->AAFLT0_27H,
+                                                    (volatile uint32 *)&base->AAFLT0_28H,
+                                                    (volatile uint32 *)&base->AAFLT0_29H,
+                                                    (volatile uint32 *)&base->AAFLT0_30H,
+                                                    (volatile uint32 *)&base->AAFLT0_31H
+                                                };
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
         {
             /* Enable Range Filter operation */
@@ -842,12 +925,79 @@ void CanXL_ConfigAccAddrFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
         {    /* Enable Mask Filter operation */
             base->AAMRCFG0 &= (~mask);
         }
-        FilterStr[filtIdx].AAFLTx_L = filter->idAddrFilterL;
-        FilterStr[filtIdx].AAFLTx_H = filter->idAddrFilterH;
+        *FilterStrL[allowedFiltIdx] = filter->idAddrFilterL;
+        *FilterStrH[allowedFiltIdx] = filter->idAddrFilterH;
     }
     else
     {
-        volatile AddrFilterAAType * FilterStr = (volatile AddrFilterAAType *)&base->AAFLT1_0L;
+        volatile uint32 * const FilterStrL[] = {
+                                                    (volatile uint32 *)&base->AAFLT1_0L,
+                                                    (volatile uint32 *)&base->AAFLT1_1L,
+                                                    (volatile uint32 *)&base->AAFLT1_2L,
+                                                    (volatile uint32 *)&base->AAFLT1_3L,
+                                                    (volatile uint32 *)&base->AAFLT1_4L,
+                                                    (volatile uint32 *)&base->AAFLT1_5L,
+                                                    (volatile uint32 *)&base->AAFLT1_6L,
+                                                    (volatile uint32 *)&base->AAFLT1_7L,
+                                                    (volatile uint32 *)&base->AAFLT1_8L,
+                                                    (volatile uint32 *)&base->AAFLT1_9L,
+                                                    (volatile uint32 *)&base->AAFLT1_10L,
+                                                    (volatile uint32 *)&base->AAFLT1_11L,
+                                                    (volatile uint32 *)&base->AAFLT1_12L,
+                                                    (volatile uint32 *)&base->AAFLT1_13L,
+                                                    (volatile uint32 *)&base->AAFLT1_14L,
+                                                    (volatile uint32 *)&base->AAFLT1_15L,
+                                                    (volatile uint32 *)&base->AAFLT1_16L,
+                                                    (volatile uint32 *)&base->AAFLT1_17L,
+                                                    (volatile uint32 *)&base->AAFLT1_18L,
+                                                    (volatile uint32 *)&base->AAFLT1_19L,
+                                                    (volatile uint32 *)&base->AAFLT1_20L,
+                                                    (volatile uint32 *)&base->AAFLT1_21L,
+                                                    (volatile uint32 *)&base->AAFLT1_22L,
+                                                    (volatile uint32 *)&base->AAFLT1_23L,
+                                                    (volatile uint32 *)&base->AAFLT1_24L,
+                                                    (volatile uint32 *)&base->AAFLT1_25L,
+                                                    (volatile uint32 *)&base->AAFLT1_26L,
+                                                    (volatile uint32 *)&base->AAFLT1_27L,
+                                                    (volatile uint32 *)&base->AAFLT1_28L,
+                                                    (volatile uint32 *)&base->AAFLT1_29L,
+                                                    (volatile uint32 *)&base->AAFLT1_30L,
+                                                    (volatile uint32 *)&base->AAFLT1_31L
+                                                };
+        volatile uint32 * const FilterStrH[] = {
+                                                    (volatile uint32 *)&base->AAFLT1_0H,
+                                                    (volatile uint32 *)&base->AAFLT1_1H,
+                                                    (volatile uint32 *)&base->AAFLT1_2H,
+                                                    (volatile uint32 *)&base->AAFLT1_3H,
+                                                    (volatile uint32 *)&base->AAFLT1_4H,
+                                                    (volatile uint32 *)&base->AAFLT1_5H,
+                                                    (volatile uint32 *)&base->AAFLT1_6H,
+                                                    (volatile uint32 *)&base->AAFLT1_7H,
+                                                    (volatile uint32 *)&base->AAFLT1_8H,
+                                                    (volatile uint32 *)&base->AAFLT1_9H,
+                                                    (volatile uint32 *)&base->AAFLT1_10H,
+                                                    (volatile uint32 *)&base->AAFLT1_11H,
+                                                    (volatile uint32 *)&base->AAFLT1_12H,
+                                                    (volatile uint32 *)&base->AAFLT1_13H,
+                                                    (volatile uint32 *)&base->AAFLT1_14H,
+                                                    (volatile uint32 *)&base->AAFLT1_15H,
+                                                    (volatile uint32 *)&base->AAFLT1_16H,
+                                                    (volatile uint32 *)&base->AAFLT1_17H,
+                                                    (volatile uint32 *)&base->AAFLT1_18H,
+                                                    (volatile uint32 *)&base->AAFLT1_19H,
+                                                    (volatile uint32 *)&base->AAFLT1_20H,
+                                                    (volatile uint32 *)&base->AAFLT1_21H,
+                                                    (volatile uint32 *)&base->AAFLT1_22H,
+                                                    (volatile uint32 *)&base->AAFLT1_23H,
+                                                    (volatile uint32 *)&base->AAFLT1_24H,
+                                                    (volatile uint32 *)&base->AAFLT1_25H,
+                                                    (volatile uint32 *)&base->AAFLT1_26H,
+                                                    (volatile uint32 *)&base->AAFLT1_27H,
+                                                    (volatile uint32 *)&base->AAFLT1_28H,
+                                                    (volatile uint32 *)&base->AAFLT1_29H,
+                                                    (volatile uint32 *)&base->AAFLT1_30H,
+                                                    (volatile uint32 *)&base->AAFLT1_31H
+                                                };
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
         {
             /* Enable Range Filter operation */
@@ -857,10 +1007,13 @@ void CanXL_ConfigAccAddrFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
         {    /* Enable Mask Filter operation */
             base->AAMRCFG1 &= (~mask);
         }
-        FilterStr[filtIdx].AAFLTx_L = filter->idAddrFilterL;
-        FilterStr[filtIdx].AAFLTx_H = filter->idAddrFilterH;
+        *FilterStrL[allowedFiltIdx] = filter->idAddrFilterL;
+        *FilterStrH[allowedFiltIdx] = filter->idAddrFilterH;
     }
+
 }
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_ConfigAccAddrRejectBank
@@ -868,14 +1021,90 @@ void CanXL_ConfigAccAddrFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
  *END**************************************************************************/
 void CanXL_ConfigAccAddrRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterID_ADDR * filter, uint8 filtIdx)
 {
-    uint32 mask = 1UL << (filtIdx%32U);
-    typedef struct {
-        uint32 ARFLTx_L;
-        uint32 ARFLTx_H;
-    } AddrFilterType;
+    uint32 mask = 0u;
+
+    uint8 allowedFiltIdx = 0u;
+
+    if(filtIdx >= CANEXCEL_IP_MAX_FILTER_BANK)
+    {
+        allowedFiltIdx = CANEXCEL_IP_MAX_FILTER_BANK -1u;
+    }
+    else
+    {
+        allowedFiltIdx = filtIdx;
+    }
+    mask = 1UL << allowedFiltIdx;
+
     if (0U == bank)
     {
-        volatile AddrFilterType * FilterStr = (volatile AddrFilterType *)&base->ARFLT0_0L;
+        volatile uint32 * const FilterStrL[] = {
+                                                    (volatile uint32 *)&base->ARFLT0_0L,
+                                                    (volatile uint32 *)&base->ARFLT0_1L,
+                                                    (volatile uint32 *)&base->ARFLT0_2L,
+                                                    (volatile uint32 *)&base->ARFLT0_3L,
+                                                    (volatile uint32 *)&base->ARFLT0_4L,
+                                                    (volatile uint32 *)&base->ARFLT0_5L,
+                                                    (volatile uint32 *)&base->ARFLT0_6L,
+                                                    (volatile uint32 *)&base->ARFLT0_7L,
+                                                    (volatile uint32 *)&base->ARFLT0_8L,
+                                                    (volatile uint32 *)&base->ARFLT0_9L,
+                                                    (volatile uint32 *)&base->ARFLT0_10L,
+                                                    (volatile uint32 *)&base->ARFLT0_11L,
+                                                    (volatile uint32 *)&base->ARFLT0_12L,
+                                                    (volatile uint32 *)&base->ARFLT0_13L,
+                                                    (volatile uint32 *)&base->ARFLT0_14L,
+                                                    (volatile uint32 *)&base->ARFLT0_15L,
+                                                    (volatile uint32 *)&base->ARFLT0_16L,
+                                                    (volatile uint32 *)&base->ARFLT0_17L,
+                                                    (volatile uint32 *)&base->ARFLT0_18L,
+                                                    (volatile uint32 *)&base->ARFLT0_19L,
+                                                    (volatile uint32 *)&base->ARFLT0_20L,
+                                                    (volatile uint32 *)&base->ARFLT0_21L,
+                                                    (volatile uint32 *)&base->ARFLT0_22L,
+                                                    (volatile uint32 *)&base->ARFLT0_23L,
+                                                    (volatile uint32 *)&base->ARFLT0_24L,
+                                                    (volatile uint32 *)&base->ARFLT0_25L,
+                                                    (volatile uint32 *)&base->ARFLT0_26L,
+                                                    (volatile uint32 *)&base->ARFLT0_27L,
+                                                    (volatile uint32 *)&base->ARFLT0_28L,
+                                                    (volatile uint32 *)&base->ARFLT0_29L,
+                                                    (volatile uint32 *)&base->ARFLT0_30L,
+                                                    (volatile uint32 *)&base->ARFLT0_31L
+                                                };
+         volatile uint32 * const FilterStrH[] = {
+                                                    (volatile uint32 *)&base->ARFLT0_0H,
+                                                    (volatile uint32 *)&base->ARFLT0_1H,
+                                                    (volatile uint32 *)&base->ARFLT0_2H,
+                                                    (volatile uint32 *)&base->ARFLT0_3H,
+                                                    (volatile uint32 *)&base->ARFLT0_4H,
+                                                    (volatile uint32 *)&base->ARFLT0_5H,
+                                                    (volatile uint32 *)&base->ARFLT0_6H,
+                                                    (volatile uint32 *)&base->ARFLT0_7H,
+                                                    (volatile uint32 *)&base->ARFLT0_8H,
+                                                    (volatile uint32 *)&base->ARFLT0_9H,
+                                                    (volatile uint32 *)&base->ARFLT0_10H,
+                                                    (volatile uint32 *)&base->ARFLT0_11H,
+                                                    (volatile uint32 *)&base->ARFLT0_12H,
+                                                    (volatile uint32 *)&base->ARFLT0_13H,
+                                                    (volatile uint32 *)&base->ARFLT0_14H,
+                                                    (volatile uint32 *)&base->ARFLT0_15H,
+                                                    (volatile uint32 *)&base->ARFLT0_16H,
+                                                    (volatile uint32 *)&base->ARFLT0_17H,
+                                                    (volatile uint32 *)&base->ARFLT0_18H,
+                                                    (volatile uint32 *)&base->ARFLT0_19H,
+                                                    (volatile uint32 *)&base->ARFLT0_20H,
+                                                    (volatile uint32 *)&base->ARFLT0_21H,
+                                                    (volatile uint32 *)&base->ARFLT0_22H,
+                                                    (volatile uint32 *)&base->ARFLT0_23H,
+                                                    (volatile uint32 *)&base->ARFLT0_24H,
+                                                    (volatile uint32 *)&base->ARFLT0_25H,
+                                                    (volatile uint32 *)&base->ARFLT0_26H,
+                                                    (volatile uint32 *)&base->ARFLT0_27H,
+                                                    (volatile uint32 *)&base->ARFLT0_28H,
+                                                    (volatile uint32 *)&base->ARFLT0_29H,
+                                                    (volatile uint32 *)&base->ARFLT0_30H,
+                                                    (volatile uint32 *)&base->ARFLT0_31H
+                                                };
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
         {
             /* Enable Range Filter operation */
@@ -885,12 +1114,79 @@ void CanXL_ConfigAccAddrRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
         {    /* Enable Mask Filter operation */
             base->ARMRCFG0 &= (~mask);
         }
-        FilterStr[filtIdx].ARFLTx_L = filter->idAddrFilterL;
-        FilterStr[filtIdx].ARFLTx_H = filter->idAddrFilterH;
+        *FilterStrL[allowedFiltIdx] = filter->idAddrFilterL;
+        *FilterStrH[allowedFiltIdx] = filter->idAddrFilterH;
     }
     else
     {
-        volatile AddrFilterType * FilterStr = (volatile AddrFilterType *)&base->ARFLT1_0L;
+         volatile uint32 * const FilterStrL[] = {
+                                                    (volatile uint32 *)&base->ARFLT1_0L,
+                                                    (volatile uint32 *)&base->ARFLT1_1L,
+                                                    (volatile uint32 *)&base->ARFLT1_2L,
+                                                    (volatile uint32 *)&base->ARFLT1_3L,
+                                                    (volatile uint32 *)&base->ARFLT1_4L,
+                                                    (volatile uint32 *)&base->ARFLT1_5L,
+                                                    (volatile uint32 *)&base->ARFLT1_6L,
+                                                    (volatile uint32 *)&base->ARFLT1_7L,
+                                                    (volatile uint32 *)&base->ARFLT1_8L,
+                                                    (volatile uint32 *)&base->ARFLT1_9L,
+                                                    (volatile uint32 *)&base->ARFLT1_10L,
+                                                    (volatile uint32 *)&base->ARFLT1_11L,
+                                                    (volatile uint32 *)&base->ARFLT1_12L,
+                                                    (volatile uint32 *)&base->ARFLT1_13L,
+                                                    (volatile uint32 *)&base->ARFLT1_14L,
+                                                    (volatile uint32 *)&base->ARFLT1_15L,
+                                                    (volatile uint32 *)&base->ARFLT1_16L,
+                                                    (volatile uint32 *)&base->ARFLT1_17L,
+                                                    (volatile uint32 *)&base->ARFLT1_18L,
+                                                    (volatile uint32 *)&base->ARFLT1_19L,
+                                                    (volatile uint32 *)&base->ARFLT1_20L,
+                                                    (volatile uint32 *)&base->ARFLT1_21L,
+                                                    (volatile uint32 *)&base->ARFLT1_22L,
+                                                    (volatile uint32 *)&base->ARFLT1_23L,
+                                                    (volatile uint32 *)&base->ARFLT1_24L,
+                                                    (volatile uint32 *)&base->ARFLT1_25L,
+                                                    (volatile uint32 *)&base->ARFLT1_26L,
+                                                    (volatile uint32 *)&base->ARFLT1_27L,
+                                                    (volatile uint32 *)&base->ARFLT1_28L,
+                                                    (volatile uint32 *)&base->ARFLT1_29L,
+                                                    (volatile uint32 *)&base->ARFLT1_30L,
+                                                    (volatile uint32 *)&base->ARFLT1_31L
+                                                };
+         volatile uint32 * const FilterStrH[] = {
+                                                    (volatile uint32 *)&base->ARFLT1_0H,
+                                                    (volatile uint32 *)&base->ARFLT1_1H,
+                                                    (volatile uint32 *)&base->ARFLT1_2H,
+                                                    (volatile uint32 *)&base->ARFLT1_3H,
+                                                    (volatile uint32 *)&base->ARFLT1_4H,
+                                                    (volatile uint32 *)&base->ARFLT1_5H,
+                                                    (volatile uint32 *)&base->ARFLT1_6H,
+                                                    (volatile uint32 *)&base->ARFLT1_7H,
+                                                    (volatile uint32 *)&base->ARFLT1_8H,
+                                                    (volatile uint32 *)&base->ARFLT1_9H,
+                                                    (volatile uint32 *)&base->ARFLT1_10H,
+                                                    (volatile uint32 *)&base->ARFLT1_11H,
+                                                    (volatile uint32 *)&base->ARFLT1_12H,
+                                                    (volatile uint32 *)&base->ARFLT1_13H,
+                                                    (volatile uint32 *)&base->ARFLT1_14H,
+                                                    (volatile uint32 *)&base->ARFLT1_15H,
+                                                    (volatile uint32 *)&base->ARFLT1_16H,
+                                                    (volatile uint32 *)&base->ARFLT1_17H,
+                                                    (volatile uint32 *)&base->ARFLT1_18H,
+                                                    (volatile uint32 *)&base->ARFLT1_19H,
+                                                    (volatile uint32 *)&base->ARFLT1_20H,
+                                                    (volatile uint32 *)&base->ARFLT1_21H,
+                                                    (volatile uint32 *)&base->ARFLT1_22H,
+                                                    (volatile uint32 *)&base->ARFLT1_23H,
+                                                    (volatile uint32 *)&base->ARFLT1_24H,
+                                                    (volatile uint32 *)&base->ARFLT1_25H,
+                                                    (volatile uint32 *)&base->ARFLT1_26H,
+                                                    (volatile uint32 *)&base->ARFLT1_27H,
+                                                    (volatile uint32 *)&base->ARFLT1_28H,
+                                                    (volatile uint32 *)&base->ARFLT1_29H,
+                                                    (volatile uint32 *)&base->ARFLT1_30H,
+                                                    (volatile uint32 *)&base->ARFLT1_31H
+                                                };
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
         {
             /* Enable Range Filter operation */
@@ -900,10 +1196,12 @@ void CanXL_ConfigAccAddrRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
         {    /* Enable Mask Filter operation */
             base->ARMRCFG1 &= (~mask);
         }
-        FilterStr[filtIdx].ARFLTx_L = filter->idAddrFilterL;
-        FilterStr[filtIdx].ARFLTx_H = filter->idAddrFilterH;
+        *FilterStrL[allowedFiltIdx] = filter->idAddrFilterL;
+        *FilterStrH[allowedFiltIdx] = filter->idAddrFilterH;
     }
 }
+#endif
+
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_ConfigSDUFilterBank
@@ -911,7 +1209,19 @@ void CanXL_ConfigAccAddrRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,con
  *END**************************************************************************/
 void CanXL_ConfigSDUFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx)
 {
-    uint32 mask = 1UL << (filtIdx%32U);
+    uint32 mask = 0u;
+    uint8 allowedFiltIdx = 0u;
+
+    if(filtIdx >= CANEXCEL_IP_MAX_FILTER_BANK)
+    {
+        allowedFiltIdx = CANEXCEL_IP_MAX_FILTER_BANK -1u;
+    }
+    else
+    {
+        allowedFiltIdx = filtIdx;
+    }
+    mask = 1UL << allowedFiltIdx;
+
     if (0U == bank)
     {
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
@@ -924,14 +1234,31 @@ void CanXL_ConfigSDUFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
             base->SAMRCFG0 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * SAFLT = (volatile uint32 *)&base->SAFLT0_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const SAFLT[] = {
+                                        (volatile uint32 *)&base->SAFLT0_0,
+                                        (volatile uint32 *)&base->SAFLT0_2,
+                                        (volatile uint32 *)&base->SAFLT0_4,
+                                        (volatile uint32 *)&base->SAFLT0_6,
+                                        (volatile uint32 *)&base->SAFLT0_8,
+                                        (volatile uint32 *)&base->SAFLT0_10,
+                                        (volatile uint32 *)&base->SAFLT0_12,
+                                        (volatile uint32 *)&base->SAFLT0_14,
+                                        (volatile uint32 *)&base->SAFLT0_16,
+                                        (volatile uint32 *)&base->SAFLT0_18,
+                                        (volatile uint32 *)&base->SAFLT0_20,
+                                        (volatile uint32 *)&base->SAFLT0_22,
+                                        (volatile uint32 *)&base->SAFLT0_24,
+                                        (volatile uint32 *)&base->SAFLT0_26,
+                                        (volatile uint32 *)&base->SAFLT0_28,
+                                        (volatile uint32 *)&base->SAFLT0_30
+                                    };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            SAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SAFLT0_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT0_0_SDUa_L(filter->sduVcanFilterL);
+            *SAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SAFLT0_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT0_0_SDUa_L(filter->sduVcanFilterL);
         }
         else
         {
-            SAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SAFLT0_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT0_0_SDUb_L(filter->sduVcanFilterL);
+            *SAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SAFLT0_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT0_0_SDUb_L(filter->sduVcanFilterL);
         }
     }
     else
@@ -946,17 +1273,36 @@ void CanXL_ConfigSDUFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
             base->SAMRCFG1 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * SAFLT = (volatile uint32 *)&base->SAFLT1_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const SAFLT[] = {
+                                        (volatile uint32 *)&base->SAFLT1_0,
+                                        (volatile uint32 *)&base->SAFLT1_2,
+                                        (volatile uint32 *)&base->SAFLT1_4,
+                                        (volatile uint32 *)&base->SAFLT1_6,
+                                        (volatile uint32 *)&base->SAFLT1_8,
+                                        (volatile uint32 *)&base->SAFLT1_10,
+                                        (volatile uint32 *)&base->SAFLT1_12,
+                                        (volatile uint32 *)&base->SAFLT1_14,
+                                        (volatile uint32 *)&base->SAFLT1_16,
+                                        (volatile uint32 *)&base->SAFLT1_18,
+                                        (volatile uint32 *)&base->SAFLT1_20,
+                                        (volatile uint32 *)&base->SAFLT1_22,
+                                        (volatile uint32 *)&base->SAFLT1_24,
+                                        (volatile uint32 *)&base->SAFLT1_26,
+                                        (volatile uint32 *)&base->SAFLT1_28,
+                                        (volatile uint32 *)&base->SAFLT1_30
+                                    };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            SAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SAFLT1_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT1_0_SDUa_L(filter->sduVcanFilterL);
+            *SAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SAFLT1_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT1_0_SDUa_L(filter->sduVcanFilterL);
         }
         else
         {
-            SAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SAFLT1_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT1_0_SDUb_L(filter->sduVcanFilterL);
+            *SAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SAFLT1_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SAFLT1_0_SDUb_L(filter->sduVcanFilterL);
         }
     }
 }
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_ConfigSDURejectBank
@@ -964,7 +1310,19 @@ void CanXL_ConfigSDUFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
  *END**************************************************************************/
 void CanXL_ConfigSDURejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx)
 {
-    uint32 mask = 1UL << (filtIdx%32U);
+    uint32 mask = 0u;
+    uint8 allowedFiltIdx = 0u;
+
+    if(filtIdx >= CANEXCEL_IP_MAX_FILTER_BANK)
+    {
+        allowedFiltIdx = CANEXCEL_IP_MAX_FILTER_BANK -1u;
+    }
+    else
+    {
+        allowedFiltIdx = filtIdx;
+    }
+    mask = 1UL << allowedFiltIdx;
+
     if (0U == bank)
     {
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
@@ -977,14 +1335,31 @@ void CanXL_ConfigSDURejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
             base->SRMRCFG0 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * SRFLT = (volatile uint32 *)&base->SRFLT0_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const SRFLT[] = {
+                                        (volatile uint32 *)&base->SRFLT0_0,
+                                        (volatile uint32 *)&base->SRFLT0_2,
+                                        (volatile uint32 *)&base->SRFLT0_4,
+                                        (volatile uint32 *)&base->SRFLT0_6,
+                                        (volatile uint32 *)&base->SRFLT0_8,
+                                        (volatile uint32 *)&base->SRFLT0_10,
+                                        (volatile uint32 *)&base->SRFLT0_12,
+                                        (volatile uint32 *)&base->SRFLT0_14,
+                                        (volatile uint32 *)&base->SRFLT0_16,
+                                        (volatile uint32 *)&base->SRFLT0_18,
+                                        (volatile uint32 *)&base->SRFLT0_20,
+                                        (volatile uint32 *)&base->SRFLT0_22,
+                                        (volatile uint32 *)&base->SRFLT0_24,
+                                        (volatile uint32 *)&base->SRFLT0_26,
+                                        (volatile uint32 *)&base->SRFLT0_28,
+                                        (volatile uint32 *)&base->SRFLT0_30
+                                    };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            SRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SRFLT0_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT0_0_SDUa_L(filter->sduVcanFilterL);
+            *SRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SRFLT0_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT0_0_SDUa_L(filter->sduVcanFilterL);
         }
         else
         {
-            SRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SRFLT0_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT0_0_SDUb_L(filter->sduVcanFilterL);
+            *SRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SRFLT0_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT0_0_SDUb_L(filter->sduVcanFilterL);
         }
     }
     else
@@ -999,17 +1374,37 @@ void CanXL_ConfigSDURejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
             base->SRMRCFG1 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * SRFLT = (volatile uint32 *)&base->SRFLT1_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const SRFLT[] = {
+                                        (volatile uint32 *)&base->SRFLT1_0,
+                                        (volatile uint32 *)&base->SRFLT1_2,
+                                        (volatile uint32 *)&base->SRFLT1_4,
+                                        (volatile uint32 *)&base->SRFLT1_6,
+                                        (volatile uint32 *)&base->SRFLT1_8,
+                                        (volatile uint32 *)&base->SRFLT1_10,
+                                        (volatile uint32 *)&base->SRFLT1_12,
+                                        (volatile uint32 *)&base->SRFLT1_14,
+                                        (volatile uint32 *)&base->SRFLT1_16,
+                                        (volatile uint32 *)&base->SRFLT1_18,
+                                        (volatile uint32 *)&base->SRFLT1_20,
+                                        (volatile uint32 *)&base->SRFLT1_22,
+                                        (volatile uint32 *)&base->SRFLT1_24,
+                                        (volatile uint32 *)&base->SRFLT1_26,
+                                        (volatile uint32 *)&base->SRFLT1_28,
+                                        (volatile uint32 *)&base->SRFLT1_30
+                                    };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            SRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SRFLT1_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT1_0_SDUa_L(filter->sduVcanFilterL);
+            *SRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SRFLT1_0_SDUa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT1_0_SDUa_L(filter->sduVcanFilterL);
         }
         else
         {
-            SRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_SRFLT1_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT1_0_SDUb_L(filter->sduVcanFilterL);
+            *SRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_SRFLT1_0_SDUb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_SRFLT1_0_SDUb_L(filter->sduVcanFilterL);
         }
     }
 }
+#endif
+
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_ConfigVCANFilterBank
@@ -1017,7 +1412,19 @@ void CanXL_ConfigSDURejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const C
  *END**************************************************************************/
 void CanXL_ConfigVCANFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx)
 {
-    uint32 mask = 1UL << (filtIdx%32U);
+    uint32 mask = 0u;
+    uint8 allowedFiltIdx = 0u;
+
+    if(filtIdx >= CANEXCEL_IP_MAX_FILTER_BANK)
+    {
+        allowedFiltIdx = CANEXCEL_IP_MAX_FILTER_BANK -1u;
+    }
+    else
+    {
+        allowedFiltIdx = filtIdx;
+    }
+    mask = 1UL << allowedFiltIdx;
+
     if (0U == bank)
     {
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
@@ -1030,14 +1437,31 @@ void CanXL_ConfigVCANFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const 
             base->VAMRCFG0 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * VAFLT = (volatile uint32 *)&base->VAFLT0_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const VAFLT[] = {
+                                        (volatile uint32 *)&base->VAFLT0_0,
+                                        (volatile uint32 *)&base->VAFLT0_2,
+                                        (volatile uint32 *)&base->VAFLT0_4,
+                                        (volatile uint32 *)&base->VAFLT0_6,
+                                        (volatile uint32 *)&base->VAFLT0_8,
+                                        (volatile uint32 *)&base->VAFLT0_10,
+                                        (volatile uint32 *)&base->VAFLT0_12,
+                                        (volatile uint32 *)&base->VAFLT0_14,
+                                        (volatile uint32 *)&base->VAFLT0_16,
+                                        (volatile uint32 *)&base->VAFLT0_18,
+                                        (volatile uint32 *)&base->VAFLT0_20,
+                                        (volatile uint32 *)&base->VAFLT0_22,
+                                        (volatile uint32 *)&base->VAFLT0_24,
+                                        (volatile uint32 *)&base->VAFLT0_26,
+                                        (volatile uint32 *)&base->VAFLT0_28,
+                                        (volatile uint32 *)&base->VAFLT0_30
+                                    };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            VAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VAFLT0_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT0_0_VCANa_L(filter->sduVcanFilterL);
+            *VAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VAFLT0_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT0_0_VCANa_L(filter->sduVcanFilterL);
         }
         else
         {
-            VAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VAFLT0_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT0_0_VCANb_L(filter->sduVcanFilterL);
+            *VAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VAFLT0_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT0_0_VCANb_L(filter->sduVcanFilterL);
         }
     }
     else
@@ -1052,25 +1476,57 @@ void CanXL_ConfigVCANFilterBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const 
             base->VAMRCFG1 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * VAFLT = (volatile uint32 *)&base->VAFLT1_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const VAFLT[] = {
+                                        (volatile uint32 *)&base->VAFLT1_0,
+                                        (volatile uint32 *)&base->VAFLT1_2,
+                                        (volatile uint32 *)&base->VAFLT1_4,
+                                        (volatile uint32 *)&base->VAFLT1_6,
+                                        (volatile uint32 *)&base->VAFLT1_8,
+                                        (volatile uint32 *)&base->VAFLT1_10,
+                                        (volatile uint32 *)&base->VAFLT1_12,
+                                        (volatile uint32 *)&base->VAFLT1_14,
+                                        (volatile uint32 *)&base->VAFLT1_16,
+                                        (volatile uint32 *)&base->VAFLT1_18,
+                                        (volatile uint32 *)&base->VAFLT1_20,
+                                        (volatile uint32 *)&base->VAFLT1_22,
+                                        (volatile uint32 *)&base->VAFLT1_24,
+                                        (volatile uint32 *)&base->VAFLT1_26,
+                                        (volatile uint32 *)&base->VAFLT1_28,
+                                        (volatile uint32 *)&base->VAFLT1_30
+                                    };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            VAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VAFLT1_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT1_0_VCANa_L(filter->sduVcanFilterL);
+            *VAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VAFLT1_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT1_0_VCANa_L(filter->sduVcanFilterL);
         }
         else
         {
-            VAFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VAFLT1_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT1_0_VCANb_L(filter->sduVcanFilterL);
+            *VAFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VAFLT1_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VAFLT1_0_VCANb_L(filter->sduVcanFilterL);
         }
     }
 }
+#endif
+
+#ifdef CANEXCEL_IP_SA_VARIANT_USED
 /*FUNCTION**********************************************************************
  *
  * Function Name : CanXL_ConfigVCANRejectBank
  * Description   : Config the VCAN Filter as Reject for MessageDescriptor in FilterBanks
  *END**************************************************************************/
-void CanXL_ConfigVCANRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx)
+void   CanXL_ConfigVCANRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const Canexcel_Ip_RxFifoFilterSDU_CAN * filter, uint8 filtIdx)
 {
-    uint32 mask = 1UL << (filtIdx%32U);
+    uint32 mask = 0u;
+    uint8 allowedFiltIdx = 0u;
+
+    if(filtIdx >= CANEXCEL_IP_MAX_FILTER_BANK)
+    {
+        allowedFiltIdx = CANEXCEL_IP_MAX_FILTER_BANK -1u;
+    }
+    else
+    {
+        allowedFiltIdx = filtIdx;
+    }
+    mask = 1UL << allowedFiltIdx;
+
     if (0U == bank)
     {
         if (CANEXCEL_IP_RX_FIFO_RANGE_FILTER == filter->filterType)
@@ -1083,14 +1539,31 @@ void CanXL_ConfigVCANRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const 
             base->VRMRCFG0 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * VRFLT = (volatile uint32 *)&base->VRFLT0_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const VRFLT[] = {
+                                    (volatile uint32 *)&base->VRFLT0_0,
+                                    (volatile uint32 *)&base->VRFLT0_2,
+                                    (volatile uint32 *)&base->VRFLT0_4,
+                                    (volatile uint32 *)&base->VRFLT0_6,
+                                    (volatile uint32 *)&base->VRFLT0_8,
+                                    (volatile uint32 *)&base->VRFLT0_10,
+                                    (volatile uint32 *)&base->VRFLT0_12,
+                                    (volatile uint32 *)&base->VRFLT0_14,
+                                    (volatile uint32 *)&base->VRFLT0_16,
+                                    (volatile uint32 *)&base->VRFLT0_18,
+                                    (volatile uint32 *)&base->VRFLT0_20,
+                                    (volatile uint32 *)&base->VRFLT0_22,
+                                    (volatile uint32 *)&base->VRFLT0_24,
+                                    (volatile uint32 *)&base->VRFLT0_26,
+                                    (volatile uint32 *)&base->VRFLT0_28,
+                                    (volatile uint32 *)&base->VRFLT0_30
+                                };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            VRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VRFLT0_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT0_0_VCANa_L(filter->sduVcanFilterL);
+            *VRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VRFLT0_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT0_0_VCANa_L(filter->sduVcanFilterL);
         }
         else
         {
-            VRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VRFLT0_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT0_0_VCANb_L(filter->sduVcanFilterL);
+            *VRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VRFLT0_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT0_0_VCANb_L(filter->sduVcanFilterL);
         }
     }
     else
@@ -1105,17 +1578,35 @@ void CanXL_ConfigVCANRejectBank(CANXL_FILTER_BANK_Type * base, uint8 bank,const 
             base->VRMRCFG1 &= (~mask);
         }
         /* Div the register selection to 2, this register is composed form a pair of SDU filter */
-        volatile uint32 * VRFLT = (volatile uint32 *)&base->VRFLT1_0;
-        if (0U == (filtIdx % 2U))
+        volatile uint32 * const VRFLT[] = {
+                                    (volatile uint32 *)&base->VRFLT1_0,
+                                    (volatile uint32 *)&base->VRFLT1_2,
+                                    (volatile uint32 *)&base->VRFLT1_4,
+                                    (volatile uint32 *)&base->VRFLT1_6,
+                                    (volatile uint32 *)&base->VRFLT1_8,
+                                    (volatile uint32 *)&base->VRFLT1_10,
+                                    (volatile uint32 *)&base->VRFLT1_12,
+                                    (volatile uint32 *)&base->VRFLT1_14,
+                                    (volatile uint32 *)&base->VRFLT1_16,
+                                    (volatile uint32 *)&base->VRFLT1_18,
+                                    (volatile uint32 *)&base->VRFLT1_20,
+                                    (volatile uint32 *)&base->VRFLT1_22,
+                                    (volatile uint32 *)&base->VRFLT1_24,
+                                    (volatile uint32 *)&base->VRFLT0_26,
+                                    (volatile uint32 *)&base->VRFLT1_28,
+                                    (volatile uint32 *)&base->VRFLT1_30
+                                };
+        if (0U == (allowedFiltIdx % 2U))
         {
-            VRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VRFLT1_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT1_0_VCANa_L(filter->sduVcanFilterL);
+            *VRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VRFLT1_0_VCANa_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT1_0_VCANa_L(filter->sduVcanFilterL);
         }
         else
         {
-            VRFLT[filtIdx>>1U] |= CANXL_FILTER_BANK_VRFLT1_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT1_0_VCANb_L(filter->sduVcanFilterL);
+            *VRFLT[allowedFiltIdx>>1U] |= CANXL_FILTER_BANK_VRFLT1_0_VCANb_H(filter->sduVcanFilterH) | CANXL_FILTER_BANK_VRFLT1_0_VCANb_L(filter->sduVcanFilterL);
         }
     }
 }
+#endif
 
 #define CAN_43_CANEXCEL_STOP_SEC_CODE
 #include "Can_43_CANEXCEL_MemMap.h"

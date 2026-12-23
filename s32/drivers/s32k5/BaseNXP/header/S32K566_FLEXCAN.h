@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_FLEXCAN.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_FLEXCAN
  *
  * This file contains register definitions and macros for easy access to their
@@ -69,8 +69,8 @@
  */
 
 /** FLEXCAN - Size of Registers Arrays */
-#define FLEXCAN_RXIMR_COUNT                       96u
-#define FLEXCAN_HR_TIME_STAMP_COUNT               96u
+#define FLEXCAN_RXIMR_COUNT                       128u
+#define FLEXCAN_HR_TIME_STAMP_COUNT               128u
 #define FLEXCAN_ERFFEL_COUNT                      128u
 
 /** FLEXCAN - Register Layout Typedef */
@@ -95,15 +95,16 @@ typedef struct FLEXCAN_Struct {
   __IO uint32_t RXFGMASK;                          /**< Legacy RX FIFO Global Mask, offset: 0x48 */
   __I  uint32_t RXFIR;                             /**< Legacy RX FIFO Information, offset: 0x4C */
   __IO uint32_t CBT;                               /**< CAN Bit Timing, offset: 0x50 */
-  uint8_t RESERVED_2[24];
+  uint8_t RESERVED_2[20];
+  __IO uint32_t IMASK4;                            /**< Interrupt Masks 4, offset: 0x68 */
   __IO uint32_t IMASK3;                            /**< Interrupt Masks 3, offset: 0x6C */
-  uint8_t RESERVED_3[4];
+  __IO uint32_t IFLAG4;                            /**< Interrupt Flags 4, offset: 0x70 */
   __IO uint32_t IFLAG3;                            /**< Interrupt Flags 3, offset: 0x74 */
   __I  uint32_t ET;                                /**< External Timer, offset: 0x78 */
   __IO uint32_t FLTCONF_IE;                        /**< Fault Confinement Interrupt Enable, offset: 0x7C */
-  uint8_t RESERVED_4[2048];
+  uint8_t RESERVED_3[2048];
   __IO uint32_t RXIMR[FLEXCAN_RXIMR_COUNT];        /**< Receive Individual Mask, array offset: 0x880, array step: 0x4 */
-  uint8_t RESERVED_5[224];
+  uint8_t RESERVED_4[96];
   __IO uint32_t MECR;                              /**< Memory Error Control, offset: 0xAE0 */
   __IO uint32_t ERRIAR;                            /**< Error Injection Address, offset: 0xAE4 */
   __IO uint32_t ERRIDPR;                           /**< Error Injection Data Pattern, offset: 0xAE8 */
@@ -112,7 +113,7 @@ typedef struct FLEXCAN_Struct {
   __I  uint32_t RERRDR;                            /**< Error Report Data, offset: 0xAF4 */
   __I  uint32_t RERRSYNR;                          /**< Error Report Syndrome, offset: 0xAF8 */
   __IO uint32_t ERRSR;                             /**< Error Status, offset: 0xAFC */
-  uint8_t RESERVED_6[240];
+  uint8_t RESERVED_5[240];
   __IO uint32_t EPRS;                              /**< Enhanced CAN Bit Timing Prescalers, offset: 0xBF0 */
   __IO uint32_t ENCBT;                             /**< Enhanced Nominal CAN Bit Timing, offset: 0xBF4 */
   __IO uint32_t EDCBT;                             /**< Enhanced Data Phase CAN Bit Timing, offset: 0xBF8 */
@@ -123,9 +124,9 @@ typedef struct FLEXCAN_Struct {
   __IO uint32_t ERFCR;                             /**< Enhanced RX FIFO Control, offset: 0xC0C */
   __IO uint32_t ERFIER;                            /**< Enhanced RX FIFO Interrupt Enable, offset: 0xC10 */
   __IO uint32_t ERFSR;                             /**< Enhanced RX FIFO Status, offset: 0xC14 */
-  uint8_t RESERVED_7[24];
+  uint8_t RESERVED_6[24];
   __IO uint32_t HR_TIME_STAMP[FLEXCAN_HR_TIME_STAMP_COUNT]; /**< High-Resolution Timestamp, array offset: 0xC30, array step: 0x4 */
-  uint8_t RESERVED_8[8784];
+  uint8_t RESERVED_7[8656];
   __IO uint32_t ERFFEL[FLEXCAN_ERFFEL_COUNT];      /**< Enhanced RX FIFO Filter Element, array offset: 0x3000, array step: 0x4 */
 } FLEXCAN_Type, *FLEXCAN_MemMapPtr;
 
@@ -861,6 +862,15 @@ typedef struct FLEXCAN_Struct {
 #define FLEXCAN_CBT_BTF(x)                       (((uint32_t)(((uint32_t)(x)) << FLEXCAN_CBT_BTF_SHIFT)) & FLEXCAN_CBT_BTF_MASK)
 /*! @} */
 
+/*! @name IMASK4 - Interrupt Masks 4 */
+/*! @{ */
+
+#define FLEXCAN_IMASK4_BUF127TO96M_MASK          (0xFFFFFFFFU)
+#define FLEXCAN_IMASK4_BUF127TO96M_SHIFT         (0U)
+#define FLEXCAN_IMASK4_BUF127TO96M_WIDTH         (32U)
+#define FLEXCAN_IMASK4_BUF127TO96M(x)            (((uint32_t)(((uint32_t)(x)) << FLEXCAN_IMASK4_BUF127TO96M_SHIFT)) & FLEXCAN_IMASK4_BUF127TO96M_MASK)
+/*! @} */
+
 /*! @name IMASK3 - Interrupt Masks 3 */
 /*! @{ */
 
@@ -868,6 +878,15 @@ typedef struct FLEXCAN_Struct {
 #define FLEXCAN_IMASK3_BUF95TO64M_SHIFT          (0U)
 #define FLEXCAN_IMASK3_BUF95TO64M_WIDTH          (32U)
 #define FLEXCAN_IMASK3_BUF95TO64M(x)             (((uint32_t)(((uint32_t)(x)) << FLEXCAN_IMASK3_BUF95TO64M_SHIFT)) & FLEXCAN_IMASK3_BUF95TO64M_MASK)
+/*! @} */
+
+/*! @name IFLAG4 - Interrupt Flags 4 */
+/*! @{ */
+
+#define FLEXCAN_IFLAG4_BUF127TO96_MASK           (0xFFFFFFFFU)
+#define FLEXCAN_IFLAG4_BUF127TO96_SHIFT          (0U)
+#define FLEXCAN_IFLAG4_BUF127TO96_WIDTH          (32U)
+#define FLEXCAN_IFLAG4_BUF127TO96(x)             (((uint32_t)(((uint32_t)(x)) << FLEXCAN_IFLAG4_BUF127TO96_SHIFT)) & FLEXCAN_IFLAG4_BUF127TO96_MASK)
 /*! @} */
 
 /*! @name IFLAG3 - Interrupt Flags 3 */
@@ -1221,6 +1240,11 @@ typedef struct FLEXCAN_Struct {
 #define FLEXCAN_FDCTRL_MBDSR2_SHIFT              (22U)
 #define FLEXCAN_FDCTRL_MBDSR2_WIDTH              (2U)
 #define FLEXCAN_FDCTRL_MBDSR2(x)                 (((uint32_t)(((uint32_t)(x)) << FLEXCAN_FDCTRL_MBDSR2_SHIFT)) & FLEXCAN_FDCTRL_MBDSR2_MASK)
+
+#define FLEXCAN_FDCTRL_MBDSR3_MASK               (0x6000000U)
+#define FLEXCAN_FDCTRL_MBDSR3_SHIFT              (25U)
+#define FLEXCAN_FDCTRL_MBDSR3_WIDTH              (2U)
+#define FLEXCAN_FDCTRL_MBDSR3(x)                 (((uint32_t)(((uint32_t)(x)) << FLEXCAN_FDCTRL_MBDSR3_SHIFT)) & FLEXCAN_FDCTRL_MBDSR3_MASK)
 
 #define FLEXCAN_FDCTRL_FDRATE_MASK               (0x80000000U)
 #define FLEXCAN_FDCTRL_FDRATE_SHIFT              (31U)

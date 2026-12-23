@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -31,7 +31,7 @@ extern "C"{
 ==================================================================================================*/
 #include "CanEXCEL_Ip_Cfg.h"
 #include "CanEXCEL_Ip_DevReg.h"
-
+#include "Mcal.h"
 /*==================================================================================================
 *                              SOURCE FILE VERSION INFORMATION
 ==================================================================================================*/
@@ -39,8 +39,8 @@ extern "C"{
 #define CANEXCEL_IP_TYPES_AR_RELEASE_MAJOR_VERSION_H       4
 #define CANEXCEL_IP_TYPES_AR_RELEASE_MINOR_VERSION_H       9
 #define CANEXCEL_IP_TYPES_AR_RELEASE_REVISION_VERSION_H    0
-#define CANEXCEL_IP_TYPES_SW_MAJOR_VERSION_H               0
-#define CANEXCEL_IP_TYPES_SW_MINOR_VERSION_H               8
+#define CANEXCEL_IP_TYPES_SW_MAJOR_VERSION_H               1
+#define CANEXCEL_IP_TYPES_SW_MINOR_VERSION_H               0
 #define CANEXCEL_IP_TYPES_SW_PATCH_VERSION_H               0
 /*==================================================================================================
 *                                     FILE VERSION CHECKS
@@ -83,6 +83,16 @@ extern "C"{
 )
     #error "Software Version Numbers of CanEXCEL_Ip_Types.h and CanEXCEL_Ip_DevReg.h are different"
 #endif
+
+#ifndef DISABLE_MCAL_INTERMODULE_ASR_CHECK
+    /* Check if current file and Mcal.h header file are of the same version */
+    #if ((CANEXCEL_IP_TYPES_AR_RELEASE_MAJOR_VERSION_H != MCAL_AR_RELEASE_MAJOR_VERSION) || \
+        (CANEXCEL_IP_TYPES_AR_RELEASE_MINOR_VERSION_H != MCAL_AR_RELEASE_MINOR_VERSION) \
+)
+        #error "Software Version Numbers of CanEXCEL_Ip_Types.h and Mcal.h are different"
+    #endif
+#endif
+
 /*==================================================================================================
 *                                      DEFINES AND MACROS
 ==================================================================================================*/
@@ -105,16 +115,16 @@ extern "C"{
  */
 /* implements CANEXCEL_StructType_structure */
 typedef struct {
-    CANXL_SIC_Type ** SIC;
-    CANXL_MRU_Type ** MRU;
-    CANXL_GRP_CONTROL_Type ** GRP;
-    CANXL_DSC_CONTROL_Type ** DESC_CTR;
-    CANXL_MSG_DESCRIPTORS_Type ** MSGD;
-    CANXL_RXFIFO_CONTROL_Type ** RXF_CNT;
-    CANXL_RXFIFO_Type ** RXFIFO;
-    CANXL_FILTER_BANK_Type ** FILTER;
+    CANXL_SIC_Type *const* const SIC;
+    CANXL_MRU_Type *const* const MRU;
+    CANXL_GRP_CONTROL_Type *const* const GRP;
+    CANXL_DSC_CONTROL_Type *const* const DESC_CTR;
+    CANXL_MSG_DESCRIPTORS_Type *const* const MSGD;
+    CANXL_RXFIFO_CONTROL_Type *const* const RXF_CNT;
+    CANXL_RXFIFO_Type *const* const RXFIFO;
+    CANXL_FILTER_BANK_Type *const* const FILTER;
 #if (CANEXCEL_IP_HAS_TS_ENABLE == STD_ON)
-    CAN_TBS_Type ** TBS;
+    CAN_TBS_Type *const* const TBS;
 #endif
 } CANEXCEL_StructType;
 
@@ -331,6 +341,7 @@ typedef struct{
     const Canexcel_Ip_RxFifoFilterSDU_CAN * VcanFilterPtr; /* Pointer to the array with VCAN Filter configs */
 } Canexcel_Ip_RxFifoFilter;
 
+#if (CANEXCEL_IP_HAS_XL_CONTROLLER_ENABLED == STD_ON)
 /* implements  Canexcel_Ip_BankFilter_structure */
 typedef struct{
     uint8  noActAddrFilters;                             /* No Of Address Accept Filters */
@@ -340,6 +351,7 @@ typedef struct{
     const Canexcel_Ip_RxFifoFilterSDU_CAN * SduFilterPtr;      /* Pointer to the array with Sdu Filter configs */
     const Canexcel_Ip_RxFifoFilterSDU_CAN * VcanFilterPtr;     /* Pointer to the array with VCAN Filter configs */
 } Canexcel_Ip_BankFilter;
+#endif
 
 /** @brief Contains CAN XL specific information. */
 typedef struct {
@@ -471,7 +483,7 @@ typedef struct
     uint32  list[16];                  /**< The Can Message Buffer Pointer List array */
     boolean isPending[16];             /**< TRUE when the user pushes a pointer to the mb, FALSE when the mb processed in mainfunction/ISR */
     uint8   currBufferIdx;             /**< The index of buffer completed transfer */
-    uint8   lastHwIdex;                /**< The No of Message Pointers List sent\received */
+    VAR_ALIGN(uint8  lastHwIdex, 16)   /**< The No of Message Pointers List sent\received */
     uint8   noPointers;                /**< The No of Message Pointers List sent\received */
     boolean isPolling;                 /**< True if the transfer is Polling Mode  */
     boolean isRemote;                  /**< True if the frame is a remote frame */
@@ -505,8 +517,7 @@ typedef struct
  *      modified by users. Also, contents of the structure are subject to change in
  *      future releases.
  */
-/* implements   Canexcel_Ip_StateType_structure */
-typedef struct CanexcelState
+struct CanexcelState
 {
    Canexcel_Ip_MDhandleType * msgDescListPtr;
    Canexcel_Ip_RXFIFOhandleType rxFifo;
@@ -528,7 +539,7 @@ typedef struct CanexcelState
    void *errorCallbackParam;                                  /**< Parameter used to pass user data
                                                                    when invoking the error callback
                                                                    function. */
-} Canexcel_Ip_StateType;
+};
 
 /* implements Canexcel_Ip_RxFifoConfig_Type_structure */
 typedef struct{

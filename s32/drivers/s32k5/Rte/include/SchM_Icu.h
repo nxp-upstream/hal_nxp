@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file    SchM_Icu.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR Rte - module interface
 *   @details This file contains the functions prototypes and data types of the AUTOSAR Rte.
@@ -35,8 +35,8 @@ extern "C" {
 #define SCHM_ICU_AR_RELEASE_MAJOR_VERSION     4
 #define SCHM_ICU_AR_RELEASE_MINOR_VERSION     9
 #define SCHM_ICU_AR_RELEASE_REVISION_VERSION  0
-#define SCHM_ICU_SW_MAJOR_VERSION             0
-#define SCHM_ICU_SW_MINOR_VERSION             8
+#define SCHM_ICU_SW_MAJOR_VERSION             1
+#define SCHM_ICU_SW_MINOR_VERSION             0
 #define SCHM_ICU_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -51,7 +51,11 @@ extern "C" {
 /*==================================================================================================
 *                                       DEFINES AND MACROS
 ==================================================================================================*/
+#ifdef RTE_NUMBER_OF_CORES
+#define NUMBER_OF_CORES         (RTE_NUMBER_OF_CORES)
+#else
 #define NUMBER_OF_CORES         (uint8)(8U)
+#endif
 
 /*==================================================================================================
 *                                             ENUMS
@@ -102,14 +106,26 @@ extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_02(void);
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_03(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_03(void);
 
-extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_08(void);
-extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_08(void);
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_04(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_04(void);
 
-extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_09(void);
-extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_09(void);
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_05(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_05(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_10(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_10(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_11(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_11(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_12(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_12(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_13(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_13(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_14(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_14(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_15(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_15(void);
@@ -159,20 +175,29 @@ extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_29(void);
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_30(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_30(void);
 
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_31(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_31(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_32(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_32(void);
+
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_33(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_33(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_34(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_34(void);
 
-extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_35(void);
-extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_35(void);
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_40(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_40(void);
 
-extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_36(void);
-extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_36(void);
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_41(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_41(void);
 
-extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_37(void);
-extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_37(void);
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_42(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_42(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_43(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_43(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_46(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_46(void);
@@ -197,6 +222,15 @@ extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_52(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_53(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_53(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_54(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_54(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_55(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_55(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_56(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_56(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_57(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_57(void);
@@ -254,6 +288,30 @@ extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_75(void);
 
 extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_76(void);
 extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_76(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_80(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_80(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_81(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_81(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_82(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_82(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_90(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_90(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_91(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_91(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_95(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_95(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_96(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_96(void);
+
+extern void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_97(void);
+extern void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_97(void);
 
 
 

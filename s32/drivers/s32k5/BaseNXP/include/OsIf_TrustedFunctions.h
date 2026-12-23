@@ -1,11 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file OsIf_TrustedFunctions.h
-*   @version 0.8.0
+*   @implements OsIf_TrustedFunctions.h_Artifact
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Driver header file.
 *   @details Specific driver header file.
@@ -36,8 +37,8 @@ extern "C"{
 #define OSIF_TRUSTEDFUNCTIONS_AR_RELEASE_MAJOR_VERSION     4
 #define OSIF_TRUSTEDFUNCTIONS_AR_RELEASE_MINOR_VERSION     9
 #define OSIF_TRUSTEDFUNCTIONS_AR_RELEASE_REVISION_VERSION  0
-#define OSIF_TRUSTEDFUNCTIONS_SW_MAJOR_VERSION             0
-#define OSIF_TRUSTEDFUNCTIONS_SW_MINOR_VERSION             8
+#define OSIF_TRUSTEDFUNCTIONS_SW_MAJOR_VERSION             1
+#define OSIF_TRUSTEDFUNCTIONS_SW_MINOR_VERSION             0
 #define OSIF_TRUSTEDFUNCTIONS_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -132,7 +133,7 @@ extern uint32 OsIf_Timer_System_Internal_GetCounter(void);
  */
 extern uint32 OsIf_Timer_System_Internal_GetElapsed(uint32 * const CurrentRef);
 
-#if (defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS))
+#if (defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS) || defined(USING_OS_PX5_RTOS))
 /*!
  * @brief Resume all interrupts.
  *
@@ -146,7 +147,7 @@ extern void OsIf_Interrupts_ResumeAllInterrupts(void);
  * This function suspend all interrupts.
  */
 extern void OsIf_Interrupts_SuspendAllInterrupts(void);
-#endif /* defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS) */
+#endif /* defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS) || defined(USING_OS_PX5_RTOS) */
 
 #if (MCAL_PLATFORM_ARM  == MCAL_ARM_AARCH32) || (MCAL_PLATFORM_ARM  == MCAL_ARM_RARCH)
 extern void Sys_EL1SuspendInterrupts(void);

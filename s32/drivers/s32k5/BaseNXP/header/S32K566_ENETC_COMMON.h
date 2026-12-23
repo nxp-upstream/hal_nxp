@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ENETC_COMMON.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ENETC_COMMON
  *
  * This file contains register definitions and macros for easy access to their
@@ -77,11 +77,13 @@ typedef struct ENETC_COMMON_Struct {
   __I  uint32_t EPCAPR;                            /**< Egress port capability register, offset: 0x4 */
   uint8_t RESERVED_0[8];
   __I  uint32_t OSR;                               /**< Operational state register, offset: 0x10 */
-  uint8_t RESERVED_1[8];
+  uint8_t RESERVED_1[4];
+  __IO uint32_t SWCR;                              /**< Switch configuration register, offset: 0x18 */
   __IO uint32_t NSTCR;                             /**< NS Tag configuration register, offset: 0x1C */
   uint8_t RESERVED_2[16];
-  __I  uint32_t MPCR;                              /**< Management port configuration register, offset: 0x30 */
-  uint8_t RESERVED_3[12];
+  __IO uint32_t MPCR;                              /**< Management port configuration register, offset: 0x30 */
+  __IO uint32_t DOPCR;                             /**< Datapath offload port configuration register, offset: 0x34 */
+  uint8_t RESERVED_3[8];
   __IO uint32_t CMECR;                             /**< Correctable memory error configuration register, offset: 0x40 */
   __IO uint32_t CMESR;                             /**< Correctable memory error status register, offset: 0x44 */
   uint8_t RESERVED_4[4];
@@ -109,30 +111,33 @@ typedef struct ENETC_COMMON_Struct {
   __I  uint32_t UNIECTR;                           /**< Uncorrectable non-fatal integrity error count register, offset: 0xBC */
   __IO uint32_t UFIECR;                            /**< Uncorrectable fatal integrity error configuration register, offset: 0xC0 */
   __IO uint32_t UFIESR;                            /**< Uncorrectable fatal integrity error status register, offset: 0xC4 */
-  uint8_t RESERVED_10[312];
+  uint8_t RESERVED_10[8];
+  __I  uint32_t MIRR;                              /**< MAC interrupt reason register, offset: 0xD0 */
+  __IO uint32_t MMSIVR;                            /**< MAC MSI-X vector register, offset: 0xD4 */
+  uint8_t RESERVED_11[296];
   __IO uint32_t CVLANR1;                           /**< Custom VLAN EtherType register 1, offset: 0x200 */
   __IO uint32_t CVLANR2;                           /**< Custom VLAN EtherType register 2, offset: 0x204 */
-  uint8_t RESERVED_11[24];
+  uint8_t RESERVED_12[24];
   __IO uint32_t DOSL2CR;                           /**< DoS L2 configuration register, offset: 0x220 */
   __IO uint32_t DOSL3CR;                           /**< DoS L3 configuration register, offset: 0x224 */
-  uint8_t RESERVED_12[216];
+  uint8_t RESERVED_13[216];
   struct ENETC_COMMON_NUM_PROFILE {                /* offset: 0x300, array step: 0xC */
     __IO uint32_t VLANIPVMPR0;                       /**< VLAN to IPV mapping profile 0 register 0, array offset: 0x300, array step: 0xC */
     __IO uint32_t VLANIPVMPR1;                       /**< VLAN to IPV mapping profile 0 register 1, array offset: 0x304, array step: 0xC */
     __IO uint32_t VLANDRMPR;                         /**< VLAN to DR mapping profile 0 register, array offset: 0x308, array step: 0xC */
   } NUM_PROFILE[ENETC_COMMON_NUM_PROFILE_COUNT];
-  uint8_t RESERVED_13[820];
+  uint8_t RESERVED_14[820];
   __I  uint32_t IPFCAPR;                           /**< Ingress port filter capability register, offset: 0x640 */
   __I  uint32_t IPFTCAPR;                          /**< Ingress port filter table capability register, offset: 0x644 */
   __I  uint32_t IPFTMOR;                           /**< Ingress port filter table memory operational register, offset: 0x648 */
-  uint8_t RESERVED_14[436];
+  uint8_t RESERVED_15[436];
   __I  uint32_t ITMCAPR;                           /**< Index table memory capability register, offset: 0x800 */
-  uint8_t RESERVED_15[12];
+  uint8_t RESERVED_16[12];
   __I  uint32_t RPCAPR;                            /**< Rate policer capability register, offset: 0x810 */
   __I  uint32_t RPITCAPR;                          /**< Rate policer index table capability register, offset: 0x814 */
   __IO uint32_t RPITMAR;                           /**< Rate policer index table memory allocation register, offset: 0x818 */
   __I  uint32_t RPITOR;                            /**< Rate policer index table operational register, offset: 0x81C */
-  uint8_t RESERVED_16[4];
+  uint8_t RESERVED_17[4];
   __I  uint32_t ISCITCAPR;                         /**< Ingress stream counter index table capability register, offset: 0x824 */
   __IO uint32_t ISCITMAR;                          /**< Ingress stream counter index table memory allocation register, offset: 0x828 */
   __I  uint32_t ISCITOR;                           /**< Ingress stream counter index table operational register, offset: 0x82C */
@@ -140,57 +145,61 @@ typedef struct ENETC_COMMON_Struct {
   __I  uint32_t ISITCAPR;                          /**< Ingress stream index table capability register, offset: 0x834 */
   __IO uint32_t ISITMAR;                           /**< Ingress stream index table memory allocation register, offset: 0x838 */
   __I  uint32_t ISITOR;                            /**< Ingress stream index table operational register, offset: 0x83C */
-  uint8_t RESERVED_17[32];
+  uint8_t RESERVED_18[32];
   __I  uint32_t SGCAPR;                            /**< Stream gate capability register, offset: 0x860 */
   __I  uint32_t SGIITCAPR;                         /**< Stream gate instance index table capability register, offset: 0x864 */
   __IO uint32_t SGIITMAR;                          /**< Stream gate instance index table memory allocation register, offset: 0x868 */
   __I  uint32_t SGIITOR;                           /**< Stream gate instance index table operational register, offset: 0x86C */
-  uint8_t RESERVED_18[4];
+  uint8_t RESERVED_19[4];
   __I  uint32_t SGCLITCAPR;                        /**< Stream gate control list index table capability register, offset: 0x874 */
   __IO uint32_t SGCLITMAR;                         /**< Stream gate control list index table memory allocation register, offset: 0x878 */
   __I  uint32_t SGCLTMOR;                          /**< Stream gate control list table memory operational register, offset: 0x87C */
-  uint8_t RESERVED_19[84];
+  uint8_t RESERVED_20[84];
   __I  uint32_t TGSTCAPR;                          /**< Time gate scheduling table capability register, offset: 0x8D4 */
-  uint8_t RESERVED_20[4];
+  uint8_t RESERVED_21[4];
   __I  uint32_t TGSTMOR;                           /**< Time gate scheduling table memory operation register, offset: 0x8DC */
-  uint8_t RESERVED_21[32];
+  uint8_t RESERVED_22[32];
   __I  uint32_t HTMCAPR;                           /**< Hash table memory capability register, offset: 0x900 */
   __I  uint32_t HTMOR;                             /**< Hash table memory operational register, offset: 0x904 */
-  uint8_t RESERVED_22[8];
+  uint8_t RESERVED_23[8];
   __I  uint32_t ISIDCAPR;                          /**< Ingress stream identification capability register, offset: 0x910 */
   __I  uint32_t ISIDHTCAPR;                        /**< Ingress stream identification hash table capability register, offset: 0x914 */
-  uint8_t RESERVED_23[8];
+  uint8_t RESERVED_24[8];
   __I  uint32_t ISIDKC0OR;                         /**< Ingress stream identification key construction 0 operational register, offset: 0x920 */
   __IO uint32_t ISIDKC0CR0;                        /**< Ingress stream identification key construction 0 configuration register 0, offset: 0x924 */
-  uint8_t RESERVED_24[8];
+  uint8_t RESERVED_25[8];
   __IO uint32_t ISIDKC0PF0CR;                      /**< Ingress stream identification key construction 0 payload field 0 configuration register, offset: 0x930 */
   __IO uint32_t ISIDKC0PF1CR;                      /**< Ingress stream identification key construction 0 payload field 1 configuration register, offset: 0x934 */
   __IO uint32_t ISIDKC0PF2CR;                      /**< Ingress stream identification key construction 0 payload field 2 configuration register, offset: 0x938 */
   __IO uint32_t ISIDKC0PF3CR;                      /**< Ingress stream identification key construction 0 payload field 3 configuration register, offset: 0x93C */
   __I  uint32_t ISIDKC1OR;                         /**< Ingress stream identification key construction 1 operational register, offset: 0x940 */
   __IO uint32_t ISIDKC1CR0;                        /**< Ingress stream identification key construction 1 configuration register 0, offset: 0x944 */
-  uint8_t RESERVED_25[8];
+  uint8_t RESERVED_26[8];
   __IO uint32_t ISIDKC1PF0CR;                      /**< Ingress stream identification key construction 1 payload field 0 configuration register, offset: 0x950 */
   __IO uint32_t ISIDKC1PF1CR;                      /**< Ingress stream identification key construction 1 payload field 1 configuration register, offset: 0x954 */
   __IO uint32_t ISIDKC1PF2CR;                      /**< Ingress stream identification key construction 1 payload field 2 configuration register, offset: 0x958 */
   __IO uint32_t ISIDKC1PF3CR;                      /**< Ingress stream identification key construction 1 payload field 3 configuration register, offset: 0x95C */
-  uint8_t RESERVED_26[160];
+  uint8_t RESERVED_27[160];
   __I  uint32_t ISFHTCAPR;                         /**< Ingress stream filter hash table capability register, offset: 0xA00 */
   __I  uint32_t ISFHTOR;                           /**< Ingress stream filter hash table operational register, offset: 0xA04 */
 } ENETC_COMMON_Type, *ENETC_COMMON_MemMapPtr;
 
 /** Number of instances of the ENETC_COMMON module. */
-#define ENETC_COMMON_INSTANCE_COUNT              (1u)
+#define ENETC_COMMON_INSTANCE_COUNT              (2u)
 
 /* ENETC_COMMON - Peripheral instance base addresses */
 /** Peripheral NETC__ENETC0_COMMON base address */
 #define IP_NETC__ENETC0_COMMON_BASE              (0x6D091000u)
 /** Peripheral NETC__ENETC0_COMMON base pointer */
 #define IP_NETC__ENETC0_COMMON                   ((ENETC_COMMON_Type *)IP_NETC__ENETC0_COMMON_BASE)
+/** Peripheral NETC__ENETC1_COMMON base address */
+#define IP_NETC__ENETC1_COMMON_BASE              (0x6D0D1000u)
+/** Peripheral NETC__ENETC1_COMMON base pointer */
+#define IP_NETC__ENETC1_COMMON                   ((ENETC_COMMON_Type *)IP_NETC__ENETC1_COMMON_BASE)
 /** Array initializer of ENETC_COMMON peripheral base addresses */
-#define IP_ENETC_COMMON_BASE_ADDRS               { IP_NETC__ENETC0_COMMON_BASE }
+#define IP_ENETC_COMMON_BASE_ADDRS               { IP_NETC__ENETC0_COMMON_BASE, IP_NETC__ENETC1_COMMON_BASE }
 /** Array initializer of ENETC_COMMON peripheral base pointers */
-#define IP_ENETC_COMMON_BASE_PTRS                { IP_NETC__ENETC0_COMMON }
+#define IP_ENETC_COMMON_BASE_PTRS                { IP_NETC__ENETC0_COMMON, IP_NETC__ENETC1_COMMON }
 
 /* ----------------------------------------------------------------------------
    -- ENETC_COMMON Register Masks
@@ -258,6 +267,15 @@ typedef struct ENETC_COMMON_Struct {
 #define ENETC_COMMON_OSR_ITM_STATE(x)            (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_OSR_ITM_STATE_SHIFT)) & ENETC_COMMON_OSR_ITM_STATE_MASK)
 /*! @} */
 
+/*! @name SWCR - Switch configuration register */
+/*! @{ */
+
+#define ENETC_COMMON_SWCR_SWID_MASK              (0xFU)
+#define ENETC_COMMON_SWCR_SWID_SHIFT             (0U)
+#define ENETC_COMMON_SWCR_SWID_WIDTH             (4U)
+#define ENETC_COMMON_SWCR_SWID(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_SWCR_SWID_SHIFT)) & ENETC_COMMON_SWCR_SWID_MASK)
+/*! @} */
+
 /*! @name NSTCR - NS Tag configuration register */
 /*! @{ */
 
@@ -275,10 +293,24 @@ typedef struct ENETC_COMMON_Struct {
 #define ENETC_COMMON_MPCR_PORT_WIDTH             (5U)
 #define ENETC_COMMON_MPCR_PORT(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_MPCR_PORT_SHIFT)) & ENETC_COMMON_MPCR_PORT_MASK)
 
-#define ENETC_COMMON_MPCR_SWID_MASK              (0xE0U)
+#define ENETC_COMMON_MPCR_SWID_MASK              (0x1E0U)
 #define ENETC_COMMON_MPCR_SWID_SHIFT             (5U)
-#define ENETC_COMMON_MPCR_SWID_WIDTH             (3U)
+#define ENETC_COMMON_MPCR_SWID_WIDTH             (4U)
 #define ENETC_COMMON_MPCR_SWID(x)                (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_MPCR_SWID_SHIFT)) & ENETC_COMMON_MPCR_SWID_MASK)
+/*! @} */
+
+/*! @name DOPCR - Datapath offload port configuration register */
+/*! @{ */
+
+#define ENETC_COMMON_DOPCR_PORT_MASK             (0x1FU)
+#define ENETC_COMMON_DOPCR_PORT_SHIFT            (0U)
+#define ENETC_COMMON_DOPCR_PORT_WIDTH            (5U)
+#define ENETC_COMMON_DOPCR_PORT(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_DOPCR_PORT_SHIFT)) & ENETC_COMMON_DOPCR_PORT_MASK)
+
+#define ENETC_COMMON_DOPCR_SWID_MASK             (0x1E0U)
+#define ENETC_COMMON_DOPCR_SWID_SHIFT            (5U)
+#define ENETC_COMMON_DOPCR_SWID_WIDTH            (4U)
+#define ENETC_COMMON_DOPCR_SWID(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_DOPCR_SWID_SHIFT)) & ENETC_COMMON_DOPCR_SWID_MASK)
 /*! @} */
 
 /*! @name CMECR - Correctable memory error configuration register */
@@ -583,6 +615,24 @@ typedef struct ENETC_COMMON_Struct {
 #define ENETC_COMMON_UFIESR_INTERR_SHIFT         (31U)
 #define ENETC_COMMON_UFIESR_INTERR_WIDTH         (1U)
 #define ENETC_COMMON_UFIESR_INTERR(x)            (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_UFIESR_INTERR_SHIFT)) & ENETC_COMMON_UFIESR_INTERR_MASK)
+/*! @} */
+
+/*! @name MIRR - MAC interrupt reason register */
+/*! @{ */
+
+#define ENETC_COMMON_MIRR_PORT0_MASK             (0x1U)
+#define ENETC_COMMON_MIRR_PORT0_SHIFT            (0U)
+#define ENETC_COMMON_MIRR_PORT0_WIDTH            (1U)
+#define ENETC_COMMON_MIRR_PORT0(x)               (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_MIRR_PORT0_SHIFT)) & ENETC_COMMON_MIRR_PORT0_MASK)
+/*! @} */
+
+/*! @name MMSIVR - MAC MSI-X vector register */
+/*! @{ */
+
+#define ENETC_COMMON_MMSIVR_VECTOR_MASK          (0x3FU)
+#define ENETC_COMMON_MMSIVR_VECTOR_SHIFT         (0U)
+#define ENETC_COMMON_MMSIVR_VECTOR_WIDTH         (6U)
+#define ENETC_COMMON_MMSIVR_VECTOR(x)            (((uint32_t)(((uint32_t)(x)) << ENETC_COMMON_MMSIVR_VECTOR_SHIFT)) & ENETC_COMMON_MMSIVR_VECTOR_MASK)
 /*! @} */
 
 /*! @name CVLANR1 - Custom VLAN EtherType register 1 */

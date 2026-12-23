@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_ENETC_GLOBAL.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_ENETC_GLOBAL
  *
  * This file contains register definitions and macros for easy access to their
@@ -123,17 +123,21 @@ typedef struct ENETC_GLOBAL_Struct {
 } ENETC_GLOBAL_Type, *ENETC_GLOBAL_MemMapPtr;
 
 /** Number of instances of the ENETC_GLOBAL module. */
-#define ENETC_GLOBAL_INSTANCE_COUNT              (1u)
+#define ENETC_GLOBAL_INSTANCE_COUNT              (2u)
 
 /* ENETC_GLOBAL - Peripheral instance base addresses */
 /** Peripheral NETC__ENETC0_GLOBAL base address */
 #define IP_NETC__ENETC0_GLOBAL_BASE              (0x6D0A0000u)
 /** Peripheral NETC__ENETC0_GLOBAL base pointer */
 #define IP_NETC__ENETC0_GLOBAL                   ((ENETC_GLOBAL_Type *)IP_NETC__ENETC0_GLOBAL_BASE)
+/** Peripheral NETC__ENETC1_GLOBAL base address */
+#define IP_NETC__ENETC1_GLOBAL_BASE              (0x6D0E0000u)
+/** Peripheral NETC__ENETC1_GLOBAL base pointer */
+#define IP_NETC__ENETC1_GLOBAL                   ((ENETC_GLOBAL_Type *)IP_NETC__ENETC1_GLOBAL_BASE)
 /** Array initializer of ENETC_GLOBAL peripheral base addresses */
-#define IP_ENETC_GLOBAL_BASE_ADDRS               { IP_NETC__ENETC0_GLOBAL_BASE }
+#define IP_ENETC_GLOBAL_BASE_ADDRS               { IP_NETC__ENETC0_GLOBAL_BASE, IP_NETC__ENETC1_GLOBAL_BASE }
 /** Array initializer of ENETC_GLOBAL peripheral base pointers */
-#define IP_ENETC_GLOBAL_BASE_PTRS                { IP_NETC__ENETC0_GLOBAL }
+#define IP_ENETC_GLOBAL_BASE_PTRS                { IP_NETC__ENETC0_GLOBAL, IP_NETC__ENETC1_GLOBAL }
 
 /* ----------------------------------------------------------------------------
    -- ENETC_GLOBAL Register Masks

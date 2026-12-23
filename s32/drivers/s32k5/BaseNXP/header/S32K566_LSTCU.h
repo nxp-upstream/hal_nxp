@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_LSTCU.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_LSTCU
  *
  * This file contains register definitions and macros for easy access to their
@@ -80,16 +80,16 @@ typedef struct LSTCU_Struct {
   __IO uint32_t ERR_FM;                            /**< Error Fault Mapping, offset: 0x10 */
   uint8_t RESERVED_2[76];
   __I  uint32_t MB_RSTAT0;                         /**< MBIST Run Status 0, offset: 0x60 */
-  __I  uint32_t MB_RSTAT1;                         /**< MBIST Run Status 1, offset: 0x64, not available in all instances (available on 3 out of 12) */
-  __I  uint32_t MB_RSTAT2;                         /**< MBIST Run Status 2, offset: 0x68, not available in all instances (available on 1 out of 12) */
+  __I  uint32_t MB_RSTAT1;                         /**< MBIST Run Status 1, offset: 0x64, not available in all instances (available on 3 out of 10) */
+  __I  uint32_t MB_RSTAT2;                         /**< MBIST Run Status 2, offset: 0x68, not available in all instances (available on 1 out of 10) */
   uint8_t RESERVED_3[148];
-  __I  uint32_t LB_RSTAT0;                         /**< LBIST Run Status 0, offset: 0x100, not available in all instances (available on 4 out of 12) */
+  __I  uint32_t LB_RSTAT0;                         /**< LBIST Run Status 0, offset: 0x100, not available in all instances (available on 4 out of 10) */
   uint8_t RESERVED_4[124];
   __IO uint32_t MBFM0;                             /**< MBIST Fault Mapping 0, offset: 0x180 */
-  __IO uint32_t MBFM1;                             /**< MBIST Fault Mapping 1, offset: 0x184, not available in all instances (available on 3 out of 12) */
-  __IO uint32_t MBFM2;                             /**< MBIST Fault Mapping 2, offset: 0x188, not available in all instances (available on 1 out of 12) */
+  __IO uint32_t MBFM1;                             /**< MBIST Fault Mapping 1, offset: 0x184, not available in all instances (available on 3 out of 10) */
+  __IO uint32_t MBFM2;                             /**< MBIST Fault Mapping 2, offset: 0x188, not available in all instances (available on 1 out of 10) */
   uint8_t RESERVED_5[148];
-  __IO uint32_t LBFM0;                             /**< LBIST Fault Mapping 0, offset: 0x220, not available in all instances (available on 4 out of 12) */
+  __IO uint32_t LBFM0;                             /**< LBIST Fault Mapping 0, offset: 0x220, not available in all instances (available on 4 out of 10) */
   uint8_t RESERVED_6[60];
   __IO uint32_t STAG;                              /**< Stagger, offset: 0x260 */
   uint8_t RESERVED_7[12];
@@ -99,11 +99,11 @@ typedef struct LSTCU_Struct {
   uint8_t RESERVED_8[132];
   __IO uint32_t MBPTR[LSTCU_MBIST_SCH_PTR_COUNT];  /**< MBIST Scheduler Pointer, array offset: 0x300, array step: 0x4, irregular array, not all indices are valid */
   uint8_t RESERVED_9[148];
-  __IO uint32_t LBPTR[LSTCU_LBIST_SCH_PTR_COUNT];  /**< LBIST Scheduler Pointer, array offset: 0x3A0, array step: 0x4, not available in all instances (available on 4 out of 12) */
+  __IO uint32_t LBPTR[LSTCU_LBIST_SCH_PTR_COUNT];  /**< LBIST Scheduler Pointer, array offset: 0x3A0, array step: 0x4, not available in all instances (available on 4 out of 10) */
 } LSTCU_Type, *LSTCU_MemMapPtr;
 
 /** Number of instances of the LSTCU module. */
-#define LSTCU_INSTANCE_COUNT                     (12u)
+#define LSTCU_INSTANCE_COUNT                     (10u)
 
 /* LSTCU - Peripheral instance base addresses */
 /** Peripheral CPE_LSTCU base address */
@@ -114,50 +114,42 @@ typedef struct LSTCU_Struct {
 #define IP_LPE_LSTCU_BASE                        (0x405C9800u)
 /** Peripheral LPE_LSTCU base pointer */
 #define IP_LPE_LSTCU                             ((LSTCU_Type *)IP_LPE_LSTCU_BASE)
-/** Peripheral LSTCU_1 base address */
-#define IP_LSTCU_1_BASE                          (0x405D3800u)
-/** Peripheral LSTCU_1 base pointer */
-#define IP_LSTCU_1                               ((LSTCU_Type *)IP_LSTCU_1_BASE)
-/** Peripheral LSTCU_3 base address */
-#define IP_LSTCU_3_BASE                          (0x405D4800u)
-/** Peripheral LSTCU_3 base pointer */
-#define IP_LSTCU_3                               ((LSTCU_Type *)IP_LSTCU_3_BASE)
-/** Peripheral LSTCU_4 base address */
-#define IP_LSTCU_4_BASE                          (0x405D5800u)
-/** Peripheral LSTCU_4 base pointer */
-#define IP_LSTCU_4                               ((LSTCU_Type *)IP_LSTCU_4_BASE)
+/** Peripheral LSTCU_MOTOR_CONTROL base address */
+#define IP_LSTCU_MOTOR_CONTROL_BASE              (0x405D2800u)
+/** Peripheral LSTCU_MOTOR_CONTROL base pointer */
+#define IP_LSTCU_MOTOR_CONTROL                   ((LSTCU_Type *)IP_LSTCU_MOTOR_CONTROL_BASE)
+/** Peripheral LSTCU_PLATFORM_INTERCONNECT base address */
+#define IP_LSTCU_PLATFORM_INTERCONNECT_BASE      (0x405CD800u)
+/** Peripheral LSTCU_PLATFORM_INTERCONNECT base pointer */
+#define IP_LSTCU_PLATFORM_INTERCONNECT           ((LSTCU_Type *)IP_LSTCU_PLATFORM_INTERCONNECT_BASE)
 /** Peripheral LSTCU_SE base address */
 #define IP_LSTCU_SE_BASE                         (0x405CE800u)
 /** Peripheral LSTCU_SE base pointer */
 #define IP_LSTCU_SE                              ((LSTCU_Type *)IP_LSTCU_SE_BASE)
 /** Peripheral LSTCU_SOG base address */
-#define IP_LSTCU_SOG_BASE                        (0x405CD800u)
+#define IP_LSTCU_SOG_BASE                        (0x405D3800u)
 /** Peripheral LSTCU_SOG base pointer */
 #define IP_LSTCU_SOG                             ((LSTCU_Type *)IP_LSTCU_SOG_BASE)
-/** Peripheral LSTCU_SYN_CORE base address */
-#define IP_LSTCU_SYN_CORE_BASE                   (0x405D0800u)
-/** Peripheral LSTCU_SYN_CORE base pointer */
-#define IP_LSTCU_SYN_CORE                        ((LSTCU_Type *)IP_LSTCU_SYN_CORE_BASE)
-/** Peripheral LSTCU_SYN_CORE3 base address */
-#define IP_LSTCU_SYN_CORE3_BASE                  (0x405D2800u)
-/** Peripheral LSTCU_SYN_CORE3 base pointer */
-#define IP_LSTCU_SYN_CORE3                       ((LSTCU_Type *)IP_LSTCU_SYN_CORE3_BASE)
-/** Peripheral LSTCU_SYN_CORE12 base address */
-#define IP_LSTCU_SYN_CORE12_BASE                 (0x405D1800u)
-/** Peripheral LSTCU_SYN_CORE12 base pointer */
-#define IP_LSTCU_SYN_CORE12                      ((LSTCU_Type *)IP_LSTCU_SYN_CORE12_BASE)
+/** Peripheral LSTCU_SYN_CORE_WRAP base address */
+#define IP_LSTCU_SYN_CORE_WRAP_BASE              (0x405D0800u)
+/** Peripheral LSTCU_SYN_CORE_WRAP base pointer */
+#define IP_LSTCU_SYN_CORE_WRAP                   ((LSTCU_Type *)IP_LSTCU_SYN_CORE_WRAP_BASE)
 /** Peripheral LSTCU_SYN_HSPI base address */
 #define IP_LSTCU_SYN_HSPI_BASE                   (0x405CC800u)
 /** Peripheral LSTCU_SYN_HSPI base pointer */
 #define IP_LSTCU_SYN_HSPI                        ((LSTCU_Type *)IP_LSTCU_SYN_HSPI_BASE)
-/** Peripheral LSTCU_SYN_NETC base address */
-#define IP_LSTCU_SYN_NETC_BASE                   (0x405CB800u)
-/** Peripheral LSTCU_SYN_NETC base pointer */
-#define IP_LSTCU_SYN_NETC                        ((LSTCU_Type *)IP_LSTCU_SYN_NETC_BASE)
+/** Peripheral LSTCU_SYN_NETC_LPP base address */
+#define IP_LSTCU_SYN_NETC_LPP_BASE               (0x405D1800u)
+/** Peripheral LSTCU_SYN_NETC_LPP base pointer */
+#define IP_LSTCU_SYN_NETC_LPP                    ((LSTCU_Type *)IP_LSTCU_SYN_NETC_LPP_BASE)
+/** Peripheral LSTCU_SYN_NETC_REST base address */
+#define IP_LSTCU_SYN_NETC_REST_BASE              (0x405CB800u)
+/** Peripheral LSTCU_SYN_NETC_REST base pointer */
+#define IP_LSTCU_SYN_NETC_REST                   ((LSTCU_Type *)IP_LSTCU_SYN_NETC_REST_BASE)
 /** Array initializer of LSTCU peripheral base addresses */
-#define IP_LSTCU_BASE_ADDRS                      { IP_CPE_LSTCU_BASE, IP_LPE_LSTCU_BASE, IP_LSTCU_1_BASE, IP_LSTCU_3_BASE, IP_LSTCU_4_BASE, IP_LSTCU_SE_BASE, IP_LSTCU_SOG_BASE, IP_LSTCU_SYN_CORE_BASE, IP_LSTCU_SYN_CORE3_BASE, IP_LSTCU_SYN_CORE12_BASE, IP_LSTCU_SYN_HSPI_BASE, IP_LSTCU_SYN_NETC_BASE }
+#define IP_LSTCU_BASE_ADDRS                      { IP_CPE_LSTCU_BASE, IP_LPE_LSTCU_BASE, IP_LSTCU_MOTOR_CONTROL_BASE, IP_LSTCU_PLATFORM_INTERCONNECT_BASE, IP_LSTCU_SE_BASE, IP_LSTCU_SOG_BASE, IP_LSTCU_SYN_CORE_WRAP_BASE, IP_LSTCU_SYN_HSPI_BASE, IP_LSTCU_SYN_NETC_LPP_BASE, IP_LSTCU_SYN_NETC_REST_BASE }
 /** Array initializer of LSTCU peripheral base pointers */
-#define IP_LSTCU_BASE_PTRS                       { IP_CPE_LSTCU, IP_LPE_LSTCU, IP_LSTCU_1, IP_LSTCU_3, IP_LSTCU_4, IP_LSTCU_SE, IP_LSTCU_SOG, IP_LSTCU_SYN_CORE, IP_LSTCU_SYN_CORE3, IP_LSTCU_SYN_CORE12, IP_LSTCU_SYN_HSPI, IP_LSTCU_SYN_NETC }
+#define IP_LSTCU_BASE_PTRS                       { IP_CPE_LSTCU, IP_LPE_LSTCU, IP_LSTCU_MOTOR_CONTROL, IP_LSTCU_PLATFORM_INTERCONNECT, IP_LSTCU_SE, IP_LSTCU_SOG, IP_LSTCU_SYN_CORE_WRAP, IP_LSTCU_SYN_HSPI, IP_LSTCU_SYN_NETC_LPP, IP_LSTCU_SYN_NETC_REST }
 
 /* ----------------------------------------------------------------------------
    -- LSTCU Register Masks

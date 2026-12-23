@@ -1,12 +1,12 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /**
 *   @file    SchM_Icu.c
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   AUTOSAR Rte - module implementation
 *   @details This module implements stubs for the AUTOSAR Rte
@@ -40,8 +40,8 @@ extern "C"{
 #define SCHM_ICU_AR_RELEASE_MAJOR_VERSION_C     4
 #define SCHM_ICU_AR_RELEASE_MINOR_VERSION_C     9
 #define SCHM_ICU_AR_RELEASE_REVISION_VERSION_C  0
-#define SCHM_ICU_SW_MAJOR_VERSION_C             0
-#define SCHM_ICU_SW_MINOR_VERSION_C             8
+#define SCHM_ICU_SW_MAJOR_VERSION_C             1
+#define SCHM_ICU_SW_MINOR_VERSION_C             0
 #define SCHM_ICU_SW_PATCH_VERSION_C             0
 
 /*==================================================================================================
@@ -53,7 +53,7 @@ extern "C"{
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         #define ISR_STATE_MASK     ((uint32)0x00000080UL)   /**< @brief CPSR bit I */
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
             #define ISR_STATE_MASK     ((uint32)0x000000FFUL)   /**< @brief BASEPRI[7:0] mask */
         #else
             #define ISR_STATE_MASK     ((uint32)0x00000001UL)   /**< @brief PRIMASK bit 0 */
@@ -61,6 +61,8 @@ extern "C"{
     #endif
 #elif defined(MCAL_PLATFORM_ZENV)
     #define ISR_STATE_MASK     ((uint32)0x00000002UL)   /**< @brief SIE bit 1 (Supervisor Interrupt Enable) */
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define ISR_STATE_MASK     ((uint32)0x0000000FUL)   /**< @brief PS.INTLEVEL mask */
 #else
     #ifdef MCAL_PLATFORM_S12
         #define ISR_STATE_MASK     ((uint32)0x00000010UL)   /**< @brief I bit of CCR */
@@ -81,6 +83,8 @@ extern "C"{
     #endif
 #elif defined(MCAL_PLATFORM_ZENV)
     #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) != (uint32)0)
+#elif defined(MCAL_PLATFORM_XTENSA)
+    #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) == (uint32)0)
 #else
     #ifdef MCAL_PLATFORM_S12
         #define ISR_ON(msr)            (uint32)(((uint32)(msr) & (uint32)(ISR_STATE_MASK)) == (uint32)0)
@@ -103,116 +107,152 @@ extern "C"{
 ==================================================================================================*/
 #define RTE_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Rte_MemMap.h"
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_00) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_00) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_01) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_01) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_02) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_02) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_03) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_03) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_08) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_08[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_08) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_08[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_09) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_09[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_09) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_09[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_10) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_10) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_15) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_15) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_16) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_16) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_17) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_17) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_18) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_18) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_19) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_19) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_20) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_20) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_21) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_21) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_22) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_22) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_23) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_23) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_24) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_24) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_25) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_25) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_26) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_26) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_27) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_27) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_28) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_28) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_29) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_29[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_29) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_29[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_30) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_30[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_30) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_30[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_33) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_33) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_34) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_34) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_35) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_35[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_35) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_35[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_36) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_36[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_36) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_36[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_37) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_37[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_37) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_37[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_46) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_46[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_46) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_46[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_47) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_47[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_47) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_47[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_48) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_48[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_48) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_48[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_49) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_49[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_49) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_49[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_50) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_50) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_51) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_51) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_52) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_52) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_53) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_53) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_57) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_57) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_58) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_58) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_60) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_60) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_61) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_61) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_62) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_62) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_63) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_63) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_64) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_64) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_65) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_65) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_66) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_66) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_67) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_67[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_67) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_67[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_68) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_68[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_68) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_68[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_69) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_69[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_69) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_69[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_70) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_70[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_70) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_70[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_71) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_71[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_71) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_71[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_72) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_72[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_72) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_72[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_73) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_73[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_73) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_73[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_74) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_74[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_74) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_74[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_75) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_75[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_75) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_75[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(msr_ICU_EXCLUSIVE_AREA_76) static volatile uint32 msr_ICU_EXCLUSIVE_AREA_76[NUMBER_OF_CORES];
-VAR_SEC_NOCACHE(reentry_guard_ICU_EXCLUSIVE_AREA_76) static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_76[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_00[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_01[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_02[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_03[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_04[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_04[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_05[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_05[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_10[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_11[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_11[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_12[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_12[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_13[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_13[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_14[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_14[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_15[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_16[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_17[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_18[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_19[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_20[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_21[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_22[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_23[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_24[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_25[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_26[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_27[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_28[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_29[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_29[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_30[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_30[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_31[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_31[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_32[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_32[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_33[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_34[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_40[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_40[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_41[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_41[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_42[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_42[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_43[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_43[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_46[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_46[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_47[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_47[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_48[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_48[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_49[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_49[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_50[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_51[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_52[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_53[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_54[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_54[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_55[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_55[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_56[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_56[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_57[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_58[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_60[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_61[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_62[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_63[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_64[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_65[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_66[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_67[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_67[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_68[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_68[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_69[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_69[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_70[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_70[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_71[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_71[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_72[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_72[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_73[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_73[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_74[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_74[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_75[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_75[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_76[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_76[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_80[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_80[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_81[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_81[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_82[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_82[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_90[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_90[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_91[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_91[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_95[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_95[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_96[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_96[NUMBER_OF_CORES];
+static volatile uint32 msr_ICU_EXCLUSIVE_AREA_97[NUMBER_OF_CORES];
+static volatile uint32 reentry_guard_ICU_EXCLUSIVE_AREA_97[NUMBER_OF_CORES];
 
 #define RTE_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
 #include "Rte_MemMap.h"
@@ -274,7 +314,7 @@ ASM_KEYWORD uint32 Icu_schm_read_msr(void)
 #else
 ASM_KEYWORD uint32 Icu_schm_read_msr(void)
 {
-#if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+#if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
     mrs r0, BASEPRI
 #else
     mrs r0, PRIMASK
@@ -317,7 +357,7 @@ uint32 Icu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -399,7 +439,7 @@ uint32 Icu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -430,7 +470,7 @@ uint32 Icu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -461,7 +501,7 @@ uint32 Icu_schm_read_msr(void)
 #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
     __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
 #else
-    #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+    #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
     __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
     #else
     __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -492,7 +532,7 @@ uint32 Icu_schm_read_msr(void)
     #elif  (MCAL_PLATFORM_ARM == MCAL_ARM_RARCH)
         __asm volatile( " mrs %0, CPSR " : "=r" (reg_tmp) );
     #else
-        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS))
+        #if ((defined MCAL_ENABLE_USER_MODE_SUPPORT)&&(!defined MCAL_PLATFORM_ARM_M0PLUS)&&(!defined MCAL_PLATFORM_ARM_M23))
         __asm volatile( " mrs %0, basepri " : "=r" (reg_tmp) );
         #else
         __asm volatile( " mrs %0, primask " : "=r" (reg_tmp) );
@@ -523,6 +563,28 @@ uint32 Icu_schm_read_msr(void)
     return (uint32)reg_tmp;
 }
 #endif   /* _ZEN_V_S32K5XX_ */
+
+#ifdef _XTENSA_S32K5XX_
+/**
+* @brief   This function returns the MSR register value (32 bits).
+* @details This function returns the MSR register value (32 bits).
+*
+* @param[in]     void        No input parameters
+* @return        uint32 msr  This function returns the MSR register value (32 bits).
+*
+* @pre  None
+* @post None
+*
+*/
+uint32 Icu_schm_read_msr(void)
+{
+    register uint32 reg_tmp;
+
+    __asm volatile( " rsr %0, ps " : "=r" (reg_tmp) );
+
+    return (uint32)reg_tmp;
+}
+#endif   /* _XTENSA_S32K5XX_ */
 
 #define RTE_STOP_SEC_CODE
 #include "Rte_MemMap.h"
@@ -555,6 +617,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_00(void)
         msr_ICU_EXCLUSIVE_AREA_00[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_00[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_00::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_00:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_00(void)
@@ -569,6 +641,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_00(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_00::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_00:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_01(void)
@@ -593,6 +675,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_01(void)
         msr_ICU_EXCLUSIVE_AREA_01[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_01[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_01::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_01:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_01(void)
@@ -607,6 +699,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_01(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_01::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_01:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_02(void)
@@ -631,6 +733,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_02(void)
         msr_ICU_EXCLUSIVE_AREA_02[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_02[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_02::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_02:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_02(void)
@@ -645,6 +757,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_02(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_02::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_02:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_03(void)
@@ -669,6 +791,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_03(void)
         msr_ICU_EXCLUSIVE_AREA_03[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_03[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_03::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_03:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_03(void)
@@ -683,14 +815,24 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_03(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_03::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_03:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_08(void)
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_04(void)
 {
     uint32 msr;
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_08[u32CoreId])
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_04[u32CoreId])
     {
 #if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
         msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
@@ -704,31 +846,51 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_08(void)
             ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
         }
-        msr_ICU_EXCLUSIVE_AREA_08[u32CoreId] = msr;
+        msr_ICU_EXCLUSIVE_AREA_04[u32CoreId] = msr;
     }
-    reentry_guard_ICU_EXCLUSIVE_AREA_08[u32CoreId]++;
+    reentry_guard_ICU_EXCLUSIVE_AREA_04[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_04::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_04:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_08(void)
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_04(void)
 {
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    reentry_guard_ICU_EXCLUSIVE_AREA_08[u32CoreId]--;
-    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_08[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_08[u32CoreId]))         /*if interrupts were enabled*/
+    reentry_guard_ICU_EXCLUSIVE_AREA_04[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_04[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_04[u32CoreId]))         /*if interrupts were enabled*/
     {
         OsIf_ResumeAllInterrupts();
 #ifdef _ARM_DS5_C_S32K5XX_
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_04::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_04:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_09(void)
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_05(void)
 {
     uint32 msr;
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_09[u32CoreId])
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_05[u32CoreId])
     {
 #if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
         msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
@@ -742,23 +904,43 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_09(void)
             ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
         }
-        msr_ICU_EXCLUSIVE_AREA_09[u32CoreId] = msr;
+        msr_ICU_EXCLUSIVE_AREA_05[u32CoreId] = msr;
     }
-    reentry_guard_ICU_EXCLUSIVE_AREA_09[u32CoreId]++;
+    reentry_guard_ICU_EXCLUSIVE_AREA_05[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_05::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_05:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_09(void)
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_05(void)
 {
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    reentry_guard_ICU_EXCLUSIVE_AREA_09[u32CoreId]--;
-    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_09[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_09[u32CoreId]))         /*if interrupts were enabled*/
+    reentry_guard_ICU_EXCLUSIVE_AREA_05[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_05[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_05[u32CoreId]))         /*if interrupts were enabled*/
     {
         OsIf_ResumeAllInterrupts();
 #ifdef _ARM_DS5_C_S32K5XX_
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_05::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_05:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_10(void)
@@ -783,6 +965,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_10(void)
         msr_ICU_EXCLUSIVE_AREA_10[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_10[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_10::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_10:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_10(void)
@@ -797,6 +989,248 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_10(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_10::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_10:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_11(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_11[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_11[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_11[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_11::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_11:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_11(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_11[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_11[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_11[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_11::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_11:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_12(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_12[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_12[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_12[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_12::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_12:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_12(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_12[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_12[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_12[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_12::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_12:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_13(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_13[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_13[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_13[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_13::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_13:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_13(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_13[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_13[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_13[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_13::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_13:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_14(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_14[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_14[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_14[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_14::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_14:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_14(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_14[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_14[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_14[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_14::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_14:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_15(void)
@@ -821,6 +1255,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_15(void)
         msr_ICU_EXCLUSIVE_AREA_15[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_15[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_15::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_15:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_15(void)
@@ -835,6 +1279,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_15(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_15::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_15:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_16(void)
@@ -859,6 +1313,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_16(void)
         msr_ICU_EXCLUSIVE_AREA_16[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_16[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_16::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_16:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_16(void)
@@ -873,6 +1337,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_16(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_16::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_16:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_17(void)
@@ -897,6 +1371,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_17(void)
         msr_ICU_EXCLUSIVE_AREA_17[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_17[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_17::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_17:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_17(void)
@@ -911,6 +1395,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_17(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_17::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_17:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_18(void)
@@ -935,6 +1429,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_18(void)
         msr_ICU_EXCLUSIVE_AREA_18[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_18[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_18::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_18:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_18(void)
@@ -949,6 +1453,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_18(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_18::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_18:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_19(void)
@@ -973,6 +1487,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_19(void)
         msr_ICU_EXCLUSIVE_AREA_19[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_19[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_19::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_19:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_19(void)
@@ -987,6 +1511,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_19(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_19::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_19:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_20(void)
@@ -1011,6 +1545,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_20(void)
         msr_ICU_EXCLUSIVE_AREA_20[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_20[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_20::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_20:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_20(void)
@@ -1025,6 +1569,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_20(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_20::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_20:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_21(void)
@@ -1049,6 +1603,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_21(void)
         msr_ICU_EXCLUSIVE_AREA_21[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_21[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_21::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_21:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_21(void)
@@ -1063,6 +1627,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_21(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_21::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_21:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_22(void)
@@ -1087,6 +1661,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_22(void)
         msr_ICU_EXCLUSIVE_AREA_22[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_22[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_22::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_22:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_22(void)
@@ -1101,6 +1685,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_22(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_22::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_22:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_23(void)
@@ -1125,6 +1719,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_23(void)
         msr_ICU_EXCLUSIVE_AREA_23[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_23[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_23::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_23:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_23(void)
@@ -1139,6 +1743,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_23(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_23::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_23:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_24(void)
@@ -1163,6 +1777,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_24(void)
         msr_ICU_EXCLUSIVE_AREA_24[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_24[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_24::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_24:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_24(void)
@@ -1177,6 +1801,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_24(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_24::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_24:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_25(void)
@@ -1201,6 +1835,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_25(void)
         msr_ICU_EXCLUSIVE_AREA_25[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_25[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_25::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_25:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_25(void)
@@ -1215,6 +1859,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_25(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_25::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_25:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_26(void)
@@ -1239,6 +1893,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_26(void)
         msr_ICU_EXCLUSIVE_AREA_26[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_26[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_26::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_26:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_26(void)
@@ -1253,6 +1917,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_26(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_26::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_26:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_27(void)
@@ -1277,6 +1951,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_27(void)
         msr_ICU_EXCLUSIVE_AREA_27[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_27[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_27::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_27:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_27(void)
@@ -1291,6 +1975,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_27(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_27::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_27:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_28(void)
@@ -1315,6 +2009,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_28(void)
         msr_ICU_EXCLUSIVE_AREA_28[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_28[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_28::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_28:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_28(void)
@@ -1329,6 +2033,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_28(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_28::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_28:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_29(void)
@@ -1353,6 +2067,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_29(void)
         msr_ICU_EXCLUSIVE_AREA_29[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_29[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_29::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_29:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_29(void)
@@ -1367,6 +2091,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_29(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_29::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_29:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_30(void)
@@ -1391,6 +2125,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_30(void)
         msr_ICU_EXCLUSIVE_AREA_30[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_30[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_30::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_30:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_30(void)
@@ -1405,6 +2149,132 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_30(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_30::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_30:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_31(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_31[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_31[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_31[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_31::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_31:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_31(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_31[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_31[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_31[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_31::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_31:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_32(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_32[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_32[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_32[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_32::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_32:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_32(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_32[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_32[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_32[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_32::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_32:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_33(void)
@@ -1429,6 +2299,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_33(void)
         msr_ICU_EXCLUSIVE_AREA_33[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_33[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_33::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_33:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_33(void)
@@ -1443,6 +2323,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_33(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_33::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_33:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_34(void)
@@ -1467,6 +2357,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_34(void)
         msr_ICU_EXCLUSIVE_AREA_34[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_34[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_34::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_34:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_34(void)
@@ -1481,14 +2381,24 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_34(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_34::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_34:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_35(void)
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_40(void)
 {
     uint32 msr;
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_35[u32CoreId])
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_40[u32CoreId])
     {
 #if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
         msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
@@ -1502,31 +2412,51 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_35(void)
             ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
         }
-        msr_ICU_EXCLUSIVE_AREA_35[u32CoreId] = msr;
+        msr_ICU_EXCLUSIVE_AREA_40[u32CoreId] = msr;
     }
-    reentry_guard_ICU_EXCLUSIVE_AREA_35[u32CoreId]++;
+    reentry_guard_ICU_EXCLUSIVE_AREA_40[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_40::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_40:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_35(void)
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_40(void)
 {
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    reentry_guard_ICU_EXCLUSIVE_AREA_35[u32CoreId]--;
-    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_35[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_35[u32CoreId]))         /*if interrupts were enabled*/
+    reentry_guard_ICU_EXCLUSIVE_AREA_40[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_40[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_40[u32CoreId]))         /*if interrupts were enabled*/
     {
         OsIf_ResumeAllInterrupts();
 #ifdef _ARM_DS5_C_S32K5XX_
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_40::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_40:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_36(void)
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_41(void)
 {
     uint32 msr;
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_36[u32CoreId])
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_41[u32CoreId])
     {
 #if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
         msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
@@ -1540,31 +2470,51 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_36(void)
             ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
         }
-        msr_ICU_EXCLUSIVE_AREA_36[u32CoreId] = msr;
+        msr_ICU_EXCLUSIVE_AREA_41[u32CoreId] = msr;
     }
-    reentry_guard_ICU_EXCLUSIVE_AREA_36[u32CoreId]++;
+    reentry_guard_ICU_EXCLUSIVE_AREA_41[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_41::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_41:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_36(void)
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_41(void)
 {
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    reentry_guard_ICU_EXCLUSIVE_AREA_36[u32CoreId]--;
-    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_36[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_36[u32CoreId]))         /*if interrupts were enabled*/
+    reentry_guard_ICU_EXCLUSIVE_AREA_41[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_41[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_41[u32CoreId]))         /*if interrupts were enabled*/
     {
         OsIf_ResumeAllInterrupts();
 #ifdef _ARM_DS5_C_S32K5XX_
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_41::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_41:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_37(void)
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_42(void)
 {
     uint32 msr;
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_37[u32CoreId])
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_42[u32CoreId])
     {
 #if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
         msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
@@ -1578,23 +2528,101 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_37(void)
             ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
         }
-        msr_ICU_EXCLUSIVE_AREA_37[u32CoreId] = msr;
+        msr_ICU_EXCLUSIVE_AREA_42[u32CoreId] = msr;
     }
-    reentry_guard_ICU_EXCLUSIVE_AREA_37[u32CoreId]++;
+    reentry_guard_ICU_EXCLUSIVE_AREA_42[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_42::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_42:");
+#endif
+#endif
+#endif
 }
 
-void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_37(void)
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_42(void)
 {
     uint32 u32CoreId = (uint32)OsIf_GetCoreID();
 
-    reentry_guard_ICU_EXCLUSIVE_AREA_37[u32CoreId]--;
-    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_37[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_37[u32CoreId]))         /*if interrupts were enabled*/
+    reentry_guard_ICU_EXCLUSIVE_AREA_42[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_42[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_42[u32CoreId]))         /*if interrupts were enabled*/
     {
         OsIf_ResumeAllInterrupts();
 #ifdef _ARM_DS5_C_S32K5XX_
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_42::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_42:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_43(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_43[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_43[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_43[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_43::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_43:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_43(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_43[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_43[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_43[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_43::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_43:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_46(void)
@@ -1619,6 +2647,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_46(void)
         msr_ICU_EXCLUSIVE_AREA_46[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_46[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_46::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_46:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_46(void)
@@ -1633,6 +2671,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_46(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_46::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_46:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_47(void)
@@ -1657,6 +2705,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_47(void)
         msr_ICU_EXCLUSIVE_AREA_47[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_47[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_47::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_47:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_47(void)
@@ -1671,6 +2729,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_47(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_47::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_47:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_48(void)
@@ -1695,6 +2763,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_48(void)
         msr_ICU_EXCLUSIVE_AREA_48[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_48[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_48::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_48:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_48(void)
@@ -1709,6 +2787,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_48(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_48::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_48:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_49(void)
@@ -1733,6 +2821,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_49(void)
         msr_ICU_EXCLUSIVE_AREA_49[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_49[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_49::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_49:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_49(void)
@@ -1747,6 +2845,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_49(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_49::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_49:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_50(void)
@@ -1771,6 +2879,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_50(void)
         msr_ICU_EXCLUSIVE_AREA_50[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_50[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_50::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_50:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_50(void)
@@ -1785,6 +2903,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_50(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_50::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_50:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_51(void)
@@ -1809,6 +2937,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_51(void)
         msr_ICU_EXCLUSIVE_AREA_51[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_51[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_51::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_51:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_51(void)
@@ -1823,6 +2961,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_51(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_51::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_51:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_52(void)
@@ -1847,6 +2995,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_52(void)
         msr_ICU_EXCLUSIVE_AREA_52[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_52[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_52::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_52:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_52(void)
@@ -1861,6 +3019,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_52(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_52::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_52:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_53(void)
@@ -1885,6 +3053,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_53(void)
         msr_ICU_EXCLUSIVE_AREA_53[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_53[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_53::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_53:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_53(void)
@@ -1899,6 +3077,190 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_53(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_53::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_53:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_54(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_54[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_54[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_54[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_54::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_54:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_54(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_54[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_54[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_54[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_54::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_54:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_55(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_55[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_55[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_55[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_55::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_55:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_55(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_55[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_55[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_55[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_55::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_55:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_56(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_56[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_56[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_56[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_56::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_56:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_56(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_56[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_56[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_56[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_56::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_56:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_57(void)
@@ -1923,6 +3285,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_57(void)
         msr_ICU_EXCLUSIVE_AREA_57[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_57[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_57::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_57:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_57(void)
@@ -1937,6 +3309,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_57(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_57::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_57:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_58(void)
@@ -1961,6 +3343,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_58(void)
         msr_ICU_EXCLUSIVE_AREA_58[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_58[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_58::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_58:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_58(void)
@@ -1975,6 +3367,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_58(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_58::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_58:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_60(void)
@@ -1999,6 +3401,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_60(void)
         msr_ICU_EXCLUSIVE_AREA_60[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_60[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_60::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_60:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_60(void)
@@ -2013,6 +3425,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_60(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_60::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_60:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_61(void)
@@ -2037,6 +3459,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_61(void)
         msr_ICU_EXCLUSIVE_AREA_61[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_61[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_61::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_61:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_61(void)
@@ -2051,6 +3483,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_61(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_61::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_61:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_62(void)
@@ -2075,6 +3517,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_62(void)
         msr_ICU_EXCLUSIVE_AREA_62[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_62[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_62::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_62:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_62(void)
@@ -2089,6 +3541,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_62(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_62::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_62:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_63(void)
@@ -2113,6 +3575,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_63(void)
         msr_ICU_EXCLUSIVE_AREA_63[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_63[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_63::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_63:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_63(void)
@@ -2127,6 +3599,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_63(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_63::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_63:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_64(void)
@@ -2151,6 +3633,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_64(void)
         msr_ICU_EXCLUSIVE_AREA_64[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_64[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_64::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_64:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_64(void)
@@ -2165,6 +3657,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_64(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_64::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_64:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_65(void)
@@ -2189,6 +3691,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_65(void)
         msr_ICU_EXCLUSIVE_AREA_65[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_65[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_65::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_65:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_65(void)
@@ -2203,6 +3715,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_65(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_65::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_65:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_66(void)
@@ -2227,6 +3749,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_66(void)
         msr_ICU_EXCLUSIVE_AREA_66[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_66[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_66::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_66:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_66(void)
@@ -2241,6 +3773,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_66(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_66::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_66:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_67(void)
@@ -2265,6 +3807,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_67(void)
         msr_ICU_EXCLUSIVE_AREA_67[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_67[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_67::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_67:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_67(void)
@@ -2279,6 +3831,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_67(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_67::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_67:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_68(void)
@@ -2303,6 +3865,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_68(void)
         msr_ICU_EXCLUSIVE_AREA_68[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_68[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_68::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_68:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_68(void)
@@ -2317,6 +3889,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_68(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_68::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_68:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_69(void)
@@ -2341,6 +3923,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_69(void)
         msr_ICU_EXCLUSIVE_AREA_69[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_69[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_69::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_69:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_69(void)
@@ -2355,6 +3947,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_69(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_69::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_69:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_70(void)
@@ -2379,6 +3981,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_70(void)
         msr_ICU_EXCLUSIVE_AREA_70[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_70[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_70::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_70:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_70(void)
@@ -2393,6 +4005,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_70(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_70::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_70:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_71(void)
@@ -2417,6 +4039,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_71(void)
         msr_ICU_EXCLUSIVE_AREA_71[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_71[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_71::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_71:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_71(void)
@@ -2431,6 +4063,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_71(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_71::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_71:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_72(void)
@@ -2455,6 +4097,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_72(void)
         msr_ICU_EXCLUSIVE_AREA_72[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_72[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_72::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_72:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_72(void)
@@ -2469,6 +4121,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_72(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_72::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_72:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_73(void)
@@ -2493,6 +4155,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_73(void)
         msr_ICU_EXCLUSIVE_AREA_73[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_73[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_73::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_73:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_73(void)
@@ -2507,6 +4179,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_73(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_73::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_73:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_74(void)
@@ -2531,6 +4213,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_74(void)
         msr_ICU_EXCLUSIVE_AREA_74[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_74[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_74::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_74:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_74(void)
@@ -2545,6 +4237,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_74(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_74::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_74:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_75(void)
@@ -2569,6 +4271,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_75(void)
         msr_ICU_EXCLUSIVE_AREA_75[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_75[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_75::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_75:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_75(void)
@@ -2583,6 +4295,16 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_75(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_75::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_75:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_76(void)
@@ -2607,6 +4329,16 @@ void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_76(void)
         msr_ICU_EXCLUSIVE_AREA_76[u32CoreId] = msr;
     }
     reentry_guard_ICU_EXCLUSIVE_AREA_76[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_76::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_76:");
+#endif
+#endif
+#endif
 }
 
 void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_76(void)
@@ -2621,6 +4353,480 @@ void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_76(void)
         ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
 #endif
     }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_76::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_76:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_80(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_80[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_80[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_80[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_80::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_80:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_80(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_80[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_80[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_80[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_80::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_80:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_81(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_81[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_81[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_81[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_81::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_81:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_81(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_81[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_81[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_81[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_81::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_81:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_82(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_82[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_82[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_82[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_82::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_82:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_82(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_82[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_82[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_82[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_82::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_82:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_90(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_90[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_90[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_90[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_90::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_90:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_90(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_90[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_90[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_90[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_90::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_90:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_91(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_91[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_91[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_91[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_91::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_91:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_91(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_91[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_91[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_91[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_91::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_91:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_95(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_95[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_95[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_95[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_95::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_95:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_95(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_95[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_95[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_95[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_95::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_95:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_96(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_96[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_96[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_96[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_96::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_96:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_96(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_96[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_96[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_96[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_96::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_96:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_97(void)
+{
+    uint32 msr;
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    if(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_97[u32CoreId])
+    {
+#if (defined MCAL_ENABLE_USER_MODE_SUPPORT)
+        msr = OsIf_Trusted_Call_Return(Icu_schm_read_msr);
+#else
+        msr = Icu_schm_read_msr();  /*read MSR (to store interrupts state)*/
+#endif /* MCAL_ENABLE_USER_MODE_SUPPORT */
+        if (ISR_ON(msr)) /*if MSR[EE] = 0, skip calling Suspend/Resume AllInterrupts*/
+        {
+            OsIf_SuspendAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+            ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+        }
+        msr_ICU_EXCLUSIVE_AREA_97[u32CoreId] = msr;
+    }
+    reentry_guard_ICU_EXCLUSIVE_AREA_97[u32CoreId]++;
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_97::");
+#else
+    ASM_KEYWORD("End_SchM_Enter_Icu_ICU_EXCLUSIVE_AREA_97:");
+#endif
+#endif
+#endif
+}
+
+void SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_97(void)
+{
+    uint32 u32CoreId = (uint32)OsIf_GetCoreID();
+
+    reentry_guard_ICU_EXCLUSIVE_AREA_97[u32CoreId]--;
+    if ((ISR_ON(msr_ICU_EXCLUSIVE_AREA_97[u32CoreId]))&&(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_97[u32CoreId]))         /*if interrupts were enabled*/
+    {
+        OsIf_ResumeAllInterrupts();
+#ifdef _ARM_DS5_C_S32K5XX_
+        ASM_KEYWORD(" nop ");/* Compiler fix - forces the CSPID instruction to be generated with -02, -Ospace are selected*/
+#endif
+    }
+
+#if defined(T32_TRACE_APP)
+#if (STD_ON == T32_TRACE_APP)
+#if (defined(_GREENHILLS_C_S32K5XX_) || defined(_IAR_C_S32K5XX_))
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_97::");
+#else
+    ASM_KEYWORD("End_SchM_Exit_Icu_ICU_EXCLUSIVE_AREA_97:");
+#endif
+#endif
+#endif
 }
 
 
@@ -2656,14 +4862,26 @@ void SchM_Check_icu(void)
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_03[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_03[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_03 for the next test in the suite*/
 
-    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_08[u32CoreId]);
-    reentry_guard_ICU_EXCLUSIVE_AREA_08[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_08 for the next test in the suite*/
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_04[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_04[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_04 for the next test in the suite*/
 
-    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_09[u32CoreId]);
-    reentry_guard_ICU_EXCLUSIVE_AREA_09[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_09 for the next test in the suite*/
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_05[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_05[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_05 for the next test in the suite*/
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_10[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_10[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_10 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_11[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_11[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_11 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_12[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_12[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_12 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_13[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_13[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_13 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_14[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_14[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_14 for the next test in the suite*/
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_15[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_15[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_15 for the next test in the suite*/
@@ -2713,20 +4931,29 @@ void SchM_Check_icu(void)
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_30[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_30[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_30 for the next test in the suite*/
 
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_31[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_31[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_31 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_32[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_32[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_32 for the next test in the suite*/
+
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_33[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_33[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_33 for the next test in the suite*/
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_34[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_34[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_34 for the next test in the suite*/
 
-    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_35[u32CoreId]);
-    reentry_guard_ICU_EXCLUSIVE_AREA_35[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_35 for the next test in the suite*/
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_40[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_40[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_40 for the next test in the suite*/
 
-    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_36[u32CoreId]);
-    reentry_guard_ICU_EXCLUSIVE_AREA_36[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_36 for the next test in the suite*/
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_41[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_41[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_41 for the next test in the suite*/
 
-    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_37[u32CoreId]);
-    reentry_guard_ICU_EXCLUSIVE_AREA_37[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_37 for the next test in the suite*/
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_42[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_42[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_42 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_43[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_43[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_43 for the next test in the suite*/
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_46[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_46[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_46 for the next test in the suite*/
@@ -2751,6 +4978,15 @@ void SchM_Check_icu(void)
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_53[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_53[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_53 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_54[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_54[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_54 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_55[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_55[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_55 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_56[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_56[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_56 for the next test in the suite*/
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_57[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_57[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_57 for the next test in the suite*/
@@ -2808,6 +5044,30 @@ void SchM_Check_icu(void)
 
     EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_76[u32CoreId]);
     reentry_guard_ICU_EXCLUSIVE_AREA_76[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_76 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_80[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_80[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_80 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_81[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_81[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_81 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_82[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_82[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_82 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_90[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_90[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_90 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_91[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_91[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_91 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_95[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_95[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_95 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_96[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_96[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_96 for the next test in the suite*/
+
+    EU_ASSERT(0UL == reentry_guard_ICU_EXCLUSIVE_AREA_97[u32CoreId]);
+    reentry_guard_ICU_EXCLUSIVE_AREA_97[u32CoreId] = 0UL; /*reset reentry_guard_ICU_EXCLUSIVE_AREA_97 for the next test in the suite*/
 
 
     (void)u32CoreId;

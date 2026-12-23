@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -38,8 +38,8 @@ extern "C"{
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION_C       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION_C       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION_C    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION_C               0
-#define ADC_SAR_IP_SW_MINOR_VERSION_C               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION_C               1
+#define ADC_SAR_IP_SW_MINOR_VERSION_C               0
 #define ADC_SAR_IP_SW_PATCH_VERSION_C               0
 
 /*==================================================================================================
@@ -175,9 +175,8 @@ extern "C"{
 #define ADC_SAR_IP_INST_HAS_CTU_TRIGGER_MODE(inst) ((Adc_Sar_Ip_au32AdcFeatureBitmap[inst] & (1UL << 3u)) != 0u)
 #endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
 
-/* Macros for watchdog registers to help decode and compose bit mask for the functionality */
-#define ADC_SAR_IP_WDG_REG_MASK_HIGH(registerIdx) ((uint32)((uint32)1UL << (((registerIdx) * 2u) + 1u)))
-#define ADC_SAR_IP_WDG_REG_MASK_LOW(registerIdx)  ((uint32)((uint32)1UL << ((registerIdx) * 2u)))
+#define ADC_SAR_IP_WDG_REG_MASK_HIGH(registerIdx) ((uint32)((uint32)1UL << ((registerIdx) + 4u)))
+#define ADC_SAR_IP_WDG_REG_MASK_LOW(registerIdx)  ((uint32)(uint32)1UL << ((registerIdx)))
 
 /* Define the hardware register size when calculating bit positions */
 #define ADC_SAR_IP_HW_REG_SIZE (32u)
@@ -203,21 +202,15 @@ extern "C"{
 /* Table of pBase addresses for ADC instances. */
 static ADC_Type * const Adc_Sar_Ip_apxAdcBase[ADC_INSTANCE_COUNT] = IP_ADC_BASE_PTRS;
 #endif /* (ADC_SAR_IP_IS_USED == STD_ON) */
-#if ADC_SAR_IP_HAS_TEMPSENSE_CHN
-#if (ADC_SAR_IP_TEMPSENSE_ENABLED == STD_ON)
-static TEMPSENSE_Type * const Adc_Sar_Ip_apxTempsenseBase[TEMPSENSE_INSTANCE_COUNT] = IP_TEMPSENSE_BASE_PTRS;
-#endif /* (ADC_SAR_IP_TEMPSENSE_ENABLED == STD_ON) */
-#endif
-
 #define ADC_STOP_SEC_CONST_UNSPECIFIED
 #include "Adc_MemMap.h"
 #if (ADC_SAR_IP_IS_USED == STD_ON)
-#define ADC_START_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
+#define ADC_START_SEC_VAR_CLEARED_UNSPECIFIED
 #include "Adc_MemMap.h"
 /* Global state structure */
-VAR_SEC_NOCACHE(Adc_Sar_Ip_axAdcSarState) static Adc_Sar_Ip_StateStructType Adc_Sar_Ip_axAdcSarState[ADC_SAR_IP_INSTANCE_COUNT];
+static Adc_Sar_Ip_StateStructType * Adc_Sar_Ip_apxAdcSarState[ADC_SAR_IP_INSTANCE_COUNT];
 
-#define ADC_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
+#define ADC_STOP_SEC_VAR_CLEARED_UNSPECIFIED
 #include "Adc_MemMap.h"
 
 #define ADC_START_SEC_CONST_32
@@ -264,6 +257,8 @@ static inline void Adc_Sar_WriteThresholds(const uint32 Instance,
                                            const uint16 HighThreshold,
                                            const uint16 LowThreshold);
 
+static inline volatile uint32 * Adc_Sar_GetChannelWatchdogAddress(const uint32 Instance,
+                                                                  const uint32 RegisterNumber);
 
 #if ADC_SAR_IP_CWSELR_AVAILABLE
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED )
@@ -275,6 +270,9 @@ static inline void Adc_Sar_WriteChannelMapping(const uint32 Instance,
 
 static inline void Adc_Sar_ResetWdogCWSELR(const uint32 Instance, const uint8 RegisterNumber);
 #endif /* ADC_SAR_IP_CWSELR_AVAILABLE */
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+static inline uint8 Adc_Sar_GetResolution(const uint32 Instance);
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
 static inline uint16 Adc_Sar_GetMaskedResult(const uint32 Instance,
                                              const uint32 Cdr);
 static inline uint32 Adc_Sar_GetMsrFlags(const uint32 Instance);
@@ -368,10 +366,12 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CalibrationClkSelect(const uint32 u3
                                                                  uint32* McrSavedValue);
 #if (!ADC_SAR_IP_CALIBRATION_USES_MCR || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
 #if defined(ADC_CAL2_ENX_MASK)
-static inline void Adc_Sar_SetupCalibration(volatile uint32 * CALBISTREGAddr,
+static inline void Adc_Sar_SetupCalibration(const uint32 u32Instance,
+                                            volatile uint32 * CALBISTREGAddr,
                                             volatile uint32 * CAL2Addr);
 #else
-static inline void Adc_Sar_SetupCalibration(volatile uint32 * CALBISTREGAddr);
+static inline void Adc_Sar_SetupCalibration(const uint32 u32Instance,
+                                            volatile uint32 * CALBISTREGAddr);
 #endif /* defined(ADC_CAL2_ENX_MASK) */
 #endif /* (!ADC_SAR_IP_CALIBRATION_USES_MCR || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
 static inline Adc_Sar_Ip_StatusType Adc_Sar_ComputeCapacitorCalibrationValue(uint32 GccCalibRaw,
@@ -381,12 +381,21 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_PerformGCRUpdate(volatile const uint
 static inline Adc_Sar_Ip_StatusType Adc_Sar_CheckCapCalibrationStatus(volatile const uint32 *MSRAddr);
 static inline Adc_Sar_Ip_StatusType Adc_Sar_PerformCapacitorCalibration(uint32 u32Instance);
 #endif /* ADC_SAR_IP_CALIBRATION_AVAILABLE */
+
+
 #if (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED)
-static inline Adc_Sar_Ip_StatusType Adc_Sar_CheckTimeoutStatus(const uint32 ActualTimeout,
-                                                               const uint32 ExpectTimeout);
-#endif /* (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED) */
+static inline Adc_Sar_Ip_StatusType Adc_Sar_SelfTestChannelsConversion(uint32 u32Instance,
+                                                                       volatile uint32 * MCRAddr,
+                                                                       volatile const uint32 * MSRAddr);
 
-
+static inline void Adc_Sar_SetupSelfTest(uint32 u32Instance,
+                                         volatile uint32 * MCRAddr
+                                         ,volatile uint32 * STCR2Addr);
+#if ADC_SAR_IP_HAS_ADCLKSEL
+static inline void Adc_Sar_SelfTestSetAdcClkSel(volatile uint32 * MCRAddr);
+#endif /* ADC_SAR_IP_HAS_ADCLKSEL */
+static inline void Adc_Sar_SelfTestEnableDisable(volatile uint32 * STCR2Addr, const boolean EnableSelfTest);
+#endif /* ADC_SAR_IP_SELFTEST_ENABLED) */
 /*==================================================================================================
 *                                       LOCAL FUNCTIONS
 ==================================================================================================*/
@@ -440,7 +449,7 @@ static inline void Adc_Sar_WriteThresholds(const uint32 Instance,
     ADC_Type * AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
     uint32 Value = ADC_THRHLR_THRH(HighThreshold) |
                    ADC_THRHLR_THRL(LowThreshold);
-    THRHLR(AdcBasePtr, RegisterNumber) = Value;
+    Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->THRHLR[0]), RegisterNumber, Value);
 #else /* ADC_SAR_IP_HAS_THRHLR_ARRAY == 0 */
     ADC_Type * AdcBasePtr = NULL_PTR;
     volatile uint32 * ThrhlrAddr = NULL_PTR;
@@ -516,6 +525,112 @@ static inline void Adc_Sar_WriteThresholds(const uint32 Instance,
 #endif /* !ADC_SAR_IP_HAS_THRHLR_ARRAY */
 }
 
+/*FUNCTION*********************************************************************
+ *
+ * Function Name : Adc_Sar_GetChannelWatchdogAddress
+ * Description   : Returns the address of the specified CWSELR register
+ *
+ *END*************************************************************************/
+static inline volatile uint32 * Adc_Sar_GetChannelWatchdogAddress(const uint32 Instance,
+                                                                  const uint32 RegisterNumber)
+{
+    ADC_Type * AdcBasePtr = NULL_PTR;
+    volatile uint32 * CwselrAddr = NULL_PTR;
+#if (ADC_SAR_IP_HAS_CWSELR0 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
+    volatile uint32 * CWSELR0Addr = NULL_PTR;
+#endif /* (ADC_SAR_IP_HAS_CWSELR0 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
+#if (ADC_SAR_IP_HAS_CWSELR1 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
+    volatile uint32 * CWSELR1Addr = NULL_PTR;
+#endif /* (ADC_SAR_IP_HAS_CWSELR1 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
+#if (ADC_SAR_IP_HAS_CWSELR2 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
+    volatile uint32 * CWSELR2Addr = NULL_PTR;
+#endif /* (ADC_SAR_IP_HAS_CWSELR2 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
+
+    {
+        AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
+#if ADC_SAR_IP_HAS_CWSELR0
+        CWSELR0Addr = (volatile uint32 *)&(AdcBasePtr->CWSELR0);
+#endif /* ADC_SAR_IP_HAS_CWSELR0 */
+#if ADC_SAR_IP_HAS_CWSELR1
+        CWSELR1Addr = (volatile uint32 *)&(AdcBasePtr->CWSELR1);
+#endif /* ADC_SAR_IP_HAS_CWSELR1 */
+#if ADC_SAR_IP_HAS_CWSELR2
+        CWSELR2Addr = (volatile uint32 *)&(AdcBasePtr->CWSELR2);
+#endif /* ADC_SAR_IP_HAS_CWSELR2 */
+    }
+
+    switch (RegisterNumber)
+    {
+#if (ADC_SAR_IP_HAS_CWSELR0 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
+        case 0u:
+            CwselrAddr = CWSELR0Addr;
+            break;
+#endif /* (ADC_SAR_IP_HAS_CWSELR0 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
+#if (ADC_SAR_IP_HAS_CWSELR1 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
+        case 1u:
+            CwselrAddr = CWSELR1Addr;
+            break;
+#endif /* (ADC_SAR_IP_HAS_CWSELR1 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
+#if (ADC_SAR_IP_HAS_CWSELR2 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
+        case 2u:
+            CwselrAddr = CWSELR2Addr;
+            break;
+#endif /* (ADC_SAR_IP_HAS_CWSELR2 || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
+#if ADC_SAR_IP_HAS_CWSELR3
+        case 3u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR3);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR3 */
+#if ADC_SAR_IP_HAS_CWSELR4
+        case 4u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR4);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR4 */
+#if ADC_SAR_IP_HAS_CWSELR5
+        case 5u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR5);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR5 */
+#if ADC_SAR_IP_HAS_CWSELR6
+        case 6u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR6);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR6 */
+#if ADC_SAR_IP_HAS_CWSELR7
+        case 7u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR7);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR7 */
+#if ADC_SAR_IP_HAS_CWSELR8
+        case 8u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR8);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR8 */
+#if ADC_SAR_IP_HAS_CWSELR9
+        case 9u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR9);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR9 */
+#if ADC_SAR_IP_HAS_CWSELR10
+        case 10u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR10);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR10 */
+#if ADC_SAR_IP_HAS_CWSELR11
+        case 11u:
+            CwselrAddr = (volatile uint32 *)&(AdcBasePtr->CWSELR11);
+            break;
+#endif /* ADC_SAR_IP_HAS_CWSELR11 */
+        default:
+            ; /* the RegisterNumber does not exist */
+#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+            DevAssert(FALSE);
+#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
+            break;
+    }
+
+    return CwselrAddr;
+}
 
 #if ADC_SAR_IP_CWSELR_AVAILABLE
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED )
@@ -534,39 +649,52 @@ static inline void Adc_Sar_WriteChannelMapping(const uint32 Instance,
     uint32 CwselrMask;
     uint32 CwselrShift;
 
-    ADC_Type * const AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
+    volatile uint32 * Cwselr = Adc_Sar_GetChannelWatchdogAddress(Instance, RegisterNumber);
 
-    CwselrShift = FieldPosition * ADC_CWSELR_WSEL_CH1_SHIFT;
-    CwselrMask = (uint32)ADC_CWSELR_WSEL_CH0_MASK << CwselrShift;
-    CwselrVal  = CWSELR(AdcBasePtr, RegisterNumber) & (~CwselrMask);
-    CwselrVal |= ADC_CWSELR_WSEL_CH0(Value) << CwselrShift;
-    CWSELR(AdcBasePtr, RegisterNumber) = CwselrVal;
+    /* Each CWSELR register contains 8 watchdog selections according to 8 channels
+       Each watchdog selection possibly needs maximum 4 bits for setting */
+    CwselrShift = FieldPosition * ADC_CWSELR0_WSEL_CH1_SHIFT;
+    CwselrMask = (uint32)ADC_CWSELR0_WSEL_CH0_MASK << CwselrShift;
+    CwselrVal  = (*Cwselr) & (~CwselrMask);
+    CwselrVal |= ADC_CWSELR0_WSEL_CH0(Value) << CwselrShift;
+    *Cwselr      = CwselrVal;
 }
 #endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
 
 static inline void Adc_Sar_ResetWdogCWSELR(const uint32 Instance, const uint8 RegisterNumber)
 {
-    ADC_Type * const AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
+    volatile uint32 * Cwselr = Adc_Sar_GetChannelWatchdogAddress(Instance, (uint32)RegisterNumber);
 
-    CWSELR(AdcBasePtr, RegisterNumber) = 0u;
+    *Cwselr = 0U;
 }
 #endif /* ADC_SAR_IP_CWSELR_AVAILABLE */
 
-#if (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED)
-static inline Adc_Sar_Ip_StatusType Adc_Sar_CheckTimeoutStatus(const uint32 ActualTimeout,
-                                                               const uint32 ExpectTimeout)
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+/*FUNCTION*********************************************************************
+ *
+ * Function Name : Adc_Sar_GetResolution
+ * Description   : Returns Adc Sar resolution for conversion data
+ *
+ *END*************************************************************************/
+static inline uint8 Adc_Sar_GetResolution(const uint32 Instance)
 {
-    Adc_Sar_Ip_StatusType RelValue = ADC_SAR_IP_STATUS_SUCCESS;
-    /* Check if the timeout is not expected */
-    if (ActualTimeout >= ExpectTimeout)
-    {
-        RelValue = ADC_SAR_IP_STATUS_TIMEOUT;
-    }
+    uint8 Resolution;
+    const ADC_Type * const AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
+    /* Get the resolution from AMSIO[TUNE_MODE] and AMSIO[CONV_RES] */
+    uint32 AmsioReg = AdcBasePtr->AMSIO;
+    uint8 ConvResult = (uint8)((AmsioReg & ADC_AMSIO_CONV_RES_MASK) >> ADC_AMSIO_CONV_RES_SHIFT);
+    uint8 TuneMode = (uint8)((AmsioReg & ADC_AMSIO_TUNE_MASK) >> ADC_AMSIO_TUNE_SHIFT);
 
-    /* Return the value of ADC SAR status */
-    return RelValue;
+    /* For AMSIO[CONV_RES] = 0: |  10 bits  |   11 bits  | 12 bits   |
+           AMSIO[CONV_RES] = 1: |  13 bits  |   14 bits  | 15 bits   |
+           AMSIO[TUNE_MODE] =   |    2      |    1       |    0     |
+
+    */
+    Resolution = (uint8)(12u + (3u * ConvResult) - TuneMode);
+
+    return Resolution;
 }
-#endif /* (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED) */
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
 #if (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED)
 /*FUNCTION*********************************************************************
  *
@@ -624,6 +752,7 @@ static inline void Adc_Sar_ConfigSelftestThreshold(const uint32 Instance,
     *STAWCAPLAddr = 0UL;
     *STAWCAPLAddr |= SARADC_STAWCAPL_THRHCAPL(SelfTestThresholdConfig->AdcSTAWCAPLHighVal) | SARADC_STAWCAPL_THRLCAPL(SelfTestThresholdConfig->AdcSTAWCAPLLowVal);
 }
+
 /*FUNCTION*********************************************************************
  *
  * Function Name : Adc_Sar_EnableSelftestThreshold
@@ -674,19 +803,40 @@ static inline uint16 Adc_Sar_GetMaskedResult(const uint32 Instance,
 {
     uint32 CdrMask;
     uint16 Result;
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+    uint8 Resolution;
+#else
     uint8 Resolution = ADC_SAR_IP_MAX_RESOLUTION;
-    /* If the result is left aligned, adjust register mask accordingly */
-    if (Adc_Sar_Ip_axAdcSarState[Instance].DataAlign == ADC_SAR_IP_DATA_ALIGNED_LEFT)
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[Instance]->BypassResolution)
     {
-        /* Assumption: the width of the register is less than 16 */
-        CdrMask = (uint32)ADC_CDR_CDATA_MASK << (16u - Resolution);
-        Result = ((uint16)(Cdr & CdrMask)) >> (16u - Resolution + ADC_CDR_CDATA_SHIFT);
+        Resolution = Adc_Sar_GetResolution(Instance);
     }
+    else
+    {
+        Resolution = ADC_SAR_IP_RESULT_RESOLUTION;
+    }
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
+    /* If the result is left aligned, adjust register mask accordingly */
+    if (Adc_Sar_Ip_apxAdcSarState[Instance]->DataAlign == ADC_SAR_IP_DATA_ALIGNED_LEFT)
+    {
+        CdrMask = (uint32)(((1UL << Resolution) - 1u) << ADC_CDR_CDATA_SHIFT);
+        Result = (uint16)((Cdr & CdrMask) >> ADC_CDR_CDATA_SHIFT);
+    }
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+    else
+    {
+        CdrMask = (uint32)(((1UL << Resolution) - 1u) << ADC_CDR_CDATA_SHIFT);
+        Result = (uint16)((Cdr & CdrMask) >> ADC_CDR_CDATA_SHIFT);
+    }
+#else
     else
     {
         CdrMask = (uint32)ADC_CDR_CDATA_MASK;
         Result = ((uint16)(Cdr & CdrMask)) >> ADC_CDR_CDATA_SHIFT;
     }
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
     return Result;
 }
 
@@ -744,7 +894,7 @@ static inline uint32 Adc_Sar_GetIsrFlags(const uint32 Instance)
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
-        Isr = AdcBasePtr->ISR;
+        Isr = AdcBasePtr->IS;
     }
     Flags |= ((Isr & ADC_ISR_EOC_MASK) != 0U) ? ADC_SAR_IP_NOTIF_FLAG_NORMAL_EOC : 0U;
     Flags |= ((Isr & ADC_ISR_ECH_MASK) != 0U) ? ADC_SAR_IP_NOTIF_FLAG_NORMAL_ENDCHAIN : 0U;
@@ -774,10 +924,22 @@ static inline uint32 Adc_Sar_GetIsrFlags(const uint32 Instance)
  *END*************************************************************************/
 static inline uint32 Adc_Sar_GetADCLKSELValue(Adc_Sar_Ip_ClockSelType ClockSel)
 {
-#if ADC_SAR_IP_HAS_CLKSEL_EXTENDED
-    return ADC_MCR_ADCLKSEL(ClockSel);
-#else
     uint32 Temp = 0u;
+#if ADC_SAR_IP_HAS_CLKSEL_EXTENDED
+#if ADC_SAR_IP_HAS_ADCLKDIV
+    if (ADC_SAR_IP_CLK_FULL_BUS == ClockSel)
+    {
+        Temp &= ~(ADC_MCR_ADCLKDIV_MASK);
+    }
+    else
+    {
+        Temp |= ADC_MCR_ADCLKDIV_MASK;
+        Temp |= ADC_MCR_ADCLKSEL((uint32)ClockSel);
+    }
+#else
+    Temp |= ADC_MCR_ADCLKSEL((uint32)ClockSel);
+#endif /* ADC_SAR_IP_HAS_ADCLKDIV */
+#else
     switch (ClockSel)
     {
         case ADC_SAR_IP_CLK_FULL_BUS:
@@ -791,8 +953,8 @@ static inline uint32 Adc_Sar_GetADCLKSELValue(Adc_Sar_Ip_ClockSelType ClockSel)
             /* no-op */
             break;
     }
-    return Temp;
 #endif /* ADC_SAR_IP_HAS_CLKSEL_EXTENDED */
+    return Temp;
 }
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
 
@@ -813,14 +975,15 @@ static inline uint32 Adc_Sar_CollectMcrMasks(const uint32 Instance,
     Mcr |= ADC_MCR_MODE(Config->ConvMode);
 #if ADC_SAR_IP_HAS_ADCLKSEL
     Mcr &= ~(ADC_MCR_ADCLKSEL_MASK);
+#if ADC_SAR_IP_HAS_ADCLKDIV
+    Mcr &= ~(ADC_MCR_ADCLKDIV_MASK);
+#endif
     Mcr |= Adc_Sar_GetADCLKSELValue(Config->ClkSelect);
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
     Mcr &= ~(ADC_MCR_ACKO_MASK);
     Mcr |= Adc_Sar_GetValueFromBool(Config->AutoClockOff, ADC_MCR_ACKO_MASK, 0U);
     Mcr &= ~(ADC_MCR_OWREN_MASK);
     Mcr |= Adc_Sar_GetValueFromBool(Config->OverwriteEnable, ADC_MCR_OWREN_MASK, 0U);
-    Mcr &= ~(ADC_MCR_WLSIDE_MASK);
-    Mcr |= ADC_MCR_WLSIDE(Config->DataAlign);
 
 #if ADC_SAR_IP_HAS_CTU
 #if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
@@ -892,8 +1055,10 @@ static inline uint32 Adc_Sar_CollectMcrMasks(const uint32 Instance,
 #endif /* (ADC_SAR_IP_EXTERNAL_TRIGGER_ENABLE) */
 
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
+    boolean AverageEnableVal = FALSE;
+    AverageEnableVal = (Config->AvgEn == ADC_SAR_IP_AVERAGING_GLOBAL_ENABLE) ? TRUE : FALSE;
     Mcr &= ~(ADC_MCR_AVGEN_MASK);
-    Mcr |= Adc_Sar_GetValueFromBool(Config->AvgEn, ADC_MCR_AVGEN_MASK, 0U);
+    Mcr |= Adc_Sar_GetValueFromBool(AverageEnableVal, ADC_MCR_AVGEN_MASK, 0U);
     Mcr &= ~(ADC_MCR_AVGS_MASK);
     Mcr |= ADC_MCR_AVGS(Config->AvgSel);
 #else
@@ -960,7 +1125,7 @@ static inline void Adc_Sar_ConfigChannels(const uint32 Instance,
 #if (STD_ON == ADC_SAR_IP_CWSELR_AVAILABLE)
             Adc_Sar_WriteChannelMapping(Instance, VectAdr, VectBit, ChnConfig->WdgThreshRegIndex);
             /* Store threshold register index for configured channel */
-            Adc_Sar_Ip_axAdcSarState[Instance].ChanWdgThresholdIndex[ChnConfig->ChanIndex] = ChnConfig->WdgThreshRegIndex;
+            Adc_Sar_Ip_apxAdcSarState[Instance]->ChanWdgThresholdIndex[ChnConfig->ChanIndex] = ChnConfig->WdgThreshRegIndex;
 #endif
 #if ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL
         }
@@ -987,11 +1152,11 @@ static inline void Adc_Sar_ConfigChannels(const uint32 Instance,
     {
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
-            CIMR(AdcBasePtr, Index) = CimrMask[Index];
-            CWENR(AdcBasePtr, Index) = CwenrMask[Index];
-            DMAR(AdcBasePtr, Index) = DmarMask[Index];
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->CIMR0), (uint32)Index, CimrMask[Index]);
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->CWENR0), (uint32)Index, CwenrMask[Index]);
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), (uint32)Index, DmarMask[Index]);
 #if ADC_SAR_IP_PRESAMPLING_AVAILABLE
-            PSR(AdcBasePtr, Index) = PsrMask[Index];
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->PSR0), (uint32)Index, PsrMask[Index]);
 #endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
         }
     }
@@ -1008,48 +1173,34 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CheckSelfTestProgress(const uint32 I
 {
     Adc_Sar_Ip_StatusType Status = ADC_SAR_IP_STATUS_SUCCESS;
     uint32 Reg = 0U;
+    const ADC_Type * AdcBasePtr = NULL_PTR;
     uint8 Index;
-    ADC_Type * AdcBasePtr = NULL_PTR;
-    volatile const uint32 * MSRAddr = NULL_PTR;
-    volatile uint32 * STS1PAddr = NULL_PTR;
-    volatile uint32 * STS1MAddr = NULL_PTR;
+    volatile const uint32 * STS1PAddr = NULL_PTR;
+    volatile const uint32 * STS1MAddr = NULL_PTR;
     const uint32 AlgoMask[3] = {SARADC_STS1_P_WDGEOA_S_MASK, SARADC_STS1_P_WDGEOA_O_MASK, SARADC_STS1_P_WDGEOA_C_MASK};
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
-        MSRAddr = (volatile const uint32 *)&(AdcBasePtr->MSR);
-        STS1PAddr = (volatile uint32 *)&(AdcBasePtr->STS1_P);
-        STS1MAddr = (volatile uint32 *)&(AdcBasePtr->STS1_M);
+        STS1PAddr = (volatile const uint32 *)&(AdcBasePtr->STS1_P);
+        STS1MAddr = (volatile const uint32 *)&(AdcBasePtr->STS1_M);
     }
 
-     /*  Each for loop checks the conversion of all steps in self-test S algorithm
+   /*  Each for loop checks the conversion of all steps in self-test S algorithm
     *   ForLoop(0): wait for S algorithm to finish
     *   ForLoop(1): wait for O algorithm to finish
     *   ForLoop(2): wait for C algorithm to finish
     */
     for (Index = 0U; Index < 3U; Index++)
     {
-        /* Wait until selftest has started*/
-        Status = Adc_Sar_CheckFlagWithTimeout(MSRAddr, ADC_MSR_SELF_TEST_S_MASK, ADC_MSR_SELF_TEST_S_MASK);
-        if (Status == ADC_SAR_IP_STATUS_SUCCESS)
+        /* Check STS1P flag; exit loop early on timeout to increase performance */
+        Status = Adc_Sar_CheckFlagWithTimeout(STS1PAddr, AlgoMask[Index], AlgoMask[Index]);
+        if (Status != ADC_SAR_IP_STATUS_TIMEOUT)
         {
-            Status = Adc_Sar_CheckFlagWithTimeout(STS1PAddr, AlgoMask[Index], AlgoMask[Index]);
-            if (Status == ADC_SAR_IP_STATUS_TIMEOUT)
-            {
-                /* Break the loop if timeout occured in order to increase performance */
-                break;
-            }
-
+            /* Check STS1M flag only if STS1P did not timeout */
             Status = Adc_Sar_CheckFlagWithTimeout(STS1MAddr, AlgoMask[Index], AlgoMask[Index]);
-            if (Status == ADC_SAR_IP_STATUS_TIMEOUT)
-            {
-                /* Break the loop if timeout occured in order to increase performance */
-                break;
-            }
         }
         if (Status == ADC_SAR_IP_STATUS_TIMEOUT)
         {
-            /* Break the loop if timeout occured in order to increase performance */
             break;
         }
     }
@@ -1066,20 +1217,7 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CheckSelfTestProgress(const uint32 I
         {
             Status = ADC_SAR_IP_STATUS_ERROR;
         }
-
-        /* clear error flags */
-        Reg = 0;
-        Reg |= SARADC_STS1_P_ERRVBG(0x01U) | SARADC_STS1_P_ERRVDD(0x01U) | SARADC_STS1_P_ERRVRTST(0x01U) |
-               SARADC_STS1_P_ERROFS(0x01U) | SARADC_STS1_P_ERRCAP(0x01U) | SARADC_STS1_P_OVERWR(0x01U) | SARADC_STS1_P_WDTERR(0x01U);
-        *STS1PAddr = Reg;
-        *STS1MAddr = Reg;
     }
-    /* clear self test status flags in case of a timeout occurence */
-    Reg = 0;
-    Reg |= SARADC_STS1_P_WDGEOA_S(0x01U) | SARADC_STS1_P_WDGEOA_O(0x01U) | SARADC_STS1_P_WDGEOA_C(0x01U) |
-           SARADC_STS1_P_STEOCSUP(0x01U) | SARADC_STS1_P_STEOCOFS(0x01U) | SARADC_STS1_P_STEOCCAP(0x01U);
-    *STS1PAddr = Reg;
-    *STS1MAddr = Reg;
     return Status;
 }
 #endif /* (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED) */
@@ -1120,8 +1258,8 @@ static uint32 Adc_Sar_GetConvResults(const uint32 Instance,
 
     {
         AdcBasePtr     = Adc_Sar_Ip_apxAdcBase[Instance];
-        CEOCFBaseRAddr = &(CEOCFR(AdcBasePtr, 0U));
-        CdrBaseRAddr   = &(CDR(AdcBasePtr, 0U));
+        CEOCFBaseRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CEOCFR0), 0U);
+        CdrBaseRAddr   = Adc_Sar_GetRegisterAddr((volatile const uint32 *)&(AdcBasePtr->PCDR[0]), 0U);
     }
 
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
@@ -1208,8 +1346,8 @@ static void Adc_Sar_ResetWdog(const uint32 Instance)
     for (Index = 0u; Index < Adc_Sar_Ip_au8AdcGroupCount[Instance]; Index++)
     {
         {
-            CWENR(AdcBasePtr, Index) = 0u;
-            AWORR(AdcBasePtr, Index) = 0xFFFFFFFFu; /* w1c bits */
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->CWENR0), (uint32)Index, 0U);
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->AWORR0), (uint32)Index, 0xFFFFFFFFu); /* w1c bits */
         }
 
     }
@@ -1299,9 +1437,9 @@ static inline void Adc_Sar_CheckAndCallEoctuNotification(const uint32 Instance)
     ADC_Type * AdcBasePtr;
     {
         AdcBasePtr     = Adc_Sar_Ip_apxAdcBase[Instance];
-        CEOCFBaseRAddr = &(CEOCFR(AdcBasePtr, 0U));
-        CIMRBaseAddr   = &(CIMR(AdcBasePtr,   0U));
-        ISRAddr        = (volatile uint32 *)&(AdcBasePtr->ISR);
+        CEOCFBaseRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CEOCFR0), 0U);
+        CIMRBaseAddr   = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CIMR0),   0U);
+        ISRAddr        = (volatile uint32 *)&(AdcBasePtr->IS);
         Imr            = AdcBasePtr->IMR;
     }
 
@@ -1333,7 +1471,7 @@ static inline void Adc_Sar_CheckAndCallEoctuNotification(const uint32 Instance)
         {
             /* CPR_RTD_00644 */
             *ISRAddr = ADC_ISR_EOCTU_MASK;
-            Adc_Sar_CheckAndCallNotification(Adc_Sar_Ip_axAdcSarState[Instance].EndOfCtuConversionNotification);
+            Adc_Sar_CheckAndCallNotification(Adc_Sar_Ip_apxAdcSarState[Instance]->EndOfCtuConversionNotification);
         }
     }
 }
@@ -1362,8 +1500,8 @@ static inline void Adc_Sar_CheckAndCallEocNotification(uint32 Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
-        CEOCFRAddr = &(CEOCFR(AdcBasePtr, VectAdr));
-        Cimr   = (CIMR(AdcBasePtr, VectAdr) & Mask);
+        CEOCFRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CEOCFR0), (uint32)VectAdr);
+        Cimr   = Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->CIMR0), (uint32)VectAdr) & Mask;
     }
 
     Ceocfr = ((*CEOCFRAddr) & Mask);
@@ -1375,9 +1513,9 @@ static inline void Adc_Sar_CheckAndCallEocNotification(uint32 Instance,
         *CeocfrFlag = TRUE;
 
         /* Check if the callback is not null */
-        if (Adc_Sar_Ip_axAdcSarState[Instance].EndOfConvNotification != NULL_PTR)
+        if (Adc_Sar_Ip_apxAdcSarState[Instance]->EndOfConvNotification != NULL_PTR)
         {
-            Adc_Sar_Ip_axAdcSarState[Instance].EndOfConvNotification(ChanIdx);
+            Adc_Sar_Ip_apxAdcSarState[Instance]->EndOfConvNotification(ChanIdx);
         }
     }
 }
@@ -1410,8 +1548,8 @@ static inline uint32 Adc_Sar_CheckAndCallWorrNotification(uint32 Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
-        AWORRAddr = &(AWORR(AdcBasePtr, VectAdr));
-        Cwenr = (CWENR(AdcBasePtr, VectAdr) & Mask);
+        AWORRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->AWORR0), (uint32)VectAdr);
+        Cwenr = Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->CWENR0), (uint32)VectAdr) & Mask;
         Wtisr = AdcBasePtr->WTISR;
         Wtimr = AdcBasePtr->WTIMR;
     }
@@ -1421,7 +1559,7 @@ static inline uint32 Adc_Sar_CheckAndCallWorrNotification(uint32 Instance,
     if ((Aworr != 0U) && (Cwenr != 0U))
     {
         /* Get the mapping threshold register index corresponding to the configured channel */
-        ThresholdIndex = (uint16)(Adc_Sar_Ip_axAdcSarState[Instance].ChanWdgThresholdIndex[ChanIdx]);
+        ThresholdIndex = (uint16)(Adc_Sar_Ip_apxAdcSarState[Instance]->ChanWdgThresholdIndex[ChanIdx]);
 
         /* Check if the high/low flags were not set spuriously. */
         if ((Wtimr & (ADC_SAR_IP_WDG_REG_MASK_LOW(ThresholdIndex))) != 0u)
@@ -1438,11 +1576,11 @@ static inline uint32 Adc_Sar_CheckAndCallWorrNotification(uint32 Instance,
             *AWORRAddr = Mask;
             /* Multiple ADC channels can use same THRHLRx so return the associated WTISR flag value of that threshold
                 which will be used for clearing all WTISR flags outside of this function, when completing the loop for ADC channels */
-            WdgFlags = (uint32)(WdgFlags << (ThresholdIndex << 1U));
+            WdgFlags = (uint32)(WdgFlags << ThresholdIndex);
             /* Check if the callback is not null */
-            if (Adc_Sar_Ip_axAdcSarState[Instance].WdgOutOfRangeNotification != NULL_PTR)
+            if (Adc_Sar_Ip_apxAdcSarState[Instance]->WdgOutOfRangeNotification != NULL_PTR)
             {
-                Adc_Sar_Ip_axAdcSarState[Instance].WdgOutOfRangeNotification(ChanIdx, WdgFlags);
+                Adc_Sar_Ip_apxAdcSarState[Instance]->WdgOutOfRangeNotification(ChanIdx, WdgFlags);
             }
         }
     }
@@ -1481,7 +1619,7 @@ static inline void Adc_CheckAndCallAllChannelNotification(const uint32 Instance)
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
 #if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
         IMRAddr = (volatile uint32 *)&(AdcBasePtr->IMR);
-        ISRAddr = (volatile uint32 *)&(AdcBasePtr->ISR);
+        ISRAddr = (volatile uint32 *)&(AdcBasePtr->IS);
 #endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
         WTISRAddr = (volatile uint32 *)&(AdcBasePtr->WTISR);
@@ -1493,12 +1631,6 @@ static inline void Adc_CheckAndCallAllChannelNotification(const uint32 Instance)
     EocFlag  = (*IMRAddr);
     EocFlag &= (*ISRAddr);
     EocFlag &= (ADC_ISR_EOC_MASK | ADC_ISR_JEOC_MASK);
-
-    /* Clear EOC Flag */
-    if (EocFlag != 0)
-    {
-        *ISRAddr = EocFlag;
-    }
 #endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
 
     for (VectAdr = 0U; VectAdr < Adc_Sar_Ip_au8AdcGroupCount[Instance]; VectAdr++)
@@ -1519,6 +1651,13 @@ static inline void Adc_CheckAndCallAllChannelNotification(const uint32 Instance)
         }
     }
 
+    /* CPR_RTD_00664 */
+#if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
+    if (TRUE == CeocfrFlag)
+    {
+        *ISRAddr = EocFlag;
+    }
+#endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
     if (WtisrMask != 0U)
     {
@@ -1545,10 +1684,10 @@ static inline void Adc_Sar_ConfigExternalTrigger(const uint32 Instance,
     ADC_Type * AdcBasePtr = NULL_PTR;
     volatile uint32 * MCRAddr = NULL_PTR;
 
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[Instance].CalibrationOnGoing)
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[Instance]->CalibrationOnGoing)
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     {
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
@@ -1620,7 +1759,7 @@ void Adc_Sar_Ip_IRQHandler(const uint32 Instance)
 #if ((ADC_SAR_IP_HAS_CTU && (STD_ON == ADC_SAR_IP_EOCTU_ENABLED)) || \
      (STD_ON == ADC_SAR_IP_ECH_ENABLED) || \
      (STD_ON == ADC_SAR_IP_JECH_ENABLED))
-        ISRAddr = (volatile uint32 *)&(AdcBasePtr->ISR);
+        ISRAddr = (volatile uint32 *)&(AdcBasePtr->IS);
         Imr = AdcBasePtr->IMR;
 #endif /* (ADC_SAR_IP_HAS_CTU && (STD_ON == ADC_SAR_IP_EOCTU_ENABLED)) || ... */
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
@@ -1630,7 +1769,8 @@ void Adc_Sar_Ip_IRQHandler(const uint32 Instance)
     }
 
     /* CPR_RTD_00011 */
-    if (Adc_Sar_Ip_axAdcSarState[Instance].InitStatus)
+    if ((Adc_Sar_Ip_apxAdcSarState[Instance] != NULL_PTR) &&
+        (Adc_Sar_Ip_apxAdcSarState[Instance]->InitStatus))
     {
         /* Check which interrupt was triggered and not spurious, clear it and call the associated callback */
 #if (ADC_SAR_IP_HAS_CTU && (STD_ON == ADC_SAR_IP_EOCTU_ENABLED) && (STD_ON == ADC_SAR_IP_EOC_ENABLED))
@@ -1641,7 +1781,7 @@ void Adc_Sar_Ip_IRQHandler(const uint32 Instance)
         {
             /* CPR_RTD_00644 */
             *ISRAddr = ADC_ISR_ECH_MASK;
-            Adc_Sar_CheckAndCallNotification(Adc_Sar_Ip_axAdcSarState[Instance].EndOfNormalChainNotification);
+            Adc_Sar_CheckAndCallNotification(Adc_Sar_Ip_apxAdcSarState[Instance]->EndOfNormalChainNotification);
         }
 #endif /* (STD_ON == ADC_SAR_IP_ECH_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_JECH_ENABLED)
@@ -1649,7 +1789,7 @@ void Adc_Sar_Ip_IRQHandler(const uint32 Instance)
         {
             /* CPR_RTD_00644 */
             *ISRAddr = ADC_ISR_JECH_MASK;
-            Adc_Sar_CheckAndCallNotification(Adc_Sar_Ip_axAdcSarState[Instance].EndOfInjectedChainNotification);
+            Adc_Sar_CheckAndCallNotification(Adc_Sar_Ip_apxAdcSarState[Instance]->EndOfInjectedChainNotification);
         }
 #endif /* (STD_ON == ADC_SAR_IP_JECH_ENABLED) */
 
@@ -1703,12 +1843,12 @@ void Adc_Sar_Ip_IRQHandler(const uint32 Instance)
         for (GroupIdx = 0U; GroupIdx < Adc_Sar_Ip_au8AdcGroupCount[Instance]; GroupIdx++)
         {
             {
-                Aworr = AWORR(AdcBasePtr, GroupIdx);
-                Cwenr = CWENR(AdcBasePtr, GroupIdx);
+                Aworr = Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->AWORR0), (uint32)GroupIdx);
+                Cwenr = Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->CWENR0), (uint32)GroupIdx);
                 EnabledWdgChannelFlags = Aworr & Cwenr;
                 if (EnabledWdgChannelFlags != 0U)
                 {
-                    AWORR(AdcBasePtr, GroupIdx) = EnabledWdgChannelFlags;
+                    Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->AWORR0), (uint32)GroupIdx, EnabledWdgChannelFlags);
                 }
             }
         }
@@ -1736,7 +1876,7 @@ static inline void Adc_Sar_SetNormalChain(const uint32 Instance,
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
         for (Index = 0U; Index < Adc_Sar_Ip_au8AdcGroupCount[Instance]; Index++)
         {
-            NCMR(AdcBasePtr, Index) = Mask[Index];
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->NCMR0), (uint32)Index, Mask[Index]);
         }
     }
 }
@@ -1758,11 +1898,11 @@ static inline void Adc_Sar_SetInjectedChain(const uint32 Instance,
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
         for (Index = 0U; Index < Adc_Sar_Ip_au8AdcGroupCount[Instance]; Index++)
         {
-            JCMR(AdcBasePtr, Index) = Mask[Index];
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->JCMR0), (uint32)Index, Mask[Index]);
         }
     }
 #if FEATURE_ADC_SAF8544_CHANNEL_WORKAROUND
-    JCMR(AdcBasePtr, 0) |= ADC_JCMR0_CH0_MASK;
+    Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->JCMR0), 0UL, Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->JCMR0), 0UL) |= ADC_JCMR0_CH0_MASK);
 #endif /* FEATURE_ADC_SAF8544_CHANNEL_WORKAROUND */
 }
 
@@ -1800,10 +1940,20 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CalibrationClkSelect(const uint32 u3
         Mcr = *MCRAddr;
 #if ADC_SAR_IP_HAS_ADCLKSEL
         Mcr &= ~(ADC_MCR_ADCLKSEL_MASK);
-        Mcr |= Adc_Sar_GetADCLKSELValue(Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationClkSelect);
+#if ADC_SAR_IP_HAS_ADCLKDIV
+        Mcr &= ~(ADC_MCR_ADCLKDIV_MASK);
+#endif
+        Mcr |= Adc_Sar_GetADCLKSELValue(Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationClkSelect);
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
 #if ADC_SAR_IP_HAS_ADCLKDIV
-        Mcr |= ADC_MCR_ADCLKDIV(1u);
+        if (ADC_SAR_IP_CLK_FULL_BUS == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationClkSelect)
+        {
+            Mcr &= ~(ADC_MCR_ADCLKDIV_MASK);
+        }
+        else
+        {
+            Mcr |= ADC_MCR_ADCLKDIV_MASK;
+        }
 #endif /* ADC_SAR_IP_HAS_ADCLKDIV */
         /* Disable AutoClockOff */
         Mcr &= ~(ADC_MCR_ACKO_MASK);
@@ -1827,27 +1977,27 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CalibrationClkRestore(const uint32 u
     uint32 Mcr;
     Adc_Sar_Ip_StatusType Status = ADC_SAR_IP_STATUS_SUCCESS;
 
-#if ADC_SAR_IP_HAS_ADCLKSEL
-        /* Restore state of ADCLKSEL  */
-    uint32 AdcClkSel = McrSavedValue & ADC_MCR_ADCLKSEL_MASK;
-#endif /* ADC_SAR_IP_HAS_ADCLKSEL */
-
-    /* Restore state of ADCKO */
-    uint32 AdcAutoClkOff = McrSavedValue & ADC_MSR_ACKO_MASK;
-
-    /* Restore the state of ADCLKSEL */
     Status = Adc_Sar_Ip_Powerdown(u32Instance);
 
     SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_12();
     Mcr = *MCRAddr;
+
+    /* Restore state of ADCLKSEL */
 #if ADC_SAR_IP_HAS_ADCLKSEL
     Mcr &= ~(ADC_MCR_ADCLKSEL_MASK);
-    Mcr |= AdcClkSel;
+    Mcr |= McrSavedValue & ADC_MCR_ADCLKSEL_MASK;
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
+
+    /* Restore state of ADCLKDIV */
 #if ADC_SAR_IP_HAS_ADCLKDIV
     Mcr &= ~(ADC_MCR_ADCLKDIV_MASK);
+    Mcr |= McrSavedValue & ADC_MCR_ADCLKDIV_MASK;
 #endif /* ADC_SAR_IP_HAS_ADCLKDIV */
-    Mcr |= AdcAutoClkOff;
+
+    /* Restore state of ADCKO */
+    Mcr &= ~(ADC_MCR_ACKO_MASK);
+    Mcr |= McrSavedValue & ADC_MCR_ACKO_MASK;
+
     *MCRAddr = Mcr;
     SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_12();
 
@@ -1856,9 +2006,9 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CalibrationClkRestore(const uint32 u
         Status = Adc_Sar_Ip_Powerup(u32Instance);
     }
 
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
-    Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing = FALSE;
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
+    Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing = FALSE;
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     return Status;
 }
 
@@ -1870,17 +2020,22 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_CalibrationClkRestore(const uint32 u
  *END**************************************************************************/
 #if (!ADC_SAR_IP_CALIBRATION_USES_MCR || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
 #if defined(ADC_CAL2_ENX_MASK)
-static inline void Adc_Sar_SetupCalibration(volatile uint32 * CALBISTREGAddr, volatile uint32 * CAL2Addr)
+static inline void Adc_Sar_SetupCalibration(const uint32 u32Instance, volatile uint32 * CALBISTREGAddr, volatile uint32 * CAL2Addr)
 #else
-static inline void Adc_Sar_SetupCalibration(volatile uint32 * CALBISTREGAddr)
+static inline void Adc_Sar_SetupCalibration(const uint32 u32Instance, volatile uint32 * CALBISTREGAddr)
 #endif /* defined(ADC_CAL2_ENX_MASK) */
 {
     uint32 Calbistreg;
+
     SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_36();
     Calbistreg = *CALBISTREGAddr;
     /* clear the bits and set to calibration values */
-    Calbistreg &= ~(ADC_SAR_IP_CALBISTREG_CST_LONG_MASK | ADC_SAR_IP_CALBISTREG_NR_SMPL_MASK | ADC_SAR_IP_CALBISTREG_AVG_EN_MASK | ADC_SAR_IP_CALBISTREG_TEST_EN_MASK | ADC_SAR_IP_CALBISTREG_TEST_CAP_EN_MASK);
-    Calbistreg |= ADC_SAR_IP_CALBISTREG_NR_SMPL(0x03u) | ADC_SAR_IP_CALBISTREG_AVG_EN(1U);
+    Calbistreg &= ~(ADC_SAR_IP_CALBISTREG_TSAMP_MASK | ADC_SAR_IP_CALBISTREG_NR_SMPL_MASK | ADC_SAR_IP_CALBISTREG_AVG_EN_MASK | ADC_SAR_IP_CALBISTREG_TEST_EN_MASK | ADC_SAR_IP_CALBISTREG_TEST_CAP_EN_MASK);
+
+    Calbistreg |= ADC_SAR_IP_CALBISTREG_AVG_EN(1U);
+    Calbistreg |= ADC_SAR_IP_CALBISTREG_NR_SMPL((uint8)Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationAverageSamples);
+    Calbistreg |= ADC_SAR_IP_CALBISTREG_TSAMP((uint8)Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationSampleTime);
+
     *CALBISTREGAddr = Calbistreg;
     /* Start calibration */
     *CALBISTREGAddr |= ADC_SAR_IP_CALBISTREG_TEST_EN(1U);
@@ -1902,19 +2057,25 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_ComputeCapacitorCalibrationValue(uin
     uint32 integerPart = 0;
     uint32 fractionalPart = 0;
     uint32 result = 0;
+    uint32 LocalGccCalibRaw = GccCalibRaw;
 
-    sint32 TempGccCalibRawSigned = (sint32)GccCalibRaw; /* Use intermediate variable in order to avoid Misra 10.8 */
-
-    uint32 TempGccCalibRawUnsigned = (uint32)TempGccCalibRawSigned << 15; /* Cast to unsigned in order to avoid Misra 10.1 */
-    TempGccCalibRawSigned = (sint32)TempGccCalibRawUnsigned;
-
-    TempGccCalibRawUnsigned = (uint32)TempGccCalibRawSigned >> 15;
-
-    /* Sign extend from 17 to 32 bits */
-    GccCalibExtendSign = (sint32)TempGccCalibRawUnsigned;
+    /* Sign extend from 17 to 32 bits -- MISRA 10.1 compliant, no shift on signed type */
+    if ((LocalGccCalibRaw & 0x00010000U) != 0U)
+    {
+        /* Negative 17-bit value: value <= 0x0001FFFF, safe to cast to sint32,
+         * then subtract 2^17 to restore two's complement sign
+         */
+        GccCalibExtendSign = (sint32)(LocalGccCalibRaw) - (sint32)(0x00020000U);
+    }
+    else
+    {
+        /* Bit 16 is clear: value is non-negative, no sign extension needed. */
+        GccCalibExtendSign = (sint32)LocalGccCalibRaw;
+    }
 
     /* Use intermediate variable in order to avoid Misra 10.8 */
-    sint32 DivisorSigned = 65536 - GccCalibExtendSign;
+    /* Cast to sint64 before subtraction to prevent potential sint32 overflow */
+    sint32 DivisorSigned = (sint32)((sint64)65536 - (sint64)GccCalibExtendSign);
     divisor = (uint32)DivisorSigned;
     /* Check for valid divisor to prevent division by zero */
     if (divisor <= 0U)
@@ -2053,6 +2214,159 @@ static inline Adc_Sar_Ip_StatusType Adc_Sar_PerformCapacitorCalibration(uint32 u
 #endif /* ADC_SAR_IP_CALIBRATION_AVAILABLE */
 
 
+
+#if (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED)
+/*FUNCTION*********************************************************************
+ *
+ * Function Name : Adc_Sar_SelfTestChannelsConversion
+ * Description   : Helper function for Adc_Sar_Ip_SelfTest: used at the end of
+ *                 the self test algorithm, after powering up the Adc instance.
+ *
+ *END*************************************************************************/
+static inline Adc_Sar_Ip_StatusType Adc_Sar_SelfTestChannelsConversion(uint32 u32Instance,
+                                                                       volatile uint32 * MCRAddr,
+                                                                       volatile const uint32 * MSRAddr)
+{
+    uint32 MsrStatus;
+    uint32 TimeoutTicks = OsIf_MicrosToTicks(ADC_SAR_IP_TIMEOUT_VAL, ADC_SAR_IP_TIMEOUT_TYPE);
+    uint32 CurrentTicks = OsIf_GetCounter(ADC_SAR_IP_TIMEOUT_TYPE);
+    uint32 ElapsedTicks = 0U;
+    Adc_Sar_Ip_StatusType Status = ADC_SAR_IP_STATUS_SUCCESS;
+
+    /* Start normal conversion by setting MCR[NSTART]. */
+    SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
+    *MCRAddr |= ADC_MCR_NSTART(0x1UL);
+    SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
+
+    /*  Check that all algorithms have executed at least once. */
+    Status = Adc_Sar_CheckSelfTestProgress(u32Instance);
+
+    /* Stop the conversion */
+    SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
+    *MCRAddr &= ~(ADC_MCR_NSTART(0x1UL));
+    SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
+
+    if (ADC_SAR_IP_STATUS_SUCCESS == Status)
+    {
+        /* Read ADC status */
+        MsrStatus = ((*MSRAddr) & ADC_MSR_ADCSTATUS_MASK) >> ADC_MSR_ADCSTATUS_SHIFT;
+        /* Wait for ADC changes to the expected Idle mode, The bitfield MSR[ADCSTATUS] should be checked to Idle state when MCR[NSTART] is written to 0 */
+        while ((MsrStatus != ADC_MSR_ADCSTATUS(ADC_SAR_IP_MSR_ADCSTATUS_IDLE)) && (ElapsedTicks < TimeoutTicks))
+        {
+            MsrStatus = ((*MSRAddr) & ADC_MSR_ADCSTATUS_MASK) >> ADC_MSR_ADCSTATUS_SHIFT;
+            ElapsedTicks += OsIf_GetElapsed(&CurrentTicks, ADC_SAR_IP_TIMEOUT_TYPE);
+        }
+        if (ElapsedTicks >= TimeoutTicks)
+        {
+            /* Timeout occurred while waiting for condition to set */
+            Status = ADC_SAR_IP_STATUS_TIMEOUT;
+        }
+    }
+
+    Adc_Sar_DisableSelftestThreshold(u32Instance);
+
+    return Status;
+}
+
+
+/*FUNCTION*********************************************************************
+ *
+ * Function Name : Adc_Sar_SetupSelfTest
+ * Description   : Helper function for Adc_Sar_Ip_SelfTest: sets up and programs
+ *                 the registers required for Self Test, after entering into
+ *                 power-down mode.
+ *
+ *END*************************************************************************/
+static inline void Adc_Sar_SetupSelfTest(uint32 u32Instance,
+                                         volatile uint32 * MCRAddr
+                                         ,volatile uint32 * STCR2Addr)
+{
+    ADC_Type * AdcBasePtr = NULL_PTR;
+#if ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE
+    SAR_ADC_AE_Type * AdcAEBasePtr = NULL_PTR;
+#endif /* ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE */
+#if ADC_SAR_IP_HAS_SELFTEST_STCR3
+    volatile uint32 * STCR3Addr = NULL_PTR;
+#endif /* ADC_SAR_IP_HAS_SELFTEST_STCR3 */
+
+        {
+            AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
+#if ADC_SAR_IP_HAS_SELFTEST_STCR3
+            STCR3Addr = (volatile uint32 *)&(AdcBasePtr->STCR3);
+#endif /* ADC_SAR_IP_HAS_SELFTEST_STCR3 */
+        }
+
+    SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_25();
+    /* 2. Program NCMR0 to select channels to be converted for normal conversion.*/
+    Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->NCMR0), 0UL, ADC_NCMR0_CH0_MASK);
+    SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_25();
+
+    SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
+    /* Self-test will only run with CPU mode so clear CTU enable */
+#if defined(ADC_MCR_CTUEN_MASK)
+    *MCRAddr &= ~(ADC_MCR_CTUEN_MASK);
+#endif /* ADC_MCR_CTUEN_MASK */
+
+    /* 3. Program MCR[MODE] = 1 to select Scan mode.*/
+    *MCRAddr |= ADC_MCR_MODE(0x1UL);
+    /* 4. Configure MC Register for selftest */
+    *MCRAddr &=~(ADC_MCR_AVGEN_MASK | ADC_MCR_AVGS_MASK | ADC_MCR_CTYPE_MASK | ADC_MCR_EDGE_MASK | ADC_MCR_TRGEN_MASK);
+    SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
+
+    SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_35();
+    /* 5.  Select the self-testing algorithm in STCR2[ALG] */
+    *STCR2Addr |= ADC_STCR2_ALG(0x3UL);
+    SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_35();
+
+    Adc_Sar_EnableSelftestThreshold(u32Instance);
+}
+
+
+#if ADC_SAR_IP_HAS_ADCLKSEL
+/*FUNCTION*********************************************************************
+ *
+ * Function Name : Adc_Sar_SelfTestSetAdcClkSel
+ * Description   : Helper function for Adc_Sar_Ip_SelfTest: sets the ADCLSKEL
+ *
+ *END*************************************************************************/
+static inline void Adc_Sar_SelfTestSetAdcClkSel(volatile uint32 * MCRAddr)
+{
+    SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
+    /* ADC self-test should be run with MCR[ADCLKSE] bit set to 1 */
+    *MCRAddr &= ~(ADC_MCR_ADCLKSEL_MASK);
+    *MCRAddr |= ADC_MCR_ADCLKSEL(1U);
+#if ADC_SAR_IP_HAS_ADCLKDIV
+    *MCRAddr &= ~(ADC_MCR_ADCLKDIV_MASK);
+    *MCRAddr |= ADC_MCR_ADCLKDIV(1U);
+#endif /* ADC_SAR_IP_HAS_ADCLKDIV*/
+    SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
+}
+#endif /* ADC_SAR_IP_HAS_ADCLKSEL */
+
+/*FUNCTION*********************************************************************
+ *
+ * Function Name : Adc_Sar_SelfTestEnableDisable
+ * Description   : Helper function for Adc_Sar_Ip_SelfTest: enables or disables
+ *                 self test.
+ *
+ *END*************************************************************************/
+static inline void Adc_Sar_SelfTestEnableDisable(volatile uint32 * STCR2Addr, const boolean EnableSelfTest)
+{
+    if (EnableSelfTest == TRUE)
+    {
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_35();
+        *STCR2Addr |= ADC_STCR2_EN(0x1UL);
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_35();
+    }
+    else
+    {
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_35();
+        *STCR2Addr &= ~(ADC_STCR2_EN(0x1UL));
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_35();
+    }
+}
+#endif /* ADC_SAR_IP_SELFTEST_ENABLED */
+
 /*==================================================================================================
 *                                       GLOBAL FUNCTIONS
 ==================================================================================================*/
@@ -2083,6 +2397,8 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
 #if ADC_SAR_IP_PRESAMPLING_AVAILABLE
     volatile uint32 * PSCRAddr = NULL_PTR;
 #endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
+    volatile uint32 * AMSIOAddr = NULL_PTR;
+    uint32 AmsioVal = 0u;
 
     ADC_Type * AdcBasePtr = NULL_PTR;
 
@@ -2110,6 +2426,8 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
 #if ADC_SAR_IP_PRESAMPLING_AVAILABLE
         PSCRAddr = (volatile uint32 *)&(AdcBasePtr->PSCR);
 #endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
+        AMSIOAddr = (volatile uint32 *)&(AdcBasePtr->AMSIO);
+        AmsioVal = *AMSIOAddr;
     }
 
     /* Stop any conversions, if any */
@@ -2129,7 +2447,23 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
         /* Collects the mask and writes MCR mask */
         *MCRAddr = Adc_Sar_CollectMcrMasks(u32Instance, pConfig, *MCRAddr);
 
-        Adc_Sar_Ip_axAdcSarState[u32Instance].DataAlign = pConfig->DataAlign;
+        Adc_Sar_Ip_apxAdcSarState[u32Instance] = pConfig->StateStructPtr;
+
+        Adc_Sar_Ip_apxAdcSarState[u32Instance]->DataAlign = pConfig->DataAlign;
+
+        /* Program the AMSIO register and the power up delay value from PUDLY while Adc is in powerdown state */
+        /* 1. Write to PUDLY[PUED] */
+        *PDEDRAddr = ADC_PDEDR_PDED(pConfig->PowerDownDelay);
+
+        /* 2. Configure AMSIO register */
+        AmsioVal &= ~(ADC_AMSIO_PWRSEL_MASK | ADC_AMSIO_TUNE_MASK | ADC_AMSIO_CONV_RES_MASK | ADC_AMSIO_PWREN_MASK);
+        AmsioVal |= ADC_AMSIO_PWRSEL(pConfig->PowerConfigSelect) | ADC_AMSIO_TUNE(((uint32)pConfig->AdcResolution >> ADC_AMSIO_TUNE_MODE_VAL_SHIFT) & ADC_AMSIO_TUNE_MODE_VAL_MASK) | ADC_AMSIO_CONV_RES((uint32)pConfig->AdcResolution & ADC_AMSIO_CONV_RES_VAL_MASK) | ADC_AMSIO_PWREN((TRUE == pConfig->AnalogPreEnable) ? 1U : 0U);
+
+        *AMSIOAddr = AmsioVal;
+
+        /* Select the mux configuration (16x1 or 8x1) */
+        *MCRAddr &= ~ADC_MC_EXTMUXSE_MASK;
+        *MCRAddr |= ADC_MC_EXTMUXSE(pConfig->MuxConfigSelect);
 
         Status = Adc_Sar_Ip_Powerup(u32Instance);
         if (ADC_SAR_IP_STATUS_SUCCESS == Status)
@@ -2144,7 +2478,6 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
             /* Set the sample times for each channnel group */
             Adc_Sar_Ip_SetSampleTimes(u32Instance, pConfig->SampleTimeArr);
 #endif /* ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE */
-            *PDEDRAddr = ADC_PDEDR_PDED(pConfig->PowerDownDelay);
 #ifdef ADC_DSDR_DSD
 #if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
             if (ADC_SAR_IP_INST_HAS_DSDR(u32Instance))
@@ -2157,7 +2490,9 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
             }
 #endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
 #endif /* ADC_DSDR_DSD */
-
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->BypassResolution = pConfig->BypassResolution;
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
             /* Configure chain conversions */
             Adc_Sar_SetNormalChain(u32Instance, pConfig->ChanMaskNormal);
             Adc_Sar_SetInjectedChain(u32Instance, pConfig->ChanMaskInjected);
@@ -2190,39 +2525,34 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
             {
                 Adc_Sar_ConfigChannels(u32Instance, pConfig->ChannelConfigsPtr, pConfig->NumChannels);
             }
+            /* Configure averaging per channel, if enabled */
+            if ((pConfig->AvgEn == ADC_SAR_IP_AVERAGING_PER_CHANNEL) && (pConfig->AvgChannelConfigsPtr != NULL_PTR) && (pConfig->NumOfAvgChans > 0u))
+            {
+                Adc_Sar_Ip_SetAveragingPerChannel(u32Instance, pConfig->AvgChannelConfigsPtr, pConfig->NumOfAvgChans);
+            }
 
-#if ADC_SAR_IP_PRESAMPLING_AVAILABLE
-            /* Configure presampling sources */
-            *PSCRAddr &= ~(ADC_PSCR_PRECONV_MASK);
-            *PSCRAddr |= ADC_PSCR_PRECONV(pConfig->BypassSampling ? 1u : 0u);
-
-            Adc_Sar_Ip_SetPresamplingSource(u32Instance, ADC_SAR_IP_CHAN_GROUP_0, pConfig->PresamplingSourceArr[0u]);
-            Adc_Sar_Ip_SetPresamplingSource(u32Instance, ADC_SAR_IP_CHAN_GROUP_1, pConfig->PresamplingSourceArr[1u]);
-#if ADC_SAR_IP_NUM_GROUP_CHAN > 2u
-            Adc_Sar_Ip_SetPresamplingSource(u32Instance, ADC_SAR_IP_CHAN_GROUP_2, pConfig->PresamplingSourceArr[2u]);
-#endif /* ADC_SAR_IP_NUM_GROUP_CHAN > 2u */
-#endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
 
             /* Add notification callbacks to the state structure */
 #if (STD_ON == ADC_SAR_IP_ECH_ENABLED)
-            Adc_Sar_Ip_axAdcSarState[u32Instance].EndOfNormalChainNotification = pConfig->EndOfNormalChainNotification;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->EndOfNormalChainNotification = pConfig->EndOfNormalChainNotification;
 #endif /* (STD_ON == ADC_SAR_IP_ECH_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_JECH_ENABLED)
-            Adc_Sar_Ip_axAdcSarState[u32Instance].EndOfInjectedChainNotification = pConfig->EndOfInjectedChainNotification;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->EndOfInjectedChainNotification = pConfig->EndOfInjectedChainNotification;
 #endif /* (STD_ON == ADC_SAR_IP_JECH_ENABLED) */
 #if ADC_SAR_IP_HAS_CTU
 #if (STD_ON == ADC_SAR_IP_EOCTU_ENABLED)
-            Adc_Sar_Ip_axAdcSarState[u32Instance].EndOfCtuConversionNotification = pConfig->EndOfCtuConversionNotification;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->EndOfCtuConversionNotification = pConfig->EndOfCtuConversionNotification;
 #endif /* (STD_ON == ADC_SAR_IP_EOCTU_ENABLED) */
 #endif /* ADC_SAR_IP_HAS_CTU */
 #if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
-            Adc_Sar_Ip_axAdcSarState[u32Instance].EndOfConvNotification = pConfig->EndOfConvNotification;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->EndOfConvNotification = pConfig->EndOfConvNotification;
 #endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
-            Adc_Sar_Ip_axAdcSarState[u32Instance].WdgOutOfRangeNotification = pConfig->WdgOutOfRangeNotification;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->WdgOutOfRangeNotification = pConfig->WdgOutOfRangeNotification;
 #endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
-            Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationClkSelect = pConfig->CalibrationClkSelect;
-
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationClkSelect = pConfig->CalibrationClkSelect;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationAverageSamples = pConfig->CalibrationAverageSamples;
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationSampleTime = pConfig->CalibrationSampleTime;
 #if ADC_SAR_IP_USER_OFFSET_GAIN_REG_AVAILABLE
             {
                 /* Configure user gain and offset */
@@ -2230,10 +2560,10 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Init(const uint32 u32Instance,
             }
 #endif /* ADC_SAR_IP_USER_OFFSET_GAIN_REG_AVAILABLE */
             /* Mark that the driver was initialized */
-            Adc_Sar_Ip_axAdcSarState[u32Instance].InitStatus = TRUE;
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
-            Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing = FALSE;
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->InitStatus = TRUE;
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing = FALSE;
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
         }
     }
 
@@ -2314,7 +2644,9 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Deinit(const uint32 u32Instance)
     DefaultConfig.ClkDivEnable = FALSE;
 #endif /* ADC_SAR_IP_CLOCK_DIVIDER_AVAILABLE */
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
-    DefaultConfig.AvgEn = FALSE;
+    DefaultConfig.AvgEn = ADC_SAR_IP_AVERAGING_DISABLED;
+    DefaultConfig.NumOfAvgChans = 0U;
+    DefaultConfig.AvgChannelConfigsPtr = NULL_PTR;
     DefaultConfig.AvgSel = ADC_SAR_IP_AVG_4_CONV;
 #endif /* ADC_SAR_IP_AVERAGING_AVAILABLE */
     DefaultConfig.UsrOffset = 0u;
@@ -2343,6 +2675,11 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Deinit(const uint32 u32Instance)
     DefaultConfig.WdgThresholds = NULL_PTR;
     DefaultConfig.WdgOutOfRangeNotification = NULL_PTR;
 #endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
+    DefaultConfig.AnalogPreEnable = TRUE;
+    DefaultConfig.PowerConfigSelect = ADC_SAR_IP_LOW_POWER_CONFIG;
+    DefaultConfig.AdcResolution = ADC_SAR_IP_RESOLUTION_11;
+    DefaultConfig.MuxConfigSelect = ADC_SAR_IP_MUX_8X1_CONFIG;
+    DefaultConfig.StateStructPtr = Adc_Sar_Ip_apxAdcSarState[u32Instance];
     Status = Adc_Sar_Ip_Init(u32Instance, &DefaultConfig);
     if (ADC_SAR_IP_STATUS_SUCCESS == Status)
     {
@@ -2350,11 +2687,11 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Deinit(const uint32 u32Instance)
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
             for (Index = 0u; Index < Adc_Sar_Ip_au8AdcGroupCount[u32Instance]; Index++)
             {
-                CIMR(AdcBasePtr, Index) = 0u;
-                CEOCFR(AdcBasePtr, Index) = 0xFFFFFFFFu; /* w1c bits */
-                DMAR(AdcBasePtr, Index) = 0u;
+                Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->CIMR0), (uint32)Index, 0u);
+                Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->CEOCFR0), (uint32)Index, 0xFFFFFFFFu); /* w1c bits */
+                Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), (uint32)Index, 0u);
 #if ADC_SAR_IP_PRESAMPLING_AVAILABLE
-                PSR(AdcBasePtr, Index) = 0u;
+                Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->PSR0), (uint32)Index, 0u);
 #endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
             }
 
@@ -2366,7 +2703,9 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Deinit(const uint32 u32Instance)
 
         Adc_Sar_Ip_ClearStatusFlags(u32Instance, ADC_SAR_IP_NOTIF_FLAG_ALL);
         /* Mark that the driver was deinitialized */
-        Adc_Sar_Ip_axAdcSarState[u32Instance].InitStatus = FALSE;
+        Adc_Sar_Ip_apxAdcSarState[u32Instance]->InitStatus = FALSE;
+
+        Adc_Sar_Ip_apxAdcSarState[u32Instance] = NULL_PTR;
 
         Status = Adc_Sar_Ip_Powerdown(u32Instance);
 
@@ -2452,8 +2791,8 @@ void Adc_Sar_Ip_EnableChannel(const uint32 u32Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-        NCMRAddr = &(NCMR(AdcBasePtr, VectAdr));
-        JCMRAddr = &(JCMR(AdcBasePtr, VectAdr));
+        NCMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->NCMR0), (uint32)VectAdr);
+        JCMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->JCMR0), (uint32)VectAdr);
     }
 
     switch (pChainType)
@@ -2511,8 +2850,8 @@ void Adc_Sar_Ip_DisableChannel(const uint32 u32Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-        NCMRAddr = &(NCMR(AdcBasePtr, VectAdr));
-        JCMRAddr = &(JCMR(AdcBasePtr, VectAdr));
+        NCMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->NCMR0), (uint32)VectAdr);
+        JCMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->JCMR0), (uint32)VectAdr);
     }
 
     switch (pChainType)
@@ -2536,6 +2875,68 @@ void Adc_Sar_Ip_DisableChannel(const uint32 u32Instance,
     }
 }
 
+#if (ADC_SAR_IP_SET_RESOLUTION == STD_ON)
+/*FUNCTION**********************************************************************
+*
+* Function Name : Adc_Sar_Ip_SetResolution
+* Description   : This function sets the conversion resolution (number of bits per conversion data)
+*
+* @implements      Adc_Sar_Ip_SetResolution_Activity
+* END**************************************************************************/
+void Adc_Sar_Ip_SetResolution(const uint32 u32Instance,
+                              const Adc_Sar_Ip_Resolution eResolution)
+{
+    ADC_Type * AdcBasePtr = NULL_PTR;
+    uint32 Msr;
+#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+    DevAssert(u32Instance < ADC_SAR_IP_INSTANCE_COUNT);
+#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
+    volatile uint32 * AMSIOAddr = NULL_PTR;
+    uint32 AmsioVal = 0u;
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
+    /* calibration must not be interrupted */
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
+    {
+        {
+            AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
+            Msr = AdcBasePtr->MSR;
+            AMSIOAddr = (volatile uint32 *)&(AdcBasePtr->AMSIO);
+        }
+
+        /* Extract tune mode and conversion result fields from the resolution passed as parameter */
+        uint8 ConvRes = (uint8)((uint8)eResolution & ADC_AMSIO_CONV_RES_VAL_MASK);
+        uint8 TuneMode = (uint8)(((uint8)eResolution >> ADC_AMSIO_TUNE_MODE_VAL_SHIFT) & ADC_AMSIO_TUNE_MODE_VAL_MASK);
+
+        /* To program the AMSIO register, Adc needs to be in powerdown */
+        if ((Msr & ADC_MSR_ADCSTATUS_MASK) == ADC_MSR_ADCSTATUS(ADC_SAR_IP_MSR_ADCSTATUS_POWER_DOWN))
+        {
+            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_37();
+            AmsioVal = *AMSIOAddr;
+            AmsioVal &= ~(ADC_AMSIO_TUNE_MASK | ADC_AMSIO_CONV_RES_MASK);
+            AmsioVal |= ADC_AMSIO_TUNE(TuneMode) | ADC_AMSIO_CONV_RES(ConvRes);
+            *AMSIOAddr = AmsioVal;
+            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_37();
+        }
+        else
+        {
+            /* Powerdown Adc before writing to AMSIO */
+
+            if (ADC_SAR_IP_STATUS_SUCCESS == Adc_Sar_Ip_Powerdown(u32Instance))
+            {
+                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_37();
+                AmsioVal = *AMSIOAddr;
+                AmsioVal &= ~(ADC_AMSIO_TUNE_MASK | ADC_AMSIO_CONV_RES_MASK);
+                AmsioVal |= ADC_AMSIO_TUNE(TuneMode) | ADC_AMSIO_CONV_RES(ConvRes);
+                *AMSIOAddr = AmsioVal;
+                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_37();
+
+                (void)Adc_Sar_Ip_Powerup(u32Instance);
+            }
+        }
+    }
+}
+#endif /* (ADC_SAR_IP_SET_RESOLUTION == STD_ON) */
 /*FUNCTION**********************************************************************
 *
 * Function Name : Adc_Sar_Ip_StartConversion
@@ -2553,10 +2954,10 @@ void Adc_Sar_Ip_StartConversion(const uint32 u32Instance,
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     {
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
@@ -2629,7 +3030,7 @@ void Adc_Sar_Ip_ClearStatusFlags(const uint32 u32Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-        ISRAddr = (volatile uint32 *)&(AdcBasePtr->ISR);
+        ISRAddr = (volatile uint32 *)&(AdcBasePtr->IS);
     }
 
     IsrFlags |= ((u32Mask & ADC_SAR_IP_NOTIF_FLAG_NORMAL_EOC) != 0U) ? ADC_ISR_EOC(1U) : 0U;
@@ -2666,176 +3067,101 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SelfTest(const uint32 u32Instance)
 {
     ADC_Type * AdcBasePtr = NULL_PTR;
     Adc_Sar_Ip_StatusType Status = ADC_SAR_IP_STATUS_SUCCESS;
-    uint32 MsrStatus;
-    uint32 TimeoutTicks = OsIf_MicrosToTicks(ADC_SAR_IP_TIMEOUT_VAL, ADC_SAR_IP_TIMEOUT_TYPE);
-    uint32 CurrentTicks = OsIf_GetCounter(ADC_SAR_IP_TIMEOUT_TYPE);
-    uint32 ElapsedTicks = 0U;
-#if (ADC_SAR_IP_SELFTEST_FULL_CLK && ADC_SAR_IP_HAS_ADCLKSEL)
-    uint32 AdcClkSel = 0u;
-#endif /* (ADC_SAR_IP_SELFTEST_FULL_CLK && ADC_SAR_IP_HAS_ADCLKSEL) */
     volatile uint32 * MCRAddr = NULL_PTR;
     volatile const uint32 * MSRAddr = NULL_PTR;
-#if !ADC_SAR_IP_HAS_SELFTEST_USE_CH32
-    volatile uint32 * NCMR0Addr = NULL_PTR;
-#else
-    volatile uint32 * NCMR1Addr = NULL_PTR;
-#endif /* ADC_SAR_IP_HAS_SELFTEST_USE_CH32 */
+    volatile uint32 * NCMRAddr = NULL_PTR;
 
     volatile uint32 * STCR2Addr = NULL_PTR;
-#if ADC_SAR_IP_HAS_SELFTEST_STCR3
-    volatile uint32 * STCR3Addr = NULL_PTR;
-#endif /* ADC_SAR_IP_HAS_SELFTEST_STCR3 */
-#ifdef ADC_GPADC_ANA_TEST0_VDAC
-    uint32 BackupVdacAnaTest0;
-#endif
-#ifdef ADC_GPADC_ANA_CONF_VIN_SE_REF
-    uint32 BackupVinSeRefAnaConf;
-#endif
+    uint32 McrSavedValue = 0u;
+    uint32 NcmrSavedValue = 0u;
 
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
     {
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
             MCRAddr = (volatile uint32 *)&(AdcBasePtr->MCR);
             MSRAddr = (volatile const uint32 *)&(AdcBasePtr->MSR);
-#if !ADC_SAR_IP_HAS_SELFTEST_USE_CH32
-            NCMR0Addr = &(NCMR(AdcBasePtr, 0u));
-#else
-            NCMR1Addr = &(NCMR(AdcBasePtr, 1u));
-#endif /* ADC_SAR_IP_HAS_SELFTEST_USE_CH32 */
             STCR2Addr = (volatile uint32 *)&(AdcBasePtr->STCR2);
-#if ADC_SAR_IP_HAS_SELFTEST_STCR3
-            STCR3Addr = (volatile uint32 *)&(AdcBasePtr->STCR3);
-#endif /* ADC_SAR_IP_HAS_SELFTEST_STCR3 */
+#if !ADC_SAR_IP_HAS_SELFTEST_USE_CH32
+            NCMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->NCMR0), 0U);
+#else
+            NCMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->NCMR0), 0U);
+#endif /* ADC_SAR_IP_HAS_SELFTEST_USE_CH32 */
         }
 
-        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_35();
         /* 1. Enable the self-testing channel by setting STCR2[EN].*/
-        *STCR2Addr |= ADC_STCR2_EN(0x1UL);
-        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_35();
+        Adc_Sar_SelfTestEnableDisable(STCR2Addr, TRUE);
 
+        McrSavedValue = *MCRAddr;
+        NcmrSavedValue = *NCMRAddr;
 #if ADC_SAR_IP_SELFTEST_FULL_CLK
         /* Enter into power-down Mode */
         Status = Adc_Sar_Ip_Powerdown(u32Instance);
         if (ADC_SAR_IP_STATUS_SUCCESS == Status)
         {
 #if ADC_SAR_IP_HAS_ADCLKSEL
-            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
-            /* Save the current state of ADCLKSEL in order to restore it */
-            AdcClkSel = ((*MCRAddr) & ADC_MCR_ADCLKSEL_MASK);
-            /* ADC self-test should be run with MCR[ADCLKSE] bit set to 1 */
-            *MCRAddr &= ~(ADC_MCR_ADCLKSEL_MASK);
-            *MCRAddr |= ADC_MCR_ADCLKSEL(1U);
-#if ADC_SAR_IP_HAS_ADCLKDIV
-            AdcClkSel |= ((*MCRAddr) & ADC_MCR_ADCLKDIV_MASK);
-            *MCRAddr &= ~(ADC_MCR_ADCLKDIV_MASK);
-            *MCRAddr |= ADC_MCR_ADCLKDIV(1U);
-#endif /* ADC_SAR_IP_HAS_ADCLKDIV*/
-            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
+            Adc_Sar_SelfTestSetAdcClkSel(MCRAddr);
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
-
 #endif /* ADC_SAR_IP_SELFTEST_FULL_CLK */
-                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_25();
-                /* 2. Program NCMR0 to select channels to be converted for normal conversion.*/
-                *NCMR0Addr |= ADC_NCMR_CH0(0x1UL);
-                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_25();
+                Adc_Sar_SetupSelfTest(u32Instance, MCRAddr, STCR2Addr);
 
-                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
-                /* Self-test will only run with CPU mode so clear CTU enable */
-#if defined(ADC_MCR_CTUEN_MASK)
-                *MCRAddr &= ~(ADC_MCR_CTUEN_MASK);
-#endif /* ADC_MCR_CTUEN_MASK */
-
-                /* 3. Program MCR[MODE] = 1 to select Scan mode.*/
-                *MCRAddr |= ADC_MCR_MODE(0x1UL);
-                /* 4. Configure MC Register for selftest */
-                *MCRAddr &=~(ADC_MCR_AVGEN_MASK | ADC_MCR_AVGS_MASK | ADC_MCR_CTYPE_MASK | ADC_MCR_EDGE_MASK | ADC_MCR_TRGEN_MASK);
-                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
-                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_35();
-                /* 5.  Select the self-testing algorithm in STCR2[ALG] */
-                *STCR2Addr |= ADC_STCR2_ALG(0x3UL);
-                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_35();
-
-                Adc_Sar_EnableSelftestThreshold(u32Instance);
                 /* 6. Power up the ADC instance */
                 Status = Adc_Sar_Ip_Powerup(u32Instance);
                 if (ADC_SAR_IP_STATUS_SUCCESS == Status)
                 {
-                /* 7. Start the normal conversion by setting MCR[NSTART]. */
-                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
-                *MCRAddr |= ADC_MCR_NSTART(0x1UL);
-                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
-
-                /*  Check that all algorithms have executed at least once. */
-                Status = Adc_Sar_CheckSelfTestProgress(u32Instance);
-
-                /* Stop the conversion */
-                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
-                *MCRAddr &= ~(ADC_MCR_NSTART(0x1UL));
-                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
-
-                if (ADC_SAR_IP_STATUS_SUCCESS == Status)
-                {
-                    /* Read ADC status */
-                    MsrStatus = ((*MSRAddr) & ADC_MSR_ADCSTATUS_MASK) >> ADC_MSR_ADCSTATUS_SHIFT;
-                    /* Wait for ADC changes to the expected Idle mode, The bitfield MSR[ADCSTATUS] should be checked to Idle state when MCR[NSTART] is written to 0 */
-                    TimeoutTicks = OsIf_MicrosToTicks(ADC_SAR_IP_TIMEOUT_VAL, ADC_SAR_IP_TIMEOUT_TYPE);
-                    ElapsedTicks = 0U;
-                    while ((MsrStatus != ADC_MSR_ADCSTATUS(ADC_SAR_IP_MSR_ADCSTATUS_IDLE)) && (ElapsedTicks < TimeoutTicks))
-                    {
-                        MsrStatus = ((*MSRAddr) & ADC_MSR_ADCSTATUS_MASK) >> ADC_MSR_ADCSTATUS_SHIFT;
-                        ElapsedTicks += OsIf_GetElapsed(&CurrentTicks, ADC_SAR_IP_TIMEOUT_TYPE);
-                    }
-                }
-
-                Adc_Sar_DisableSelftestThreshold(u32Instance);
-
+                    /* 7. Start the normal conversion by setting MCR[NSTART]. */
+                Status = Adc_Sar_SelfTestChannelsConversion(u32Instance, MCRAddr, MSRAddr);
                 /* Disable Self-test */
-                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_35();
-                *STCR2Addr &= ~(ADC_STCR2_EN(0x1UL));
-                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_35();
+                Adc_Sar_SelfTestEnableDisable(STCR2Addr, FALSE);
                 }
 #if ADC_SAR_IP_SELFTEST_FULL_CLK
             if (ADC_SAR_IP_STATUS_SUCCESS == Status)
             {
                 /* Enter into power-down Mode */
                 Status = Adc_Sar_Ip_Powerdown(u32Instance);
-#if ADC_SAR_IP_HAS_ADCLKSEL
+#endif /* ADC_SAR_IP_SELFTEST_FULL_CLK */
                 SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
-                /* Restore the state of ADCLKSEL */
-                *MCRAddr &= ~(ADC_MCR_ADCLKSEL_MASK);
-                *MCRAddr &= ~(ADC_MCR_ADCLKDIV_MASK);
-                *MCRAddr |= AdcClkSel;
+                *MCRAddr = McrSavedValue;
                 SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
-#endif /* ADC_SAR_IP_HAS_ADCLKSEL */
-
+                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_25();
+                *NCMRAddr = NcmrSavedValue;
+                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_25();
+#if ADC_SAR_IP_SELFTEST_FULL_CLK
                 if (ADC_SAR_IP_STATUS_SUCCESS == Status)
                 {
                     /* Exit into power-down Mode */
                     Status = Adc_Sar_Ip_Powerup(u32Instance);
-                    if (ADC_SAR_IP_STATUS_SUCCESS == Status)
 #endif /* ADC_SAR_IP_SELFTEST_FULL_CLK */
-                    {
-                        Status = Adc_Sar_CheckTimeoutStatus(ElapsedTicks, TimeoutTicks);
-                    }
 #if ADC_SAR_IP_SELFTEST_FULL_CLK
                 }
             }
+            else
+            {
+                /* Restore MCR and NCMR registers when selftest fails */
+                (void)Adc_Sar_Ip_Powerdown(u32Instance);
+                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_11();
+                *MCRAddr = McrSavedValue;
+                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_11();
+                SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_25();
+                *NCMRAddr = NcmrSavedValue;
+                SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_25();
+                (void)Adc_Sar_Ip_Powerup(u32Instance);
+            }
         }
 #endif /* ADC_SAR_IP_SELFTEST_FULL_CLK */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     }
     else
     {
         Status = ADC_SAR_IP_STATUS_CAL_ONGOING;
     }
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     return Status;
 }
 #endif /* (STD_ON == ADC_SAR_IP_SELFTEST_ENABLED) */
@@ -2888,7 +3214,8 @@ uint32 Adc_Sar_Ip_GetConvResultsToArray(const uint32 u32Instance,
 * @implements      Adc_Sar_Ip_GetConvData_Activity
 * END**************************************************************************/
 uint16 Adc_Sar_Ip_GetConvData(const uint32 u32Instance,
-                              const uint32 u32ChnIdx)
+                              const uint32 u32ChnIdx,
+                              boolean * bValid)
 {
     uint16 Result = 0U;
     uint32 VectAdr;
@@ -2897,6 +3224,7 @@ uint16 Adc_Sar_Ip_GetConvData(const uint32 u32Instance,
     ADC_Type * AdcBasePtr = NULL_PTR;
 
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+    DevAssert((boolean)(bValid != NULL_PTR));
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
     DevAssert((boolean)(u32ChnIdx < ADC_SAR_IP_CDR_COUNT));
 #if ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL
@@ -2908,22 +3236,20 @@ uint16 Adc_Sar_Ip_GetConvData(const uint32 u32Instance,
     VectBit = ADC_SAR_IP_CHAN_2_BIT(u32ChnIdx);
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-        Cdr = CDR(AdcBasePtr, u32ChnIdx);
+        Cdr = Adc_Sar_ReadRegister((volatile const uint32 *)AdcBasePtr->PCDR, u32ChnIdx);
         /* check if the conversion data is valid */
-        if (((Cdr & ADC_CDR_VALID_MASK) != 0U))
-        {
 #if FEATURE_ADC_SAF8544_CHANNEL_WORKAROUND
-            if (!(((ADC_CDR_RESULT((uint32)ADC_SAR_IP_CONV_CHAIN_INJECTED) == (Cdr & (ADC_CDR_RESULT_MASK))) \
-               || (ADC_CDR_RESULT((uint32)ADC_SAR_IP_CONV_CHAIN_CTU) == (Cdr & (ADC_CDR_RESULT_MASK)))) \
-               && (0u == u32ChnIdx) \
-                 ) \
-               )
+        if (!(((ADC_CDR_RESULT((uint32)ADC_SAR_IP_CONV_CHAIN_INJECTED) == (Cdr & (ADC_CDR_RESULT_MASK))) \
+           || (ADC_CDR_RESULT((uint32)ADC_SAR_IP_CONV_CHAIN_CTU) == (Cdr & (ADC_CDR_RESULT_MASK)))) \
+           && (0u == u32ChnIdx) \
+             ) \
+           )
 #endif
-            {
-                /* the data is correct, store the result in and clear the flag */
-                Result = Adc_Sar_GetMaskedResult(u32Instance, Cdr);
-                CEOCFR(AdcBasePtr, VectAdr) = ((uint32)1UL << VectBit); /* w1c bit */
-            }
+        {
+            *bValid = ((Cdr & ADC_CDR_VALID_MASK) != 0U) ? TRUE : FALSE;
+            /* the data is correct, store the result in and clear the flag */
+            Result = Adc_Sar_GetMaskedResult(u32Instance, Cdr);
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->CEOCFR0), VectAdr, ((uint32)1UL << VectBit)); /* w1c bit */
         }
     }
 
@@ -2940,7 +3266,6 @@ uint16 Adc_Sar_Ip_GetConvData(const uint32 u32Instance,
 * END**************************************************************************/
 void Adc_Sar_Ip_GetConvResult(const uint32 u32Instance,
                               const uint32 u32ChnIdx,
-                              const Adc_Sar_Ip_ConvChainType pChainType,
                               Adc_Sar_Ip_ChanResultType * const pResult)
 {
     uint32 VectAdr;
@@ -2968,21 +3293,23 @@ void Adc_Sar_Ip_GetConvResult(const uint32 u32Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-        Cdr = CDR(AdcBasePtr, u32ChnIdx);
-        CEOCFRAddr = &(CEOCFR(AdcBasePtr, VectAdr));
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_10();
+        Cdr = Adc_Sar_ReadRegister((volatile const uint32 *)AdcBasePtr->PCDR, u32ChnIdx);
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_10();
+        CEOCFRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CEOCFR0), (uint32)VectAdr);
     }
 
-    /* check if the result type matches the one request by pChainType */
-    if (ADC_CDR_RESULT((uint32)pChainType) == (Cdr & ADC_CDR_RESULT_MASK))
-    {
 #if FEATURE_ADC_SAF8544_CHANNEL_WORKAROUND
-        if (!((0U == u32ChnIdx) && ((ADC_SAR_IP_CONV_CHAIN_INJECTED == pChainType) || (ADC_SAR_IP_CONV_CHAIN_CTU == pChainType))))
+    if (!(((ADC_CDR_RESULT((uint32)ADC_SAR_IP_CONV_CHAIN_INJECTED) == (Cdr & (ADC_CDR_RESULT_MASK))) \
+            || (ADC_CDR_RESULT((uint32)ADC_SAR_IP_CONV_CHAIN_CTU) == (Cdr & (ADC_CDR_RESULT_MASK)))) \
+            && (0u == u32ChnIdx) \
+         ) \
+       )
 #endif /* FEATURE_ADC_SAF8544_CHANNEL_WORKAROUND */
-        {
-            pResult->ValidFlag = ((Cdr & ADC_CDR_VALID_MASK) != 0U) ? TRUE : FALSE;
-            pResult->OverWrittenFlag = (1U == ((Cdr & ADC_CDR_OVERW_MASK) >> ADC_CDR_OVERW_SHIFT));
-            pResult->ConvData = Adc_Sar_GetMaskedResult(u32Instance, Cdr);
-        }
+    {
+        pResult->ValidFlag = ((Cdr & ADC_CDR_VALID_MASK) != 0U) ? TRUE : FALSE;
+        pResult->OverWrittenFlag = (1U == ((Cdr & ADC_CDR_OVERW_MASK) >> ADC_CDR_OVERW_SHIFT));
+        pResult->ConvData = Adc_Sar_GetMaskedResult(u32Instance, Cdr);
     }
 
     *CEOCFRAddr = ((uint32)1UL << VectBit); /* w1c bit */
@@ -3006,10 +3333,6 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_DoCalibration(const uint32 u32Instance)
     Adc_Sar_Ip_StatusType CalStatus = ADC_SAR_IP_STATUS_SUCCESS;
 
     static uint32 McrSavedValue = 0u;
-#if ADC_SAR_IP_CALIBRATION_USES_MCR
-    uint32 Mcr;
-    volatile const uint32 * MSRAddr = NULL_PTR;
-#endif /* ADC_SAR_IP_CALIBRATION_USES_MCR */
     volatile uint32 * MCRAddr = NULL_PTR;
 #if (!ADC_SAR_IP_CALIBRATION_USES_MCR || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
     volatile uint32 * CALBISTREGAddr = NULL_PTR;
@@ -3028,9 +3351,6 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_DoCalibration(const uint32 u32Instance)
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
         MCRAddr = (volatile uint32 *)&(AdcBasePtr->MCR);
         MSRAddr = (volatile const uint32 *)&(AdcBasePtr->MSR);
-#if ADC_SAR_IP_CALIBRATION_USES_MCR
-        MSRAddr = (volatile const uint32 *)&(AdcBasePtr->MSR);
-#endif /* ADC_SAR_IP_CALIBRATION_USES_MCR*/
 #if !ADC_SAR_IP_CALIBRATION_USES_MCR
         CALBISTREGAddr = (volatile uint32 *)&(AdcBasePtr->CALBISTREG);
 #if defined(ADC_CAL2_ENX_MASK)
@@ -3040,25 +3360,25 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_DoCalibration(const uint32 u32Instance)
     }
 
 #if (!ADC_SAR_IP_CALIBRATION_USES_MCR || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE)
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
-                if (Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing == FALSE)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
+                if (Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing == FALSE)
                 {
-                    Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing = TRUE;
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+                    Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing = TRUE;
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
                     Status = Adc_Sar_CalibrationClkSelect(u32Instance, MCRAddr, &McrSavedValue);
                     if (ADC_SAR_IP_STATUS_SUCCESS == Status)
                     {
                 #if defined(ADC_CAL2_ENX_MASK)
-                        Adc_Sar_SetupCalibration(CALBISTREGAddr, CAL2Addr);
+                        Adc_Sar_SetupCalibration(u32Instance, CALBISTREGAddr, CAL2Addr);
                 #else
-                        Adc_Sar_SetupCalibration(CALBISTREGAddr);
+                        Adc_Sar_SetupCalibration(u32Instance, CALBISTREGAddr);
                 #endif /* defined(ADC_CAL2_ENX_MASK) */
                     }
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
                     Status = ADC_SAR_IP_STATUS_CAL_ONGOING;
                 }
                 else
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
                 {
                     /* Wait for MS[OFS_DONE] to assert */
                     CalStatus = Adc_Sar_CheckFlagWithTimeout(MSRAddr, ADC_MSR_CALIBRTD_MASK, ADC_MSR_CALIBRTD_MASK);
@@ -3090,55 +3410,6 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_DoCalibration(const uint32 u32Instance)
                 }
 #endif /* (!ADC_SAR_IP_CALIBRATION_USES_MCR || ADC_SAR_IP_APPLICATION_EXTENSION_AVAILABLE) */
             {
-#if ADC_SAR_IP_CALIBRATION_USES_MCR
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
-                if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
-                {
-                    Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing = TRUE;
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
-                    Status = Adc_Sar_CalibrationClkSelect(u32Instance, MCRAddr, &McrSavedValue);
-
-                    if (ADC_SAR_IP_STATUS_SUCCESS == Status)
-                    {
-                        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_12();
-                        /* Clear the bits and set to calibration values */
-                        Mcr = AdcBasePtr->MCR;
-                        Mcr &= ~(ADC_MCR_TSAMP_MASK | ADC_MCR_NRSMPL_MASK | ADC_MCR_AVGEN_MASK);
-                        Mcr |= ADC_MCR_NRSMPL(0x03u) | ADC_MCR_AVGEN(1U);
-                        AdcBasePtr->MCR = Mcr;
-
-                        /* Start calibration */
-                        AdcBasePtr->MCR |= ADC_MCR_CALSTART(1U);
-                        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_12();
-                    }
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
-                    Status = ADC_SAR_IP_STATUS_CAL_ONGOING;
-                }
-                else
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)*/
-                {
-                    /* Wait for calibration to finish */
-                    CalStatus = Adc_Sar_CheckFlagWithTimeout(MSRAddr, ADC_MSR_CALBUSY_MASK, 0U);
-                    if ((ADC_SAR_IP_STATUS_SUCCESS == CalStatus))
-                    {
-                        uint32 MsrAddrTemp = *MSRAddr;
-                        if ((MsrAddrTemp & ADC_MSR_CALFAIL_MASK) != 0U)
-                        {
-                            /* If the calibration failed, return error */
-                            CalStatus = ADC_SAR_IP_STATUS_ERROR;
-                        }
-                        else
-                        {
-                            ; /* Empty else branch to avoid MISRA */
-                        }
-                    }
-                    else
-                    {
-                        ; /* Empty else branch to avoid MISRA */
-                    }
-                    Status = Adc_Sar_CalibrationClkRestore(u32Instance, MCRAddr, McrSavedValue);
-                }
-#endif /* ADC_SAR_IP_CALIBRATION_USES_MCR */
             }
             if (ADC_SAR_IP_STATUS_SUCCESS == Status)
             {
@@ -3211,19 +3482,6 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_Powerup(const uint32 u32Instance)
     {
         ReturnStatus = ADC_SAR_IP_STATUS_TIMEOUT;
     }
-#if ADC_SAR_IP_HAS_BANDGAP_STATUS
-    else
-    {
-        /* Wait for 20us after BandGap is OK */
-        TimeoutTicks = OsIf_MicrosToTicks(ADC_SAR_IP_BANDGAP_TIMEOUT_VAL, ADC_SAR_IP_TIMEOUT_TYPE);
-        CurrentTicks = OsIf_GetCounter(ADC_SAR_IP_TIMEOUT_TYPE);
-        ElapsedTicks = 0u;
-        while (ElapsedTicks < TimeoutTicks)
-        {
-            ElapsedTicks += OsIf_GetElapsed(&CurrentTicks, ADC_SAR_IP_TIMEOUT_TYPE);
-        }
-    }
-#endif /* ADC_SAR_IP_HAS_BANDGAP_STATUS */
     return ReturnStatus;
 }
 
@@ -3441,10 +3699,10 @@ void Adc_Sar_Ip_EnableChannelNotifications(const uint32 u32Instance,
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
 #if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
-        CIMRAddr = &(CIMR(AdcBasePtr, VectAdr));
+        CIMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CIMR0), (uint32)VectAdr);
 #endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
-        CWENRAddr = &(CWENR(AdcBasePtr, VectAdr));
+        CWENRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CWENR0), (uint32)VectAdr);
 #endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
     }
 
@@ -3504,10 +3762,10 @@ void Adc_Sar_Ip_DisableChannelNotifications(const uint32 u32Instance,
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
 #if (STD_ON == ADC_SAR_IP_EOC_ENABLED)
-        CIMRAddr = &(CIMR(AdcBasePtr, VectAdr));
+        CIMRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CIMR0), (uint32)VectAdr);
 #endif /* (STD_ON == ADC_SAR_IP_EOC_ENABLED) */
 #if (STD_ON == ADC_SAR_IP_WDG_ENABLED)
-        CWENRAddr = &(CWENR(AdcBasePtr, VectAdr));
+        CWENRAddr = Adc_Sar_AccessRegisterAddr((volatile uint32 *)&(AdcBasePtr->CWENR0), (uint32)VectAdr);
 #endif /* (STD_ON == ADC_SAR_IP_WDG_ENABLED) */
     }
 
@@ -3547,23 +3805,27 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetClockMode(const uint32 u32Instance,
     volatile uint32 * MCRAddr = NULL_PTR;
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
     volatile uint32 * PDEDRAddr = NULL_PTR;
+    volatile uint32 * AMSIOAddr = NULL_PTR;
+    uint32 AmsioVal = 0u;
     ADC_Type * AdcBasePtr = NULL_PTR;
 
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
     DevAssert((boolean)(pConfig != NULL_PTR));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
     {
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
 #if ADC_SAR_IP_HAS_ADCLKSEL
             MCRAddr = (volatile uint32 *)&(AdcBasePtr->MCR);
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
             PDEDRAddr = (volatile uint32 *)&(AdcBasePtr->PDEDR);
+            AMSIOAddr = (volatile uint32 *)&(AdcBasePtr->AMSIO);
+            AmsioVal = *AMSIOAddr;
         }
 
 #if ADC_SAR_IP_HAS_ADCLKSEL
@@ -3575,19 +3837,34 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetClockMode(const uint32 u32Instance,
         {
 #if ADC_SAR_IP_HAS_ADCLKSEL
             SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_15();
-            *MCRAddr = ((*MCRAddr) & ~(ADC_MCR_ADCLKSEL_MASK)) | Mcr;
+            *MCRAddr &= ~(ADC_MCR_ADCLKSEL_MASK);
+#if ADC_SAR_IP_HAS_ADCLKDIV
+            *MCRAddr &= ~(ADC_MCR_ADCLKDIV_MASK);
+#endif
+            *MCRAddr |= Mcr;
             SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_15();
 #endif /* ADC_SAR_IP_HAS_ADCLKSEL */
 
+            /* Program the power up delay field from PUDLY and the AMSIO register while in powerdown */
+
+            /* 1. Set the power up delay */
+            *PDEDRAddr = ADC_PDEDR_PDED(pConfig->PowerDownDelay);
+            /* 2. Configure AMSIO register */
+            AmsioVal &= ~(ADC_AMSIO_PWRSEL_MASK | ADC_AMSIO_PWREN_MASK);
+            AmsioVal |= ADC_AMSIO_PWRSEL(pConfig->PowerConfigSelect) | ADC_AMSIO_PWREN((TRUE == pConfig->AnalogPreEnable) ? 1U : 0U);
+
+            *AMSIOAddr = AmsioVal;
             Status = Adc_Sar_Ip_Powerup(u32Instance);
             if (ADC_SAR_IP_STATUS_SUCCESS == Status)
             {
 
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
-                Adc_Sar_Ip_SetAveraging(u32Instance, pConfig->AvgEn, pConfig->AvgSel);
+                boolean averagingEnable = (pConfig->AvgEn == ADC_SAR_IP_AVERAGING_GLOBAL_ENABLE) ? TRUE : FALSE;
+                if (pConfig->AvgEn != ADC_SAR_IP_AVERAGING_PER_CHANNEL)
+                {
+                    Adc_Sar_Ip_SetAveraging(u32Instance, averagingEnable, pConfig->AvgSel);
+                }
 #endif /* ADC_SAR_IP_AVERAGING_AVAILABLE */
-                /* Set powerdown delay */
-                *PDEDRAddr = ADC_PDEDR_PDED(pConfig->PowerDownDelay);
 
 #if ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE
                 /* Set sample times */
@@ -3595,13 +3872,13 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetClockMode(const uint32 u32Instance,
 #endif /* ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE */
             }
         }
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     }
     else
     {
         Status = ADC_SAR_IP_STATUS_CAL_ONGOING;
     }
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     return Status;
 }
 
@@ -3625,16 +3902,110 @@ void Adc_Sar_Ip_SetSampleTimes(const uint32 u32Instance,
 
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_52();
+        /* Clear SMPLTSEL register. */
+        Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->SMPLTSEL), 0U, 0);
+
         for (Index = 0u; Index < Adc_Sar_Ip_au8AdcGroupCount[u32Instance]; Index++)
         {
             /* Set sample times */
-            CTR(AdcBasePtr, Index) = ADC_CTR_INPSAMP(aSampleTimes[Index]);
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->SMPLTSEL), 0U, Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->SMPLTSEL), 0) | ADC_SMPLTSEL_STS(Index, aSampleTimes[Index]));
         }
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_52();
     }
 }
 #endif /* ADC_SAR_IP_CONVERSION_TIMING_AVAILABLE */
 
 #if ADC_SAR_IP_AVERAGING_AVAILABLE
+
+/*FUNCTION**********************************************************************
+*
+* Function Name : Adc_Sar_Ip_SetAveragingPerChannel
+* Description   : This function enables averaging and sets sample times per channel.
+*
+* @implements      Adc_Sar_Ip_SetAveragingPerChannel_Activity
+* END**************************************************************************/
+void Adc_Sar_Ip_SetAveragingPerChannel(const uint32 u32Instance,
+                                       const Adc_Sar_Ip_AvgChanConfigType * const pAvgChanConfig,
+                                       const uint32 u32NumChannels)
+{
+#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+    DevAssert(u32Instance < ADC_SAR_IP_INSTANCE_COUNT);
+#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
+
+    ADC_Type * AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
+    volatile uint32 * ADVENAAddr = (volatile uint32 *)&(AdcBasePtr->ADVENA);
+    uint32 AdvAvgEna[SARADC_ADVAVGENA_COUNT] = {0U};
+    uint32 AdvAvgs[SARADC_ADVAVGS_COUNT] = {0U};
+    uint32 Index = 0U;
+
+    /* If no channels are configured, then averaging per channel shall be disabled */
+    if ((u32NumChannels == 0U) && (pAvgChanConfig == NULL_PTR))
+    {
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_72();
+        *ADVENAAddr &= ~(ADC_SAR_IP_ADVENA_AVGENA(1U));
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_72();
+        Adc_Sar_Ip_apxAdcSarState[u32Instance]->AdvancedAveragingStatus = FALSE;
+    }
+    else
+    {
+#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+        DevAssert(pAvgChanConfig != NULL_PTR);
+#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
+
+        /* 1. Enable advanced averaging per channel */
+        if (Adc_Sar_Ip_apxAdcSarState[u32Instance]->AdvancedAveragingStatus == FALSE)
+        {
+            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_72();
+            *ADVENAAddr |= ADC_SAR_IP_ADVENA_AVGENA(1U);
+            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_72();
+            Adc_Sar_Ip_apxAdcSarState[u32Instance]->AdvancedAveragingStatus = TRUE;
+        }
+
+        /* 2. Configure which channels should be enabled and get their sampling times */
+        uint32 AdvAvgEnaRegIdx = 0U;
+        uint32 AdvAvgEnaBitIdx = 0U;
+
+        uint32 AdvAvgsRegIdx = 0U;
+        uint32 AdvAvgsBitIdx = 0U;
+
+        for (Index = 0; Index < u32NumChannels; Index++)
+        {
+            AdvAvgEnaRegIdx = (uint32)pAvgChanConfig[Index].ChanIndex / 32U;
+            AdvAvgEnaBitIdx = (uint32)pAvgChanConfig[Index].ChanIndex % 32U;
+
+            if (pAvgChanConfig[Index].AvgChanEnable == TRUE)
+            {
+                AdvAvgEna[AdvAvgEnaRegIdx] |= ((uint32)1U << AdvAvgEnaBitIdx);
+
+                /* Get the sampling times for each channel that has averaging enabled */
+                AdvAvgsRegIdx = (uint32)pAvgChanConfig[Index].ChanIndex / 16U;
+                AdvAvgsBitIdx = ((uint32)pAvgChanConfig[Index].ChanIndex % 16U) * 2U;    /* Each channel occupies 2 bits */
+
+                /* Set the sampling values */
+                AdvAvgs[AdvAvgsRegIdx] |= ((uint32)pAvgChanConfig[Index].AvgChanSelect << AdvAvgsBitIdx);
+            }
+            else
+            {
+                /* Disable advanced averaging for each channel individually */
+                AdvAvgEna[AdvAvgEnaRegIdx] &= ~((uint32)1U << AdvAvgEnaBitIdx);
+            }
+        }
+
+        /* 3. Configure individual averaging per channel */
+        for (Index = 0U; Index < SARADC_ADVAVGENA_COUNT; Index++)
+        {
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->ADVAVGENA), Index, AdvAvgEna[Index]);
+        }
+
+        /* 4. Configure sample times for each channel that was enabled */
+        for (Index = 0U; Index < SARADC_ADVAVGS_COUNT; Index++)
+        {
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->ADVAVGS), Index, AdvAvgs[Index]);
+        }
+    }
+}
+
 /*FUNCTION**********************************************************************
 *
 * Function Name : Adc_Sar_Ip_SetAveraging
@@ -3682,10 +4053,10 @@ void Adc_Sar_Ip_AbortConversion(const uint32 u32Instance)
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     {
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
@@ -3720,11 +4091,11 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_AbortChain(const uint32 u32Instance,
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
     {
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
             MCRAddr = (volatile uint32 *)&(AdcBasePtr->MCR);
@@ -3780,229 +4151,16 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_AbortChain(const uint32 u32Instance,
             }
 #endif /* ADC_SAR_IP_W1C_ABORT */
         }
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     }
     else
     {
         ReturnStatus = ADC_SAR_IP_STATUS_CAL_ONGOING;
     }
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     return ReturnStatus;
 }
 
-#if ADC_SAR_IP_PRESAMPLING_AVAILABLE
-/*FUNCTION**********************************************************************
-*
-* Function Name : Adc_Sar_Ip_SetPresamplingSource
-* Description   : This function configures the Presampling Source for a channel group (0-31, 32-63, 64 -95)
-*
-* @implements      Adc_Sar_Ip_SetPresamplingSource_Activity
-* END**************************************************************************/
-void Adc_Sar_Ip_SetPresamplingSource(const uint32 u32Instance,
-                                     const Adc_Sar_Ip_ChanGroupType pChanGroup,
-                                     const Adc_Sar_Ip_PresamplingSourceType pPresampleSource)
-{
-    uint32 Pscr;
-    ADC_Type * AdcBasePtr = NULL_PTR;
-    volatile uint32 * PSCRAddr = NULL_PTR;
-
-    {
-        AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-        PSCRAddr = (volatile uint32 *)&(AdcBasePtr->PSCR);
-    }
-
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    if (ADC_SAR_IP_INST_HAS_PSCR(u32Instance))
-    {
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-
-        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_38();
-
-        Pscr = *PSCRAddr;
-
-        switch (pChanGroup)
-        {
-#ifdef ADC_PSCR_PREVAL0
-            case ADC_SAR_IP_CHAN_GROUP_0:
-                Pscr &= ~(ADC_PSCR_PREVAL0_MASK);
-                Pscr |= ADC_PSCR_PREVAL0((uint32)pPresampleSource);
-                break;
-#endif /* ADC_PSCR_PREVAL0 */
-#ifdef ADC_PSCR_PREVAL1
-            case ADC_SAR_IP_CHAN_GROUP_1:
-                Pscr &= ~(ADC_PSCR_PREVAL1_MASK);
-                Pscr |= ADC_PSCR_PREVAL1((uint32)pPresampleSource);
-                break;
-#endif /* ADC_PSCR_PREVAL1 */
-#ifdef ADC_PSCR_PREVAL2
-            case ADC_SAR_IP_CHAN_GROUP_2:
-                Pscr &= ~(ADC_PSCR_PREVAL2_MASK);
-                Pscr |= ADC_PSCR_PREVAL2((uint32)pPresampleSource);
-                break;
-#endif /* ADC_PSCR_PREVAL2 */
-            default:
-                ; /* no-op */
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-                /* Not supported */
-                DevAssert(FALSE);
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-                break;
-        }
-
-        *PSCRAddr = Pscr;
-
-        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_38();
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    }
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-}
-
-/*FUNCTION**********************************************************************
-*
-* Function Name : Adc_Sar_Ip_EnableChannelPresampling
-* Description   : This function enables the Presampling on one channel of the ADC.
-*
-* @implements      Adc_Sar_Ip_EnableChannelPresampling_Activity
-* END**************************************************************************/
-void Adc_Sar_Ip_EnableChannelPresampling(const uint32 u32Instance,
-                                         const uint32 u32ChnIdx)
-{
-    uint32 VectAdr;
-    uint32 VectBit;
-    ADC_Type * AdcBasePtr = NULL_PTR;
-
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
-    DevAssert((boolean)(u32ChnIdx < ADC_SAR_IP_CDR_COUNT));
-#if ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL
-    DevAssert((boolean)(ADC_SAR_IP_INST_HAS_CHANn(u32Instance, u32ChnIdx)));
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL */
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    if (ADC_SAR_IP_INST_HAS_PSCR(u32Instance))
-    {
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-        VectAdr = ADC_SAR_IP_CHAN_2_VECT(u32ChnIdx);
-        VectBit = ADC_SAR_IP_CHAN_2_BIT(u32ChnIdx);
-        {
-            AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_41();
-            PSR(AdcBasePtr, VectAdr) |= 1UL << VectBit;
-            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_41();
-        }
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    }
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-}
-
-/*FUNCTION**********************************************************************
-*
-* Function Name : Adc_Sar_Ip_DisableChannelPresampling
-* Description   : This function disables the Presampling on one channel of the ADC.
-*
-* @implements      Adc_Sar_Ip_DisableChannelPresampling_Activity
-* END**************************************************************************/
-void Adc_Sar_Ip_DisableChannelPresampling(const uint32 u32Instance,
-                                          const uint32 u32ChnIdx)
-{
-    uint32 VectAdr;
-    uint32 VectBit;
-    ADC_Type * AdcBasePtr = NULL_PTR;
-
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
-    DevAssert((boolean)(u32ChnIdx < ADC_SAR_IP_CDR_COUNT));
-#if ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL
-    DevAssert((boolean)(ADC_SAR_IP_INST_HAS_CHANn(u32Instance, u32ChnIdx)));
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL */
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    if (ADC_SAR_IP_INST_HAS_PSCR(u32Instance))
-    {
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-        VectAdr = ADC_SAR_IP_CHAN_2_VECT(u32ChnIdx);
-        VectBit = ADC_SAR_IP_CHAN_2_BIT(u32ChnIdx);
-        {
-            AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_42();
-            PSR(AdcBasePtr, VectAdr) &= ~(1UL << VectBit);
-            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_42();
-        }
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    }
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-}
-
-/*FUNCTION**********************************************************************
-*
-* Function Name : Adc_Sar_Ip_EnablePresampleConversion
-* Description   : This function enables bypass of the Sampling Phase, resulting in a conversion
-* of the presampled data. This is available only for channels that have presampling
-* enabled.
-*
-* @implements      Adc_Sar_Ip_EnablePresampleConversion_Activity
-* END**************************************************************************/
-void Adc_Sar_Ip_EnablePresampleConversion(const uint32 u32Instance)
-{
-    ADC_Type * AdcBasePtr = NULL_PTR;
-
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    if (ADC_SAR_IP_INST_HAS_PSCR(u32Instance))
-    {
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-
-        {
-            AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_39();
-            AdcBasePtr->PSCR |= ADC_PSCR_PRECONV(1U);
-            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_39();
-        }
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    }
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-}
-
-/*FUNCTION**********************************************************************
-*
-* Function Name : Adc_Sar_Ip_DisablePresampleConversion
-* Description   : This function disables Sampling Phase bypass.
-*
-* @implements      Adc_Sar_Ip_DisablePresampleConversion_Activity
-* END**************************************************************************/
-void Adc_Sar_Ip_DisablePresampleConversion(const uint32 u32Instance)
-{
-    ADC_Type * AdcBasePtr = NULL_PTR;
-
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    if (ADC_SAR_IP_INST_HAS_PSCR(u32Instance))
-    {
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-
-        {
-            AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
-            SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_40();
-            AdcBasePtr->PSCR &= ~(ADC_PSCR_PRECONV(1U));
-            SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_40();
-        }
-
-#if ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE
-    }
-#endif /* ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE */
-}
-#endif /* ADC_SAR_IP_PRESAMPLING_AVAILABLE */
 
 /*FUNCTION**********************************************************************
 *
@@ -4079,7 +4237,7 @@ void Adc_Sar_Ip_EnableChannelDma(const uint32 u32Instance,
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
         SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_46();
-        DMAR(AdcBasePtr, VectAdr) |= 1UL << VectBit;
+        Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), VectAdr, Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), (uint32)VectAdr) | (1UL << VectBit));
         SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_46();
     }
 }
@@ -4113,7 +4271,7 @@ void Adc_Sar_Ip_DisableChannelDma(const uint32 u32Instance,
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
         SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_47();
-        DMAR(AdcBasePtr, VectAdr) &= ~(1UL << VectBit);
+        Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), VectAdr, Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), (uint32)VectAdr) & ~(1UL << VectBit));
         SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_47();
     }
 }
@@ -4140,7 +4298,7 @@ void Adc_Sar_Ip_DisableChannelDmaAll(const uint32 u32Instance)
         for (Index = 0U; Index < Adc_Sar_Ip_au8AdcGroupCount[u32Instance]; Index++)
         {
             SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_48();
-            DMAR(AdcBasePtr, Index) &= ~(Adc_Sar_Ip_au32AdcChanBitmap[u32Instance][Index]);
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), (uint32)Index, Adc_Sar_ReadRegister((volatile uint32 *)&(AdcBasePtr->DMAR0), (uint32)Index) & ~(Adc_Sar_Ip_au32AdcChanBitmap[u32Instance][Index]));
             SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_48();
         }
     }
@@ -4200,7 +4358,6 @@ void Adc_Sar_Ip_SetWdgThreshold(const uint32 u32Instance,
     {
         Adc_Sar_WriteThresholds(u32Instance, u8RegisterIdx, pThresholdValues->HighThreshold, pThresholdValues->LowThreshold);
     }
-
     SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_32();
 
     Wtimr = *WTIMRAddr;
@@ -4246,10 +4403,10 @@ void Adc_Sar_Ip_SetConversionMode(const uint32 u32Instance,
 #if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
     DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     {
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
@@ -4299,10 +4456,10 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetDataConvMode(const uint32 u32Instance,
     DevAssert(ADC_SAR_IP_VALID_CTYPE(eCType));
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
 
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     {
         AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
         MSRAddr = (volatile const uint32 *)&(AdcBasePtr->MSR);
@@ -4323,6 +4480,66 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetDataConvMode(const uint32 u32Instance,
 
     return Status;
 }
+
+/*FUNCTION**********************************************************************
+*
+* Function Name : Adc_Sar_Ip_SetConversionModePerChannel
+* Description   : This function configures the Advanced Channels CTYPE fields.
+*
+* @implements      Adc_Sar_Ip_SetConversionModePerChannel_Activity
+* END**************************************************************************/
+void Adc_Sar_Ip_SetConversionModePerChannel(const uint32 u32Instance,
+                                            const Adc_Sar_Ip_ChannelCTYPEConfigType * const pChanCTYPEConfig,
+                                            const uint8 u8NumChannels)
+{
+    ADC_Type * AdcBasePtr = NULL_PTR;
+    volatile uint32 *ADVENAAddr = NULL_PTR;
+    uint8 Index = 0U;
+    uint8 BitPos = 0U;
+    uint8 RegIndex = 0U;
+    uint32 aChanAdvCtype[SARADC_ADVCTYPECFG_COUNT] = {0U};
+
+#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+    DevAssert((boolean)(u32Instance < ADC_SAR_IP_INSTANCE_COUNT));
+#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
+
+    AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
+    ADVENAAddr = (volatile uint32 *)&(AdcBasePtr->ADVENA);
+
+    if ((0U == u8NumChannels) && (NULL_PTR == pChanCTYPEConfig))
+    {
+        /* Disable advanced mode for CTYPE if no channels are configured */
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_73();
+        *ADVENAAddr &= ~(SARADC_ADVENA_CTENA_MASK); /* clear ADVENA.CTENA */
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_73();
+    }
+    else
+    {
+#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
+        DevAssert((boolean)(NULL_PTR != pChanCTYPEConfig));
+#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
+
+        /* Enable advanced mode for CTYPE */
+        SchM_Enter_Adc_ADC_EXCLUSIVE_AREA_73();
+        *ADVENAAddr |= SARADC_ADVENA_CTENA_MASK; /* set ADVENA.CTENA */
+        SchM_Exit_Adc_ADC_EXCLUSIVE_AREA_73();
+
+        /* Assign received channels and channel CTYPE value to corresponding ADVCTYPECFG register */
+        for (Index = 0U; Index < u8NumChannels; Index++)
+        {
+            RegIndex = (uint8)(pChanCTYPEConfig[Index].ChanIndex / 16U);
+            BitPos = (uint8)(pChanCTYPEConfig[Index].ChanIndex % 16U) * SARADC_ADVCTYPECFG_CTYPE0_WIDTH;
+            aChanAdvCtype[RegIndex] |= (uint32)pChanCTYPEConfig[Index].ChanCTYPE << BitPos;
+        }
+
+        /* Write ADVCTYPECFG values to registers */
+        for (Index = 0; Index < SARADC_ADVCTYPECFG_COUNT; Index ++)
+        {
+            Adc_Sar_WriteRegister((volatile uint32 *)&(AdcBasePtr->ADVCTYPECFG), (uint32)Index, aChanAdvCtype[Index]);
+        }
+    }
+}
+
 #if ADC_SAR_IP_HAS_CTU
 /*FUNCTION**********************************************************************
 *
@@ -4344,11 +4561,11 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetCtuMode(const uint32 u32Instance,
     DevAssert((boolean)(!((FALSE == ADC_SAR_IP_INST_HAS_CTU_TRIGGER_MODE(u32Instance)) && (ADC_SAR_IP_CTU_MODE_TRIGGER == eCtuMode))));
 #endif /*ADC_SAR_IP_BAD_ACCESS_PROT_FEATURE*/
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     /* calibration must not be interrupted */
-    if (FALSE == Adc_Sar_Ip_axAdcSarState[u32Instance].CalibrationOnGoing)
+    if (FALSE == Adc_Sar_Ip_apxAdcSarState[u32Instance]->CalibrationOnGoing)
     {
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
         {
             AdcBasePtr = Adc_Sar_Ip_apxAdcBase[u32Instance];
             MCRAddr = (volatile uint32 *)&(AdcBasePtr->MCR);
@@ -4397,13 +4614,13 @@ Adc_Sar_Ip_StatusType Adc_Sar_Ip_SetCtuMode(const uint32 u32Instance,
             /* Power up */
             Status = Adc_Sar_Ip_Powerup(u32Instance);
         }
-#if (ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON)
+#if (ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON)
     }
     else
     {
         Status = ADC_SAR_IP_STATUS_CAL_ONGOING;
     }
-#endif /*(ADC_SAR_IP_ASYNC_CALIBARTION_ENABLED == STD_ON) */
+#endif /*(ADC_SAR_IP_ASYNC_CALIBRATION_ENABLED == STD_ON) */
     return Status;
 }
 #endif /* ADC_SAR_IP_HAS_CTU */
@@ -4454,35 +4671,6 @@ void Adc_Sar_Ip_SetExternalTrigger(const uint32 u32Instance,
 #endif /* (ADC_SAR_IP_INJ_EXT_TRIGGER_AVAILABLE || ADC_SAR_IP_EXT_TRIGGER_AVAILABLE) */
 #endif /* (ADC_SAR_IP_EXTERNAL_TRIGGER_ENABLE) */
 
-#if ADC_SAR_IP_USER_OFFSET_GAIN_REG_AVAILABLE
-/*FUNCTION**********************************************************************
-*
-* Function Name : Adc_Sar_Ip_SetUserGainAndOffset
-* Description   : This function configures user gain and offset.
-*
-* @implements      Adc_Sar_Ip_SetUserGainAndOffset_Activity
-* END**************************************************************************/
-void Adc_Sar_Ip_SetUserGainAndOffset(const uint32 Instance,
-                                     const uint16 Gain,
-                                     const uint8 Offset)
-{
-    uint32 RegVal;
-    ADC_Type * AdcBasePtr = NULL_PTR;
-    /* Write in RegVal the value needed for the register. */
-
-#if (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON)
-    DevAssert((boolean)(Instance < ADC_SAR_IP_INSTANCE_COUNT));
-#endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
-
-    {
-        AdcBasePtr = Adc_Sar_Ip_apxAdcBase[Instance];
-
-        RegVal = ADC_USER_OFFSET(Offset);
-        RegVal |= ADC_USER_GAIN(Gain);
-        AdcBasePtr->ADC_USER_OFFSET_GAIN_REG = RegVal;
-    }
-}
-#endif /* ADC_SAR_IP_USER_OFFSET_GAIN_REG_AVAILABLE */
 
 
 /*FUNCTION*********************************************************************
@@ -4504,8 +4692,12 @@ uint32 Adc_Sar_Ip_GetDataAddress(uint32 u32Instance,
 #endif /* ADC_SAR_IP_BAD_ACCESS_PROT_CHANNEL */
 #endif /* (ADC_SAR_IP_DEV_ERROR_DETECT == STD_ON) */
 
+    ADC_Type * AdcBasePtr = NULL_PTR;
+    /* Write in RegVal the value needed for the register. */
+
     {
-        returnAddr = (Adc_Sar_Ip_uintPtrType)&(CDR(Adc_Sar_Ip_apxAdcBase[u32Instance], u32ChannelIndex));
+        AdcBasePtr  = Adc_Sar_Ip_apxAdcBase[u32Instance];
+        returnAddr = (Adc_Sar_Ip_uintPtrType)Adc_Sar_GetRegisterAddr((volatile const uint32 *)&(AdcBasePtr->PCDR[0]), u32ChannelIndex);
     }
     return returnAddr;
 }

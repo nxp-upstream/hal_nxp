@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566.h
- * @version 2.0
- * @date 2025-04-14
+ * @version 2.6
+ * @date 2026-06-26
  * @brief Peripheral Access Layer for S32K566
  *
  * This file contains register definitions and macros for easy access to their
@@ -52,6 +52,7 @@
 * Violates MISRA 2012 Required Rule 21.1, defined macro '__I' is reserved to the compiler
 * This type qualifier is needed to ensure correct I/O access and addressing.
 */
+
 
 /* ----------------------------------------------------------------------------
    -- MCU activation

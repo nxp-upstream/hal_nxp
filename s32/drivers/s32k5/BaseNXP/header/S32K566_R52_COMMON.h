@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566
  *
  * This file contains register definitions and macros for easy access to their
@@ -75,7 +75,7 @@
  * compatible) */
 #define MCU_MEM_MAP_VERSION 0x0200U
 /** Memory map minor version */
-#define MCU_MEM_MAP_VERSION_MINOR 0x0002U
+#define MCU_MEM_MAP_VERSION_MINOR 0x0007U
 
 /* ----------------------------------------------------------------------------
    -- Generic macros
@@ -175,11 +175,11 @@ typedef enum {
   R52_HYPERV_TIM_INT_IRQn      = 26,               /**< Per core: Hypervisor Timer */
   R52_VIRTUAL_TIM_INT_IRQn     = 27,               /**< Per core: Virtual Timer */
   R52_EL1_TIM_INT_IRQn         = 30,               /**< Per core: Non-secure EL1  Physical Timer */
-  R52_DSP_INT0_IRQn            = 32,               /**< ORed requests to MU0 */
-  R52_DSP_INT1_IRQn            = 33,               /**< ORed requests to MU1 */
-  R52_DSP_INT2_IRQn            = 34,               /**< ORed requests to MU2 */
-  R52_DSP_INT3_IRQn            = 35,               /**< ORed requests to MU3 */
-  R52_eDMA5_TCD0_2_INT_IRQn    = 36,               /**< DMA transfer complete and error channel 0/DMA transfer complete and error channel 1 */
+  R52_DSP_INT0_IRQn            = 32,               /**< ORed requests to MU0_A */
+  R52_DSP_INT1_IRQn            = 33,               /**< ORed requests to MU1_A */
+  R52_DSP_INT2_IRQn            = 34,               /**< ORed requests to MU2_A */
+  R52_DSP_INT3_IRQn            = 35,               /**< ORed requests to MU3_A */
+  R52_eDMA5_TCD0_1_INT_IRQn    = 36,               /**< DMA transfer complete and error channel 0/DMA transfer complete and error channel 1 */
   R52_eDMA5_TCD2_3_INT_IRQn    = 37,               /**< DMA transfer complete and error channel 2/DMA transfer complete and error channel 3 */
   R52_eDMA5_TCD4_5_INT_IRQn    = 38,               /**< DMA transfer complete and error channel 4/DMA transfer complete and error channel 5 */
   R52_eDMA5_TCD6_7_INT_IRQn    = 39,               /**< DMA transfer complete and error channel 6/DMA transfer complete and error channel 7 */
@@ -206,15 +206,12 @@ typedef enum {
   R52_CSTCU_INT_IRQn           = 63,               /**< Self-test complete */
   R52_VFCCU_INT5_IRQn          = 64,               /**< Per core: Central FCCU reaction 5 */
   R52_VFCCU_INT6_IRQn          = 65,               /**< Per core: Central FCCU reaction 6 */
-  R52_VFCCU_INT7_IRQn          = 66,               /**< Per core: Central FCCU reaction 7 */
   R52_VFCCU_INT8_IRQn          = 67,               /**< Central FCCU reaction index0 */
   R52_VFCCU_INT9_IRQn          = 68,               /**< Central FCCU reaction index1 */
   R52_ERM0_INT0_1_IRQn         = 70,               /**< Single-bit correctable event/Multi-bit uncorrectable error event */
   R52_ERM1_INT0_1_IRQn         = 71,               /**< Single-bit correctable event/Multi-bit uncorrectable error event */
   R52_ERM2_INT0_1_IRQn         = 72,               /**< Single-bit correctable event/Multi-bit uncorrectable error event */
   R52_ERM3_INT0_1_IRQn         = 73,               /**< Single-bit correctable event/Multi-bit uncorrectable error event */
-  R52_ERM4_INT0_1_IRQn         = 74,               /**< Single-bit correctable event/Multi-bit uncorrectable error event */
-  R52_ERM5_INT0_1_IRQn         = 75,               /**< Single-bit correctable event/Multi-bit uncorrectable error event */
   R52_AES_ACCEL_INT0_2_IRQn    = 76,               /**< Application 0/Application 0 timeout/Application 0 keystore error */
   R52_AES_ACCEL_INT3_5_IRQn    = 77,               /**< Application 1/Application 1 timeout/Application 1 keystore error */
   R52_AES_ACCEL_INT6_8_IRQn    = 78,               /**< Application 2/Application 2 timeout/Application 2 keystore error */
@@ -232,28 +229,14 @@ typedef enum {
   R52_SENTMU5_INT0_2_IRQn      = 90,               /**< ORed TX request to MU5A/ORed RX request to MU5A/ORed general purpose request to MU5A */
   R52_SENTMU6_INT0_2_IRQn      = 91,               /**< ORed TX request to MU6A/ORed RX request to MU6A/ORed general purpose request to MU6A */
   R52_SENTMU7_INT0_2_IRQn      = 92,               /**< ORed TX request to MU7A/ORed RX request to MU7A/ORed general purpose request to MU7A */
-  R52_SARADC0_INT0_2_IRQn      = 93,               /**< End of conversion/Error/Analog watchdog */
-  R52_SARADC1_INT0_2_IRQn      = 94,               /**< End of conversion/Error/Analog watchdog */
-  R52_BCTU_INT0_5_IRQn         = 95,               /**< ADC conversion triggered/ADC0 conversion data ready/ADC1 conversion data ready/ADC last command of list issued/FIFO1/FIFO2 */
-  R52_eMIOS0_INT0_3_IRQn       = 96,               /**< Channel 0/Channel 1/Channel 2/Channel 3 */
-  R52_eMIOS0_INT4_7_IRQn       = 97,               /**< Channel 4/Channel 5/Channel 6/Channel 7 */
-  R52_eMIOS0_INT8_11_IRQn      = 98,               /**< Channel 8/Channel 9/Channel 10/Channel 11 */
-  R52_eMIOS0_INT12_15_IRQn     = 99,               /**< Channel 12/Channel 13/Channel 14/Channel 15 */
-  R52_eMIOS0_INT16_19_IRQn     = 100,              /**< Channel 16/Channel 17/Channel 18/Channel 19 */
-  R52_eMIOS0_INT20_23_IRQn     = 101,              /**< Channel 20/Channel 21/Channel 22/Channel 23 */
-  R52_eMIOS1_INT0_3_IRQn       = 102,              /**< Channel 0/Channel 1/Channel 2/Channel 3 */
-  R52_eMIOS1_INT4_7_IRQn       = 103,              /**< Channel 4/Channel 5/Channel 6/Channel 7 */
-  R52_eMIOS1_INT8_11_IRQn      = 104,              /**< Channel 8/Channel 9/Channel 10/Channel 11 */
-  R52_eMIOS1_INT12_15_IRQn     = 105,              /**< Channel 12/Channel 13/Channel 14/Channel 15 */
-  R52_eMIOS1_INT16_19_IRQn     = 106,              /**< Channel 16/Channel 17/Channel 18/Channel 19 */
-  R52_eMIOS1_INT20_23_IRQn     = 107,              /**< Channel 20/Channel 21/Channel 22/Channel 23 */
-  R52_eMIOS2_INT0_3_IRQn       = 108,              /**< Channel 0/Channel 1/Channel 2/Channel 3 */
-  R52_eMIOS2_INT4_7_IRQn       = 109,              /**< Channel 4/Channel 5/Channel 6/Channel 7 */
-  R52_eMIOS2_INT8_11_IRQn      = 110,              /**< Channel 8/Channel 9/Channel 10/Channel 11 */
-  R52_eMIOS2_INT12_15_IRQn     = 111,              /**< Channel 12/Channel 13/Channel 14/Channel 15 */
-  R52_eMIOS2_INT16_19_IRQn     = 112,              /**< Channel 16/Channel 17/Channel 18/Channel 19 */
-  R52_eMIOS2_INT20_23_IRQn     = 113,              /**< Channel 20/Channel 21/Channel 22/Channel 23 */
-  R52_GTM_INT0_28_IRQn         = 114,              /**< GTM ERR/GTM AEI/GTM ARU/GTM BRC/GTM SPE0/GTM SPE1/GTM CMP/GTM PSM0/GTM DPLL/GTM TIM0/GTM TIM1/GTM TIM2/GTM MCS0/GTM MCS1/GTM MCS2/GTM MCS3/GTM MCS0_S/GTM MCS1_S/GTM MCS2_S/GTM MCS3_S/GTM TOM0/GTM TOM1/GTM TIO1_G0/GTM TIO2_G0/GTM TIO3_G0/GTM ATOM0/GTM ATOM1/GTM ATOM2/GTM ATOM3 */
+  R52_SARADC0_INT0_2_BCTU0_INT0_5_IRQn = 93,       /**< End of conversion/Error/Analog watchdog/ADC conversion triggered/ADC0 conversion data ready/ADC1 conversion data ready/ADC last command of list issued/FIFO1/FIFO2 */
+  R52_SARADC1_INT0_2_BCTU1_INT0_5_IRQn = 94,       /**< End of conversion/Error/Analog watchdog/ADC conversion triggered/ADC0 conversion data ready/ADC1 conversion data ready/ADC last command of list issued/FIFO1/FIFO2 */
+  R52_eMIOS0_INT0_11_IRQn      = 96,               /**< Channel 0/Channel 1/Channel 2/Channel 3/Channel 4/Channel 5/Channel 6/Channel 7/Channel 8/Channel 9/Channel 10/Channel 11 */
+  R52_eMIOS0_INT12_23_IRQn     = 97,               /**< Channel 12/Channel 13/Channel 14/Channel 15/Channel 16/Channel 17/Channel 18/Channel 19/Channel 20/Channel 21/Channel 22/Channel 23 */
+  R52_eMIOS1_INT0_11_IRQn      = 102,              /**< Channel 0/Channel 1/Channel 2/Channel 3/Channel 4/Channel 5/Channel 6/Channel 7/Channel 8/Channel 9/Channel 10/Channel 11 */
+  R52_eMIOS1_INT12_23_IRQn     = 103,              /**< Channel 12/Channel 13/Channel 14/Channel 15/Channel 16/Channel 17/Channel 18/Channel 19/Channel 20/Channel 21/Channel 22/Channel 23 */
+  R52_eMIOS2_INT0_11_IRQn      = 108,              /**< Channel 0/Channel 1/Channel 2/Channel 3/Channel 4/Channel 5/Channel 6/Channel 7/Channel 8/Channel 9/Channel 10/Channel 11 */
+  R52_eMIOS2_INT12_23_IRQn     = 109,              /**< Channel 12/Channel 13/Channel 14/Channel 15/Channel 16/Channel 17/Channel 18/Channel 19/Channel 20/Channel 21/Channel 22/Channel 23 */
   R52_LCU0_INT0_2_IRQn         = 115,              /**< Logic Cell 0/Logic Cell 1/Logic Cell 2 */
   R52_LCU1_INT0_2_IRQn         = 116,              /**< Logic Cell 0/Logic Cell 1/Logic Cell 2 */
   R52_SINC_INT0_3_IRQn         = 117,              /**< Channel 0/Channel 1/Channel 2/Channel 3 */
@@ -266,40 +249,23 @@ typedef enum {
   R52_DSPI_MSC0_INT_IRQn       = 124,              /**< DSPI Global (OR of all lines) */
   R52_DSPI_MSC1_INT_IRQn       = 125,              /**< DSPI Global (OR of all lines) */
   R52_XSPI_INT0_1_IRQn         = 126,              /**< XSPI/FlashA ECC error */
-  R52_FLEXCAN0_INT0_8_IRQn     = 127,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN0_INT9_15_IRQn    = 128,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN1_INT0_8_IRQn     = 129,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN1_INT9_15_IRQn    = 130,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN2_INT0_8_IRQn     = 131,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN2_INT9_15_IRQn    = 132,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN3_INT0_8_IRQn     = 133,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN3_INT9_15_IRQn    = 134,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN4_INT0_8_IRQn     = 135,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN4_INT9_15_IRQn    = 136,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN5_INT0_8_IRQn     = 137,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN5_INT9_15_IRQn    = 138,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN6_INT0_8_IRQn     = 139,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN6_INT9_15_IRQn    = 140,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN7_INT0_8_IRQn     = 141,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN7_INT9_15_IRQn    = 142,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN8_INT0_8_IRQn     = 143,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN8_INT9_15_IRQn    = 144,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN9_INT0_8_IRQn     = 145,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN9_INT9_15_IRQn    = 146,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN10_INT0_8_IRQn    = 147,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN10_INT9_15_IRQn   = 148,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN11_INT0_8_IRQn    = 149,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN11_INT9_15_IRQn   = 150,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN12_INT0_8_IRQn    = 151,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN12_INT9_15_IRQn   = 152,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN13_INT0_8_IRQn    = 153,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN13_INT9_15_IRQn   = 154,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN14_INT0_8_IRQn    = 155,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN14_INT9_15_IRQn   = 156,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN15_INT0_8_IRQn    = 157,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN15_INT9_15_IRQn   = 158,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
-  R52_FLEXCAN16_INT0_8_IRQn    = 159,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_FLEXCAN16_INT9_15_IRQn   = 160,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN0_INT0_13_IRQn    = 127,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN1_INT0_13_IRQn    = 129,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN2_INT0_13_IRQn    = 131,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN3_INT0_13_IRQn    = 133,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN4_INT0_13_IRQn    = 135,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN5_INT0_13_IRQn    = 137,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN6_INT0_13_IRQn    = 139,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN7_INT0_13_IRQn    = 141,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN8_INT0_13_IRQn    = 143,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN9_INT0_13_IRQn    = 145,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN10_INT0_13_IRQn   = 147,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN11_INT0_13_IRQn   = 149,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN12_INT0_13_IRQn   = 151,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN13_INT0_13_IRQn   = 153,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN14_INT0_13_IRQn   = 155,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN15_INT0_13_IRQn   = 157,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_FLEXCAN16_INT0_13_IRQn   = 159,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
   R52_FLEXIO0_INT_IRQn         = 161,              /**< FlexIO */
   R52_FLEXIO1_INT_IRQn         = 162,              /**< FlexIO */
   R52_FLEXRAY_INT0_11_IRQn     = 163,              /**< LRAM Non-Corrected Error/DRAM Non-Corrected Error/LRAM Corrected Error/DRAM Corrected Error/Receive FIFO channel A not empty/Receive FIFO channel B not empty/Wakeup/Combined protocol status and error/Combined CHI error/Combined transmit message buffer/Combined receive message buffer/Global */
@@ -313,8 +279,6 @@ typedef enum {
   R52_LPSPI3_INT_IRQn          = 171,              /**< Transmit and receive data and errors */
   R52_LPSPI4_INT_IRQn          = 172,              /**< Transmit and receive data and errors */
   R52_LPSPI5_INT_IRQn          = 173,              /**< Transmit and receive data and errors */
-  R52_LPSPI6_INT_IRQn          = 174,              /**< Transmit and receive data and errors */
-  R52_LPSPI7_INT_IRQn          = 175,              /**< Transmit and receive data and errors */
   R52_LPUART0_INT0_1_IRQn      = 176,              /**< Transmit data and errors/Receive data and errors */
   R52_LPUART1_INT0_1_IRQn      = 177,              /**< Transmit data and errors/Receive data and errors */
   R52_LPUART2_INT0_1_IRQn      = 178,              /**< Transmit data and errors/Receive data and errors */
@@ -336,8 +300,7 @@ typedef enum {
   R52_LPUART18_INT0_1_IRQn     = 194,              /**< Transmit data and errors/Receive data and errors */
   R52_LPUART19_INT0_1_IRQn     = 195,              /**< Transmit data and errors/Receive data and errors */
   R52_LPUART20_INT0_1_IRQn     = 196,              /**< Transmit data and errors/Receive data and errors */
-  R52_LPUART_MSC_INT0_1_IRQn   = 197,              /**< Transmit data and errors/Receive data and errors */
-  R52_LFAST_INT0_4_IRQn        = 198,              /**< Transmit/Transmit exception/Receive/Receive exception/ICLC Receive */
+  R52_LPUART21_INT0_1_IRQn     = 197,              /**< Transmit data and errors/Receive data and errors */
   R52_MSGINTR0_INT0_2_IRQn     = 199,              /**< Message signaled interrupt register 0/Message signaled interrupt register 1/Message signaled interrupt register 2 */
   R52_MSGINTR1_INT0_2_IRQn     = 200,              /**< Message signaled interrupt register 0/Message signaled interrupt register 1/Message signaled interrupt register 2 */
   R52_MSGINTR2_INT0_2_IRQn     = 201,              /**< Message signaled interrupt register 0/Message signaled interrupt register 1/Message signaled interrupt register 2 */
@@ -347,13 +310,11 @@ typedef enum {
   R52_MSGINTR6_INT0_2_IRQn     = 205,              /**< Message signaled interrupt register 0/Message signaled interrupt register 1/Message signaled interrupt register 2 */
   R52_MSGINTR7_INT0_2_IRQn     = 206,              /**< Message signaled interrupt register 0/Message signaled interrupt register 1/Message signaled interrupt register 2 */
   R52_NETC_IEPRC_INT0_1_IRQn   = 207,              /**< NETC Root Complex PCI 0/NETC Root Complex PCI 1 */
-  R52_PSI50_INT0_23_IRQn       = 208,              /**< PSI5 channel 0 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 0 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 0 new message received/PSI5 channel 0 message overwrite/PSI5 channel 0 error/PSI5 channel 0 combined/PSI5 channel 1 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 1 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 1 new message received/PSI5 channel 1 message overwrite/PSI5 channel 1 error/PSI5 channel 1 combined/PSI5 channel 2 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 2 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 2 new message received/PSI5 channel 2 message overwrite/PSI5 channel 2 error/PSI5 channel 2 combined/PSI5 channel 3 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 3 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 3 new message received/PSI5 channel 3 message overwrite/PSI5 channel 3 error/PSI5 channel 3 combined */
-  R52_PSI51_INT0_23_IRQn       = 209,              /**< PSI5 channel 0 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 0 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 0 new message received/PSI5 channel 0 message overwrite/PSI5 channel 0 error/PSI5 channel 0 combined/PSI5 channel 1 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 1 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 1 new message received/PSI5 channel 1 message overwrite/PSI5 channel 1 error/PSI5 channel 1 combined/PSI5 channel 2 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 2 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 2 new message received/PSI5 channel 2 message overwrite/PSI5 channel 2 error/PSI5 channel 2 combined/PSI5 channel 3 DMA combined; asserted when data overflow/underflow occurs or dma transfer finished/PSI5 channel 3 combined general; asserted when SENT message arrives/has an error or when the data output register request for new data or are overwritten when not ready to accept new data/PSI5 channel 3 new message received/PSI5 channel 3 message overwrite/PSI5 channel 3 error/PSI5 channel 3 combined */
-  R52_PSI5_S0_INT0_18_IRQn     = 210,              /**< PS_SR_IRQ[0]/PS_SR_IRQ[1]/PS_SR_IRQ[2]/PS_SR_IRQ[3]/PS_SR_IRQ[4]/PS_SR_IRQ[5]/PS_SR_IRQ[6]/PS_SR_IRQ[7]/PSI5_E2SSR[1]/PSI5_E2SSR[2]/PSI5_E2SSR[3]/PSI5_E2SSR[4]/PSI5_E2SSR[5]/PSI5_E2SSR[6]/PSI5_E2SSR[7]/PS_GLSR/PSI5_S_0_UART_RX/PSI5_S_0_UART_TX/PSI5_S_0_UART_ERR */
-  R52_PSI5_S1_INT0_18_IRQn     = 211,              /**< PS_SR_IRQ[0]/PS_SR_IRQ[1]/PS_SR_IRQ[2]/PS_SR_IRQ[3]/PS_SR_IRQ[4]/PS_SR_IRQ[5]/PS_SR_IRQ[6]/PS_SR_IRQ[7]/PSI5_E2SSR[1]/PSI5_E2SSR[2]/PSI5_E2SSR[3]/PSI5_E2SSR[4]/PSI5_E2SSR[5]/PSI5_E2SSR[6]/PSI5_E2SSR[7]/PS_GLSR/PSI5_S_0_UART_RX/PSI5_S_0_UART_TX/PSI5_S_0_UART_ERR */
+  R52_SENT0_INT_IRQn           = 208,              /**< SENT global (OR of all lines) */
+  R52_SENT1_INT_IRQn           = 209,              /**< SENT global (OR of all lines) */
+  R52_SENT2_INT_IRQn           = 210,              /**< SENT global (OR of all lines) */
+  R52_SENT3_INT_IRQn           = 211,              /**< SENT global (OR of all lines) */
   R52_RXLUT_INT_IRQn           = 212,              /**< RXLUT */
-  R52_SIPI_INT0_IRQn           = 213,              /**< Read channel 2 */
-  R52_SIPI_INT1_6_IRQn         = 214,              /**< Read channel 1/Read channel 3/Read channel 4/Error 1/Error 2/Trigger command */
   R52_SAI0_INT0_1_IRQn         = 216,              /**< Receive/Transmit */
   R52_SAI1_INT0_1_IRQn         = 217,              /**< Receive/Transmit */
   R52_uSDHC_INT_IRQn           = 218,              /**< uSDHC */
@@ -368,26 +329,23 @@ typedef enum {
   R52_LPE_MC_RGM_INT_IRQn      = 228,              /**< RGM */
   R52_LPE_SWT_INT_IRQn         = 229,              /**< Initial time-out */
   R52_LPE_SIUL2_INT_IRQn       = 230,              /**< Vector 0 */
-  R52_LPE_WKPU_INT0_8_IRQn     = 231,              /**< Group 0/Group 1/Group 2/Group 3/Group 4/Group 5/Group 6/Group 7/Group 8 */
+  R52_LPE_WKPU_INT0_15_IRQn    = 231,              /**< Group 0/Group 1/Group 2/Group 3/Group 4/Group 5/Group 6/Group 7/Group 8 */
   R52_LPE_WKPU_INT14_IRQn      = 232,              /**< Per core: Active low non-maskable request 5 */
   R52_LPE_WKPU_INT15_IRQn      = 233,              /**< Per core: Active low non-maskable request 6 */
-  R52_LPE_WKPU_INT16_IRQn      = 234,              /**< Per core: Active low non-maskable request 7 */
-  R52_LPE_CXPI0_INT_IRQn       = 235,              /**< ORed arbitration loss, dominant timeout, wakeup pulse reception */
-  R52_LPE_CXPI1_INT_IRQn       = 236,              /**< ORed arbitration loss, dominant timeout, wakeup pulse reception */
+  R52_LPE_CXPI0_INT_IRQn       = 235,              /**< ORed arbitration loss-dominant timeout-wakeup pulse reception */
+  R52_LPE_CXPI1_INT_IRQn       = 236,              /**< ORed arbitration loss-dominant timeout-wakeup pulse reception */
   R52_LPE_ERM_INT0_1_IRQn      = 237,              /**< Single-bit correctable event/Multi-bit uncorrectable error event */
-  R52_LPE_SARADC_INT0_2_IRQn   = 238,              /**< End of conversion/Error/Analog watchdog */
+  R52_LPE_SARADC_INT0_2_LPE_BCTU_INT0_5_IRQn = 238, /**< End of conversion/Error/Analog watchdog/ADC conversion triggered/ADC0 conversion data ready/ADC1 conversion data ready/ADC last command of list issued/FIFO1/FIFO2 */
   R52_LPE_LPCMP0_INT_IRQn      = 239,              /**< Asynchronous */
   R52_LPE_LPCMP1_INT_IRQn      = 240,              /**< Asynchronous */
   R52_LPE_LPCMP2_INT_IRQn      = 241,              /**< Asynchronous */
   R52_LPE_TEMPSENSE_INT0_3_IRQn = 242,             /**< Data ready 0/Comparator threshold 0/Comparator threshold 1/Comparator threshold 2 */
-  R52_LPE_BCTU_INT0_4_IRQn     = 243,              /**< ADC conversion triggered/ADC0 conversion data ready/ADC last command of list issued/FIFO1/FIFO2 */
   R52_LPE_FTM_INT0_10_IRQn     = 244,              /**< Channel 0/Channel 1/Channel 2/Channel 3/Channel 4/Channel 5/Channel 6/Channel 7/Fault/Overflow/Reload */
   R52_LPE_LCU_INT_IRQn         = 245,              /**< Logic Cell 0 */
   R52_LPE_PIT_RTI_INT0_3_IRQn  = 246,              /**< Channel 0/Channel 1/Channel 2/Channel 3/Channel 4 (RTI) */
   R52_LPE_RTC_API_INT0_1_IRQn  = 247,              /**< RTC compare and counter overflow/API compare */
   R52_LPE_STM_INT0_3_IRQn      = 248,              /**< Channel 0/Channel 1/Channel 2/Channel 3 */
-  R52_LPE_FLEXCAN_INT0_8_IRQn  = 249,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 96 to >= 96/Receive Error Counter transition from < 96 to >= 96/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN */
-  R52_LPE_FLEXCAN_INT9_15_IRQn = 250,              /**< The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
+  R52_LPE_FLEXCAN_INT0_13_IRQn = 249,              /**< CAN bus went to Bus Off state/CAN has completed the Bus Off count process (it has counted 11 recessive bits 128 times) and is ready for bus off recover/Errors detected on the CAN bus/Errors detected on the CAN bus for FD messages in the Fast Bit Rate region/Transmit Error Counter transition from < 128 to >= 128/Receive Error Counter transition from < 128 to >= 128/Correctable error detected in memory read access/Non-correctable error detected in memory read access by host (cpu)/Non-correctable error detected in memory read access by CAN/The number of messages stored in FIFO is greater than the FIFO watermarker/At least one message stored in FIFO/An underflow occurs in the FIFO/An overflow occurs in the FIFO/All Message Buffers */
   R52_LPE_LPI2C_INT0_3_IRQn    = 251,              /**< Master/Asynchronous master/Slave/Asynchronous slave */
   R52_LPE_LPSPI0_INT0_1_IRQn   = 252,              /**< Transmit and receive data and errors/Asynchronous */
   R52_LPE_LPSPI1_INT0_1_IRQn   = 253,              /**< Transmit and receive data and errors/Asynchronous */
@@ -424,19 +382,9 @@ typedef enum {
   R52_CPE_MRU3_INT2_IRQn       = 284,              /**< Per core: Notification channel 2 */
   R52_CPE_MRU3_INT3_IRQn       = 285,              /**< Per core: Notification channel 3 */
   R52_CPE_MRU3_INT4_IRQn       = 286,              /**< Channel reset */
-  R52_CPE_MRU4_INT0_IRQn       = 287,              /**< Per core: Notification channel 0 */
-  R52_CPE_MRU4_INT1_IRQn       = 288,              /**< Per core: Notification channel 1 */
-  R52_CPE_MRU4_INT2_IRQn       = 289,              /**< Per core: Notification channel 2 */
-  R52_CPE_MRU4_INT3_IRQn       = 290,              /**< Per core: Notification channel 3 */
-  R52_CPE_MRU4_INT4_IRQn       = 291,              /**< Channel reset */
-  R52_CPE_MRU5_INT0_IRQn       = 292,              /**< Per core: Notification channel 0 */
-  R52_CPE_MRU5_INT1_IRQn       = 293,              /**< Per core: Notification channel 1 */
-  R52_CPE_MRU5_INT2_IRQn       = 294,              /**< Per core: Notification channel 2 */
-  R52_CPE_MRU5_INT3_IRQn       = 295,              /**< Per core: Notification channel 3 */
-  R52_CPE_MRU5_INT4_IRQn       = 296,              /**< Channel reset */
   R52_CPE_SWT0_INT_IRQn        = 297,              /**< Initial time-out */
   R52_CPE_SWT1_INT_IRQn        = 298,              /**< Initial time-out */
-  R52_CPE_SWT2_INT_IRQn        = 299,              /**< Initial time-out */
+  R52_MSGINTR8_INT0_2_IRQn     = 300,              /**< Message signaled interrupt register 0/Message signaled interrupt register 1/Message signaled interrupt register 2 */
   R52_CPE_PIT0_INT0_IRQn       = 303,              /**< Channel 0 */
   R52_CPE_PIT0_INT1_IRQn       = 304,              /**< Channel 1 */
   R52_CPE_PIT0_INT2_IRQn       = 305,              /**< Channel 2 */
@@ -445,10 +393,6 @@ typedef enum {
   R52_CPE_PIT1_INT1_IRQn       = 308,              /**< Channel 1 */
   R52_CPE_PIT1_INT2_IRQn       = 309,              /**< Channel 2 */
   R52_CPE_PIT1_INT3_IRQn       = 310,              /**< Channel 3 */
-  R52_CPE_PIT2_INT0_IRQn       = 311,              /**< Channel 0 */
-  R52_CPE_PIT2_INT1_IRQn       = 312,              /**< Channel 1 */
-  R52_CPE_PIT2_INT2_IRQn       = 313,              /**< Channel 2 */
-  R52_CPE_PIT2_INT3_IRQn       = 314,              /**< Channel 3 */
   R52_CPE_STM0_INT0_IRQn       = 315,              /**< Channel 0 */
   R52_CPE_STM0_INT1_IRQn       = 316,              /**< Channel 1 */
   R52_CPE_STM0_INT2_IRQn       = 317,              /**< Channel 2 */
@@ -457,10 +401,6 @@ typedef enum {
   R52_CPE_STM1_INT1_IRQn       = 320,              /**< Channel 1 */
   R52_CPE_STM1_INT2_IRQn       = 321,              /**< Channel 2 */
   R52_CPE_STM1_INT3_IRQn       = 322,              /**< Channel 3 */
-  R52_CPE_STM2_INT0_IRQn       = 323,              /**< Channel 0 */
-  R52_CPE_STM2_INT1_IRQn       = 324,              /**< Channel 1 */
-  R52_CPE_STM2_INT2_IRQn       = 325,              /**< Channel 2 */
-  R52_CPE_STM2_INT3_IRQn       = 326,              /**< Channel 3 */
   R52_CPE_PMC0_INT_IRQn        = 327               /**< Test program has completed */
 } IRQn_Type;
 

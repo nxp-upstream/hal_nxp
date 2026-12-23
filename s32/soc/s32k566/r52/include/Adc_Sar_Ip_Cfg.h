@@ -1,8 +1,25 @@
-/*
- * Copyright 2024-2025 NXP
- *
- * SPDX-License-Identifier: BSD-3-Clause
- */
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.9
+*   Platform             : CORTEXM
+*   Peripheral           : ADC_SAR
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.9.0
+*   Autosar Revision     : ASR_REL_4_9_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : S32K5_RTD_1_0_0_D2610_ASR_REL_4_9_REV_0000_20261027
+*
+*   Copyright 2024 - 2026 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be 
+*   used strictly in accordance with the applicable license terms. By expressly 
+*   accepting such terms or by downloading, installing, activating and/or otherwise 
+*   using the software, you are agreeing that you have read, and that you agree to 
+*   comply with and are bound by, such license terms. If you do not agree to be 
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
 
 #ifndef ADC_SAR_IP_CFG_H
 #define ADC_SAR_IP_CFG_H
@@ -35,8 +52,8 @@ extern "C"{
 #define ADC_SAR_IP_AR_RELEASE_MAJOR_VERSION_CFG       4
 #define ADC_SAR_IP_AR_RELEASE_MINOR_VERSION_CFG       9
 #define ADC_SAR_IP_AR_RELEASE_REVISION_VERSION_CFG    0
-#define ADC_SAR_IP_SW_MAJOR_VERSION_CFG               0
-#define ADC_SAR_IP_SW_MINOR_VERSION_CFG               8
+#define ADC_SAR_IP_SW_MAJOR_VERSION_CFG               1
+#define ADC_SAR_IP_SW_MINOR_VERSION_CFG               0
 #define ADC_SAR_IP_SW_PATCH_VERSION_CFG               0
 
 /*==================================================================================================
@@ -91,8 +108,6 @@ extern "C"{
 /*==================================================================================================
 *                                      DEFINES AND MACROS
 ==================================================================================================*/
-
-
 /*==================================================================================================
 *                                             ENUMS
 ==================================================================================================*/

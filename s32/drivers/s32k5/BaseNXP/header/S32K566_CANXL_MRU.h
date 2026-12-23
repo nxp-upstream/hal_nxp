@@ -1,14 +1,14 @@
 /*
  * Copyright 1997-2016 Freescale Semiconductor, Inc.
- * Copyright 2016-2025 NXP
+ * Copyright 2016-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*!
  * @file S32K566_CANXL_MRU.h
- * @version 2.2
- * @date 2025-10-16
+ * @version 2.7
+ * @date 2026-09-09
  * @brief Peripheral Access Layer for S32K566_CANXL_MRU
  *
  * This file contains register definitions and macros for easy access to their
@@ -89,17 +89,21 @@ typedef struct CANXL_MRU_Struct {
 } CANXL_MRU_Type, *CANXL_MRU_MemMapPtr;
 
 /** Number of instances of the CANXL_MRU module. */
-#define CANXL_MRU_INSTANCE_COUNT                 (1u)
+#define CANXL_MRU_INSTANCE_COUNT                 (2u)
 
 /* CANXL_MRU - Peripheral instance base addresses */
-/** Peripheral CANEXCEL__MRU base address */
-#define IP_CANEXCEL__MRU_BASE                    (0x6A027000u)
-/** Peripheral CANEXCEL__MRU base pointer */
-#define IP_CANEXCEL__MRU                         ((CANXL_MRU_Type *)IP_CANEXCEL__MRU_BASE)
+/** Peripheral CANEXCEL0__MRU base address */
+#define IP_CANEXCEL0__MRU_BASE                   (0x6A027000u)
+/** Peripheral CANEXCEL0__MRU base pointer */
+#define IP_CANEXCEL0__MRU                        ((CANXL_MRU_Type *)IP_CANEXCEL0__MRU_BASE)
+/** Peripheral CANEXCEL1__MRU base address */
+#define IP_CANEXCEL1__MRU_BASE                   (0x6A427000u)
+/** Peripheral CANEXCEL1__MRU base pointer */
+#define IP_CANEXCEL1__MRU                        ((CANXL_MRU_Type *)IP_CANEXCEL1__MRU_BASE)
 /** Array initializer of CANXL_MRU peripheral base addresses */
-#define IP_CANXL_MRU_BASE_ADDRS                  { IP_CANEXCEL__MRU_BASE }
+#define IP_CANXL_MRU_BASE_ADDRS                  { IP_CANEXCEL0__MRU_BASE, IP_CANEXCEL1__MRU_BASE }
 /** Array initializer of CANXL_MRU peripheral base pointers */
-#define IP_CANXL_MRU_BASE_PTRS                   { IP_CANEXCEL__MRU }
+#define IP_CANXL_MRU_BASE_PTRS                   { IP_CANEXCEL0__MRU, IP_CANEXCEL1__MRU }
 
 /* ----------------------------------------------------------------------------
    -- CANXL_MRU Register Masks

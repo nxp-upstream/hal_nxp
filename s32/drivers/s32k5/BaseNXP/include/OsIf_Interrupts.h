@@ -1,11 +1,11 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
 *   @file OsIf_Interrupts.h
-*   @version 0.8.0
+*   @version 1.0.0
 *
 *   @brief   BaseNXP - Driver header file.
 *   @details Specific driver header file
@@ -28,7 +28,7 @@ extern "C"{
 ==================================================================================================*/
 #include "OsIf_Cfg.h"
 
-#if (defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS))
+#if (defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS) || defined(USING_OS_PX5_RTOS))
 /*==================================================================================================
 *                                 SOURCE FILE VERSION INFORMATION
 ==================================================================================================*/
@@ -36,8 +36,8 @@ extern "C"{
 #define OSIF_INTERRUPTS_AR_RELEASE_MAJOR_VERSION     4
 #define OSIF_INTERRUPTS_AR_RELEASE_MINOR_VERSION     9
 #define OSIF_INTERRUPTS_AR_RELEASE_REVISION_VERSION  0
-#define OSIF_INTERRUPTS_SW_MAJOR_VERSION             0
-#define OSIF_INTERRUPTS_SW_MINOR_VERSION             8
+#define OSIF_INTERRUPTS_SW_MAJOR_VERSION             1
+#define OSIF_INTERRUPTS_SW_MINOR_VERSION             0
 #define OSIF_INTERRUPTS_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -103,7 +103,7 @@ void OsIf_Interrupts_SuspendAllInterrupts(void);
 #define BASENXP_STOP_SEC_CODE
 #include "BaseNXP_MemMap.h"
 
-#endif /* defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS) */
+#endif /* defined(USING_OS_ZEPHYR) || defined(USING_OS_FREERTOS) || defined(USING_OS_PX5_RTOS) */
 
 #ifdef __cplusplus
 }

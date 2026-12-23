@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -28,6 +28,7 @@ extern "C"{
 ==================================================================================================*/
 #include "Std_Types.h"
 #include "Emios_Pwm_Ip_Cfg.h"
+#include "Emios_Pwm_Ip.h"
 
 /*==================================================================================================
 *                                 SOURCE FILE VERSION INFORMATION
@@ -36,8 +37,8 @@ extern "C"{
 #define EMIOS_PWM_IP_HWACCESS_AR_RELEASE_MAJOR_VERSION     4
 #define EMIOS_PWM_IP_HWACCESS_AR_RELEASE_MINOR_VERSION     9
 #define EMIOS_PWM_IP_HWACCESS_AR_RELEASE_REVISION_VERSION  0
-#define EMIOS_PWM_IP_HWACCESS_SW_MAJOR_VERSION             0
-#define EMIOS_PWM_IP_HWACCESS_SW_MINOR_VERSION             8
+#define EMIOS_PWM_IP_HWACCESS_SW_MAJOR_VERSION             1
+#define EMIOS_PWM_IP_HWACCESS_SW_MINOR_VERSION             0
 #define EMIOS_PWM_IP_HWACCESS_SW_PATCH_VERSION             0
 
 /*==================================================================================================
@@ -70,6 +71,27 @@ extern "C"{
     #error "Software version numbers of Emios_Pwm_Ip_HwAccess.h and Emios_Pwm_Ip_Cfg.h are different."
 #endif
 
+/* Check if header file and Emios_Pwm_Ip header file are of the same vendor */
+#if (EMIOS_PWM_IP_HWACCESS_VENDOR_ID != EMIOS_PWM_IP_VENDOR_ID)
+    #error "Vendor IDs of Emios_Pwm_Ip_HwAccess.h and Emios_Pwm_Ip.h are different."
+#endif
+
+/* Check if header file and Emios_Pwm_Ip header file are of the same AUTOSAR version */
+#if ((EMIOS_PWM_IP_HWACCESS_AR_RELEASE_MAJOR_VERSION    != EMIOS_PWM_IP_AR_RELEASE_MAJOR_VERSION) || \
+     (EMIOS_PWM_IP_HWACCESS_AR_RELEASE_MINOR_VERSION    != EMIOS_PWM_IP_AR_RELEASE_MINOR_VERSION) || \
+     (EMIOS_PWM_IP_HWACCESS_AR_RELEASE_REVISION_VERSION != EMIOS_PWM_IP_AR_RELEASE_REVISION_VERSION))
+    #error "AUTOSAR version numbers of Emios_Pwm_Ip_HwAccess.h and Emios_Pwm_Ip.h are different."
+#endif
+
+/* Check if header file and Emios_Pwm_Ip header file are of the same software version */
+#if ((EMIOS_PWM_IP_HWACCESS_SW_MAJOR_VERSION != EMIOS_PWM_IP_SW_MAJOR_VERSION) || \
+     (EMIOS_PWM_IP_HWACCESS_SW_MINOR_VERSION != EMIOS_PWM_IP_SW_MINOR_VERSION) || \
+     (EMIOS_PWM_IP_HWACCESS_SW_PATCH_VERSION != EMIOS_PWM_IP_SW_PATCH_VERSION))
+    #error "Software version numbers of Emios_Pwm_Ip_HwAccess.h and Emios_Pwm_Ip.h are different."
+#endif
+
+#if (EMIOS_PWM_IP_USED == STD_ON)
+
 /*==================================================================================================
 *                                            CONSTANTS
 ==================================================================================================*/
@@ -81,7 +103,6 @@ extern "C"{
 /*==================================================================================================
 *                                              ENUMS
 ==================================================================================================*/
-#if (EMIOS_PWM_IP_USED == STD_ON)
 /*!
 * @brief Emios PWM Channel modes
 */
@@ -125,22 +146,6 @@ typedef enum
 /*==================================================================================================
 *                                  GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_START_SEC_VAR_INIT_8_NO_CACHEABLE
-#else
-    #define PWM_START_SEC_VAR_INIT_8
-#endif
-#include "Pwm_MemMap.h"
-
-/* Arrays to store the channel logic Index State */
-extern uint8 eMios_Pwm_Ip_IndexInChState[EMIOS_PWM_IP_INSTANCE_COUNT][EMIOS_PWM_IP_CHANNEL_COUNT];
-
-#if (EMIOS_PWM_IP_NO_CACHE_NEEDED == STD_ON)
-    #define PWM_STOP_SEC_VAR_INIT_8_NO_CACHEABLE
-#else
-    #define PWM_STOP_SEC_VAR_INIT_8
-#endif
-#include "Pwm_MemMap.h"
 
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES
@@ -514,7 +519,7 @@ static inline uint8 Emios_Pwm_Ip_GetChannelIndex(uint8  Instance,
 
     if ((Instance < EMIOS_PWM_IP_INSTANCE_COUNT) && (Channel < EMIOS_PWM_IP_CHANNEL_COUNT))
     {
-        channelIdx = eMios_Pwm_Ip_IndexInChState[Instance][Channel];
+        channelIdx = Emios_Pwm_Ip_IndexInChState[Instance][Channel];
     }
     else
     {
@@ -800,8 +805,8 @@ static inline void Emios_Pwm_Ip_SetPrescalerSource(Emios_Pwm_Ip_HwAddrType *cons
 
 #define PWM_STOP_SEC_CODE
 #include "Pwm_MemMap.h"
-#endif  /* EMIOS_PWM_IP_USED == STD_ON */
 
+#endif  /* EMIOS_PWM_IP_USED == STD_ON */
 
 #ifdef __cplusplus
 }
