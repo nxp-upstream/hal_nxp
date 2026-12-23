@@ -171,89 +171,89 @@
                                                   CAN12, CAN13, CAN14, CAN15, CAN16, LPE_CAN}
 #if defined(CONFIG_CPU_CORTEX_M7)
 /** Interrupt vectors for the CAN peripheral type */
-#define CAN_Rx_Warning_IRQS                      { CM7_FLEXCAN0_INT0_8_IRQn, CM7_FLEXCAN1_INT0_8_IRQn, CM7_FLEXCAN2_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN3_INT0_8_IRQn, CM7_FLEXCAN4_INT0_8_IRQn, CM7_FLEXCAN5_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN6_INT0_8_IRQn, CM7_FLEXCAN7_INT0_8_IRQn, CM7_FLEXCAN8_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN9_INT0_8_IRQn, CM7_FLEXCAN10_INT0_8_IRQn, CM7_FLEXCAN11_INT0_8_IRQn,   \
-                                                   CM7_FLEXCAN12_INT0_8_IRQn, CM7_FLEXCAN13_INT0_8_IRQn, CM7_FLEXCAN14_INT0_8_IRQn,  \
-                                                   CM7_FLEXCAN15_INT0_8_IRQn, CM7_FLEXCAN16_INT0_8_IRQn, CM7_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Rx_Warning_IRQS                      { CM7_FLEXCAN0_INT0_13_IRQn, CM7_FLEXCAN1_INT0_13_IRQn, CM7_FLEXCAN2_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN3_INT0_13_IRQn, CM7_FLEXCAN4_INT0_13_IRQn, CM7_FLEXCAN5_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN6_INT0_13_IRQn, CM7_FLEXCAN7_INT0_13_IRQn, CM7_FLEXCAN8_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN9_INT0_13_IRQn, CM7_FLEXCAN10_INT0_13_IRQn, CM7_FLEXCAN11_INT0_13_IRQn,   \
+                                                   CM7_FLEXCAN12_INT0_13_IRQn, CM7_FLEXCAN13_INT0_13_IRQn, CM7_FLEXCAN14_INT0_13_IRQn,  \
+                                                   CM7_FLEXCAN15_INT0_13_IRQn, CM7_FLEXCAN16_INT0_13_IRQn, CM7_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Tx_Warning_IRQS                      { CM7_FLEXCAN0_INT0_8_IRQn, CM7_FLEXCAN1_INT0_8_IRQn, CM7_FLEXCAN2_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN3_INT0_8_IRQn, CM7_FLEXCAN4_INT0_8_IRQn, CM7_FLEXCAN5_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN6_INT0_8_IRQn, CM7_FLEXCAN7_INT0_8_IRQn, CM7_FLEXCAN8_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN9_INT0_8_IRQn, CM7_FLEXCAN10_INT0_8_IRQn, CM7_FLEXCAN11_INT0_8_IRQn,   \
-                                                   CM7_FLEXCAN12_INT0_8_IRQn, CM7_FLEXCAN13_INT0_8_IRQn, CM7_FLEXCAN14_INT0_8_IRQn,  \
-                                                   CM7_FLEXCAN15_INT0_8_IRQn, CM7_FLEXCAN16_INT0_8_IRQn, CM7_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Tx_Warning_IRQS                      { CM7_FLEXCAN0_INT0_13_IRQn, CM7_FLEXCAN1_INT0_13_IRQn, CM7_FLEXCAN2_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN3_INT0_13_IRQn, CM7_FLEXCAN4_INT0_13_IRQn, CM7_FLEXCAN5_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN6_INT0_13_IRQn, CM7_FLEXCAN7_INT0_13_IRQn, CM7_FLEXCAN8_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN9_INT0_13_IRQn, CM7_FLEXCAN10_INT0_13_IRQn, CM7_FLEXCAN11_INT0_13_IRQn,   \
+                                                   CM7_FLEXCAN12_INT0_13_IRQn, CM7_FLEXCAN13_INT0_13_IRQn, CM7_FLEXCAN14_INT0_13_IRQn,  \
+                                                   CM7_FLEXCAN15_INT0_13_IRQn, CM7_FLEXCAN16_INT0_13_IRQn, CM7_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Wake_Up_IRQS                         { CM7_FLEXCAN0_INT0_8_IRQn, CM7_FLEXCAN1_INT0_8_IRQn, CM7_FLEXCAN2_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN3_INT0_8_IRQn, CM7_FLEXCAN4_INT0_8_IRQn, CM7_FLEXCAN5_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN6_INT0_8_IRQn, CM7_FLEXCAN7_INT0_8_IRQn, CM7_FLEXCAN8_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN9_INT0_8_IRQn, CM7_FLEXCAN10_INT0_8_IRQn, CM7_FLEXCAN11_INT0_8_IRQn,   \
-                                                   CM7_FLEXCAN12_INT0_8_IRQn, CM7_FLEXCAN13_INT0_8_IRQn, CM7_FLEXCAN14_INT0_8_IRQn,  \
-                                                   CM7_FLEXCAN15_INT0_8_IRQn, CM7_FLEXCAN16_INT0_8_IRQn, CM7_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Wake_Up_IRQS                         { CM7_FLEXCAN0_INT0_13_IRQn, CM7_FLEXCAN1_INT0_13_IRQn, CM7_FLEXCAN2_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN3_INT0_13_IRQn, CM7_FLEXCAN4_INT0_13_IRQn, CM7_FLEXCAN5_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN6_INT0_13_IRQn, CM7_FLEXCAN7_INT0_13_IRQn, CM7_FLEXCAN8_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN9_INT0_13_IRQn, CM7_FLEXCAN10_INT0_13_IRQn, CM7_FLEXCAN11_INT0_13_IRQn,   \
+                                                   CM7_FLEXCAN12_INT0_13_IRQn, CM7_FLEXCAN13_INT0_13_IRQn, CM7_FLEXCAN14_INT0_13_IRQn,  \
+                                                   CM7_FLEXCAN15_INT0_13_IRQn, CM7_FLEXCAN16_INT0_13_IRQn, CM7_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Error_IRQS                           { CM7_FLEXCAN0_INT0_8_IRQn, CM7_FLEXCAN1_INT0_8_IRQn, CM7_FLEXCAN2_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN3_INT0_8_IRQn, CM7_FLEXCAN4_INT0_8_IRQn, CM7_FLEXCAN5_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN6_INT0_8_IRQn, CM7_FLEXCAN7_INT0_8_IRQn, CM7_FLEXCAN8_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN9_INT0_8_IRQn, CM7_FLEXCAN10_INT0_8_IRQn, CM7_FLEXCAN11_INT0_8_IRQn,   \
-                                                   CM7_FLEXCAN12_INT0_8_IRQn, CM7_FLEXCAN13_INT0_8_IRQn, CM7_FLEXCAN14_INT0_8_IRQn,  \
-                                                   CM7_FLEXCAN15_INT0_8_IRQn, CM7_FLEXCAN16_INT0_8_IRQn, CM7_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Error_IRQS                           { CM7_FLEXCAN0_INT0_13_IRQn, CM7_FLEXCAN1_INT0_13_IRQn, CM7_FLEXCAN2_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN3_INT0_13_IRQn, CM7_FLEXCAN4_INT0_13_IRQn, CM7_FLEXCAN5_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN6_INT0_13_IRQn, CM7_FLEXCAN7_INT0_13_IRQn, CM7_FLEXCAN8_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN9_INT0_13_IRQn, CM7_FLEXCAN10_INT0_13_IRQn, CM7_FLEXCAN11_INT0_13_IRQn,   \
+                                                   CM7_FLEXCAN12_INT0_13_IRQn, CM7_FLEXCAN13_INT0_13_IRQn, CM7_FLEXCAN14_INT0_13_IRQn,  \
+                                                   CM7_FLEXCAN15_INT0_13_IRQn, CM7_FLEXCAN16_INT0_13_IRQn, CM7_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Bus_Off_IRQS                         { CM7_FLEXCAN0_INT0_8_IRQn, CM7_FLEXCAN1_INT0_8_IRQn, CM7_FLEXCAN2_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN3_INT0_8_IRQn, CM7_FLEXCAN4_INT0_8_IRQn, CM7_FLEXCAN5_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN6_INT0_8_IRQn, CM7_FLEXCAN7_INT0_8_IRQn, CM7_FLEXCAN8_INT0_8_IRQn,     \
-                                                   CM7_FLEXCAN9_INT0_8_IRQn, CM7_FLEXCAN10_INT0_8_IRQn, CM7_FLEXCAN11_INT0_8_IRQn,   \
-                                                   CM7_FLEXCAN12_INT0_8_IRQn, CM7_FLEXCAN13_INT0_8_IRQn, CM7_FLEXCAN14_INT0_8_IRQn,  \
-                                                   CM7_FLEXCAN15_INT0_8_IRQn, CM7_FLEXCAN16_INT0_8_IRQn, CM7_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Bus_Off_IRQS                         { CM7_FLEXCAN0_INT0_13_IRQn, CM7_FLEXCAN1_INT0_13_IRQn, CM7_FLEXCAN2_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN3_INT0_13_IRQn, CM7_FLEXCAN4_INT0_13_IRQn, CM7_FLEXCAN5_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN6_INT0_13_IRQn, CM7_FLEXCAN7_INT0_13_IRQn, CM7_FLEXCAN8_INT0_13_IRQn,     \
+                                                   CM7_FLEXCAN9_INT0_13_IRQn, CM7_FLEXCAN10_INT0_13_IRQn, CM7_FLEXCAN11_INT0_13_IRQn,   \
+                                                   CM7_FLEXCAN12_INT0_13_IRQn, CM7_FLEXCAN13_INT0_13_IRQn, CM7_FLEXCAN14_INT0_13_IRQn,  \
+                                                   CM7_FLEXCAN15_INT0_13_IRQn, CM7_FLEXCAN16_INT0_13_IRQn, CM7_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_ORed_Message_buffer_0_96_IRQS        { CM7_FLEXCAN0_INT9_15_IRQn, CM7_FLEXCAN1_INT9_15_IRQn, CM7_FLEXCAN2_INT9_15_IRQn,   \
-                                                   CM7_FLEXCAN3_INT9_15_IRQn, CM7_FLEXCAN4_INT9_15_IRQn, CM7_FLEXCAN5_INT9_15_IRQn,   \
-                                                   CM7_FLEXCAN6_INT9_15_IRQn, CM7_FLEXCAN7_INT9_15_IRQn, CM7_FLEXCAN8_INT9_15_IRQn,   \
-                                                   CM7_FLEXCAN9_INT9_15_IRQn, CM7_FLEXCAN10_INT9_15_IRQn, CM7_FLEXCAN11_INT9_15_IRQn, \
-                                                   CM7_FLEXCAN12_INT9_15_IRQn, CM7_FLEXCAN13_INT9_15_IRQn, CM7_FLEXCAN14_INT9_15_IRQn,\
-                                                   CM7_FLEXCAN15_INT9_15_IRQn, CM7_FLEXCAN16_INT9_15_IRQn, CM7_LPE_FLEXCAN_INT9_15_IRQn }
+#define CAN_ORed_Message_buffer_0_96_IRQS       { CM7_FLEXCAN0_INT0_13_IRQn, CM7_FLEXCAN1_INT0_13_IRQn, CM7_FLEXCAN2_INT0_13_IRQn,      \
+                                                  CM7_FLEXCAN3_INT0_13_IRQn, CM7_FLEXCAN4_INT0_13_IRQn, CM7_FLEXCAN5_INT0_13_IRQn,      \
+                                                  CM7_FLEXCAN6_INT0_13_IRQn, CM7_FLEXCAN7_INT0_13_IRQn, CM7_FLEXCAN8_INT0_13_IRQn,      \
+                                                  CM7_FLEXCAN9_INT0_13_IRQn, CM7_FLEXCAN10_INT0_13_IRQn, CM7_FLEXCAN11_INT0_13_IRQn,    \
+                                                  CM7_FLEXCAN12_INT0_13_IRQn, CM7_FLEXCAN13_INT0_13_IRQn, CM7_FLEXCAN14_INT0_13_IRQn,   \
+                                                  CM7_FLEXCAN15_INT0_13_IRQn, CM7_FLEXCAN16_INT0_13_IRQn, CM7_LPE_FLEXCAN_INT0_13_IRQn }
 #else
-#define CAN_Rx_Warning_IRQS                      { R52_FLEXCAN0_INT0_8_IRQn, R52_FLEXCAN1_INT0_8_IRQn, R52_FLEXCAN2_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN3_INT0_8_IRQn, R52_FLEXCAN4_INT0_8_IRQn, R52_FLEXCAN5_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN6_INT0_8_IRQn, R52_FLEXCAN7_INT0_8_IRQn, R52_FLEXCAN8_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN9_INT0_8_IRQn, R52_FLEXCAN10_INT0_8_IRQn, R52_FLEXCAN11_INT0_8_IRQn,   \
-                                                   R52_FLEXCAN12_INT0_8_IRQn, R52_FLEXCAN13_INT0_8_IRQn, R52_FLEXCAN14_INT0_8_IRQn,  \
-                                                   R52_FLEXCAN15_INT0_8_IRQn, R52_FLEXCAN16_INT0_8_IRQn, R52_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Rx_Warning_IRQS                      { R52_FLEXCAN0_INT0_13_IRQn, R52_FLEXCAN1_INT0_13_IRQn, R52_FLEXCAN2_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN3_INT0_13_IRQn, R52_FLEXCAN4_INT0_13_IRQn, R52_FLEXCAN5_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN6_INT0_13_IRQn, R52_FLEXCAN7_INT0_13_IRQn, R52_FLEXCAN8_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN9_INT0_13_IRQn, R52_FLEXCAN10_INT0_13_IRQn, R52_FLEXCAN11_INT0_13_IRQn,   \
+                                                   R52_FLEXCAN12_INT0_13_IRQn, R52_FLEXCAN13_INT0_13_IRQn, R52_FLEXCAN14_INT0_13_IRQn,  \
+                                                   R52_FLEXCAN15_INT0_13_IRQn, R52_FLEXCAN16_INT0_13_IRQn, R52_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Tx_Warning_IRQS                      { R52_FLEXCAN0_INT0_8_IRQn, R52_FLEXCAN1_INT0_8_IRQn, R52_FLEXCAN2_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN3_INT0_8_IRQn, R52_FLEXCAN4_INT0_8_IRQn, R52_FLEXCAN5_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN6_INT0_8_IRQn, R52_FLEXCAN7_INT0_8_IRQn, R52_FLEXCAN8_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN9_INT0_8_IRQn, R52_FLEXCAN10_INT0_8_IRQn, R52_FLEXCAN11_INT0_8_IRQn,   \
-                                                   R52_FLEXCAN12_INT0_8_IRQn, R52_FLEXCAN13_INT0_8_IRQn, R52_FLEXCAN14_INT0_8_IRQn,  \
-                                                   R52_FLEXCAN15_INT0_8_IRQn, R52_FLEXCAN16_INT0_8_IRQn, R52_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Tx_Warning_IRQS                      { R52_FLEXCAN0_INT0_13_IRQn, R52_FLEXCAN1_INT0_13_IRQn, R52_FLEXCAN2_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN3_INT0_13_IRQn, R52_FLEXCAN4_INT0_13_IRQn, R52_FLEXCAN5_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN6_INT0_13_IRQn, R52_FLEXCAN7_INT0_13_IRQn, R52_FLEXCAN8_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN9_INT0_13_IRQn, R52_FLEXCAN10_INT0_13_IRQn, R52_FLEXCAN11_INT0_13_IRQn,   \
+                                                   R52_FLEXCAN12_INT0_13_IRQn, R52_FLEXCAN13_INT0_13_IRQn, R52_FLEXCAN14_INT0_13_IRQn,  \
+                                                   R52_FLEXCAN15_INT0_13_IRQn, R52_FLEXCAN16_INT0_13_IRQn, R52_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Wake_Up_IRQS                         { R52_FLEXCAN0_INT0_8_IRQn, R52_FLEXCAN1_INT0_8_IRQn, R52_FLEXCAN2_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN3_INT0_8_IRQn, R52_FLEXCAN4_INT0_8_IRQn, R52_FLEXCAN5_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN6_INT0_8_IRQn, R52_FLEXCAN7_INT0_8_IRQn, R52_FLEXCAN8_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN9_INT0_8_IRQn, R52_FLEXCAN10_INT0_8_IRQn, R52_FLEXCAN11_INT0_8_IRQn,   \
-                                                   R52_FLEXCAN12_INT0_8_IRQn, R52_FLEXCAN13_INT0_8_IRQn, R52_FLEXCAN14_INT0_8_IRQn,  \
-                                                   R52_FLEXCAN15_INT0_8_IRQn, R52_FLEXCAN16_INT0_8_IRQn, R52_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Wake_Up_IRQS                         { R52_FLEXCAN0_INT0_13_IRQn, R52_FLEXCAN1_INT0_13_IRQn, R52_FLEXCAN2_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN3_INT0_13_IRQn, R52_FLEXCAN4_INT0_13_IRQn, R52_FLEXCAN5_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN6_INT0_13_IRQn, R52_FLEXCAN7_INT0_13_IRQn, R52_FLEXCAN8_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN9_INT0_13_IRQn, R52_FLEXCAN10_INT0_13_IRQn, R52_FLEXCAN11_INT0_13_IRQn,   \
+                                                   R52_FLEXCAN12_INT0_13_IRQn, R52_FLEXCAN13_INT0_13_IRQn, R52_FLEXCAN14_INT0_13_IRQn,  \
+                                                   R52_FLEXCAN15_INT0_13_IRQn, R52_FLEXCAN16_INT0_13_IRQn, R52_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Error_IRQS                           { R52_FLEXCAN0_INT0_8_IRQn, R52_FLEXCAN1_INT0_8_IRQn, R52_FLEXCAN2_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN3_INT0_8_IRQn, R52_FLEXCAN4_INT0_8_IRQn, R52_FLEXCAN5_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN6_INT0_8_IRQn, R52_FLEXCAN7_INT0_8_IRQn, R52_FLEXCAN8_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN9_INT0_8_IRQn, R52_FLEXCAN10_INT0_8_IRQn, R52_FLEXCAN11_INT0_8_IRQn,   \
-                                                   R52_FLEXCAN12_INT0_8_IRQn, R52_FLEXCAN13_INT0_8_IRQn, R52_FLEXCAN14_INT0_8_IRQn,  \
-                                                   R52_FLEXCAN15_INT0_8_IRQn, R52_FLEXCAN16_INT0_8_IRQn, R52_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Error_IRQS                           { R52_FLEXCAN0_INT0_13_IRQn, R52_FLEXCAN1_INT0_13_IRQn, R52_FLEXCAN2_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN3_INT0_13_IRQn, R52_FLEXCAN4_INT0_13_IRQn, R52_FLEXCAN5_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN6_INT0_13_IRQn, R52_FLEXCAN7_INT0_13_IRQn, R52_FLEXCAN8_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN9_INT0_13_IRQn, R52_FLEXCAN10_INT0_13_IRQn, R52_FLEXCAN11_INT0_13_IRQn,   \
+                                                   R52_FLEXCAN12_INT0_13_IRQn, R52_FLEXCAN13_INT0_13_IRQn, R52_FLEXCAN14_INT0_13_IRQn,  \
+                                                   R52_FLEXCAN15_INT0_13_IRQn, R52_FLEXCAN16_INT0_13_IRQn, R52_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_Bus_Off_IRQS                         { R52_FLEXCAN0_INT0_8_IRQn, R52_FLEXCAN1_INT0_8_IRQn, R52_FLEXCAN2_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN3_INT0_8_IRQn, R52_FLEXCAN4_INT0_8_IRQn, R52_FLEXCAN5_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN6_INT0_8_IRQn, R52_FLEXCAN7_INT0_8_IRQn, R52_FLEXCAN8_INT0_8_IRQn,     \
-                                                   R52_FLEXCAN9_INT0_8_IRQn, R52_FLEXCAN10_INT0_8_IRQn, R52_FLEXCAN11_INT0_8_IRQn,   \
-                                                   R52_FLEXCAN12_INT0_8_IRQn, R52_FLEXCAN13_INT0_8_IRQn, R52_FLEXCAN14_INT0_8_IRQn,  \
-                                                   R52_FLEXCAN15_INT0_8_IRQn, R52_FLEXCAN16_INT0_8_IRQn, R52_LPE_FLEXCAN_INT0_8_IRQn }
+#define CAN_Bus_Off_IRQS                         { R52_FLEXCAN0_INT0_13_IRQn, R52_FLEXCAN1_INT0_13_IRQn, R52_FLEXCAN2_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN3_INT0_13_IRQn, R52_FLEXCAN4_INT0_13_IRQn, R52_FLEXCAN5_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN6_INT0_13_IRQn, R52_FLEXCAN7_INT0_13_IRQn, R52_FLEXCAN8_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN9_INT0_13_IRQn, R52_FLEXCAN10_INT0_13_IRQn, R52_FLEXCAN11_INT0_13_IRQn,   \
+                                                   R52_FLEXCAN12_INT0_13_IRQn, R52_FLEXCAN13_INT0_13_IRQn, R52_FLEXCAN14_INT0_13_IRQn,  \
+                                                   R52_FLEXCAN15_INT0_13_IRQn, R52_FLEXCAN16_INT0_13_IRQn, R52_LPE_FLEXCAN_INT0_13_IRQn }
 
-#define CAN_ORed_Message_buffer_0_96_IRQS        { R52_FLEXCAN0_INT9_15_IRQn, R52_FLEXCAN1_INT9_15_IRQn, R52_FLEXCAN2_INT9_15_IRQn,   \
-                                                   R52_FLEXCAN3_INT9_15_IRQn, R52_FLEXCAN4_INT9_15_IRQn, R52_FLEXCAN5_INT9_15_IRQn,   \
-                                                   R52_FLEXCAN6_INT9_15_IRQn, R52_FLEXCAN7_INT9_15_IRQn, R52_FLEXCAN8_INT9_15_IRQn,   \
-                                                   R52_FLEXCAN9_INT9_15_IRQn, R52_FLEXCAN10_INT9_15_IRQn, R52_FLEXCAN11_INT9_15_IRQn, \
-                                                   R52_FLEXCAN12_INT9_15_IRQn, R52_FLEXCAN13_INT9_15_IRQn, R52_FLEXCAN14_INT9_15_IRQn,\
-                                                   R52_FLEXCAN15_INT9_15_IRQn, R52_FLEXCAN16_INT9_15_IRQn, R52_LPE_FLEXCAN_INT9_15_IRQn }
+#define CAN_ORed_Message_buffer_0_96_IRQS        { R52_FLEXCAN0_INT0_13_IRQn, R52_FLEXCAN1_INT0_13_IRQn, R52_FLEXCAN2_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN3_INT0_13_IRQn, R52_FLEXCAN4_INT0_13_IRQn, R52_FLEXCAN5_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN6_INT0_13_IRQn, R52_FLEXCAN7_INT0_13_IRQn, R52_FLEXCAN8_INT0_13_IRQn,     \
+                                                   R52_FLEXCAN9_INT0_13_IRQn, R52_FLEXCAN10_INT0_13_IRQn, R52_FLEXCAN11_INT0_13_IRQn,   \
+                                                   R52_FLEXCAN12_INT0_13_IRQn, R52_FLEXCAN13_INT0_13_IRQn, R52_FLEXCAN14_INT0_13_IRQn,  \
+                                                   R52_FLEXCAN15_INT0_13_IRQn, R52_FLEXCAN16_INT0_13_IRQn, R52_LPE_FLEXCAN_INT0_13_IRQn }
 #endif /* CONFIG_CPU_CORTEX_M7 */
 
 #define CAN_ORed_Message_buffer_IRQS             CAN_ORed_Message_buffer_0_96_IRQS

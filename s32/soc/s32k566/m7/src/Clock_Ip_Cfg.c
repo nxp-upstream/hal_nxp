@@ -247,7 +247,7 @@ static const Clock_Ip_SelectorConfigType Clock_Ip_SelectorConfigurations_0[CLOCK
     #if CLOCK_IP_SELECTORS_COUNT > 3U
     {
         CAN_PE_CLK,                /* Clock name associated to selector  */
-        PLTDIV1_CLK,                     /* Name of the selected input source */
+        PLL0_DFS3_CLK,                     /* Name of the selected input source */
     },
     #endif
 
@@ -267,127 +267,232 @@ static const Clock_Ip_SelectorConfigType Clock_Ip_SelectorConfigurations_0[CLOCK
 
     #if CLOCK_IP_SELECTORS_COUNT > 6U
     {
+        DFT_CLK,                /* Clock name associated to selector  */
+        PLL0_DIV0_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 7U
+    {
         ETH_TS_CLK,                /* Clock name associated to selector  */
         FXOSC_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 7U
+    #if CLOCK_IP_SELECTORS_COUNT > 8U
     {
         ETH0_RX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 8U
+    #if CLOCK_IP_SELECTORS_COUNT > 9U
     {
         ETH0_TX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 9U
+    #if CLOCK_IP_SELECTORS_COUNT > 10U
     {
         ETH1_RX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 10U
+    #if CLOCK_IP_SELECTORS_COUNT > 11U
     {
         ETH1_TX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 11U
+    #if CLOCK_IP_SELECTORS_COUNT > 12U
     {
         ETH2_RX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 12U
+    #if CLOCK_IP_SELECTORS_COUNT > 13U
     {
         ETH2_TX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 13U
+    #if CLOCK_IP_SELECTORS_COUNT > 14U
     {
         ETH3_RX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 14U
+    #if CLOCK_IP_SELECTORS_COUNT > 15U
     {
         ETH3_TX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 15U
+    #if CLOCK_IP_SELECTORS_COUNT > 16U
     {
         ETH4_RX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 16U
+    #if CLOCK_IP_SELECTORS_COUNT > 17U
     {
         ETH4_TX_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 17U
+    #if CLOCK_IP_SELECTORS_COUNT > 18U
+    {
+        FLEXCAN_0to7_PE_CLK,                /* Clock name associated to selector  */
+        PLL0_DFS3_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 19U
+    {
+        FLEXCAN_8to10_PE_CLK,                /* Clock name associated to selector  */
+        PLL0_DFS3_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 20U
+    {
+        FLEXCAN_11to16_PE_CLK,                /* Clock name associated to selector  */
+        PLL0_DFS3_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 21U
+    {
+        FLEXIO_CLK,                /* Clock name associated to selector  */
+        PLTDIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 22U
+    {
+        LPE_FLEXCAN_PE_CLK,                /* Clock name associated to selector  */
+        LPE_DIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 23U
+    {
+        LPE_LPI2C_MOD_CLK,                /* Clock name associated to selector  */
+        LPE_DIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 24U
+    {
+        LPE_LPSPI_MOD_CLK,                /* Clock name associated to selector  */
+        LPE_DIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 25U
+    {
+        LPE_LPUART_MOD_CLK,                /* Clock name associated to selector  */
+        LPE_DIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 26U
+    {
+        LPE_STM_CLK,                /* Clock name associated to selector  */
+        LPE_DIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 27U
     {
         PERI_HIGH_SPEED_REST_USDHC_CLK,                /* Clock name associated to selector  */
         PLL0_DFS2_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 18U
+    #if CLOCK_IP_SELECTORS_COUNT > 28U
     {
         PERI_HIGH_SPEED_REST_XSPI_CLK,                /* Clock name associated to selector  */
         PLL0_DFS1_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 19U
+    #if CLOCK_IP_SELECTORS_COUNT > 29U
     {
         PERI_HIGH_SPEED_TRACE_CLK,                /* Clock name associated to selector  */
         PLTDIV1_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 20U
+    #if CLOCK_IP_SELECTORS_COUNT > 30U
     {
         PHY_ETH_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 21U
+    #if CLOCK_IP_SELECTORS_COUNT > 31U
     {
         RR_RTC_CLK,                /* Clock name associated to selector  */
         SAFE_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 22U
+    #if CLOCK_IP_SELECTORS_COUNT > 32U
     {
         SERDES_AUX_CLK,                /* Clock name associated to selector  */
         FIRCDIV2_CLK,                     /* Name of the selected input source */
     },
     #endif
 
-    #if CLOCK_IP_SELECTORS_COUNT > 23U
+    #if CLOCK_IP_SELECTORS_COUNT > 33U
     {
         SERDES_REF_CLK,                /* Clock name associated to selector  */
         PLL0_DFS0_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 34U
+    {
+        STM0_CLK,                /* Clock name associated to selector  */
+        PLTDIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 35U
+    {
+        STM1_CLK,                /* Clock name associated to selector  */
+        PLTDIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 36U
+    {
+        STM2_CLK,                /* Clock name associated to selector  */
+        PLTDIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 37U
+    {
+        STM3_CLK,                /* Clock name associated to selector  */
+        PLTDIV2_CLK,                     /* Name of the selected input source */
+    },
+    #endif
+
+    #if CLOCK_IP_SELECTORS_COUNT > 38U
+    {
+        TRACE_CLK,                /* Clock name associated to selector  */
+        PLTDIV1_CLK,                     /* Name of the selected input source */
     },
     #endif
 };
@@ -459,7 +564,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     #if CLOCK_IP_DIVIDERS_COUNT > 6U
     {
         CAN_PE_CLK,                /* Clock name associated to divider */
-        1U,                     /* Value by clock signal is divided */
+        2U,                     /* Value by clock signal is divided */
         {
             0U,
         }
@@ -488,6 +593,16 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
 
     #if CLOCK_IP_DIVIDERS_COUNT > 9U
     {
+        DFT_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 10U
+    {
         ETH_TS_CLK,                /* Clock name associated to divider */
         2U,                     /* Value by clock signal is divided */
         {
@@ -496,7 +611,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 10U
+    #if CLOCK_IP_DIVIDERS_COUNT > 11U
     {
         ETH0_RX_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
@@ -506,7 +621,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 11U
+    #if CLOCK_IP_DIVIDERS_COUNT > 12U
     {
         ETH0_TX_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
@@ -516,7 +631,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 12U
+    #if CLOCK_IP_DIVIDERS_COUNT > 13U
     {
         ETH1_RX_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
@@ -526,7 +641,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 13U
+    #if CLOCK_IP_DIVIDERS_COUNT > 14U
     {
         ETH1_TX_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
@@ -536,7 +651,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 14U
+    #if CLOCK_IP_DIVIDERS_COUNT > 15U
     {
         ETH2_RX_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
@@ -546,7 +661,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 15U
+    #if CLOCK_IP_DIVIDERS_COUNT > 16U
     {
         ETH2_TX_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
@@ -556,7 +671,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 16U
+    #if CLOCK_IP_DIVIDERS_COUNT > 17U
     {
         ETH3_RX_CLK,                /* Clock name associated to divider */
         10U,                     /* Value by clock signal is divided */
@@ -566,7 +681,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 17U
+    #if CLOCK_IP_DIVIDERS_COUNT > 18U
     {
         ETH3_TX_CLK,                /* Clock name associated to divider */
         10U,                     /* Value by clock signal is divided */
@@ -576,7 +691,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 18U
+    #if CLOCK_IP_DIVIDERS_COUNT > 19U
     {
         ETH4_RX_CLK,                /* Clock name associated to divider */
         10U,                     /* Value by clock signal is divided */
@@ -586,7 +701,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 19U
+    #if CLOCK_IP_DIVIDERS_COUNT > 20U
     {
         ETH4_TX_CLK,                /* Clock name associated to divider */
         10U,                     /* Value by clock signal is divided */
@@ -596,19 +711,9 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 20U
-    {
-        PERI_HIGH_SPEED_REST_USDHC_CLK,                /* Clock name associated to divider */
-        16U,                     /* Value by clock signal is divided */
-        {
-            0U,
-        }
-    },
-    #endif
-
     #if CLOCK_IP_DIVIDERS_COUNT > 21U
     {
-        PERI_HIGH_SPEED_REST_XSPI_CLK,                /* Clock name associated to divider */
+        FLEXCAN_0to7_PE_CLK,                /* Clock name associated to divider */
         2U,                     /* Value by clock signal is divided */
         {
             0U,
@@ -618,6 +723,106 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
 
     #if CLOCK_IP_DIVIDERS_COUNT > 22U
     {
+        FLEXCAN_8to10_PE_CLK,                /* Clock name associated to divider */
+        2U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 23U
+    {
+        FLEXCAN_11to16_PE_CLK,                /* Clock name associated to divider */
+        2U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 24U
+    {
+        FLEXIO_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 25U
+    {
+        LPE_FLEXCAN_PE_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 26U
+    {
+        LPE_LPI2C_MOD_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 27U
+    {
+        LPE_LPSPI_MOD_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 28U
+    {
+        LPE_LPUART_MOD_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 29U
+    {
+        LPE_STM_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 30U
+    {
+        PERI_HIGH_SPEED_REST_USDHC_CLK,                /* Clock name associated to divider */
+        16U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 31U
+    {
+        PERI_HIGH_SPEED_REST_XSPI_CLK,                /* Clock name associated to divider */
+        2U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 32U
+    {
         PERI_HIGH_SPEED_TRACE_CLK,                /* Clock name associated to divider */
         1U,                     /* Value by clock signal is divided */
         {
@@ -626,7 +831,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 23U
+    #if CLOCK_IP_DIVIDERS_COUNT > 33U
     {
         PHY_ETH_CLK,                /* Clock name associated to divider */
         1U,                     /* Value by clock signal is divided */
@@ -636,7 +841,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 24U
+    #if CLOCK_IP_DIVIDERS_COUNT > 34U
     {
         SERDES_AUX_CLK,                /* Clock name associated to divider */
         2U,                     /* Value by clock signal is divided */
@@ -646,10 +851,60 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     },
     #endif
 
-    #if CLOCK_IP_DIVIDERS_COUNT > 25U
+    #if CLOCK_IP_DIVIDERS_COUNT > 35U
     {
         SERDES_REF_CLK,                /* Clock name associated to divider */
         4U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 36U
+    {
+        STM0_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 37U
+    {
+        STM1_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 38U
+    {
+        STM2_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 39U
+    {
+        STM3_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
+        {
+            0U,
+        }
+    },
+    #endif
+
+    #if CLOCK_IP_DIVIDERS_COUNT > 40U
+    {
+        TRACE_CLK,                /* Clock name associated to divider */
+        1U,                     /* Value by clock signal is divided */
         {
             0U,
         }
@@ -1174,1615 +1429,1832 @@ static const Clock_Ip_GateConfigType Clock_Ip_GateConfigurations_0[CLOCK_IP_CONF
 
     #if CLOCK_IP_GATES_COUNT > 73U
     {
-        FLEXCAN0_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN0_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 74U
     {
-        FLEXCAN1_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN0_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 75U
     {
-        FLEXCAN1_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 76U
     {
-        FLEXCAN2_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN1_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 77U
     {
-        FLEXCAN2_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN1_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 78U
     {
-        FLEXCAN3_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN2_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 79U
     {
-        FLEXCAN3_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN2_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 80U
     {
-        FLEXCAN4_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN2_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 81U
     {
-        FLEXCAN4_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN3_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 82U
     {
-        FLEXCAN5_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN3_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 83U
     {
-        FLEXCAN5_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN3_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 84U
     {
-        FLEXCAN6_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN4_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 85U
     {
-        FLEXCAN6_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN4_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 86U
     {
-        FLEXCAN7_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN4_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 87U
     {
-        FLEXCAN7_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN5_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 88U
     {
-        FLEXCAN8_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN5_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 89U
     {
-        FLEXCAN8_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN5_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 90U
     {
-        FLEXCAN9_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN6_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 91U
     {
-        FLEXCAN9_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN6_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 92U
     {
-        FLEXCAN10_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN6_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 93U
     {
-        FLEXCAN10_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN7_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 94U
     {
-        FLEXCAN11_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN7_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 95U
     {
-        FLEXCAN11_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN7_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 96U
     {
-        FLEXCAN12_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN8_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 97U
     {
-        FLEXCAN12_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN8_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 98U
     {
-        FLEXCAN13_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN8_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 99U
     {
-        FLEXCAN13_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN9_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 100U
     {
-        FLEXCAN14_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN9_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 101U
     {
-        FLEXCAN14_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN9_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 102U
     {
-        FLEXCAN15_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN10_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 103U
     {
-        FLEXCAN15_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN10_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 104U
     {
-        FLEXCAN16_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN10_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 105U
     {
-        FLEXCAN16_TS_CLK,                /* Clock name associated to gate */
+        FLEXCAN11_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 106U
     {
-        FLEXIO0_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN11_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 107U
     {
-        FLEXIO1_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN11_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 108U
     {
-        FLEXRAY_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN12_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 109U
     {
-        LCU0_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN12_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 110U
     {
-        LCU1_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN12_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 111U
     {
-        LPE_ADC_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN13_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 112U
     {
-        LPE_BCTU_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN13_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 113U
     {
-        LPE_BCTU_IPG_CLK_S,                /* Clock name associated to gate */
+        FLEXCAN13_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 114U
     {
-        LPE_CMU_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN14_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 115U
     {
-        LPE_CRC_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN14_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 116U
     {
-        LPE_CXPI0_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN14_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 117U
     {
-        LPE_CXPI1_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN15_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 118U
     {
-        LPE_DEBUG_APB_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN15_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 119U
     {
-        LPE_DMA_CH_MUX_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN15_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 120U
     {
-        LPE_EDMA3_TCD4_5_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN16_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 121U
     {
-        LPE_EDMA3_TCD6_7_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN16_PE_NOGATE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 122U
     {
-        LPE_EDMA3_TCD8_9_IPG_CLK,                /* Clock name associated to gate */
+        FLEXCAN16_TS_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 123U
     {
-        LPE_EIM_IPG_CLK,                /* Clock name associated to gate */
+        FLEXIO0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
-    #if CLOCK_IP_GATES_COUNT > 124U
+        #if CLOCK_IP_GATES_COUNT > 124U
     {
-        LPE_ERM_IPG_CLK,                /* Clock name associated to gate */
+        FLEXIO0_PE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 125U
     {
-        LPE_FIRC_IPG_CLK,                /* Clock name associated to gate */
+        FLEXIO1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 126U
     {
-        LPE_FTM_IPG_CLK,                /* Clock name associated to gate */
+        FLEXIO1_PE_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 127U
     {
-        LPE_FXOSC_IPG_CLK,                /* Clock name associated to gate */
+        FLEXRAY_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 128U
     {
-        LPE_LCU_IPG_CLK,                /* Clock name associated to gate */
+        LCU0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 129U
     {
-        LPE_LPCMP0_IPG_CLK,                /* Clock name associated to gate */
+        LCU1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 130U
     {
-        LPE_LPCMP0_RR_CLK,                /* Clock name associated to gate */
+        LPE_ADC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 131U
     {
-        LPE_LPCMP0_SAMPLE_GATED_CLK,                /* Clock name associated to gate */
+        LPE_BCTU_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 132U
     {
-        LPE_LPCMP1_IPG_CLK,                /* Clock name associated to gate */
+        LPE_BCTU_IPG_CLK_S,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 133U
     {
-        LPE_LPCMP1_RR_CLK,                /* Clock name associated to gate */
+        LPE_CMU_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 134U
     {
-        LPE_LPCMP1_SAMPLE_GATED_CLK,                /* Clock name associated to gate */
+        LPE_CRC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 135U
     {
-        LPE_LPCMP2_IPG_CLK,                /* Clock name associated to gate */
+        LPE_CXPI0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 136U
     {
-        LPE_LPCMP2_RR_CLK,                /* Clock name associated to gate */
+        LPE_CXPI1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 137U
     {
-        LPE_LPCMP2_SAMPLE_GATED_CLK,                /* Clock name associated to gate */
+        LPE_DEBUG_APB_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 138U
     {
-        LPE_LPI2C_IPG_CLK,                /* Clock name associated to gate */
+        LPE_DMA_CH_MUX_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 139U
     {
-        LPE_LPSPI0_IPG_CLK,                /* Clock name associated to gate */
+        LPE_EDMA3_TCD4_5_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 140U
     {
-        LPE_LPSPI1_IPG_CLK,                /* Clock name associated to gate */
+        LPE_EDMA3_TCD6_7_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 141U
     {
-        LPE_LPUART0_pCLK,                /* Clock name associated to gate */
+        LPE_EDMA3_TCD8_9_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 142U
     {
-        LPE_LPUART1_pCLK,                /* Clock name associated to gate */
+        LPE_EIM_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 143U
     {
-        LPE_LPUART2_pCLK,                /* Clock name associated to gate */
+        LPE_ERM_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 144U
     {
-        LPE_LSTCU_IPG_CLK,                /* Clock name associated to gate */
+        LPE_FIRC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 145U
     {
-        LPE_MRU_IPG_CLK,                /* Clock name associated to gate */
+        LPE_FLEXCAN_MOD_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 146U
     {
-        LPE_PIT_RTI_IPG_CLK_OSC_RTI,                /* Clock name associated to gate */
+        LPE_FTM_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 147U
     {
-        LPE_PIT_RTI_IPG_CLK_SYNC,                /* Clock name associated to gate */
+        LPE_FXOSC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 148U
     {
-        LPE_RTC_API_FIRC_CLK,                /* Clock name associated to gate */
+        LPE_LCU_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 149U
     {
-        LPE_RTC_API_FXOSC_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 150U
     {
-        LPE_RTC_API_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP0_RR_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 151U
     {
-        LPE_RTC_API_SIRC_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP0_SAMPLE_GATED_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 152U
     {
-        LPE_RTC_API_SXOSC_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 153U
     {
-        LPE_SEMA42_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP1_RR_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 154U
     {
-        LPE_SWT_COUNTER_IP_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP1_SAMPLE_GATED_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 155U
     {
-        LPE_SWT_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP2_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 156U
     {
-        LPE_SXOSC_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP2_RR_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 157U
     {
-        LPE_TRGMUX_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPCMP2_SAMPLE_GATED_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 158U
     {
-        LPE_TSU_NS_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPI2C_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 159U
     {
-        LPE_VIRT_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPI2C_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 160U
     {
-        LPE_WKPU_IPG_CLK,                /* Clock name associated to gate */
+        LPE_LPSPI0_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 161U
     {
-        LPE_WKPU_IPG_CLK_S,                /* Clock name associated to gate */
+        LPE_LPSPI0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 162U
     {
-        LPI2C0_CLK,                /* Clock name associated to gate */
+        LPE_LPSPI1_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 163U
     {
-        LPI2C1_CLK,                /* Clock name associated to gate */
+        LPE_LPSPI1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 164U
     {
-        LPI2C2_CLK,                /* Clock name associated to gate */
+        LPE_LPUART0_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 165U
     {
-        LPI2C3_CLK,                /* Clock name associated to gate */
+        LPE_LPUART0_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 166U
     {
-        LPSPI0_CLK,                /* Clock name associated to gate */
+        LPE_LPUART1_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 167U
     {
-        LPSPI1_CLK,                /* Clock name associated to gate */
+        LPE_LPUART1_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 168U
     {
-        LPSPI2_CLK,                /* Clock name associated to gate */
+        LPE_LPUART2_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 169U
     {
-        LPSPI3_CLK,                /* Clock name associated to gate */
+        LPE_LPUART2_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 170U
     {
-        LPSPI4_CLK,                /* Clock name associated to gate */
+        LPE_LSTCU_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 171U
     {
-        LPSPI5_CLK,                /* Clock name associated to gate */
+        LPE_MRU_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 172U
     {
-        LPSPI6_CLK,                /* Clock name associated to gate */
+        LPE_PIT_RTI_IPG_CLK_OSC_RTI,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 173U
     {
-        LPSPI7_CLK,                /* Clock name associated to gate */
+        LPE_PIT_RTI_IPG_CLK_SYNC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 174U
     {
-        LPUART_MSC_CLK,                /* Clock name associated to gate */
+        LPE_RTC_API_FIRC_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 175U
     {
-        LPUART_MSC_pCLK,                /* Clock name associated to gate */
+        LPE_RTC_API_FXOSC_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 176U
     {
-        LPUART0_CLK,                /* Clock name associated to gate */
+        LPE_RTC_API_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 177U
     {
-        LPUART0_pCLK,                /* Clock name associated to gate */
+        LPE_RTC_API_SIRC_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 178U
     {
-        LPUART1_CLK,                /* Clock name associated to gate */
+        LPE_RTC_API_SXOSC_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 179U
     {
-        LPUART1_pCLK,                /* Clock name associated to gate */
+        LPE_SEMA42_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 180U
     {
-        LPUART2_CLK,                /* Clock name associated to gate */
+        LPE_STM_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 181U
     {
-        LPUART2_pCLK,                /* Clock name associated to gate */
+        LPE_SWT_COUNTER_IP_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 182U
     {
-        LPUART3_CLK,                /* Clock name associated to gate */
+        LPE_SWT_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 183U
     {
-        LPUART3_pCLK,                /* Clock name associated to gate */
+        LPE_SXOSC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 184U
     {
-        LPUART4_CLK,                /* Clock name associated to gate */
+        LPE_TRGMUX_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 185U
     {
-        LPUART4_pCLK,                /* Clock name associated to gate */
+        LPE_TSU_NS_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 186U
     {
-        LPUART5_CLK,                /* Clock name associated to gate */
+        LPE_VIRT_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 187U
     {
-        LPUART5_pCLK,                /* Clock name associated to gate */
+        LPE_WKPU_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 188U
     {
-        LPUART6_CLK,                /* Clock name associated to gate */
+        LPE_WKPU_IPG_CLK_S,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 189U
     {
-        LPUART6_pCLK,                /* Clock name associated to gate */
+        LPI2C0_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 190U
     {
-        LPUART7_CLK,                /* Clock name associated to gate */
+        LPI2C1_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 191U
     {
-        LPUART7_pCLK,                /* Clock name associated to gate */
+        LPI2C2_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 192U
     {
-        LPUART8_CLK,                /* Clock name associated to gate */
+        LPI2C3_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 193U
     {
-        LPUART8_pCLK,                /* Clock name associated to gate */
+        LPSPI0_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 194U
     {
-        LPUART9_CLK,                /* Clock name associated to gate */
+        LPSPI1_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 195U
     {
-        LPUART9_pCLK,                /* Clock name associated to gate */
+        LPSPI2_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 196U
     {
-        LPUART10_CLK,                /* Clock name associated to gate */
+        LPSPI3_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 197U
     {
-        LPUART10_pCLK,                /* Clock name associated to gate */
+        LPSPI4_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 198U
     {
-        LPUART11_CLK,                /* Clock name associated to gate */
+        LPSPI5_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 199U
     {
-        LPUART11_pCLK,                /* Clock name associated to gate */
+        LPSPI6_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 200U
     {
-        LPUART12_CLK,                /* Clock name associated to gate */
+        LPSPI7_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 201U
     {
-        LPUART12_pCLK,                /* Clock name associated to gate */
+        LPUART_MSC_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 202U
     {
-        LPUART13_CLK,                /* Clock name associated to gate */
+        LPUART_MSC_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 203U
     {
-        LPUART13_pCLK,                /* Clock name associated to gate */
+        LPUART0_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 204U
     {
-        LPUART14_CLK,                /* Clock name associated to gate */
+        LPUART0_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 205U
     {
-        LPUART14_pCLK,                /* Clock name associated to gate */
+        LPUART1_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 206U
     {
-        LPUART15_CLK,                /* Clock name associated to gate */
+        LPUART1_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 207U
     {
-        LPUART15_pCLK,                /* Clock name associated to gate */
+        LPUART2_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 208U
     {
-        LPUART16_CLK,                /* Clock name associated to gate */
+        LPUART2_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 209U
     {
-        LPUART16_pCLK,                /* Clock name associated to gate */
+        LPUART3_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 210U
     {
-        LPUART17_CLK,                /* Clock name associated to gate */
+        LPUART3_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 211U
     {
-        LPUART17_pCLK,                /* Clock name associated to gate */
+        LPUART4_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 212U
     {
-        LPUART18_CLK,                /* Clock name associated to gate */
+        LPUART4_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 213U
     {
-        LPUART18_pCLK,                /* Clock name associated to gate */
+        LPUART5_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 214U
     {
-        LPUART19_CLK,                /* Clock name associated to gate */
+        LPUART5_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 215U
     {
-        LPUART19_pCLK,                /* Clock name associated to gate */
+        LPUART6_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 216U
     {
-        LPUART20_CLK,                /* Clock name associated to gate */
+        LPUART6_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 217U
     {
-        LPUART20_pCLK,                /* Clock name associated to gate */
+        LPUART7_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 218U
     {
-        LSTCU_ACCEL_IPG_CLK,                /* Clock name associated to gate */
+        LPUART7_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 219U
     {
-        LSTCU_CORE0_IPG_CLK,                /* Clock name associated to gate */
+        LPUART8_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 220U
     {
-        LSTCU_CORE12_IPG_CLK,                /* Clock name associated to gate */
+        LPUART8_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 221U
     {
-        LSTCU_CORE3_IPG_CLK,                /* Clock name associated to gate */
+        LPUART9_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 222U
     {
-        LSTCU_HSPI_IPG_CLK,                /* Clock name associated to gate */
+        LPUART9_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 223U
     {
-        LSTCU_NETC_IPG_CLK,                /* Clock name associated to gate */
+        LPUART10_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 224U
     {
-        LSTCU_PBRIDGE1_IPG_CLK,                /* Clock name associated to gate */
+        LPUART10_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 225U
     {
-        LSTCU_PBRIDGE3_IPG_CLK,                /* Clock name associated to gate */
+        LPUART11_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 226U
     {
-        LSTCU_PBRIDGE4_IPG_CLK,                /* Clock name associated to gate */
+        LPUART11_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 227U
     {
-        LSTCU_REST_IPG_CLK,                /* Clock name associated to gate */
+        LPUART12_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 228U
     {
-        MRU_0_IPG_CLK,                /* Clock name associated to gate */
+        LPUART12_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 229U
     {
-        MRU_1_IPG_CLK,                /* Clock name associated to gate */
+        LPUART13_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 230U
     {
-        MRU_2_IPG_CLK,                /* Clock name associated to gate */
+        LPUART13_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 231U
     {
-        MRU_3_IPG_CLK,                /* Clock name associated to gate */
+        LPUART14_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 232U
     {
-        MRU_4_IPG_CLK,                /* Clock name associated to gate */
+        LPUART14_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 233U
     {
-        MRU_5_IPG_CLK,                /* Clock name associated to gate */
+        LPUART15_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 234U
     {
-        MRU_6_IPG_CLK,                /* Clock name associated to gate */
+        LPUART15_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 235U
     {
-        MRU_7_IPG_CLK,                /* Clock name associated to gate */
+        LPUART16_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 236U
     {
-        MSCM_IPG_CLK,                /* Clock name associated to gate */
+        LPUART16_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 237U
     {
-        MSGINTR0_APB_CLK,                /* Clock name associated to gate */
+        LPUART17_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 238U
     {
-        MSGINTR1_APB_CLK,                /* Clock name associated to gate */
+        LPUART17_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 239U
     {
-        MSGINTR2_APB_CLK,                /* Clock name associated to gate */
+        LPUART18_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 240U
     {
-        MSGINTR3_APB_CLK,                /* Clock name associated to gate */
+        LPUART18_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 241U
     {
-        MSGINTR4_APB_CLK,                /* Clock name associated to gate */
+        LPUART19_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 242U
     {
-        MSGINTR5_APB_CLK,                /* Clock name associated to gate */
+        LPUART19_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 243U
     {
-        MSGINTR6_APB_CLK,                /* Clock name associated to gate */
+        LPUART20_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 244U
     {
-        MSGINTR7_APB_CLK,                /* Clock name associated to gate */
+        LPUART20_pCLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 245U
     {
-        OMU_0_IPG_CLK,                /* Clock name associated to gate */
+        LSTCU_ACCEL_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 246U
     {
-        OMU_1_IPG_CLK,                /* Clock name associated to gate */
+        LSTCU_CORE0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 247U
     {
-        OMU_2_IPG_CLK,                /* Clock name associated to gate */
+        LSTCU_CORE12_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 248U
     {
-        PIT0_IPG_CLK_OSC,                /* Clock name associated to gate */
+        LSTCU_CORE3_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 249U
     {
-        PIT0_IPG_CLK_SYNC,                /* Clock name associated to gate */
+        LSTCU_HSPI_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 250U
     {
-        PIT1_IPG_CLK_OSC,                /* Clock name associated to gate */
+        LSTCU_NETC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 251U
     {
-        PIT1_IPG_CLK_SYNC,                /* Clock name associated to gate */
+        LSTCU_PBRIDGE1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 252U
     {
-        PIT2_IPG_CLK_OSC,                /* Clock name associated to gate */
+        LSTCU_PBRIDGE3_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 253U
     {
-        PIT2_IPG_CLK_SYNC,                /* Clock name associated to gate */
+        LSTCU_PBRIDGE4_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 254U
     {
-        PIT3_IPG_CLK_OSC,                /* Clock name associated to gate */
+        LSTCU_REST_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 255U
     {
-        PIT3_IPG_CLK_SYNC,                /* Clock name associated to gate */
+        MRU_0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 256U
     {
-        PLL_0_IPG_CLK,                /* Clock name associated to gate */
+        MRU_1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 257U
     {
-        PLL_1_IPG_CLK,                /* Clock name associated to gate */
+        MRU_2_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 258U
     {
-        POST_IPG_CLK,                /* Clock name associated to gate */
+        MRU_3_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 259U
     {
-        RXLUT_ERM_CLK,                /* Clock name associated to gate */
+        MRU_4_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 260U
     {
-        RXLUT_IPG_CLK,                /* Clock name associated to gate */
+        MRU_5_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 261U
     {
-        SAI0_IPG_CLK,                /* Clock name associated to gate */
+        MRU_6_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 262U
     {
-        SAI1_IPG_CLK,                /* Clock name associated to gate */
+        MRU_7_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 263U
     {
-        SDHC_IPG_CLK,                /* Clock name associated to gate */
+        MSCM_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 264U
     {
-        SDHC_PER_CLK,                /* Clock name associated to gate */
+        MSGINTR0_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 265U
     {
-        SEMA42_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR1_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 266U
     {
-        SENT_0_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR2_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 267U
     {
-        SENT_1_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR3_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 268U
     {
-        SENT_2_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR4_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 269U
     {
-        SENT_3_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR5_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 270U
     {
-        SENTMU_0_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR6_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 271U
     {
-        SENTMU_1_IPG_CLK,                /* Clock name associated to gate */
+        MSGINTR7_APB_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 272U
     {
-        SENTMU_2_IPG_CLK,                /* Clock name associated to gate */
+        OMU_0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 273U
     {
-        SENTMU_3_IPG_CLK,                /* Clock name associated to gate */
+        OMU_1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 274U
     {
-        SENTMU_4_IPG_CLK,                /* Clock name associated to gate */
+        OMU_2_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 275U
     {
-        SENTMU_5_IPG_CLK,                /* Clock name associated to gate */
+        PIT0_IPG_CLK_OSC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 276U
     {
-        SENTMU_6_IPG_CLK,                /* Clock name associated to gate */
+        PIT0_IPG_CLK_SYNC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 277U
     {
-        SENTMU_7_IPG_CLK,                /* Clock name associated to gate */
+        PIT1_IPG_CLK_OSC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 278U
     {
-        SERDES_ALT_REF_CLK,                /* Clock name associated to gate */
+        PIT1_IPG_CLK_SYNC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 279U
     {
-        SINC_IPG_CLK,                /* Clock name associated to gate */
+        PIT2_IPG_CLK_OSC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 280U
     {
-        SOG_REST_CMU_IPG_CLK,                /* Clock name associated to gate */
+        PIT2_IPG_CLK_SYNC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 281U
     {
-        STAM_CLK,                /* Clock name associated to gate */
+        PIT3_IPG_CLK_OSC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 282U
     {
-        SWT_STARTUP_IPG_CLK,                /* Clock name associated to gate */
+        PIT3_IPG_CLK_SYNC,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 283U
     {
-        SWT_STARTUP_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        PLL_0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 284U
     {
-        SWT0_IPG_CLK,                /* Clock name associated to gate */
+        PLL_1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 285U
     {
-        SWT0_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        POST_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 286U
     {
-        SWT1_IPG_CLK,                /* Clock name associated to gate */
+        RXLUT_ERM_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 287U
     {
-        SWT1_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        RXLUT_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 288U
     {
-        SWT2_IPG_CLK,                /* Clock name associated to gate */
+        SAI0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 289U
     {
-        SWT2_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        SAI1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 290U
     {
-        SWT3_IPG_CLK,                /* Clock name associated to gate */
+        SDHC_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 291U
     {
-        SWT3_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        SDHC_PER_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 292U
     {
-        TRGMUX_IPG_CLK_S,                /* Clock name associated to gate */
+        SEMA42_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 293U
     {
-        TRGMUX_MSC_IPG_CLK_S,                /* Clock name associated to gate */
+        SENT_0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 294U
     {
-        TS_0_IPG_CLK,                /* Clock name associated to gate */
+        SENT_1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 295U
     {
-        TS_2_IPG_CLK,                /* Clock name associated to gate */
+        SENT_2_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 296U
     {
-        TS_3_IPG_CLK,                /* Clock name associated to gate */
+        SENT_3_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 297U
     {
-        VWRAP0_IPG_CLK,                /* Clock name associated to gate */
+        SENTMU_0_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 298U
     {
-        VWRAP1_IPG_CLK,                /* Clock name associated to gate */
+        SENTMU_1_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 299U
     {
-        VWRAP2_IPG_CLK,                /* Clock name associated to gate */
+        SENTMU_2_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 300U
     {
-        VWRAP3_IPG_CLK,                /* Clock name associated to gate */
+        SENTMU_3_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 301U
     {
-        VWRAP_3_REG_PDAC_IPG_CLK,                /* Clock name associated to gate */
+        SENTMU_4_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 302U
     {
-        XSPI_IPG_CLK,                /* Clock name associated to gate */
+        SENTMU_5_IPG_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
     },
     #endif
 
     #if CLOCK_IP_GATES_COUNT > 303U
+    {
+        SENTMU_6_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 304U
+    {
+        SENTMU_7_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 305U
+    {
+        SERDES_ALT_REF_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 306U
+    {
+        SINC_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 307U
+    {
+        SOG_REST_CMU_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 308U
+    {
+        STAM_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 309U
+    {
+        STM0_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 310U
+    {
+        STM1_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 311U
+    {
+        STM2_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 312U
+    {
+        STM3_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 313U
+    {
+        SWT_STARTUP_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 314U
+    {
+        SWT_STARTUP_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 315U
+    {
+        SWT0_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 316U
+    {
+        SWT0_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 317U
+    {
+        SWT1_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 318U
+    {
+        SWT1_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 319U
+    {
+        SWT2_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 320U
+    {
+        SWT2_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 321U
+    {
+        SWT3_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 322U
+    {
+        SWT3_IPG_COUNTER_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 323U
+    {
+        TRGMUX_IPG_CLK_S,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 324U
+    {
+        TRGMUX_MSC_IPG_CLK_S,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 325U
+    {
+        TS_0_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 326U
+    {
+        TS_2_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 327U
+    {
+        TS_3_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 328U
+    {
+        VWRAP0_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 329U
+    {
+        VWRAP1_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 330U
+    {
+        VWRAP2_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 331U
+    {
+        VWRAP3_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 332U
+    {
+        VWRAP_3_REG_PDAC_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 333U
+    {
+        XSPI_IPG_CLK,                /* Clock name associated to gate */
+        1U,                     /* Clock is gated for zero values */
+    },
+    #endif
+
+    #if CLOCK_IP_GATES_COUNT > 334U
     {
         XSPI_UNGATED_2XSFIF_CLK,                /* Clock name associated to gate */
         1U,                     /* Clock is gated for zero values */
@@ -3548,7 +4020,7 @@ static const Clock_Ip_ConfiguredFrequencyType Clock_Ip_ConfiguredFrequencyConfig
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 62U
     {
         CAN_PE_CLK,                    /* Clock name associated */
-        400000000U,                              /* value */
+        80000000U,                              /* value */
     },
     #endif
 
@@ -3569,7 +4041,7 @@ static const Clock_Ip_ConfiguredFrequencyType Clock_Ip_ConfiguredFrequencyConfig
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 65U
     {
         DFT_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        800000000U,                              /* value */
     },
     #endif
 
@@ -3660,21 +4132,21 @@ static const Clock_Ip_ConfiguredFrequencyType Clock_Ip_ConfiguredFrequencyConfig
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 78U
     {
         FLEXCAN_0to7_PE_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        80000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 79U
     {
         FLEXCAN_8to10_PE_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        80000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 80U
     {
         FLEXCAN_11to16_PE_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        80000000U,                              /* value */
     },
     #endif
 
@@ -3723,35 +4195,35 @@ static const Clock_Ip_ConfiguredFrequencyType Clock_Ip_ConfiguredFrequencyConfig
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 87U
     {
         LPE_FLEXCAN_PE_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        100000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 88U
     {
         LPE_LPI2C_MOD_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        100000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 89U
     {
         LPE_LPSPI_MOD_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        100000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 90U
     {
         LPE_LPUART_MOD_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        100000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 91U
     {
         LPE_STM_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        100000000U,                              /* value */
     },
     #endif
 
@@ -3975,35 +4447,35 @@ static const Clock_Ip_ConfiguredFrequencyType Clock_Ip_ConfiguredFrequencyConfig
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 123U
     {
         STM0_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        200000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 124U
     {
         STM1_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        200000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 125U
     {
         STM2_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        20000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 126U
     {
         STM3_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        200000000U,                              /* value */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_FREQUENCIES_COUNT > 127U
     {
         TRACE_CLK,                    /* Clock name associated */
-        50000000U,                              /* value */
+        400000000U,                              /* value */
     },
     #endif
 };
@@ -4011,74 +4483,6 @@ static const Clock_Ip_ConfiguredFrequencyType Clock_Ip_ConfiguredFrequencyConfig
 
 static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CONFIGURED_REGISTERS_0_NO] = 
 {
-    {
-        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
-        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
-        0U,                                                                   /* Buffer Index */
-        0U,
-        4U,                                                                   /* First Branch Offset */
-        1U,                                                                   /* Second Branch Offset */
-        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
-        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
-        MC_CGM_SLC_3_CSS_SELSTAT_MASK,                                        /* Masks */
-        ((0x11)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT),                              /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
-        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
-        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
-    },
-    {
-        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
-        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
-        0U,                                                                   /* Buffer Index */
-        0U,
-        1U,                                                                   /* First Branch Offset */
-        2U,                                                                   /* Second Branch Offset */
-        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
-        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
-        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
-        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
-        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
-        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
-    },
-    {
-        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
-        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
-        0U,                                                                   /* Buffer Index */
-        0U,
-        2U,                                                                   /* First Branch Offset */
-        1U,                                                                   /* Second Branch Offset */
-        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
-        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
-        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
-        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
-        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
-        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
-    },
-    {
-        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
-        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
-        0U,                                                                   /* Buffer Index */
-        0U,
-        1U,                                                                   /* First Branch Offset */
-        1U,                                                                   /* Second Branch Offset */
-        (volatile uint32 *)0x400983c0,                                        /* Register Addresses */
-        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
-        MC_CGM_SLC_3_CSC_SELCTL_MASK,                                         /* Masks */
-        ((0x11)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
-        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
-        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
-        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
-    },
     {
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
         REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
@@ -4278,6 +4682,414 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         MC_CGM_SLC_13_CSC_SELCTL_MASK,                                        /* Masks */
         ((0x3)<<MC_CGM_SLC_13_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
         ETH_TS_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_1_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x12)<<MC_CGM_SLC_1_CSC_SELCTL_SHIFT),                              /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b8340,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_1_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x12)<<MC_CGM_SLC_1_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_4_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0xb)<<MC_CGM_SLC_4_CSC_SELCTL_SHIFT),                               /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x42120400,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_4_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0xb)<<MC_CGM_SLC_4_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),              /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x421203c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_3_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0xb)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT),                               /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x421203c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x421203c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x421203c0,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_3_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0xb)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),              /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_1_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0xb)<<MC_CGM_SLC_1_CSC_SELCTL_SHIFT),                               /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x42120340,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_1_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0xb)<<MC_CGM_SLC_1_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),              /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_2_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0xb)<<MC_CGM_SLC_2_CSC_SELCTL_SHIFT),                               /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x42120380,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_2_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0xb)<<MC_CGM_SLC_2_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),              /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120444,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_5_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0xb)<<MC_CGM_SLC_5_CSC_SELCTL_SHIFT),                               /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120444,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120444,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x42120440,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_5_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0xb)<<MC_CGM_SLC_5_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),              /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
         CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
         CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
@@ -4492,16 +5304,33 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
         0U,                                                                   /* Buffer Index */
         0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8484,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_6_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x12)<<MC_CGM_SLC_6_CSC_SELCTL_SHIFT),                              /* Value */
+        STM0_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
         1U,                                                                   /* First Branch Offset */
         2U,                                                                   /* Second Branch Offset */
         (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
-        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        (volatile const uint32 *)0x404b8484,                                  /* Constant Register Addresses */
         MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
         (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
+        STM0_CLK,                                                             /* Clock Name */
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
-        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
         CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
     },
     {
@@ -4512,31 +5341,303 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         2U,                                                                   /* First Branch Offset */
         1U,                                                                   /* Second Branch Offset */
         (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
-        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        (volatile const uint32 *)0x404b8484,                                  /* Constant Register Addresses */
         MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
         (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
+        STM0_CLK,                                                             /* Clock Name */
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
-        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
         CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
     },
     {
-        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
-        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
         0U,                                                                   /* Buffer Index */
         0U,
         1U,                                                                   /* First Branch Offset */
         1U,                                                                   /* Second Branch Offset */
-        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
-        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
-        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
-        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
-        CAN_PE_CLK,                                                           /* Clock Name */
+        (volatile uint32 *)0x404b8480,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_6_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x12)<<MC_CGM_SLC_6_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        STM0_CLK,                                                             /* Clock Name */
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
-        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
-        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
-        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b84c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_7_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x12)<<MC_CGM_SLC_7_CSC_SELCTL_SHIFT),                              /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8504,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_8_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x12)<<MC_CGM_SLC_8_CSC_SELCTL_SHIFT),                              /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8504,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8504,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b8500,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_8_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x12)<<MC_CGM_SLC_8_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b84c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b84c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b84c0,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_7_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x12)<<MC_CGM_SLC_7_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8544,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_9_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x12)<<MC_CGM_SLC_9_CSC_SELCTL_SHIFT),                              /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8544,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8544,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b8540,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_9_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x12)<<MC_CGM_SLC_9_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b85c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_11_CSS_SELSTAT_MASK,                                       /* Masks */
+        ((0x11)<<MC_CGM_SLC_11_CSC_SELCTL_SHIFT),                             /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b85c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b85c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b85c0,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_11_CSC_SELCTL_MASK,                                        /* Masks */
+        ((0x11)<<MC_CGM_SLC_11_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),            /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
     },
     {
         REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
@@ -4699,6 +5800,312 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         1U,                                                                   /* First Branch Offset */
         2U,                                                                   /* Second Branch Offset */
         (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        FLEXIO_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        LPE_FLEXCAN_PE_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x421203c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x421203c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x421203c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        LPE_LPI2C_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120344,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        LPE_LPSPI_MOD_CLK,                                                    /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        LPE_LPUART_MOD_CLK,                                                   /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120444,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120444,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x42120444,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        LPE_STM_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
         (volatile const uint32 *)0x40098404,                                  /* Constant Register Addresses */
         MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
         (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
@@ -4839,6 +6246,261 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
         (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
         SERDES_AUX_CLK,                                                       /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8484,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM0_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8484,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM0_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8484,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        STM0_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b84c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b84c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b84c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        STM1_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8504,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8504,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8504,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        STM2_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8544,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8544,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8544,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        STM3_CLK,                                                             /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b85c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b85c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b85c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        TRACE_CLK,                                                            /* Clock Name */
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
         CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
         CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
@@ -5250,6 +6912,142 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
         CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
         CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwipRmpSw_TYPE,                      /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_3_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x10)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT),                              /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x400983c0,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_3_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x10)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8584,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_10_CSS_SELSTAT_MASK,                                       /* Masks */
+        ((0x9)<<MC_CGM_SLC_10_CSC_SELCTL_SHIFT),                              /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8584,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8584,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b8580,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_10_CSC_SELCTL_MASK,                                        /* Masks */
+        ((0x9)<<MC_CGM_SLC_10_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
         CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
     },
     {
@@ -5940,6 +7738,210 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         4U,                                                                   /* First Branch Offset */
         1U,                                                                   /* Second Branch Offset */
         (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_2_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x10)<<MC_CGM_SLC_2_CSC_SELCTL_SHIFT),                              /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b8380,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_2_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x10)<<MC_CGM_SLC_2_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b83c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_3_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x10)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT),                              /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b83c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b83c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b83c0,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_3_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x10)<<MC_CGM_SLC_3_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_4_CSS_SELSTAT_MASK,                                        /* Masks */
+        ((0x10)<<MC_CGM_SLC_4_CSC_SELCTL_SHIFT),                              /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__READ_MODIFY_WRITE,                                   /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)0x404b8400,                                        /* Register Addresses */
+        (volatile const uint32 *)NULL_PTR,                                    /* Constant Register Addresses */
+        MC_CGM_SLC_4_CSC_SELCTL_MASK,                                         /* Masks */
+        ((0x10)<<MC_CGM_SLC_4_CSC_SELCTL_SHIFT)|(CLOCK_IP_MC_CGM_MUX_CSC_CLK_SW_MASK),             /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_SET_TYPE,                                                    /* Operation Type */
+        CLOCK_IP_SetCgmXCscCssClkSwSwtrigSwip_TYPE,                           /* Function Name */
+        CLOCK_IP_SELECTOR_WRITE_SELECTOR_VALUE,                               /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        4U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
         (volatile const uint32 *)0x40098344,                                  /* Constant Register Addresses */
         MC_CGM_SLC_1_CSS_SELSTAT_MASK,                                        /* Masks */
         ((0xf)<<MC_CGM_SLC_1_CSC_SELCTL_SHIFT),                               /* Value */
@@ -6365,6 +8367,108 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         1U,                                                                   /* First Branch Offset */
         2U,                                                                   /* Second Branch Offset */
         (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x400983c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        CAN_PE_CLK,                                                           /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8584,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8584,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8584,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        DFT_CLK,                                                              /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
         (volatile const uint32 *)0x400943c4,                                  /* Constant Register Addresses */
         MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
         (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
@@ -6862,6 +8966,159 @@ static const Clock_Ip_RegisterType Clock_Ip_RegisterConfigurations_0[CLOCK_IP_CO
         MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
         (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
         ETH4_TX_CLK,                                                          /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8384,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        FLEXCAN_0to7_PE_CLK,                                                  /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b83c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b83c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b83c4,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        FLEXCAN_8to10_PE_CLK,                                                 /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_STATUS,                          /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE,                                /* Register Access Operation */
+        REGISTER_ACCESS__NO_EVENT,                                            /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        2U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_CHECK_CLOCK_SWITCH_IS_IN_PROGRESS,                  /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_REGISTER_VALUE__WITH_TIMEOUT,                  /* Register Access Operation */
+        REGISTER_ACCESS__TIMEOUT_EVENT,                                       /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        2U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWIP_MASK,                                           /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWIP_IN_PROGRESS),                           /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
+        CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
+        CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
+        CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
+        CLOCK_IP_SELECTOR_TIMEOUT_IF_CLOCK_SWITCH_IS_STILL_IN_PROGRESS,       /* State Update */
+    },
+    {
+        REGISTER_ACCESS__CHECK_NOT_REGISTER_VALUE__WITH_EVENT,                /* Register Access Operation */
+        REGISTER_ACCESS__MUX_SWITCH_ERROR_EVENT,                              /* Events To Be Reported */
+        0U,                                                                   /* Buffer Index */
+        0U,
+        1U,                                                                   /* First Branch Offset */
+        1U,                                                                   /* Second Branch Offset */
+        (volatile uint32 *)NULL_PTR,                                          /* Register Addresses */
+        (volatile const uint32 *)0x404b8404,                                  /* Constant Register Addresses */
+        MC_CGM_SLC_0_CSS_SWTRG_MASK,                                          /* Masks */
+        (CLOCK_IP_MC_CGM_MUX_CSS_SWTRG_SUCCEEDED),                            /* Value */
+        FLEXCAN_11to16_PE_CLK,                                                /* Clock Name */
         CLOCK_IP_SELECTOR_TYPE,                                               /* Resource Type */
         CLOCK_IP_WAIT_TYPE,                                                   /* Operation Type */
         CLOCK_IP_WaitCgmXCscCssClkSwSwtrigSwip_TYPE,                          /* Function Name */
@@ -7089,13 +9346,13 @@ const Clock_Ip_ClockConfigType Clock_Ip_aClockConfig[1U] = {
         1U,                       /* xoscsCount */
         3U,                       /* pllsCount */
         4U,                       /* fracDivsCount */
-        35U,                       /* dividersCount */
-        24U,                       /* selectorsCount */
+        41U,                       /* dividersCount */
+        39U,                       /* selectorsCount */
         27U,                       /* extClksCount */
-        0U,                       /* gatesCount */
+        335U,                       /* gatesCount */
         12U,                       /* cmusCount */
         128U,                       /* configureFrequenciesCount */
-        180U,                       /* Registers Count */
+        285U,                       /* Registers Count */
 
 
          (&Clock_Ip_XoscConfigurations_0),                  /* Pll configurations */

@@ -18,7 +18,13 @@
 #define S32K566_SERIES
 
 /* CMSIS-style register definitions */
-#include "S32K566.h"
+#include "S32K566_DMAMUX.h"
+#include "S32K566_FLEXCAN.h"
+#include "S32K566_FTM.h"
+#include "S32K566_LPI2C.h"
+#include "S32K566_LPUART.h"
+#include "S32K566_SPP_DMA5_MP.h"
+
 /* CPU specific feature definitions */
 #include "S32K566_features.h"
 
